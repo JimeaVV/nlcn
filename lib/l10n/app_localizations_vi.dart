@@ -1722,7 +1722,8 @@ class AppLocalizationsVi extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(
       model,
       {
-        'flash': 'Gemini Flash 3.8 (dev test, chưa đo) nhận ra các món này.',
+        'hydrogen':
+            'Gemini Hydrogen 4 (dev test, chưa đo) nhận ra các món này.',
         'other': 'Gemini Lite 3.5 (dev test) nhận ra các món này.',
       },
     );
@@ -1731,7 +1732,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get scanOnlineFellBack =>
-      'Flash 3.8 không trả lời được, nên Gemini Lite 3.5 (dev test) nhận ra các món này.';
+      'Hydrogen 4 không trả lời được, nên Gemini Lite 3.5 (dev test) nhận ra các món này.';
 
   @override
   String scanOnlineOthers(String names) {
@@ -1771,7 +1772,7 @@ class AppLocalizationsVi extends AppLocalizations {
       model,
       {
         'flashLite': 'Lite 3.5',
-        'flash': 'Flash 3.8',
+        'hydrogen': 'Hydrogen 4',
         'other': 'Gemini',
       },
     );
@@ -1785,8 +1786,8 @@ class AppLocalizationsVi extends AppLocalizations {
       {
         'flashLite':
             'Đã đo: nhận ra 76,5% món, khoảng 2,4 giây một ảnh, 500 ảnh mỗi ngày.',
-        'flash':
-            'Mạnh hơn nhưng chưa đo, chậm hơn, chỉ 20 ảnh mỗi ngày. Khi quá tải, app tự dùng Lite 3.5.',
+        'hydrogen':
+            'Gemini 4, mới nhất, chưa đo. Chưa rõ giới hạn mỗi ngày. Khi quá tải, app tự dùng Lite 3.5.',
         'other': '',
       },
     );

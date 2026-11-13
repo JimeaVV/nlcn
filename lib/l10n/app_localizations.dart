@@ -2962,13 +2962,13 @@ abstract class AppLocalizations {
   /// Hint above the plate Gemini named; model is the OnlineModel name that answered
   ///
   /// In vi, this message translates to:
-  /// **'{model, select, flash{Gemini Flash 3.8 (dev test, chưa đo) nhận ra các món này.} other{Gemini Lite 3.5 (dev test) nhận ra các món này.}}'**
+  /// **'{model, select, hydrogen{Gemini Hydrogen 4 (dev test, chưa đo) nhận ra các món này.} other{Gemini Lite 3.5 (dev test) nhận ra các món này.}}'**
   String scanOnlineHint(String model);
 
   /// Hint above the plate when the chosen Flash model was overloaded and Flash-Lite answered instead
   ///
   /// In vi, this message translates to:
-  /// **'Flash 3.8 không trả lời được, nên Gemini Lite 3.5 (dev test) nhận ra các món này.'**
+  /// **'Hydrogen 4 không trả lời được, nên Gemini Lite 3.5 (dev test) nhận ra các món này.'**
   String get scanOnlineFellBack;
 
   /// Foods Gemini saw outside the app data, by the English names it gave
@@ -3028,13 +3028,13 @@ abstract class AppLocalizations {
   /// Gemini model name on its segment; model is the OnlineModel name
   ///
   /// In vi, this message translates to:
-  /// **'{model, select, flashLite{Lite 3.5} flash{Flash 3.8} other{Gemini}}'**
+  /// **'{model, select, flashLite{Lite 3.5} hydrogen{Hydrogen 4} other{Gemini}}'**
   String onlineModelName(String model);
 
   /// What the chosen Gemini model is like; model is the OnlineModel name
   ///
   /// In vi, this message translates to:
-  /// **'{model, select, flashLite{Đã đo: nhận ra 76,5% món, khoảng 2,4 giây một ảnh, 500 ảnh mỗi ngày.} flash{Mạnh hơn nhưng chưa đo, chậm hơn, chỉ 20 ảnh mỗi ngày. Khi quá tải, app tự dùng Lite 3.5.} other{}}'**
+  /// **'{model, select, flashLite{Đã đo: nhận ra 76,5% món, khoảng 2,4 giây một ảnh, 500 ảnh mỗi ngày.} hydrogen{Gemini 4, mới nhất, chưa đo. Chưa rõ giới hạn mỗi ngày. Khi quá tải, app tự dùng Lite 3.5.} other{}}'**
   String onlineModelNote(String model);
 }
 

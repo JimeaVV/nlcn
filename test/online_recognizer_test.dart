@@ -25,7 +25,10 @@ String _response(List<Map<String, Object>> foods) => jsonEncode({
         {
           'type': 'model_output',
           'content': [
-            {'type': 'text', 'text': jsonEncode({'foods': foods})},
+            {
+              'type': 'text',
+              'text': jsonEncode({'foods': foods})
+            },
           ],
         },
       ],
@@ -86,7 +89,7 @@ OnlineRecognizer _scripted(
       },
     );
 
-const _flash = 'gemini-3.8-flash';
+const _flash = 'gemini-4-hydrogen';
 const _lite = 'gemini-3.5-flash-lite';
 const _busy = (status: 503, body: '{"error":{"message":"high demand"}}');
 
@@ -102,9 +105,9 @@ void main() {
   test('the app asks Gemini exactly what tool/eval/gemini_compare.py measured',
       () {
     // Written by `python tool/eval/gemini_compare.py --print-request ...`.
-    final measured = jsonDecode(
-            File('test/fixtures/gemini_request.json').readAsStringSync())
-        as Map<String, dynamic>;
+    final measured =
+        jsonDecode(File('test/fixtures/gemini_request.json').readAsStringSync())
+            as Map<String, dynamic>;
     final spec = _spec();
     expect(spec.model, measured['model']);
     expect(spec.prompt, measured['prompt']);
@@ -124,8 +127,8 @@ void main() {
     await online.load();
     await online.setEnabled(true);
     expect(online.enabled, isFalse, reason: 'not agreed yet');
-    await expectLater(online.recognize('plate.jpg'),
-        throwsA(isA<OnlineScanException>()));
+    await expectLater(
+        online.recognize('plate.jpg'), throwsA(isA<OnlineScanException>()));
     expect(calls.urls, isEmpty);
 
     await online.setEnabled(true, consent: true);
@@ -162,7 +165,7 @@ void main() {
     expect(input.last['data'], base64Encode([1, 2, 3]));
   });
 
-  test('Flash-Lite, the measured model, is used until the user picks Flash',
+  test('Flash-Lite, the measured model, is used until the user picks Hydrogen',
       () async {
     expect(OnlineModel.values.first.id, _spec().model);
     final calls = _Calls();
@@ -174,19 +177,29 @@ void main() {
     expect(calls.bodies.last['model'], 'gemini-3.5-flash-lite');
     expect(calls.bodies.last['generation_config'], {'seed': 0});
 
-    await online.setModel(OnlineModel.flash);
+    await online.setModel(OnlineModel.hydrogen);
     await online.recognize('plate.jpg');
-    expect(calls.bodies.last['model'], 'gemini-3.8-flash');
+    expect(calls.bodies.last['model'], 'gemini-4-hydrogen');
     expect(calls.bodies.last['generation_config'],
         {'seed': 0, 'thinking_level': 'low'});
 
     final again = OnlineRecognizer(apiKey: 'test-key');
     await again.load();
-    expect(again.model, OnlineModel.flash, reason: 'the choice is remembered');
+    expect(again.model, OnlineModel.hydrogen,
+        reason: 'the choice is remembered');
     expect(again.timeout, const Duration(seconds: 20),
-        reason: 'Flash thinks first, so it gets longer');
+        reason: 'Hydrogen thinks first, so it gets longer');
     await again.setModel(OnlineModel.flashLite);
     expect(again.timeout, onlineTimeout);
+  });
+
+  test('a saved Flash 3.8 choice becomes Hydrogen 4', () async {
+    SharedPreferences.setMockInitialValues(
+        {'online_model': 'gemini-3.8-flash'});
+    final online = OnlineRecognizer(apiKey: 'test-key');
+    await online.load();
+    expect(online.model, OnlineModel.hydrogen);
+    expect(OnlineModel.byId('something-else'), OnlineModel.flashLite);
   });
 
   test('a missing network, a slow answer, the quota and errors are told apart',
@@ -211,8 +224,8 @@ void main() {
         await failure(_recognizer(_Calls(),
             status: 429, body: '{"error":{"message":"20 requests per day"}}')),
         OnlineFailure.quota);
-    expect(await failure(_recognizer(_Calls(), status: 503)),
-        OnlineFailure.busy);
+    expect(
+        await failure(_recognizer(_Calls(), status: 503)), OnlineFailure.busy);
     expect(await failure(_recognizer(_Calls(), status: 400)),
         OnlineFailure.failed);
     expect(await failure(_recognizer(_Calls(), body: '{"steps": []}')),
@@ -224,14 +237,13 @@ void main() {
     final online = await _on(
         _scripted(
             models,
-            (_, nth) => nth == 1
-                ? _busy
-                : (status: 200, body: _response(const []))),
-        OnlineModel.flash);
+            (_, nth) =>
+                nth == 1 ? _busy : (status: 200, body: _response(const []))),
+        OnlineModel.hydrogen);
 
     final scan = await online.recognize('plate.jpg');
     expect(models, [_flash, _flash]);
-    expect(scan.model, OnlineModel.flash);
+    expect(scan.model, OnlineModel.hydrogen);
     expect(scan.fellBack, isFalse);
   });
 
@@ -253,25 +265,28 @@ void main() {
                 : (status: 200, body: _response(const []));
           },
         ),
-        OnlineModel.flash);
+        OnlineModel.hydrogen);
 
     final scan = await online.recognize('plate.jpg');
     expect(models, [_flash, _flash, _flash, _lite]);
     expect(scan.model, OnlineModel.flashLite);
-    expect(scan.asked, OnlineModel.flash);
+    expect(scan.asked, OnlineModel.hydrogen);
     expect(scan.fellBack, isTrue);
     expect(bodies.last['generation_config'], {'seed': 0},
         reason: 'Flash-Lite does not take the thinking level Flash was sent');
-    expect(online.model, OnlineModel.flash,
+    expect(online.model, OnlineModel.hydrogen,
         reason: 'one overloaded scan does not change the user\'s choice');
   });
 
   test('no answer in time counts as overload too', () async {
     final models = <String>[];
     final online = await _on(
-        _scripted(models,
-            (model, _) => model == _flash ? null : (status: 200, body: _response(const []))),
-        OnlineModel.flash);
+        _scripted(
+            models,
+            (model, _) => model == _flash
+                ? null
+                : (status: 200, body: _response(const []))),
+        OnlineModel.hydrogen);
 
     final scan = await online.recognize('plate.jpg');
     expect(models, [_flash, _flash, _flash, _lite]);
@@ -282,7 +297,7 @@ void main() {
     final models = <String>[];
     final online = await _on(
         _scripted(models, (_, __) => (status: 429, body: '{"error":{}}')),
-        OnlineModel.flash);
+        OnlineModel.hydrogen);
 
     await expectLater(
         online.recognize('plate.jpg'),
@@ -295,7 +310,7 @@ void main() {
     final models = <String>[];
     final online = await _on(
         _scripted(models, (_, __) => (status: 400, body: '{"error":{}}')),
-        OnlineModel.flash);
+        OnlineModel.hydrogen);
     await expectLater(
         online.recognize('plate.jpg'),
         throwsA(isA<OnlineScanException>()
@@ -305,15 +320,16 @@ void main() {
     final calls = _Calls();
     final offline = _recognizer(calls, error: const SocketException('none'));
     await offline.setEnabled(true, consent: true);
-    await expectLater(offline.recognize('plate.jpg'),
-        throwsA(isA<OnlineScanException>()));
+    await expectLater(
+        offline.recognize('plate.jpg'), throwsA(isA<OnlineScanException>()));
     expect(calls.urls, hasLength(1));
   });
 
   test('Flash-Lite overloaded as well: the user is told it is overload',
       () async {
     final models = <String>[];
-    final online = await _on(_scripted(models, (_, __) => _busy), OnlineModel.flash);
+    final online =
+        await _on(_scripted(models, (_, __) => _busy), OnlineModel.hydrogen);
 
     await expectLater(
         online.recognize('plate.jpg'),
@@ -327,10 +343,11 @@ void main() {
     final online = await _on(
         _scripted(
             models,
-            (model, _) =>
-                model == _flash ? _busy : (status: 200, body: _response(const [])),
+            (model, _) => model == _flash
+                ? _busy
+                : (status: 200, body: _response(const [])),
             totalWait: onlineMinAttempt),
-        OnlineModel.flash);
+        OnlineModel.hydrogen);
 
     final scan = await online.recognize('plate.jpg');
     expect(models, [_flash, _lite], reason: 'straight to the fallback');
@@ -338,11 +355,11 @@ void main() {
   });
 
   test('the whole wait is bounded and leaves Flash-Lite its time', () {
-    expect(OnlineModel.flash.totalWait, const Duration(seconds: 30));
+    expect(OnlineModel.hydrogen.totalWait, const Duration(seconds: 30));
     expect(OnlineModel.flashLite.totalWait, const Duration(seconds: 20));
     expect(
-        OnlineModel.flash.totalWait - OnlineModel.flashLite.timeout >=
-            OnlineModel.flash.timeout,
+        OnlineModel.hydrogen.totalWait - OnlineModel.flashLite.timeout >=
+            OnlineModel.hydrogen.timeout,
         isTrue,
         reason: 'one full Flash try fits before the fallback');
   });
@@ -355,7 +372,7 @@ void main() {
           cancelled = true;
           return _busy;
         }),
-        OnlineModel.flash);
+        OnlineModel.hydrogen);
 
     await expectLater(online.recognize('plate.jpg', cancelled: () => cancelled),
         throwsA(isA<OnlineScanException>()));

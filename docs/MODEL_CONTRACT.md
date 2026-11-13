@@ -5,7 +5,7 @@ Hai bên làm song song, chỉ dựa vào những gì ghi ở đây. Muốn đ�
 nào thì phải báo người kia, tăng `contract_version` và ghi vào
 `docs/QUA_TRINH_THUC_HIEN.md`.
 
-- `contract_version`: **1.9**
+- `contract_version`: **1.10**
   - 1.0: hai người chốt 40 món ở mục 2 và các thành phần ở mục 3;
   - 1.1: thêm cách ghi ngưỡng trong `MODEL_CARD.md` và những gì app kiểm
     tra khi nạp model (mục 6);
@@ -36,7 +36,10 @@ nào thì phải báo người kia, tăng `contract_version` và ghi vào
     Gemini dùng đúng 21 lớp của detector. Câu lệnh và mô tả lớp nằm trong
     `assets/models/online_classes.json`. Model, lớp và thành phần khác
     không đổi.
-- Cập nhật: 2026-11-05
+  - 1.10: model Gemini thứ hai trong Cài đặt đổi từ `gemini-3.8-flash` sang
+    `gemini-4-hydrogen` (mục 10). Câu lệnh, schema và Lite mặc định không
+    đổi.
+- Cập nhật: 2026-11-13
 
 ---
 
@@ -671,9 +674,10 @@ Thiết kế và lý do nằm ở `docs/CHE_DO_ONLINE.md`. Số đo nằm trong
 - **Model:** người dùng chọn trong Cài đặt.
   - Mặc định `gemini-3.5-flash-lite`, model đã đo và ghi trong
     `online_classes.json`. Chờ tối đa 8 giây.
-  - Có thể chọn `gemini-3.8-flash`, model mạnh hơn nhưng **chưa đo**. Model
-    này chạy với `thinking_level: low` và chờ tối đa 20 giây. Gói miễn phí
-    chỉ cho 20 ảnh mỗi ngày.
+  - Có thể chọn `gemini-4-hydrogen` (Gemini 4 Hydrogen, từ v1.10, thay
+    `gemini-3.8-flash`), **chưa đo**. Model này chạy với
+    `thinking_level: low` và chờ tối đa 20 giây. Chưa rõ giới hạn của gói
+    miễn phí. Ai đã chọn Flash 3.8 thì app chuyển sang Hydrogen.
   - Câu lệnh và schema của hai model giống nhau.
 - **App dùng câu trả lời thế nào:**
   - Mỗi lớp xuất hiện một lần, đổi sang thành phần bằng bảng ở mục 7.1,
@@ -694,12 +698,12 @@ Thiết kế và lý do nằm ở `docs/CHE_DO_ONLINE.md`. Số đo nằm trong
 - **Khi model quá tải** (HTTP 503 hoặc quá thời gian chờ):
   - App hỏi lại cùng model, tối đa 2 lần, cách 1 giây rồi 3 giây, nếu còn
     đủ ít nhất 4 giây.
-  - Tổng thời gian chờ cho một ảnh: 20 giây với Lite, 30 giây với Flash.
-  - Đang dùng Flash mà vẫn lỗi thì app chuyển sang Lite, cũng được hỏi lại
-    như vậy trong thời gian còn lại. Flash được dùng tối đa 22 giây để ít
-    nhất 8 giây dành cho Lite.
+  - Tổng thời gian chờ cho một ảnh: 20 giây với Lite, 30 giây với Hydrogen.
+  - Đang dùng Hydrogen mà vẫn lỗi thì app chuyển sang Lite, cũng được hỏi
+    lại như vậy trong thời gian còn lại. Hydrogen được dùng tối đa 22 giây
+    để ít nhất 8 giây dành cho Lite.
   - Màn kết quả ghi model thật sự đã trả lời. Đã chuyển sang Lite thì không
-    ghi là Flash.
+    ghi là Hydrogen.
 - **Khi không có câu trả lời:** mất mạng, hết lượt (HTTP 429), quá tải sau
   khi đã thử lại, lỗi khác, hoặc JSON hỏng. App dùng đĩa của detector và báo
   lý do bằng một dòng. HTTP 429, lỗi khác và mất mạng không được thử lại, và

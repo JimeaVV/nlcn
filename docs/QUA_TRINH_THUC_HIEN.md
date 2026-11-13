@@ -3539,6 +3539,34 @@ ra giữ nguyên. File giảm từ 37.9 MB xuống 19.1 MB.
 - **Kiểm tra:** `flutter gen-l10n` không đổi file, `flutter analyze` không
   báo lỗi, `check_vn_food.py` OK, `flutter test` qua hết 286 test.
 
+### 2026-11-13 · Đổi model Gemini thứ hai từ Flash 3.8 sang Gemini 4 Hydrogen
+
+- **Vì sao:** Gemini 4 Hydrogen vừa ra, người dùng muốn dùng nó thay cho
+  Flash 3.8 trong Cài đặt.
+- **Kiểm tra trước khi đổi (13/11):**
+  - Danh sách model của key có `gemini-4-hydrogen`.
+  - Gửi đúng request của app (Interactions API, schema JSON) kèm ảnh test
+    `00004402.jpg`. Với `thinking_level: low`, model trả 200 sau 3,8 giây và
+    nhận ra cơm (`com`) và gà (`ga`). Không đặt mức suy nghĩ thì cũng ra cơm
+    và gà nhưng mất 59,4 giây, nên app giữ mức `low`.
+  - Chưa tìm thấy trang chính thức của Google ghi giá và giới hạn gói miễn
+    phí của model này.
+- **Đã làm:**
+  - `OnlineModel.flash` thành `OnlineModel.hydrogen` (`gemini-4-hydrogen`),
+    vẫn chờ một lần tối đa 20 giây, tổng 30 giây, rồi chuyển sang Lite khi
+    quá tải.
+  - Ai đã chọn Flash 3.8 thì app tự chuyển sang Hydrogen, không quay về
+    Lite.
+  - Chữ trên app ghi "Hydrogen 4", ghi chú là chưa đo và chưa rõ giới hạn
+    mỗi ngày.
+  - Hợp đồng lên 1.10 (mục 10), cập nhật `docs/CHE_DO_ONLINE.md` và ví dụ
+    trong `tool/eval/gemini_compare.py`.
+- **Đã kiểm tra:** `flutter gen-l10n`, `flutter analyze` không báo lỗi,
+  `check_vn_food.py` OK, `flutter test` qua hết 287 test. Có thêm test cho
+  việc lựa chọn Flash 3.8 đã lưu thành Hydrogen. `dart format` sắp lại vài
+  dòng dài trong `online_recognizer.dart` và hai file test.
+- **Chưa làm:** chưa đo độ chính xác của Hydrogen trên 459 ảnh.
+
 ---
 
 ## 3. Việc còn tồn đọng

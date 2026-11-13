@@ -33,14 +33,17 @@ const onlineMinAttempt = Duration(seconds: 4);
 
 /// The Gemini models a dev test build can use. Only [flashLite] was
 /// measured on the test photos (docs/QUA_TRINH_THUC_HIEN.md, 2026-11-02);
-/// [flash] is stronger but slower, and its free tier allows 20 photos a day.
+/// [hydrogen] (Gemini 4 Hydrogen) is newer and not measured yet; its free
+/// tier limits are not known.
 enum OnlineModel {
   flashLite('gemini-3.5-flash-lite', onlineTimeout, Duration(seconds: 20)),
-  // It thinks before answering; low thinking keeps a scan to seconds.
-  flash('gemini-3.8-flash', Duration(seconds: 20), Duration(seconds: 30),
+  // It thinks before answering: with low thinking a test photo took 3.8 s,
+  // without it 59 s.
+  hydrogen('gemini-4-hydrogen', Duration(seconds: 20), Duration(seconds: 30),
       thinkingLevel: 'low');
 
-  const OnlineModel(this.id, this.timeout, this.totalWait, {this.thinkingLevel});
+  const OnlineModel(this.id, this.timeout, this.totalWait,
+      {this.thinkingLevel});
 
   final String id;
 
@@ -51,9 +54,12 @@ enum OnlineModel {
   final Duration totalWait;
   final String? thinkingLevel;
 
-  static OnlineModel byId(String? id) => values.firstWhere(
-      (model) => model.id == id,
-      orElse: () => values.first);
+  /// Gemini 4 Hydrogen replaced Flash 3.8, so a saved Flash choice
+  /// becomes Hydrogen.
+  static OnlineModel byId(String? id) => id == 'gemini-3.8-flash'
+      ? hydrogen
+      : values.firstWhere((model) => model.id == id,
+          orElse: () => values.first);
 }
 
 /// The long side of the photo that is sent.
@@ -124,9 +130,8 @@ class OnlineSpec {
     );
   }
 
-  static Future<OnlineSpec> load(AssetBundle bundle) async => OnlineSpec.parse(
-      await bundle.loadString(onlineSpecAsset),
-      [
+  static Future<OnlineSpec> load(AssetBundle bundle) async =>
+      OnlineSpec.parse(await bundle.loadString(onlineSpecAsset), [
         for (final line
             in (await bundle.loadString('$modelFolder/detector_classes.txt'))
                 .split('\n'))
@@ -419,13 +424,13 @@ class OnlineRecognizer extends ChangeNotifier {
       throw OnlineScanException(OnlineFailure.failed, '$error');
     }
     final asked = _model;
-    final fallback = asked == OnlineModel.flashLite ? null : OnlineModel.flashLite;
+    final fallback =
+        asked == OnlineModel.flashLite ? null : OnlineModel.flashLite;
     final total = _totalWait ?? asked.totalWait;
     final clock = Stopwatch()..start();
     // The time Flash-Lite needs stays free for the fallback.
-    final askedUntil = fallback == null
-        ? total
-        : total - (_timeout ?? fallback.timeout);
+    final askedUntil =
+        fallback == null ? total : total - (_timeout ?? fallback.timeout);
     Future<OnlineScan> askRetrying(OnlineModel model, Duration until) async {
       for (var retries = 0;; retries++) {
         try {
@@ -469,7 +474,11 @@ class OnlineRecognizer extends ChangeNotifier {
       'model': model.id,
       'input': [
         {'type': 'text', 'text': spec.prompt},
-        {'type': 'image', 'data': base64Encode(photo), 'mime_type': 'image/jpeg'},
+        {
+          'type': 'image',
+          'data': base64Encode(photo),
+          'mime_type': 'image/jpeg'
+        },
       ],
       'response_format': {
         'type': 'text',
@@ -484,8 +493,10 @@ class OnlineRecognizer extends ChangeNotifier {
     }));
     final ({int status, String body}) response;
     try {
-      response = await _post(_endpoint,
-              {'Content-Type': 'application/json', 'x-goog-api-key': apiKey}, body)
+      response = await _post(
+              _endpoint,
+              {'Content-Type': 'application/json', 'x-goog-api-key': apiKey},
+              body)
           .timeout(wait);
     } on TimeoutException {
       throw const OnlineScanException(OnlineFailure.timeout);
@@ -499,8 +510,8 @@ class OnlineRecognizer extends ChangeNotifier {
       throw OnlineScanException(OnlineFailure.busy, _short(response.body));
     }
     if (response.status != 200) {
-      throw OnlineScanException(
-          OnlineFailure.failed, 'HTTP ${response.status}: ${_short(response.body)}');
+      throw OnlineScanException(OnlineFailure.failed,
+          'HTTP ${response.status}: ${_short(response.body)}');
     }
     try {
       return OnlineScan.fromResponse(response.body, spec,

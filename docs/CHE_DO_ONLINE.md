@@ -63,9 +63,9 @@ chụp ảnh ─┬─ detector (≈0.2 s) ────────────�
   nút thì app cũng ngừng thử lại.
 - Không hiện kết quả offline trước rồi mới thay bằng kết quả online, vì
   người dùng có thể đang sửa đĩa thì bị thay mất.
-- Kết quả ghi rõ model đã trả lời ("Lite 3.5 thấy 2 món", "Flash 3.8 thấy
-  2 món"), vì 76,5% là số của Lite, còn Flash 3.8 chưa đo. Nếu Flash không
-  trả lời được thì ghi là Lite đã nhận.
+- Kết quả ghi rõ model đã trả lời ("Lite 3.5 thấy 2 món", "Hydrogen 4 thấy
+  2 món"), vì 76,5% là số của Lite, còn Hydrogen 4 chưa đo. Nếu Hydrogen
+  không trả lời được thì ghi là Lite đã nhận.
 - Ghi nhật ký ăn vẫn dùng `FoodLogSource.camera`, không cần sửa database.
 
 ## 3. Từ câu trả lời của Gemini tới đĩa
@@ -166,24 +166,27 @@ Chỉ phải đổi chỗ lấy key và địa chỉ gửi (mục 6); phần cò
   thì thay bằng client giả.
 - Model `gemini-3.5-flash-lite` là model đã đo và là mặc định. Tên model
   ghi trong `assets/models/online_classes.json`.
-- Trong Cài đặt có thể đổi sang `gemini-3.8-flash` (`OnlineModel.flash`).
-  - Người dùng muốn thử model này vì nó mạnh hơn, dù chưa được đo.
+- Trong Cài đặt có thể đổi sang `gemini-4-hydrogen` (`OnlineModel.hydrogen`).
+  - Từ 13/11 model này thay `gemini-3.8-flash`, vì người dùng muốn thử
+    Gemini 4 vừa ra. Nó chưa được đo. Ai đã chọn Flash 3.8 thì app tự chuyển
+    sang Hydrogen.
   - Model này suy nghĩ trước khi trả lời, nên app gửi
-    `thinking_level: low` và chờ tối đa 20 giây thay cho 8 giây.
-  - Gói miễn phí của model này chỉ có 5 lần gọi một phút và 20 lần một
-    ngày.
-  - Muốn đo thì chạy `gemini_compare.py --model gemini-3.8-flash --thinking
+    `thinking_level: low` và chờ tối đa 20 giây thay cho 8 giây. Với một ảnh
+    test, đặt `low` thì nó trả lời sau 3,8 giây, không đặt thì mất 59 giây.
+  - Chưa rõ giới hạn gói miễn phí của model này.
+  - Muốn đo thì chạy `gemini_compare.py --model gemini-4-hydrogen --thinking
     low`.
-- **Quá tải (503 hoặc quá thời gian chờ):** Flash 3.8 hay gặp, đo ở
-  `docs/QUA_TRINH_THUC_HIEN.md` (2026-11-04).
+- **Quá tải (503 hoặc quá thời gian chờ):** Flash 3.8 từng gặp liên tục
+  (`docs/QUA_TRINH_THUC_HIEN.md`, 2026-11-04). Hydrogen dùng chung cách xử
+  lý này.
   - App hỏi lại cùng model, tối đa 2 lần, cách 1 giây rồi 3 giây, nếu còn
     đủ ít nhất 4 giây.
-  - Đang dùng Flash mà vẫn lỗi thì chuyển sang Lite, cũng được hỏi lại như
+  - Đang dùng Hydrogen mà vẫn lỗi thì chuyển sang Lite, cũng được hỏi lại như
     vậy trong thời gian còn lại. Lựa chọn trong Cài đặt không đổi.
-  - Tổng thời gian chờ: 20 giây với Lite, 30 giây với Flash. Flash dùng tối
+  - Tổng thời gian chờ: 20 giây với Lite, 30 giây với Hydrogen. Hydrogen dùng tối
     đa 22 giây, còn 8 giây dành cho Lite.
 - **Không gửi lại khi gặp 429:** báo "Hết lượt Gemini hôm nay" và chuyển ngay
-  sang kết quả offline, kể cả khi đang dùng Flash mà Lite còn lượt.
+  sang kết quả offline, kể cả khi đang dùng Hydrogen mà Lite còn lượt.
   - Chưa làm phần tạm ngừng gọi tới nửa đêm giờ Thái Bình Dương (lúc Google
     đặt lại hạn mức). Mỗi lần quét vẫn thử gọi một lần, rồi chuyển sang
     offline ngay.

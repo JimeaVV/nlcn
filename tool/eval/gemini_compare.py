@@ -1,8 +1,8 @@
 """Gemini against our offline plate detector, on the same photos and scored
 the same way: for each photo, which of the 21 detector classes are on it.
 
-    python tool/eval/gemini_compare.py --images <yolo dir> --model gemini-3.8-flash
-    python tool/eval/gemini_compare.py --images <yolo dir> --model gemini-3.8-flash \\
+    python tool/eval/gemini_compare.py --images <yolo dir> --model gemini-4-hydrogen
+    python tool/eval/gemini_compare.py --images <yolo dir> --model gemini-4-hydrogen \\
         --detector <best.pt> --out report.md
     python tool/eval/gemini_compare.py --print-request test/fixtures/gemini_request.json
 

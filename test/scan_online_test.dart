@@ -60,7 +60,10 @@ String _answer(List<Map<String, Object>> foods) => jsonEncode({
         {
           'type': 'model_output',
           'content': [
-            {'type': 'text', 'text': jsonEncode({'foods': foods})},
+            {
+              'type': 'text',
+              'text': jsonEncode({'foods': foods})
+            },
           ],
         },
       ],
@@ -106,8 +109,8 @@ Future<void> _open(WidgetTester tester, _Online online, _Database database,
     home: ScanResultScreen(
       imagePath: 'plate.jpg',
       data: fixtureVnFood(
-          variantsCsv: File('assets/data/vn_food/food_variants.csv')
-              .readAsStringSync()),
+          variantsCsv:
+              File('assets/data/vn_food/food_variants.csv').readAsStringSync()),
       recognizer: _Recognizer(),
       detector: _Detector(['com', 'tom']),
       database: database,
@@ -138,8 +141,7 @@ void main() {
     expect(find.byKey(const ValueKey('scan-online-others')), findsOneWidget);
     expect(find.textContaining('mashed potatoes'), findsOneWidget);
     // Only the detector's rice box is drawn: Gemini saw no shrimp.
-    expect(
-        find.bySemanticsLabel(RegExp('khung quanh các món tìm thấy: Cơm\$')),
+    expect(find.bySemanticsLabel(RegExp('khung quanh các món tìm thấy: Cơm\$')),
         findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('scan-save')));
@@ -163,31 +165,33 @@ void main() {
   testWidgets('a plate Flash named says it was Flash, which is not measured',
       (tester) async {
     final online = _Online(() async => twoFoods);
-    await _open(tester, online, _Database(), model: OnlineModel.flash);
+    await _open(tester, online, _Database(), model: OnlineModel.hydrogen);
     await tester.pumpAndSettle();
 
-    expect(find.text('Flash 3.8 thấy 2 món'), findsOneWidget);
-    expect(find.textContaining('Flash 3.8 (dev test, chưa đo)'), findsOneWidget);
+    expect(find.text('Hydrogen 4 thấy 2 món'), findsOneWidget);
+    expect(
+        find.textContaining('Hydrogen 4 (dev test, chưa đo)'), findsOneWidget);
   });
 
   testWidgets('Flash overloaded: the plate is named as Lite\'s, not Flash\'s',
       (tester) async {
     final online = _Online(() async => twoFoods,
-        replyTo: (model) => model == OnlineModel.flash.id ? busy : twoFoods);
-    await _open(tester, online, _Database(), model: OnlineModel.flash);
+        replyTo: (model) => model == OnlineModel.hydrogen.id ? busy : twoFoods);
+    await _open(tester, online, _Database(), model: OnlineModel.hydrogen);
     await tester.pumpAndSettle();
 
     expect(online.requests, 4);
     expect(find.text('Lite 3.5 thấy 2 món'), findsOneWidget);
-    expect(find.text('Flash 3.8 thấy 2 món'), findsNothing);
-    expect(find.textContaining('Flash 3.8 không trả lời được'), findsOneWidget);
+    expect(find.text('Hydrogen 4 thấy 2 món'), findsNothing);
+    expect(
+        find.textContaining('Hydrogen 4 không trả lời được'), findsOneWidget);
     expect(find.byType(SnackBar), findsNothing);
   });
 
   testWidgets('overloaded everywhere: the detector plate, and the user is told',
       (tester) async {
     final online = _Online(() async => busy);
-    await _open(tester, online, _Database(), model: OnlineModel.flash);
+    await _open(tester, online, _Database(), model: OnlineModel.hydrogen);
     await tester.pumpAndSettle();
 
     expect(online.requests, 6);
@@ -197,7 +201,7 @@ void main() {
 
   testWidgets('stopping the wait also stops the retries', (tester) async {
     final online = _Online(() async => busy);
-    await _open(tester, online, _Database(), model: OnlineModel.flash);
+    await _open(tester, online, _Database(), model: OnlineModel.hydrogen);
     await tester.pump();
     await tester.pump();
     expect(online.requests, 1);
