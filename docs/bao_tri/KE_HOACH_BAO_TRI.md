@@ -75,5 +75,33 @@ lớn.
 
 ## 5. Việc nhóm cần chốt
 - Thầy đồng ý cho dùng một app vừa là đồ án NLCN vừa là project môn Bảo trì.
-- Danh sách thành viên và người phụ trách từng CR, cho bảng phân công.
+- Xác nhận phân công ở mục 6 (hai thành viên như Project 1, có thể đổi
+  người giữa hai phần).
 - Hạn nộp báo cáo và ngày thuyết trình, để chia mốc thời gian.
+
+## 6. Phân công
+CR được chia theo vùng code, để hai người ít sửa chung một file và mỗi
+người đều có đủ bốn loại bảo trì để trình bày.
+
+| Thành viên | Vùng code | CR phụ trách |
+|---|---|---|
+| Nguyễn Chí Trường Giang (B2303868) | Gemini online và màn quét: `online_recognizer.dart`, `scan_result_screen.dart`, cách build, CI chặn lộ khoá | C2, A1, A2, P3, V1, V3 (6 CR: 1 sửa lỗi, 2 thích nghi, 1 hoàn thiện, 2 phòng ngừa) |
+| Nguyễn Khánh Vinh (B2303908) | Model nhận diện, thông báo nhắc, bài tập, thư viện, CI chung: `assets/models`, `tool/eval`, hai service nhắc, `history_screen.dart`, `recommendations.json`, `pubspec.yaml`, `ci.yml` | C1, C3, A3, A4, P1, P2, V2 (7 CR: 2 sửa lỗi, 2 thích nghi, 2 hoàn thiện, 1 phòng ngừa) |
+
+Lý do ghép như vậy:
+- C2, A1, A2, V1 cùng sửa phần Gemini, một người làm thì không đụng nhau. V1
+  kiểm tra đúng việc A1 làm (khoá không còn trong APK).
+- V3 tách `scan_result_screen.dart` trước, rồi P3 sửa trên màn đã tách, nên
+  để cùng một người.
+- C3 và A3 cùng sửa hai service nhắc.
+- A4 nâng thư viện là CR rủi ro nhất. Người làm A4 cũng làm V2 (CI kiểm tra
+  format và golden), để có CI bắt lỗi khi nâng thư viện.
+- Giang ít CR hơn nhưng V3 là phần tách file lớn nhất.
+
+Việc chung của cả hai:
+- Mỗi người tái hiện CR sửa lỗi của mình trên bản gốc (`baotri-goc`).
+- Mỗi người viết phần báo cáo cho CR của mình: phân tích ảnh hưởng, đặc tả,
+  thiết kế, kiểm thử.
+- Cả hai cùng làm kế hoạch bảo trì, slide, kịch bản demo và thuyết trình.
+- Thứ tự chung: V1 (Giang) và V2 (Vinh) làm trước để CI kiểm tra các CR sau.
+  Khi A4 đổi `pubspec.yaml`, Giang cập nhật nhánh theo trước khi làm tiếp.
