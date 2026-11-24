@@ -64,3 +64,22 @@ jobs:
       # Empty cells are allowed until the data is complete (no --strict).
       - name: Check assets/data/vn_food
         run: python tool/check_vn_food.py
+
+  secrets:
+    name: No API keys
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # CR-V1: the Gemini key is only ever passed to local dev builds with
+      # --dart-define; a key in a tracked file would be public once pushed.
+      - name: No Google API key in the repository
+        run: python tool/check_secrets.py repo
+
+      - name: Test the key check
+        run: python -m unittest tool/test_check_secrets.py

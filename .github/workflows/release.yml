@@ -82,6 +82,11 @@ jobs:
           done
           ls -lh dist
 
+      # CR-V1: release APKs are public, so they must not carry the Gemini
+      # key that local dev builds get through --dart-define.
+      - name: No Google API key in the APKs
+        run: python3 tool/check_secrets.py apk dist/*.apk
+
       - name: Publish the "latest" release
         env:
           GH_TOKEN: ${{ github.token }}
