@@ -7,6 +7,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:image/image.dart' as img;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:timezone/data/latest.dart' as tz_data;
+import 'package:timezone/timezone.dart' as tz;
 
 import 'tflite_food_recognizer.dart' show modelFolder;
 
@@ -30,6 +32,51 @@ const onlineRetryDelays = [Duration(seconds: 1), Duration(seconds: 3)];
 /// A try with less time left than this is not started: Flash-Lite's median
 /// answer took 2.4 s.
 const onlineMinAttempt = Duration(seconds: 4);
+
+/// After a 429 that says neither "per day" nor how long to wait, scans skip
+/// Gemini for this long. Short, so a per-minute limit does not block a day.
+const onlineQuotaPause = Duration(minutes: 1);
+
+/// When scans may ask Gemini again after the 429 whose body is [body]
+/// (CR-C2, docs/bao_tri). Google's error lists the quota that ran out
+/// (`QuotaFailure`) and may say how long to wait (`RetryInfo`):
+/// - a per-day quota resets at midnight Pacific time;
+/// - otherwise the `retryDelay` it gives;
+/// - otherwise [onlineQuotaPause].
+DateTime quotaResumesAt(String body, DateTime now) {
+  Object? details;
+  try {
+    details = ((jsonDecode(body) as Map)['error'] as Map?)?['details'];
+  } catch (_) {}
+  var daily = false;
+  Duration? retry;
+  for (final detail in details is List ? details.whereType<Map>() : <Map>[]) {
+    final violations = detail['violations'];
+    for (final violation
+        in violations is List ? violations.whereType<Map>() : <Map>[]) {
+      if ('${violation['quotaId']}'.contains('PerDay')) daily = true;
+    }
+    final delay = RegExp(r'^(\d+(?:\.\d+)?)s$')
+        .firstMatch('${detail['retryDelay'] ?? ''}');
+    if (delay != null) {
+      retry =
+          Duration(milliseconds: (double.parse(delay.group(1)!) * 1000).ceil());
+    }
+  }
+  if (daily) return nextPacificMidnight(now);
+  return now.add(retry ?? onlineQuotaPause);
+}
+
+/// The first midnight in Los Angeles after [now], when Gemini's daily free
+/// quota resets, in UTC.
+DateTime nextPacificMidnight(DateTime now) {
+  if (!tz.timeZoneDatabase.isInitialized) tz_data.initializeTimeZones();
+  final la = tz.getLocation('America/Los_Angeles');
+  final there = tz.TZDateTime.from(now, la);
+  final midnight = tz.TZDateTime(la, there.year, there.month, there.day + 1);
+  return DateTime.fromMillisecondsSinceEpoch(midnight.millisecondsSinceEpoch,
+      isUtc: true);
+}
 
 /// The Gemini models a dev test build can use. Only [flashLite] was
 /// measured on the test photos (docs/QUA_TRINH_THUC_HIEN.md, 2026-11-02);
@@ -241,7 +288,8 @@ enum OnlineFailure {
   /// HTTP 503: the model has no room right now.
   busy,
 
-  /// HTTP 429: today's calls are used up, so asking again cannot help.
+  /// HTTP 429: the calls are used up, so asking again before the quota
+  /// resets cannot help. Later scans skip Gemini until then.
   quota,
   failed;
 
@@ -307,7 +355,9 @@ class OnlineRecognizer extends ChangeNotifier {
     Duration? timeout,
     Duration? totalWait,
     this.retryDelays = onlineRetryDelays,
-  })  : _timeout = timeout,
+    DateTime Function()? clock,
+  })  : _now = clock ?? DateTime.now,
+        _timeout = timeout,
         _totalWait = totalWait,
         _post = post ?? _httpPost,
         _bundle = bundle,
@@ -322,6 +372,8 @@ class OnlineRecognizer extends ChangeNotifier {
   static const _enabledKey = 'online_recognition';
   static const _consentKey = 'online_consent';
   static const _modelKey = 'online_model';
+  static String _quotaKey(OnlineModel model) =>
+      'online_quota_until_${model.id}';
 
   /// Raised when the consent text changes, so it is asked again.
   static const consentVersion = 1;
@@ -345,6 +397,28 @@ class OnlineRecognizer extends ChangeNotifier {
   bool _consented = false;
   bool _loaded = false;
   OnlineModel _model = OnlineModel.values.first;
+  final DateTime Function() _now;
+
+  /// Per model, when its quota resets after a 429; kept across restarts.
+  final Map<OnlineModel, DateTime> _quotaUntil = {};
+
+  /// When [model] may be asked again, or null when it may be asked now.
+  DateTime? quotaPausedUntil(OnlineModel model) {
+    final until = _quotaUntil[model];
+    if (until == null || !_now().isBefore(until)) return null;
+    return until;
+  }
+
+  Future<void> _pauseQuota(OnlineModel model, DateTime until) async {
+    _quotaUntil[model] = until;
+    debugPrint('${model.id} quota used up, no requests until $until');
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setInt(_quotaKey(model), until.millisecondsSinceEpoch);
+    } catch (error) {
+      debugPrint('Quota pause not saved: $error');
+    }
+  }
 
   /// The model scans are sent to; the measured one until the user picks.
   OnlineModel get model => _model;
@@ -365,6 +439,12 @@ class OnlineRecognizer extends ChangeNotifier {
       _enabled = prefs.getBool(_enabledKey) ?? false;
       _consented = (prefs.getInt(_consentKey) ?? 0) >= consentVersion;
       _model = OnlineModel.byId(prefs.getString(_modelKey));
+      for (final model in OnlineModel.values) {
+        final until = prefs.getInt(_quotaKey(model));
+        if (until != null) {
+          _quotaUntil[model] = DateTime.fromMillisecondsSinceEpoch(until);
+        }
+      }
     } catch (error) {
       debugPrint('Online settings not read: $error');
     }
@@ -404,10 +484,16 @@ class OnlineRecognizer extends ChangeNotifier {
   ///
   /// An overloaded model (503 or no answer in time) is asked again, then
   /// Flash-Lite answers instead. The quota and other errors are not retried.
+  /// After a 429 the model is not asked again until its quota resets
+  /// ([quotaResumesAt]); those scans fail with [OnlineFailure.quota] at once.
   /// Once [cancelled] returns true nothing more is sent.
   Future<OnlineScan> recognize(String imagePath,
       {bool Function()? cancelled}) async {
     if (!enabled) throw const OnlineScanException(OnlineFailure.failed, 'off');
+    if (quotaPausedUntil(_model) case final until?) {
+      throw OnlineScanException(
+          OnlineFailure.quota, 'paused until ${until.toIso8601String()}');
+    }
     final OnlineSpec spec;
     final Uint8List photo;
     try {
@@ -498,6 +584,7 @@ class OnlineRecognizer extends ChangeNotifier {
       throw OnlineScanException(OnlineFailure.offline, '$error');
     }
     if (response.status == 429) {
+      await _pauseQuota(model, quotaResumesAt(response.body, _now()));
       throw OnlineScanException(OnlineFailure.quota, _short(response.body));
     }
     if (response.status == 503) {

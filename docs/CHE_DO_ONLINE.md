@@ -184,9 +184,15 @@ Chỉ phải đổi chỗ lấy key và địa chỉ gửi (mục 6); phần cò
     đa 22 giây, còn 8 giây dành cho Lite.
 - **Không gửi lại khi gặp 429:** báo "Hết lượt Gemini hôm nay" và chuyển ngay
   sang kết quả offline, kể cả khi đang dùng Flash mà Lite còn lượt.
-  - Chưa làm phần tạm ngừng gọi tới nửa đêm giờ Thái Bình Dương (lúc Google
-    đặt lại hạn mức). Mỗi lần quét vẫn thử gọi một lần, rồi chuyển sang
-    offline ngay.
+  - Sau 429, model đó tạm ngừng gọi (CR-C2, `docs/bao_tri`). Các lần quét
+    sau báo hết lượt và dùng kết quả offline ngay, không gửi request.
+    Thời điểm gọi lại đọc từ lỗi của Google (`quotaResumesAt`):
+    - hạn mức theo ngày (`quotaId` có `PerDay`): tới nửa đêm giờ Los
+      Angeles, lúc Google đặt lại hạn mức;
+    - có `retryDelay` (ví dụ hạn mức theo phút): sau khoảng đó;
+    - không đọc được: sau 1 phút.
+  - Mỗi model có mốc riêng, lưu trong SharedPreferences nên mở lại app vẫn
+    giữ. Flash hết lượt thì chuyển sang Lite trong Cài đặt vẫn gọi được.
 - Mỗi lần gọi Lite chờ tối đa 8 giây (trung vị đo được là 2.4 s). Ảnh đã nén
   còn khoảng 100–300 KB.
 
