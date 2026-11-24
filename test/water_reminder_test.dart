@@ -45,6 +45,12 @@ class _MealScheduler implements ReminderScheduler {
 
   @override
   Future<void> cancelAll() async => cancelled++;
+
+  @override
+  Future<bool> exactAllowed() async => true;
+
+  @override
+  Future<bool> requestExact() async => true;
 }
 
 class _Database extends Fake implements DatabaseService {

@@ -89,6 +89,19 @@ class SettingsScreen extends StatelessWidget {
         texts: _reminderTexts(l10n), channelName: l10n.reminderChannel);
   }
 
+  /// Asks Android for exact alarms (CR-C3), then schedules the meal and
+  /// water reminders again so they use them.
+  Future<void> _allowExactReminders(BuildContext context) async {
+    final l10n = context.l10n;
+    final allowed = await reminders!.allowExact(
+        texts: _reminderTexts(l10n), channelName: l10n.reminderChannel);
+    if (allowed) {
+      await waterReminders?.refresh(
+          texts: WaterReminderTexts.of(l10n),
+          goalReachedToday: await _waterGoalReached());
+    }
+  }
+
   /// Whether today's water already reaches the goal; reminders then skip
   /// the rest of today.
   Future<bool> _waterGoalReached() async {
@@ -660,6 +673,23 @@ extension on SettingsScreen {
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 onTap: () => _pickReminderTime(context, entry.key),
+              ),
+            if (controller.enabled && !controller.exactAllowed)
+              Padding(
+                key: const ValueKey('reminders-exact-hint'),
+                padding: const EdgeInsets.only(top: 4),
+                child: Row(
+                  children: [
+                    const Icon(Icons.alarm_off_rounded, size: 20),
+                    const SizedBox(width: 12),
+                    Expanded(child: Text(l10n.remindersExactHint)),
+                    TextButton(
+                      key: const ValueKey('reminders-allow-exact'),
+                      onPressed: () => _allowExactReminders(context),
+                      child: Text(l10n.remindersExactAllow),
+                    ),
+                  ],
+                ),
               ),
           ],
         ),

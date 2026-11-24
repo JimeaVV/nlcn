@@ -1107,6 +1107,8 @@
   "remindersTitle": "Nhắc ghi bữa",
   "remindersSwitch": "Bật nhắc nhở",
   "remindersDenied": "Chưa được cấp quyền thông báo. Hãy bật trong Cài đặt của Android.",
+  "remindersExactHint": "Nhắc có thể tới trễ vì máy chưa cho app đặt báo thức đúng giờ.",
+  "remindersExactAllow": "Cho phép",
   "remindersChangeTime": "Đổi giờ nhắc {meal}",
   "@remindersChangeTime": {
     "placeholders": {

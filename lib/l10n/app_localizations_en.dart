@@ -1364,6 +1364,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Notifications are not allowed. Turn them on in Android settings.';
 
   @override
+  String get remindersExactHint =>
+      'Reminders may come late: the phone has not allowed this app to set exact alarms.';
+
+  @override
+  String get remindersExactAllow => 'Allow';
+
+  @override
   String remindersChangeTime(String meal) {
     return 'Change the $meal reminder time';
   }

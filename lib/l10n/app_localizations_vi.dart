@@ -1353,6 +1353,13 @@ class AppLocalizationsVi extends AppLocalizations {
       'Chưa được cấp quyền thông báo. Hãy bật trong Cài đặt của Android.';
 
   @override
+  String get remindersExactHint =>
+      'Nhắc có thể tới trễ vì máy chưa cho app đặt báo thức đúng giờ.';
+
+  @override
+  String get remindersExactAllow => 'Cho phép';
+
+  @override
   String remindersChangeTime(String meal) {
     return 'Đổi giờ nhắc $meal';
   }

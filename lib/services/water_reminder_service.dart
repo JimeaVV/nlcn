@@ -107,7 +107,8 @@ abstract class WaterReminderScheduler {
   Future<void> cancelAll();
 }
 
-/// One-off local notifications, scheduled inexactly like the meal ones.
+/// One-off local notifications, exact when Android allows it, like the meal
+/// ones.
 class LocalWaterReminderScheduler implements WaterReminderScheduler {
   final _notifications = LocalNotifications.instance;
 
@@ -118,6 +119,7 @@ class LocalWaterReminderScheduler implements WaterReminderScheduler {
   Future<void> schedule(List<WaterReminder> reminders,
       {required String channelName}) async {
     await cancelAll();
+    final mode = await _notifications.scheduleMode();
     for (final reminder in reminders) {
       await _notifications.plugin.zonedSchedule(
         id: reminder.id,
@@ -127,7 +129,7 @@ class LocalWaterReminderScheduler implements WaterReminderScheduler {
         notificationDetails: NotificationDetails(
           android: AndroidNotificationDetails('water_reminders', channelName),
         ),
-        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        androidScheduleMode: mode,
       );
     }
   }

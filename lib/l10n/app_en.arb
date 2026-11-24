@@ -588,6 +588,8 @@
   "remindersTitle": "Meal reminders",
   "remindersSwitch": "Turn on reminders",
   "remindersDenied": "Notifications are not allowed. Turn them on in Android settings.",
+  "remindersExactHint": "Reminders may come late: the phone has not allowed this app to set exact alarms.",
+  "remindersExactAllow": "Allow",
   "remindersChangeTime": "Change the {meal} reminder time",
   "@remindersChangeTime": {
     "placeholders": {

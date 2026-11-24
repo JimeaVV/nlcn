@@ -2401,6 +2401,18 @@ abstract class AppLocalizations {
   /// **'Chưa được cấp quyền thông báo. Hãy bật trong Cài đặt của Android.'**
   String get remindersDenied;
 
+  /// No description provided for @remindersExactHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhắc có thể tới trễ vì máy chưa cho app đặt báo thức đúng giờ.'**
+  String get remindersExactHint;
+
+  /// No description provided for @remindersExactAllow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cho phép'**
+  String get remindersExactAllow;
+
   /// No description provided for @remindersChangeTime.
   ///
   /// In vi, this message translates to:
