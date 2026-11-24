@@ -280,3 +280,44 @@ phân tích ảnh hưởng, cách sửa và cách kiểm thử. Kế hoạch và
   thức chính xác, rồi đọc `dumpsys alarm` xem báo thức của app còn bị giới
   hạn nhóm RARE hay không và nhắc có tới đúng giờ không. Bản build trong
   worktree ký bằng key debug, không cài đè được lên app đang có trên máy.
+
+### 2026-11-24 · CR-C1 · Chọn ngưỡng trên nửa val: chỉ đổi ngưỡng không đủ
+
+- **Cách làm:** `docs/bao_tri/tai_hien/cr_c1_tune.py`. Chạy detector trên
+  470 ảnh val (id chẵn), thử ngưỡng của `dua_leo_ca_chua` từ 0,10 tới 0,60,
+  bước 0,02. Chọn ngưỡng có F1 cao nhất trên val, rồi báo kết quả trên 460
+  ảnh test (id lẻ), là phần không dùng để chọn.
+- **Kết quả trên val** (món có trên 137 ảnh):
+
+  | Ngưỡng | Tìm đúng | Báo nhầm | F1 |
+  |---|---|---|---|
+  | 0,16 (card) | 105 | 15 | 0,817 |
+  | 0,18 (F1 cao nhất) | 105 | 14 | 0,820 |
+  | 0,28 | 98 | 11 | 0,797 |
+  | 0,32 | 96 | 10 | 0,790 |
+  | 0,42 | 91 | 9 | 0,768 |
+  | 0,50 | 90 | 8 | 0,766 |
+
+- **Kết quả trên test với ngưỡng 0,18:**
+  - Riêng món này: tìm đúng 91/125 (trước 93), báo nhầm 24 (trước 26).
+  - Mọi món, detector đứng riêng: 436/779, 181 báo nhầm (trước 438/779,
+    183).
+  - Toàn bộ quy trình của app, có classifier thịt: 462/779, 198 báo nhầm
+    (trước 464/779, 200). Số "trước" khớp với `MEAT_CARD.md` (463/778,
+    200), lệch 1 ảnh như đã ghi.
+- **Nhận xét:**
+  - Ngưỡng 0,16 trong card vốn đã gần tối ưu theo F1. Tăng ngưỡng chỉ đổi
+    món tìm đúng lấy bớt báo nhầm: cứ bớt khoảng 1 lần báo nhầm thì mất
+    khoảng 1 món tìm đúng.
+  - Tính thêm F0,5 (coi báo nhầm nặng gấp đôi bỏ sót) trên val cũng gần như
+    bằng nhau, khoảng 0,85 cho mọi ngưỡng từ 0,18 tới 0,32. Không có ngưỡng
+    nào tốt hẳn.
+  - Vậy hướng sửa trong kế hoạch ("đo để chọn ngưỡng mới") không đem lại cải
+    thiện rõ. Lỗi nằm ở chính model: lớp `dua_leo_ca_chua` có mAP50 0,551,
+    thuộc nhóm thấp nhất trong card.
+- **Chưa đổi gì trong app.** Phải chọn một trong ba hướng:
+  1. Đổi sang 0,18 (F1 cao nhất trên val). Thay đổi rất nhỏ.
+  2. Ưu tiên ít báo nhầm, ví dụ 0,32. Đây là quyết định sản phẩm: báo nhầm
+     làm cộng sai calo, bỏ sót thì người dùng tự thêm món.
+  3. Sửa tận gốc bằng cách train lại với thêm ảnh không có dưa leo, cà chua.
+     Việc này lớn hơn phạm vi một CR.
