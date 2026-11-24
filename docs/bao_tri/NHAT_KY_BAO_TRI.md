@@ -56,3 +56,45 @@ phân tích ảnh hưởng, cách sửa và cách kiểm thử. Kế hoạch và
   điện thoại kết nối adb để đọc `dumpsys alarm` (giờ hẹn và khung cho phép
   dời của từng thông báo), và xem giờ nhắc người dùng đã đặt trong Cài đặt.
   Lúc kiểm tra, adb không thấy điện thoại nào.
+
+### 2026-11-24 · CR-C3 · Tái hiện trên điện thoại
+
+- **Máy thử:** Xiaomi `2509FPN0BC`, Android 17 (SDK 37), HyperOS 4.0. Trên
+  máy đang cài build 163 (versionCode 2163). Kết nối adb không dây, chỉ đọc
+  trạng thái hệ thống, không chụp màn hình.
+- **Cách kiểm tra:**
+  - `adb shell dumpsys alarm`: xem lịch báo thức của app và hạn mức báo thức
+    theo nhóm chờ (standby bucket).
+  - `adb shell am get-standby-bucket io.github.jimeavv.optifit`: xem app
+    đang ở nhóm nào.
+  - `adb shell dumpsys usagestats`: xem lịch sử đổi nhóm.
+  - `adb shell dumpsys notification`: xem kênh thông báo.
+- **Kết quả:**
+  - App có quyền thông báo, hai kênh `meal_reminders` và `water_reminders`
+    bật ở mức mặc định. Hệ thống đang giữ 5 báo thức của app (uid
+    `u0a397`), loại `RTC_WAKEUP`, do `ScheduledNotificationReceiver` của
+    flutter_local_notifications nhận. Như vậy thông báo có được hẹn.
+  - `am get-standby-bucket` trả về **40 (RARE)**. Lịch sử usagestats cho
+    thấy app liên tục bị chuyển giữa 10 (ACTIVE) và 40, lần gần nhất ngày
+    24/11 lúc 01:59.
+  - Cấu hình AlarmManager trên máy có `standby_quota_rare=1` và
+    `app_standby_window=+1h`: app ở nhóm RARE chỉ được chạy **1 báo thức
+    mỗi giờ**. Các báo thức tới giờ sau đó bị hoãn sang khung giờ kế tiếp.
+  - Trong lịch sử báo thức có 10 báo thức của app bị huỷ cùng lúc lúc 19:49
+    ngày 22/11 (`Reason=pi_cancelled`), do app xếp lại lịch khi mở. Nhắc
+    uống nước hẹn từng lần một nên tạo nhiều báo thức một lúc.
+- **Giải thích hiện tượng:** cả nhắc bữa ăn lẫn nhắc uống nước đều hẹn bằng
+  `AndroidScheduleMode.inexactAllowWhileIdle`. Báo thức không chính xác
+  vẫn bị tính vào hạn mức của nhóm chờ. Khi app ở nhóm RARE, nhắc bữa tối
+  (19:30) và các nhắc uống nước tới hạn trong cùng khoảng thời gian bị hoãn
+  nối tiếp nhau, rồi được giao dồn một lúc. Điều này khớp với ảnh chụp màn
+  hình khoá lúc 22:49 ngày 02/11: nhắc bữa tối hiện cùng 2 nhắc uống nước.
+- **Kết luận:** CR-C3 được xác nhận là lỗi. Nguyên nhân nằm ở cách hẹn giờ
+  (không chính xác, không xin quyền báo thức chính xác) cộng với giới hạn
+  chạy nền của Android và Xiaomi, không phải do sai múi giờ. Code đặt múi
+  giờ theo máy, mặc định `Asia/Ho_Chi_Minh` (`local_notifications.dart`).
+- **Cần kiểm tra thêm khi thiết kế:** hướng sửa dự kiến là dùng báo thức
+  chính xác (`exactAllowWhileIdle`, xin `SCHEDULE_EXACT_ALARM`) cho nhắc bữa
+  ăn, và giảm số báo thức nhắc uống nước. Phải đọc tài liệu Android để xác
+  nhận báo thức chính xác có được miễn hạn mức nhóm chờ hay không, rồi thử
+  lại trên máy này.
