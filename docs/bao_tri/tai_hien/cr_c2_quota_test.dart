@@ -2,6 +2,8 @@
 // Copy into test/ and run: flutter test test/cr_c2_quota_test.dart
 // Expected on the original build: FAILS, because every scan after a 429
 // still sends a request that Gemini is known to refuse until its quota resets.
+// Outside test/, the analyzer does not know this file is a test.
+// ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:io';
 import 'dart:typed_data';
 
