@@ -192,9 +192,8 @@ class TfliteFoodDetector implements FoodDetector {
     } else if (looked.isNotEmpty) {
       final clock = Stopwatch()..start();
       try {
-        final found = await meat
-            .classify(source, [for (final i in looked) foods[i].box])
-            .timeout(budget);
+        final found = await meat.classify(
+            source, [for (final i in looked) foods[i].box]).timeout(budget);
         for (final (k, i) in looked.indexed) {
           probabilities[i] = found[k];
         }

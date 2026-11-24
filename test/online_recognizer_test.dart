@@ -25,7 +25,10 @@ String _response(List<Map<String, Object>> foods) => jsonEncode({
         {
           'type': 'model_output',
           'content': [
-            {'type': 'text', 'text': jsonEncode({'foods': foods})},
+            {
+              'type': 'text',
+              'text': jsonEncode({'foods': foods})
+            },
           ],
         },
       ],
@@ -102,9 +105,9 @@ void main() {
   test('the app asks Gemini exactly what tool/eval/gemini_compare.py measured',
       () {
     // Written by `python tool/eval/gemini_compare.py --print-request ...`.
-    final measured = jsonDecode(
-            File('test/fixtures/gemini_request.json').readAsStringSync())
-        as Map<String, dynamic>;
+    final measured =
+        jsonDecode(File('test/fixtures/gemini_request.json').readAsStringSync())
+            as Map<String, dynamic>;
     final spec = _spec();
     expect(spec.model, measured['model']);
     expect(spec.prompt, measured['prompt']);
@@ -124,8 +127,8 @@ void main() {
     await online.load();
     await online.setEnabled(true);
     expect(online.enabled, isFalse, reason: 'not agreed yet');
-    await expectLater(online.recognize('plate.jpg'),
-        throwsA(isA<OnlineScanException>()));
+    await expectLater(
+        online.recognize('plate.jpg'), throwsA(isA<OnlineScanException>()));
     expect(calls.urls, isEmpty);
 
     await online.setEnabled(true, consent: true);
@@ -211,8 +214,8 @@ void main() {
         await failure(_recognizer(_Calls(),
             status: 429, body: '{"error":{"message":"20 requests per day"}}')),
         OnlineFailure.quota);
-    expect(await failure(_recognizer(_Calls(), status: 503)),
-        OnlineFailure.busy);
+    expect(
+        await failure(_recognizer(_Calls(), status: 503)), OnlineFailure.busy);
     expect(await failure(_recognizer(_Calls(), status: 400)),
         OnlineFailure.failed);
     expect(await failure(_recognizer(_Calls(), body: '{"steps": []}')),
@@ -224,9 +227,8 @@ void main() {
     final online = await _on(
         _scripted(
             models,
-            (_, nth) => nth == 1
-                ? _busy
-                : (status: 200, body: _response(const []))),
+            (_, nth) =>
+                nth == 1 ? _busy : (status: 200, body: _response(const []))),
         OnlineModel.flash);
 
     final scan = await online.recognize('plate.jpg');
@@ -269,8 +271,11 @@ void main() {
   test('no answer in time counts as overload too', () async {
     final models = <String>[];
     final online = await _on(
-        _scripted(models,
-            (model, _) => model == _flash ? null : (status: 200, body: _response(const []))),
+        _scripted(
+            models,
+            (model, _) => model == _flash
+                ? null
+                : (status: 200, body: _response(const []))),
         OnlineModel.flash);
 
     final scan = await online.recognize('plate.jpg');
@@ -305,15 +310,16 @@ void main() {
     final calls = _Calls();
     final offline = _recognizer(calls, error: const SocketException('none'));
     await offline.setEnabled(true, consent: true);
-    await expectLater(offline.recognize('plate.jpg'),
-        throwsA(isA<OnlineScanException>()));
+    await expectLater(
+        offline.recognize('plate.jpg'), throwsA(isA<OnlineScanException>()));
     expect(calls.urls, hasLength(1));
   });
 
   test('Flash-Lite overloaded as well: the user is told it is overload',
       () async {
     final models = <String>[];
-    final online = await _on(_scripted(models, (_, __) => _busy), OnlineModel.flash);
+    final online =
+        await _on(_scripted(models, (_, __) => _busy), OnlineModel.flash);
 
     await expectLater(
         online.recognize('plate.jpg'),
@@ -327,8 +333,9 @@ void main() {
     final online = await _on(
         _scripted(
             models,
-            (model, _) =>
-                model == _flash ? _busy : (status: 200, body: _response(const [])),
+            (model, _) => model == _flash
+                ? _busy
+                : (status: 200, body: _response(const [])),
             totalWait: onlineMinAttempt),
         OnlineModel.flash);
 

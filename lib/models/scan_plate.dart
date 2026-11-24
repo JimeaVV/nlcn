@@ -178,8 +178,9 @@ class ScanPlate {
           VnFoodData data, List<String> codes, PlateDetection detection) =>
       ScanPlate._found(data, codes, detection, scored: false);
 
-  factory ScanPlate._found(VnFoodData data, List<String> codes,
-      PlateDetection detection, {required bool scored}) {
+  factory ScanPlate._found(
+      VnFoodData data, List<String> codes, PlateDetection detection,
+      {required bool scored}) {
     final items = <PlateItem>[];
     for (final code in codes) {
       final component = detectedComponent(data, code);

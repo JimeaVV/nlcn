@@ -40,7 +40,8 @@ enum OnlineModel {
   flash('gemini-3.8-flash', Duration(seconds: 20), Duration(seconds: 30),
       thinkingLevel: 'low');
 
-  const OnlineModel(this.id, this.timeout, this.totalWait, {this.thinkingLevel});
+  const OnlineModel(this.id, this.timeout, this.totalWait,
+      {this.thinkingLevel});
 
   final String id;
 
@@ -51,9 +52,8 @@ enum OnlineModel {
   final Duration totalWait;
   final String? thinkingLevel;
 
-  static OnlineModel byId(String? id) => values.firstWhere(
-      (model) => model.id == id,
-      orElse: () => values.first);
+  static OnlineModel byId(String? id) =>
+      values.firstWhere((model) => model.id == id, orElse: () => values.first);
 }
 
 /// The long side of the photo that is sent.
@@ -124,9 +124,8 @@ class OnlineSpec {
     );
   }
 
-  static Future<OnlineSpec> load(AssetBundle bundle) async => OnlineSpec.parse(
-      await bundle.loadString(onlineSpecAsset),
-      [
+  static Future<OnlineSpec> load(AssetBundle bundle) async =>
+      OnlineSpec.parse(await bundle.loadString(onlineSpecAsset), [
         for (final line
             in (await bundle.loadString('$modelFolder/detector_classes.txt'))
                 .split('\n'))
@@ -419,13 +418,13 @@ class OnlineRecognizer extends ChangeNotifier {
       throw OnlineScanException(OnlineFailure.failed, '$error');
     }
     final asked = _model;
-    final fallback = asked == OnlineModel.flashLite ? null : OnlineModel.flashLite;
+    final fallback =
+        asked == OnlineModel.flashLite ? null : OnlineModel.flashLite;
     final total = _totalWait ?? asked.totalWait;
     final clock = Stopwatch()..start();
     // The time Flash-Lite needs stays free for the fallback.
-    final askedUntil = fallback == null
-        ? total
-        : total - (_timeout ?? fallback.timeout);
+    final askedUntil =
+        fallback == null ? total : total - (_timeout ?? fallback.timeout);
     Future<OnlineScan> askRetrying(OnlineModel model, Duration until) async {
       for (var retries = 0;; retries++) {
         try {
@@ -469,7 +468,11 @@ class OnlineRecognizer extends ChangeNotifier {
       'model': model.id,
       'input': [
         {'type': 'text', 'text': spec.prompt},
-        {'type': 'image', 'data': base64Encode(photo), 'mime_type': 'image/jpeg'},
+        {
+          'type': 'image',
+          'data': base64Encode(photo),
+          'mime_type': 'image/jpeg'
+        },
       ],
       'response_format': {
         'type': 'text',
@@ -484,8 +487,10 @@ class OnlineRecognizer extends ChangeNotifier {
     }));
     final ({int status, String body}) response;
     try {
-      response = await _post(_endpoint,
-              {'Content-Type': 'application/json', 'x-goog-api-key': apiKey}, body)
+      response = await _post(
+              _endpoint,
+              {'Content-Type': 'application/json', 'x-goog-api-key': apiKey},
+              body)
           .timeout(wait);
     } on TimeoutException {
       throw const OnlineScanException(OnlineFailure.timeout);
@@ -499,8 +504,8 @@ class OnlineRecognizer extends ChangeNotifier {
       throw OnlineScanException(OnlineFailure.busy, _short(response.body));
     }
     if (response.status != 200) {
-      throw OnlineScanException(
-          OnlineFailure.failed, 'HTTP ${response.status}: ${_short(response.body)}');
+      throw OnlineScanException(OnlineFailure.failed,
+          'HTTP ${response.status}: ${_short(response.body)}');
     }
     try {
       return OnlineScan.fromResponse(response.body, spec,

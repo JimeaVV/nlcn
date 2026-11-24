@@ -333,7 +333,8 @@ class _WaterCard extends StatelessWidget {
     return CyberCard(
       key: const ValueKey('today-water'),
       title: l10n.waterTitle,
-      trailing: InfoButton(title: l10n.waterTitle, paragraphs: [l10n.waterNote]),
+      trailing:
+          InfoButton(title: l10n.waterTitle, paragraphs: [l10n.waterNote]),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

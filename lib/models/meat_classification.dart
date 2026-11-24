@@ -33,7 +33,9 @@ class MeatLabels {
     ];
     final unknown = classes
         .where((code) => code != notMeat && !detectorClasses.contains(code));
-    if (!classes.contains(notMeat) || classes.length < 2 || unknown.isNotEmpty) {
+    if (!classes.contains(notMeat) ||
+        classes.length < 2 ||
+        unknown.isNotEmpty) {
       throw FormatException('Meat classes must be detector classes and khac, '
           'got ${classes.join(', ')}');
     }
@@ -41,9 +43,7 @@ class MeatLabels {
       final match =
           RegExp('^$key:\\s*([0-9.]+)', multiLine: true).firstMatch(card);
       final number = match == null ? null : double.tryParse(match.group(1)!);
-      return number != null && number > above && number <= upTo
-          ? number
-          : null;
+      return number != null && number > above && number <= upTo ? number : null;
     }
 
     final floor = value('box_floor');
@@ -131,7 +131,8 @@ Float32List cropForClassifier(CropSource source, Rect box,
       final xHigh = math.min(xLow + 1, w - 1);
       final fx = x - xLow;
       for (var c = 0; c < 3; c++) {
-        final top = pixel(xLow, yLow, c) * (1 - fx) + pixel(xHigh, yLow, c) * fx;
+        final top =
+            pixel(xLow, yLow, c) * (1 - fx) + pixel(xHigh, yLow, c) * fx;
         final bottom =
             pixel(xLow, yHigh, c) * (1 - fx) + pixel(xHigh, yHigh, c) * fx;
         out[(i * size + j) * 3 + c] = (top * (1 - fy) + bottom * fy) * 255;

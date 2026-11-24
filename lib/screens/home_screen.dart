@@ -110,8 +110,8 @@ class _HomeScreenState extends State<HomeScreen> {
       final plates = await detector;
       if (!mounted) return;
       logged = await Navigator.of(context).push<bool>(MaterialPageRoute(
-        builder: (_) => ScanScreen(
-            datasets: datasets, recognizer: model, detector: plates),
+        builder: (_) =>
+            ScanScreen(datasets: datasets, recognizer: model, detector: plates),
       ));
     } finally {
       _scanning = false;
