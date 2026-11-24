@@ -138,3 +138,67 @@ phân tích ảnh hưởng, cách sửa và cách kiểm thử. Kế hoạch và
   test này, vì như vậy là chấm điểm trên dữ liệu đã dùng để chỉnh. Làm như
   card đã làm: chọn ngưỡng trên nửa val (id chẵn), rồi báo kết quả trên nửa
   test. Bảng trên chỉ dùng để chứng minh lỗi và thấy được đánh đổi.
+
+### 2026-11-24 · CR-V1 · CI chặn khoá Google API trong repo và APK phát hành
+
+- **Vì sao:** khoá Gemini chỉ được đưa vào bản dev test qua
+  `--dart-define`. Trước đây việc kiểm tra khoá không bị commit lên repo
+  hay lọt vào APK phát hành đều làm bằng tay.
+- **Phân tích ảnh hưởng:** chỉ thêm công cụ và bước CI, không đổi code app.
+  File mới: `tool/check_secrets.py`, `tool/test_check_secrets.py`. File
+  sửa: `.github/workflows/ci.yml` (thêm job `secrets`),
+  `.github/workflows/release.yml` (thêm bước trước khi phát hành).
+- **Đặc tả:**
+  - CI thất bại khi có file nào git đang theo dõi chứa chuỗi dạng khoá Google
+    API (`AIza` và 35 ký tự).
+  - Bản phát hành không được đăng khi có APK nào chứa chuỗi đó.
+  - Thông báo chỉ nêu tên file và 4 ký tự đầu cùng độ dài khoá, không in
+    cả khoá.
+- **Thiết kế:** script Python không cần thư viện ngoài. Chế độ `repo` đọc
+  các file từ `git ls-files`, chế độ `apk` đọc từng file bên trong APK
+  (APK là file zip). Khoá giả trong test được ghép lúc chạy, nên chính file
+  test không bị script bắt.
+- **Kiểm thử:**
+  - `python -m unittest tool/test_check_secrets.py`: 4/4 test qua. Các test
+    gồm: tìm thấy khoá và không in ra, bỏ qua `test-key`, tìm thấy khoá
+    trong `libapp.so` của APK giả, repo hiện tại không có khoá.
+  - `python tool/check_secrets.py repo` trên nhánh: không có khoá.
+  - Thử trên APK thật: kéo bản dev build 163 đang cài trên điện thoại về
+    bằng adb rồi chạy chế độ `apk`. Script báo 1 khoá trong
+    `lib/arm64-v8a/libapp.so`, có che khoá, thoát với mã 1. Đây cũng là bằng
+    chứng cho CR-A1 (khoá nằm trong APK). Đã xoá file APK kéo về sau khi thử.
+- **Còn lại:** script chỉ quét các file hiện có, không quét lịch sử commit.
+  Bản dev build vẫn chứa khoá theo thiết kế hiện tại; CR-A1 sẽ xử lý.
+
+### 2026-11-24 · CR-V2 · CI kiểm tra `dart format` và vẽ thử các màn hình
+
+- **Vì sao:** CI không chạy `dart format`. Trên bản gốc có **14 file chưa
+  format** (`dart format --set-exit-if-changed` báo đổi 14 trên 116 file).
+  Hậu quả là lần sửa sau chạy format sẽ sắp lại cả file, làm diff của chính
+  nó bị lẫn. Ảnh màn hình trong `tool/ui_screenshots` cũng chỉ chạy bằng
+  tay.
+- **Phân tích ảnh hưởng:** `ci.yml` thêm 3 bước trong job `flutter`. Format
+  lại 14 file (chỉ đổi khoảng trắng và xuống dòng, commit riêng).
+- **Đặc tả:**
+  - CI thất bại khi có file trong `lib`, `test`, `tool` chưa format.
+  - CI thất bại khi một màn hình chính bị tràn layout hoặc ném lỗi lúc vẽ, ở
+    mọi giao diện, ở 360 px và cỡ chữ ×1,3.
+  - Ảnh vẽ ra được giữ 14 ngày để xem lại.
+- **Thiết kế:** bước vẽ màn hình chạy `flutter test tool/ui_screenshots
+  --update-goldens`. Không so từng điểm ảnh với ảnh mẫu đã commit, vì font
+  vẽ khác nhau giữa Windows và Linux. Cách này bắt được tràn layout và lỗi,
+  còn ảnh được tải lên làm artifact `ui-screenshots`.
+- **Kiểm thử:**
+  - Sau khi format: `flutter analyze` sạch, `flutter test` 286 test đều
+    qua.
+  - Bước format: thêm tạm một dòng sai format vào `scan_plate.dart` thì
+    lệnh thoát mã 1, bỏ dòng đó thì thoát mã 0.
+  - `flutter test tool/ui_screenshots --update-goldens`: 45 ảnh, đều qua,
+    khoảng 20 giây.
+  - Kiểm tra cú pháp YAML của `ci.yml` và `release.yml`.
+- **Phát hiện thêm khi làm:** `flutter analyze` báo cảnh báo ở file tái
+  hiện CR-C2 (`docs/bao_tri/tai_hien`), vì nằm ngoài `test/` nên analyzer
+  không biết đó là test. Đã thêm `ignore_for_file` để CI không đỏ.
+- **Chưa kiểm chứng:** các bước mới chưa chạy trên GitHub Actions. Workflow
+  chỉ chạy với pull request vào `main`, sẽ thấy khi mở pull request cho
+  nhánh này.
