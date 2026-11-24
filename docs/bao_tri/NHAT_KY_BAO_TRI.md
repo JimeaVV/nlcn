@@ -98,3 +98,43 @@ phân tích ảnh hưởng, cách sửa và cách kiểm thử. Kế hoạch và
   ăn, và giảm số báo thức nhắc uống nước. Phải đọc tài liệu Android để xác
   nhận báo thức chính xác có được miễn hạn mức nhóm chờ hay không, rồi thử
   lại trên máy này.
+
+### 2026-11-24 · CR-C1 · Tái hiện trên ảnh test FoodInsSeg
+
+- **Dữ liệu:** tải lại FoodInsSeg từ Google Drive của tác giả (file zip
+  1,28 GB, id trong `train_detector.py`), để ngoài repo. Dựng phần test
+  giống notebook train: ảnh trong `Test.json` có id lẻ, không có món
+  thuộc `FIS_UNSURE`, có ít nhất một món của app.
+- **Cách đo:** `docs/bao_tri/tai_hien/cr_c1_eval.py`. Script chạy detector
+  qua hàm `collect()` của `tool/train/eval_meat_classifier.py`, nên ảnh
+  được letterbox, lọc ngưỡng theo từng lớp và NMS giống hệt app.
+- **Kiểm tra bộ ảnh:** dựng ra 460 ảnh, tìm đúng 438/779 món (56,2%), báo
+  nhầm 183 lần. Số ghi trong `DETECTOR_CARD.md` là 459 ảnh, 437/778, 183.
+  Lệch đúng 1 ảnh có 1 món (bản dựng của notebook bỏ thêm một ảnh), tỉ lệ
+  tìm đúng và số báo nhầm không đổi. Như vậy cách đo khớp với số của card.
+- **Kết quả:**
+  - Với các ngưỡng hiện tại, `dua_leo_ca_chua` là lớp bị báo nhầm nhiều
+    thứ 4 (26 lần), sau gà 42, heo 29, bò 27.
+  - Món này có trên 125/460 ảnh. Ở ngưỡng hiện tại 0,16, detector báo có
+    trên **26 trong 335 đĩa không có dưa leo hay cà chua (7,8%)**. Trong
+    các lần báo có, 26/119 lần là sai (22%).
+  - Đổi ngưỡng thì số tìm đúng và số báo nhầm thay đổi như sau:
+
+    | Ngưỡng | Tìm đúng | Báo nhầm |
+    |---|---|---|
+    | 0,16 (hiện tại) | 93/125 | 26 |
+    | 0,20 | 89/125 | 23 |
+    | 0,25 | 87/125 | 17 |
+    | 0,30 | 84/125 | 17 |
+    | 0,35 | 82/125 | 12 |
+    | 0,40 | 79/125 | 10 |
+    | 0,50 | 73/125 | 8 |
+
+  - Ảnh lỗi người dùng gặp có điểm 31%. Muốn bỏ được khung đó, ngưỡng phải
+    lớn hơn 0,31.
+- **Kết luận:** CR-C1 được xác nhận. Ngưỡng 0,16 thấp hơn hẳn các lớp khác
+  (mặc định 0,52), nên lớp này dễ báo nhầm.
+- **Lưu ý cho bước thiết kế:** không chọn ngưỡng mới trên chính 460 ảnh
+  test này, vì như vậy là chấm điểm trên dữ liệu đã dùng để chỉnh. Làm như
+  card đã làm: chọn ngưỡng trên nửa val (id chẵn), rồi báo kết quả trên nửa
+  test. Bảng trên chỉ dùng để chứng minh lỗi và thấy được đánh đổi.
