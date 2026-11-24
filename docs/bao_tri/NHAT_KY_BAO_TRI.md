@@ -202,3 +202,81 @@ phân tích ảnh hưởng, cách sửa và cách kiểm thử. Kế hoạch và
 - **Chưa kiểm chứng:** các bước mới chưa chạy trên GitHub Actions. Workflow
   chỉ chạy với pull request vào `main`, sẽ thấy khi mở pull request cho
   nhánh này.
+
+### 2026-11-24 · CR-C2 · Sửa: ngừng gọi Gemini sau 429 tới khi hạn mức đặt lại
+
+- **Phân tích ảnh hưởng:**
+  - `lib/services/online_recognizer.dart`: thêm `quotaResumesAt`,
+    `nextPacificMidnight` và mốc tạm ngừng cho từng model. `recognize` kiểm
+    tra mốc trước khi đọc ảnh, `_ask` ghi mốc khi gặp 429.
+  - Màn quét không phải sửa: lần quét bị chặn vẫn ném
+    `OnlineFailure.quota`, nên màn hình vẫn báo hết lượt và dùng kết quả
+    offline như cũ.
+  - `docs/CHE_DO_ONLINE.md` mục 6 cập nhật theo.
+  - Rủi ro: chặn quá lâu nếu đọc sai loại hạn mức, nên trường hợp không rõ
+    chỉ chặn 1 phút.
+- **Đặc tả:**
+  - Sau 429, các lần quét tiếp theo với cùng model không gửi request tới
+    khi hạn mức đặt lại.
+  - 429 theo ngày chặn tới nửa đêm giờ Los Angeles. 429 có `retryDelay`
+    chặn đúng khoảng đó. 429 không rõ loại chặn 1 phút.
+  - Mốc được giữ khi mở lại app. Mỗi model có mốc riêng.
+- **Thiết kế:** đọc lỗi theo định dạng `google.rpc` của Google (`details`
+  gồm `QuotaFailure.violations[].quotaId` và `RetryInfo.retryDelay`). Mốc
+  lưu trong SharedPreferences, khoá `online_quota_until_<model>`. Đồng hồ
+  được truyền vào (`clock`) để test được. Phương án đã cân nhắc: luôn chặn
+  tới nửa đêm. Không chọn vì Flash còn giới hạn 5 lần một phút, 429 kiểu đó
+  mà chặn cả ngày là sai.
+- **Kiểm thử:** `test/online_quota_test.dart`, 6 test:
+  - nửa đêm Thái Bình Dương đúng cả giờ mùa đông (PST) lẫn mùa hè (PDT);
+  - đọc đúng 3 loại lỗi 429;
+  - 5 lần quét sau 429 theo ngày chỉ gửi 1 request, qua nửa đêm thì gọi
+    lại;
+  - 429 theo phút chỉ chặn 37 giây;
+  - mở lại app vẫn chặn;
+  - Flash bị chặn thì Lite vẫn gọi được.
+
+  Test tái hiện `docs/bao_tri/tai_hien/cr_c2_quota_test.dart` trước đây
+  thất bại (5 request), nay qua. Toàn bộ `flutter test` qua.
+- **Chưa kiểm chứng:** chưa gặp 429 thật sau khi sửa. Định dạng lỗi lấy theo
+  chuẩn `google.rpc` của Google, chưa đối chiếu với một phản hồi 429 thật
+  của Interactions API. Muốn thử thì phải dùng hết 20 lượt Flash trong
+  ngày.
+
+### 2026-11-24 · CR-C3 · Sửa: nhắc nhở dùng báo thức chính xác khi được phép
+
+- **Tra cứu:** tài liệu Android (power-details) ghi nhóm RARE giới hạn "1 per
+  hour" cho báo thức, nhưng không nói rõ báo thức chính xác có được miễn hay
+  không. Tài liệu cũng ghi `SCHEDULE_EXACT_ALARM` không được cấp sẵn cho
+  app cài mới nhắm Android 13 trở lên. Còn `USE_EXACT_ALARM` dành cho app
+  báo thức và lịch, app này không được dùng.
+- **Phân tích ảnh hưởng:**
+  - `local_notifications.dart`: thêm `canScheduleExact`, `requestExact`,
+    `scheduleMode`.
+  - Hai service nhắc lấy chế độ hẹn giờ từ `scheduleMode()` thay cho
+    `inexactAllowWhileIdle` cố định.
+  - `ReminderScheduler` có thêm `exactAllowed` và `requestExact`.
+    `ReminderController` có thêm `exactAllowed` và `allowExact`.
+  - `settings_screen.dart`: thẻ Nhắc ghi bữa hiện dòng báo và nút "Cho
+    phép" khi nhắc đang bật mà máy chưa cho báo thức chính xác. Cho phép
+    xong thì xếp lại cả nhắc bữa ăn lẫn nhắc uống nước.
+  - `AndroidManifest.xml` thêm quyền `SCHEDULE_EXACT_ALARM`. Thêm 2 chuỗi
+    vi/en và sinh lại `lib/l10n`.
+  - Rủi ro: người dùng thu hồi quyền thì Android huỷ các báo thức chính xác
+    của app. Lần mở Cài đặt sau sẽ thấy lại dòng báo.
+- **Đặc tả:**
+  - Khi máy cho phép, mọi nhắc nhở hẹn bằng `exactAllowWhileIdle`. Khi chưa
+    cho phép, vẫn hẹn kiểu không chính xác như cũ, không lỗi.
+  - Khi nhắc đang bật mà chưa có quyền, Cài đặt báo "Nhắc có thể tới trễ…"
+    và có nút xin quyền.
+- **Kiểm thử:**
+  - `test/settings_reminders_test.dart` thêm 4 test: chưa có quyền thì hiện
+    dòng báo, bấm Cho phép thì xếp lại 3 nhắc bữa và nhắc nước, dòng báo
+    biến mất; từ chối thì dòng báo còn; có quyền hoặc tắt nhắc thì không
+    hiện; mở app đọc lại trạng thái quyền.
+  - `flutter analyze` sạch, `flutter test` 296 test qua, 45 ảnh màn hình vẽ
+    không tràn.
+- **Chưa kiểm chứng trên điện thoại:** cần cài bản build mới, cho phép báo
+  thức chính xác, rồi đọc `dumpsys alarm` xem báo thức của app còn bị giới
+  hạn nhóm RARE hay không và nhắc có tới đúng giờ không. Bản build trong
+  worktree ký bằng key debug, không cài đè được lên app đang có trên máy.

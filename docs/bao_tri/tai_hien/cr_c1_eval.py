@@ -42,7 +42,9 @@ FIS_UNSURE = {
 TARGET = 'dua_leo_ca_chua'
 
 
-def build(root, work, classes):
+def build(root, work, classes, half='test'):
+    """Copies the [half] of FoodInsSeg's test photos (test: odd ids, val:
+    even ids) into [work]; returns how many."""
     with open(os.path.join(root, 'annotations', 'Test.json')) as f:
         coco = json.load(f)
     names = {c['id']: c['name'] for c in coco['categories']}
@@ -53,7 +55,7 @@ def build(root, work, classes):
     os.makedirs(os.path.join(work, 'labels'), exist_ok=True)
     count = 0
     for image in coco['images']:
-        if image['id'] % 2 == 0:
+        if image['id'] % 2 != (1 if half == 'test' else 0):
             continue
         found = per_image.get(image['id'], [])
         if any(names[a['category_id']] in FIS_UNSURE for a in found):
@@ -79,9 +81,10 @@ def main():
     parser.add_argument('root')
     parser.add_argument('work')
     parser.add_argument('--models', default=os.path.join(REPO, 'assets', 'models'))
+    parser.add_argument('--half', choices=['test', 'val'], default='test')
     args = parser.parse_args()
     classes = open(os.path.join(args.models, 'detector_classes.txt')).read().split()
-    print(f'{build(args.root, args.work, classes)} test photos')
+    print(f'{build(args.root, args.work, classes, args.half)} {args.half} photos')
 
     photos, meat_ids, thresholds, iou_limit = ev.collect(
         args.work, args.models, os.path.join(args.models, 'meat_classifier.tflite'))
