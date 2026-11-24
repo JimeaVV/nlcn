@@ -43,11 +43,36 @@ jobs:
             exit 1
           }
 
+      # CR-V2: unformatted code used to slip in, then a later change
+      # reformatted whole files and buried its own diff.
+      - name: Code is formatted
+        run: |
+          dart format --output=none --set-exit-if-changed lib test tool || {
+            echo "::error::Run 'dart format lib test tool' and commit the result."
+            exit 1
+          }
+
       - name: Analyze
         run: flutter analyze
 
       - name: Test
         run: flutter test
+
+      # CR-V2: renders the main screens in every theme, at 360 px and with
+      # large text. --update-goldens writes the PNGs instead of comparing
+      # pixels (fonts render differently per OS), so this fails on layout
+      # overflow and exceptions, and the PNGs are kept for review.
+      - name: Screens render without overflow
+        run: flutter test tool/ui_screenshots --update-goldens
+
+      - name: Keep the screen renders
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-screenshots
+          path: tool/ui_screenshots/out/
+          retention-days: 14
+          if-no-files-found: ignore
 
   data:
     name: Nutrition data check
