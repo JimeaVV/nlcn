@@ -116,6 +116,9 @@ void main() {
           RegExp('^threshold_box:', multiLine: true)
               .hasMatch(card.readAsStringSync()),
           isTrue);
+      // CR-C1 (docs/bao_tri): at 0.16 it reported cucumber or tomato on 26
+      // of 335 test plates without them; the team chose fewer wrong finds.
+      expect(labels.thresholdFor('dua_leo_ca_chua'), 0.32);
     });
 
     test('an unknown class rejects the detector', () {

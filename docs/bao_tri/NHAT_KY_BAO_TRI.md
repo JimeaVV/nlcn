@@ -321,3 +321,37 @@ phân tích ảnh hưởng, cách sửa và cách kiểm thử. Kế hoạch và
      làm cộng sai calo, bỏ sót thì người dùng tự thêm món.
   3. Sửa tận gốc bằng cách train lại với thêm ảnh không có dưa leo, cà chua.
      Việc này lớn hơn phạm vi một CR.
+
+### 2026-11-25 · CR-C1 · Sửa: tăng ngưỡng dưa leo, cà chua lên 0,32
+
+- **Quyết định:** nhóm chọn hướng 2, ưu tiên ít báo nhầm. Lý do: báo nhầm
+  một món làm cộng sai calo vào nhật ký mà người dùng có thể không để ý,
+  còn bỏ sót thì người dùng thấy ngay và tự thêm món được.
+- **Phân tích ảnh hưởng:**
+  - Chỉ đổi dòng `threshold_box_dua_leo_ca_chua` trong
+    `assets/models/DETECTOR_CARD.md`. App đọc ngưỡng từ card lúc chạy, nên
+    không phải sửa code. Model và các lớp khác giữ nguyên.
+  - Ghi thêm một dòng vào card giải thích thay đổi.
+  - `test/plate_detection_test.dart` kiểm tra app đọc đúng ngưỡng 0,32 từ
+    card thật.
+- **Đặc tả:** detector chỉ báo dưa leo, cà chua khi điểm từ 0,32 trở lên.
+  Ảnh lỗi người dùng gặp (31%) sẽ không còn hiện khung này.
+- **Kết quả**, trên 470 ảnh val và 460 ảnh test FoodInsSeg:
+
+  | | Val 0,16 | Val 0,32 | Test 0,16 | Test 0,32 |
+  |---|---|---|---|---|
+  | Dưa leo, cà chua: tìm đúng | 105/137 | 96/137 | 93/125 | 84/125 |
+  | Dưa leo, cà chua: báo nhầm | 15 | 10 | 26 | **13** |
+  | Mọi món, detector: tìm đúng | 478/800 | 469/800 | 438/779 | 429/779 |
+  | Mọi món, detector: báo nhầm | 170 | 165 | 183 | 170 |
+  | Quy trình của app: tìm đúng | 521/800 | 512/800 | 464/779 | 455/779 |
+  | Quy trình của app: báo nhầm | 170 | 165 | 200 | 187 |
+
+  Trên ảnh test (phần không dùng để chọn), số lần báo nhầm dưa leo, cà chua
+  giảm một nửa, từ 26 xuống 13 (từ 7,8% xuống 3,9% số đĩa không có món
+  này). Đổi lại, số món này tìm được giảm từ 93 xuống 84.
+- **Kiểm thử:** `flutter test` 296 test qua (có thêm kiểm tra ngưỡng 0,32),
+  `flutter analyze` sạch, `dart format` sạch.
+- **Còn lại:** chưa quét lại đúng ảnh lỗi người dùng gặp trên điện thoại,
+  vì không có ảnh gốc. Sửa tận gốc (train lại với thêm ảnh không có dưa
+  leo, cà chua) nằm ngoài CR này.
