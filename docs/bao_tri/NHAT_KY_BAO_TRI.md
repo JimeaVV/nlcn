@@ -355,3 +355,32 @@ phân tích ảnh hưởng, cách sửa và cách kiểm thử. Kế hoạch và
 - **Còn lại:** chưa quét lại đúng ảnh lỗi người dùng gặp trên điện thoại,
   vì không có ảnh gốc. Sửa tận gốc (train lại với thêm ảnh không có dưa
   leo, cà chua) nằm ngoài CR này.
+
+### 2026-11-25 · CR-C3 · Kiểm tra trên điện thoại với build 164
+
+- **Bản build:** build 164 (versionCode 2164) từ `a8f2638`, bản dev test,
+  ký bằng chứng chỉ release. Phiên NLCN build và cài đè lên máy, dữ liệu app
+  giữ nguyên (`firstInstallTime` vẫn là 22/10).
+- **Trước khi cấp quyền** (`appops`: `SCHEDULE_EXACT_ALARM` ở chế độ
+  default, tức là chưa cấp):
+  - App có 62 báo thức (nhắc bữa ăn và nhắc uống nước cho 7 ngày).
+  - Tất cả đều không chính xác: `window=+1h0m0s`, ví dụ nhắc bữa tối hẹn
+    19:30 có `maxWhenElapsed` trễ thêm 1 giờ, tức là Android được phép dời
+    tới 20:30.
+  - App chạy bình thường, không lỗi khi chưa có quyền.
+- **Người dùng bấm "Cho phép"** trong thẻ Nhắc ghi bữa, bật quyền "Báo thức
+  và lời nhắc", rồi quay lại app.
+- **Sau khi cấp quyền:**
+  - `appops` báo `SCHEDULE_EXACT_ALARM: allow`.
+  - App xếp lại 56 báo thức. Tất cả đều có `window=0`,
+    `exactAllowReason=permission`, `flags=0x5` (allow while idle), và
+    `maxWhenElapsed` bằng `whenElapsed`, tức là Android không được dời giờ.
+    Ví dụ nhắc bữa tối 19:30 giờ là báo thức chính xác lúc 19:30.
+  - Số báo thức giảm từ 62 xuống 56 vì lần xếp lại bắt đầu từ giờ hiện tại,
+    các nhắc nước đã qua giờ trong buổi sáng không còn.
+- **Kết luận:** luồng xin quyền chạy đúng trên máy thật. Có quyền thì nhắc
+  nhở là báo thức chính xác, không còn khung trễ 1 giờ.
+- **Chưa kiểm chứng:** lúc kiểm tra, app đang ở nhóm ACTIVE (10) vì vừa
+  mở, nên chưa thấy được báo thức chính xác có thoát hạn mức nhóm RARE hay
+  không. Cách kiểm: sau vài giờ không mở app, đọc lịch sử báo thức xem nhắc
+  14:00 và 19:30 có tới đúng giờ không.
