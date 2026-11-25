@@ -737,3 +737,49 @@ phân tích ảnh hưởng, cách sửa và cách kiểm thử. Kế hoạch và
     app chỉ huỷ báo thức nhắc nước khi xếp lại, và HyperOS có đóng băng tiến
     trình app (`freezeUid`).
   - Cần theo dõi thêm, và cân nhắc xếp lại cả nhắc bữa ăn mỗi khi mở app.
+
+### 2026-11-26 · CR-C3 · Vì sao nhắc 19:30 và 20:00 không hiện
+
+- **Bằng chứng (adb, khoảng 00:19):**
+  - `dumpsys alarm`: lịch chỉ còn 9 báo thức của app, nhưng dòng
+    "Pending alarms per uid" ghi `u0a397:11`. Lúc 16:47 lịch có 10 báo thức
+    và bộ đếm cũng là 11 (báo thức thứ 11 là bữa trưa 14:15 đang bị giữ).
+  - "Removal history" của app: 10 lần huỷ gần nhất đều lúc 16:46:55 (app
+    xếp lại nhắc nước khi mở). Không có lần huỷ nào sau đó, nên 19:30 và
+    20:00 không bị app huỷ. Chúng cũng không được giao: không có
+    `am_proc_start` hay thông báo nào lúc 19:30, 20:00.
+  - `dumpsys greezer` (bộ đóng băng của HyperOS): báo nhắc 18:00 khởi động
+    tiến trình app lúc 18:01; 7 giây sau HyperOS đóng băng nó
+    (`FZ ... reason : new process`). Tiến trình nằm đóng băng tới 20:27:53
+    thì bị dọn. Giờ 19:30 và 20:00 rơi đúng vào khoảng đó, và HyperOS không
+    rã đông app cho báo thức. Nó chỉ rã đông cho báo thức của
+    `com.miui.cleanmaster`.
+  - Bữa trưa cũng vậy: 14:00 báo nhắc nước khởi động tiến trình, tiến
+    trình bị đóng băng tới 15:08, nên báo thức 14:15 bị giữ. Nó chỉ hiện lúc
+    16:52:39, 1 giây sau khi người dùng mở lại app (`THAW ... reason :
+    activity_start`).
+- **Kiểm chứng:** 00:22 mở app bằng adb, tiến trình mới bị đóng băng lúc
+  00:23:12. Mở lại lúc 00:24:24 làm HyperOS rã đông, và 2 giây sau hai
+  thông báo bị giữ hiện ra cùng lúc: id 102 (bữa tối 19:30) và id 1006
+  (nước 20:00). Bộ đếm giảm về đúng số báo thức trong lịch.
+- **Nguyên nhân:** sau mỗi lần nhắc, HyperOS đóng băng tiến trình app và để
+  yên vài giờ. Báo thức nào tới trong lúc đó bị giữ lại, không phát, tới
+  khi app được rã đông (người dùng mở app). Báo thức tới khi tiến trình đã
+  bị dọn thì vẫn chạy đúng giờ (22:00, 18:00). Đây là hành vi của hệ điều
+  hành, không phải lỗi hẹn giờ của app.
+- **App làm được gì:**
+  - Đã sửa: nhắc bữa ăn được xếp lại mỗi lần mở app, như nhắc nước
+    (`TodayScreen` gọi `ReminderController.refresh` một lần sau khung hình
+    đầu). Trước đây báo thức bị giữ không có ngày kế tiếp cho tới khi được
+    thả ra. `refresh` giờ chạy lần lượt như bên nhắc nước, để hai lần xếp
+    lại không chen nhau. Văn bản nhắc bữa ăn chuyển thành
+    `mealReminderTexts` dùng chung cho Settings và màn Hôm nay.
+  - Test mới `test/meal_reminder_refresh_test.dart` (3 test): mở app xếp lại
+    nhắc bữa ăn một lần, kể cả khi số liệu ngày không tải được; tải lại
+    ngày không xếp lại lần nữa; nhắc đã tắt thì không xếp; hai lần
+    `refresh` chạy lần lượt. 317 test qua, `flutter analyze` sạch.
+  - Phần app không tự làm được: HyperOS không đóng băng các app người dùng
+    đặt **Tiết kiệm pin → Không hạn chế** (`dumpsys greezer` ghi Zalo là
+    `NO_RESTRICT_APP` nên được để yên). Đây là cài đặt hệ thống, người dùng
+    tự đổi. Chưa thử với MacroRunner; nếu thử thấy hiệu quả thì thêm một dòng
+    hướng dẫn trong Settings cho máy Xiaomi.

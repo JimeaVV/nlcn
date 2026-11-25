@@ -3,6 +3,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/timezone.dart' as tz;
 
+import '../l10n/l10n.dart';
 import '../models/food_log_entry.dart';
 import 'local_notifications.dart';
 
@@ -12,6 +13,14 @@ const reminderDefaults = {
   MealSlot.lunch: TimeOfDay(hour: 12, minute: 30),
   MealSlot.dinner: TimeOfDay(hour: 19, minute: 30),
 };
+
+/// Each meal reminder's title and body in the app's language.
+({String title, String body}) Function(MealSlot) mealReminderTexts(
+        AppLocalizations l10n) =>
+    (meal) => (
+          title: l10n.reminderNotificationTitle(l10n.mealSlotLabel(meal)),
+          body: l10n.reminderNotificationBody,
+        );
 
 /// One daily notification: its meal, time and text in the app's language.
 class MealReminder {
@@ -166,12 +175,19 @@ class ReminderController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Schedules the reminders again with [texts], for example after the
-  /// app's language changed: Android keeps the text given when scheduling.
+  /// Schedules the reminders again with [texts]: when the app opens, so a
+  /// reminder HyperOS held while the app was frozen still has its next day
+  /// (CR-C3, docs/bao_tri), and after the app's language changed, since
+  /// Android keeps the text given when scheduling.
   Future<void> refresh(
-          {required ({String title, String body}) Function(MealSlot) texts,
-          required String channelName}) =>
-      _apply(texts, channelName);
+      {required ({String title, String body}) Function(MealSlot) texts,
+      required String channelName}) {
+    // One at a time, like the water reminders: two overlapping runs could
+    // each cancel before the other schedules.
+    return _queue = _queue.then((_) => _apply(texts, channelName));
+  }
+
+  Future<void> _queue = Future.value();
 
   /// Asks for exact alarms, then schedules the reminders again so they
   /// become exact. True when allowed.

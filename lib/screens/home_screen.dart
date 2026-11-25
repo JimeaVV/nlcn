@@ -164,6 +164,7 @@ class _HomeScreenState extends State<HomeScreen> {
       TodayScreen(
         key: todayKey,
         waterReminders: widget.waterReminders,
+        reminders: widget.reminders,
         onOpenDiary: () => _openFoodTab(_FoodTab.diary),
         onOpenWorkout: () => _select(_Section.workout),
         onOpenProfile: () => _select(_Section.profile),

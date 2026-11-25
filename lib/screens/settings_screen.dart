@@ -60,18 +60,11 @@ class SettingsScreen extends StatelessWidget {
 
   DatabaseService get _database => database ?? DatabaseService.instance;
 
-  ({String title, String body}) Function(MealSlot) _reminderTexts(
-          AppLocalizations l10n) =>
-      (meal) => (
-            title: l10n.reminderNotificationTitle(l10n.mealSlotLabel(meal)),
-            body: l10n.reminderNotificationBody,
-          );
-
   Future<void> _toggleReminders(BuildContext context, bool value) async {
     final l10n = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
     final allowed = await reminders!.setEnabled(value,
-        texts: _reminderTexts(l10n), channelName: l10n.reminderChannel);
+        texts: mealReminderTexts(l10n), channelName: l10n.reminderChannel);
     if (!allowed) {
       messenger.showSnackBar(SnackBar(content: Text(l10n.remindersDenied)));
     }
@@ -86,7 +79,7 @@ class SettingsScreen extends StatelessWidget {
     );
     if (time == null) return;
     await controller.setTime(meal, time,
-        texts: _reminderTexts(l10n), channelName: l10n.reminderChannel);
+        texts: mealReminderTexts(l10n), channelName: l10n.reminderChannel);
   }
 
   /// Asks Android for exact alarms (CR-C3), then schedules the meal and
@@ -94,7 +87,7 @@ class SettingsScreen extends StatelessWidget {
   Future<void> _allowExactReminders(BuildContext context) async {
     final l10n = context.l10n;
     final allowed = await reminders!.allowExact(
-        texts: _reminderTexts(l10n), channelName: l10n.reminderChannel);
+        texts: mealReminderTexts(l10n), channelName: l10n.reminderChannel);
     if (allowed) {
       await waterReminders?.refresh(
           texts: WaterReminderTexts.of(l10n),
@@ -156,7 +149,7 @@ class SettingsScreen extends StatelessWidget {
     await localeController.setLanguage(language);
     final l10n = lookupAppLocalizations(language.locale);
     await reminders?.refresh(
-        texts: _reminderTexts(l10n), channelName: l10n.reminderChannel);
+        texts: mealReminderTexts(l10n), channelName: l10n.reminderChannel);
     await waterReminders?.refresh(
         texts: WaterReminderTexts.of(l10n),
         goalReachedToday: await _waterGoalReached());
