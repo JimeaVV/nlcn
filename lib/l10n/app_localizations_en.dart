@@ -346,6 +346,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noExerciseLogs => 'No exercise logs yet.';
 
   @override
+  String get progressTitle => 'PROGRESS BY EXERCISE';
+
+  @override
+  String get progressNeedTwo => 'Log this exercise twice to see a chart.';
+
+  @override
+  String progressSummary(
+      String first, String last, String firstVolume, String lastVolume) {
+    return 'Weight: $first → $last kg. Volume over 3 sets (weight × reps): $firstVolume → $lastVolume kg.';
+  }
+
+  @override
+  String progressRepsSummary(String first, String last) {
+    return 'Reps over 3 sets: $first → $last.';
+  }
+
+  @override
+  String get progressRepsUnit => 'reps';
+
+  @override
+  String progressChartSemantics(String exercise, String count, String firstDate,
+      String first, String lastDate, String last, String unit) {
+    return 'Chart of $exercise, $count logs. From $firstDate: $first $unit to $lastDate: $last $unit. The logs are listed below.';
+  }
+
+  @override
   String deleteRecordTitle(String record) {
     return 'Delete $record?';
   }

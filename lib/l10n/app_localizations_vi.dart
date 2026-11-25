@@ -344,6 +344,32 @@ class AppLocalizationsVi extends AppLocalizations {
   String get noExerciseLogs => 'Chưa có nhật ký bài tập.';
 
   @override
+  String get progressTitle => 'TIẾN BỘ THEO BÀI TẬP';
+
+  @override
+  String get progressNeedTwo => 'Ghi bài này ít nhất 2 lần để thấy biểu đồ.';
+
+  @override
+  String progressSummary(
+      String first, String last, String firstVolume, String lastVolume) {
+    return 'Mức tạ: $first → $last kg. Khối lượng 3 hiệp (tạ × số lần): $firstVolume → $lastVolume kg.';
+  }
+
+  @override
+  String progressRepsSummary(String first, String last) {
+    return 'Tổng số lần 3 hiệp: $first → $last.';
+  }
+
+  @override
+  String get progressRepsUnit => 'lần';
+
+  @override
+  String progressChartSemantics(String exercise, String count, String firstDate,
+      String first, String lastDate, String last, String unit) {
+    return 'Biểu đồ $exercise, $count lần ghi. Từ $firstDate: $first $unit đến $lastDate: $last $unit. Các lần ghi được liệt kê bên dưới.';
+  }
+
+  @override
   String deleteRecordTitle(String record) {
     return 'Xóa $record?';
   }

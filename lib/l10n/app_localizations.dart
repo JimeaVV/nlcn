@@ -704,6 +704,44 @@ abstract class AppLocalizations {
   /// **'Chưa có nhật ký bài tập.'**
   String get noExerciseLogs;
 
+  /// No description provided for @progressTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'TIẾN BỘ THEO BÀI TẬP'**
+  String get progressTitle;
+
+  /// No description provided for @progressNeedTwo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi bài này ít nhất 2 lần để thấy biểu đồ.'**
+  String get progressNeedTwo;
+
+  /// Under the exercise progress chart (CR-P1): weight and weight × reps of the first and last log
+  ///
+  /// In vi, this message translates to:
+  /// **'Mức tạ: {first} → {last} kg. Khối lượng 3 hiệp (tạ × số lần): {firstVolume} → {lastVolume} kg.'**
+  String progressSummary(
+      String first, String last, String firstVolume, String lastVolume);
+
+  /// Under the chart of an exercise logged without weight: reps over the three sets, first and last log
+  ///
+  /// In vi, this message translates to:
+  /// **'Tổng số lần 3 hiệp: {first} → {last}.'**
+  String progressRepsSummary(String first, String last);
+
+  /// Unit on the chart axis for reps
+  ///
+  /// In vi, this message translates to:
+  /// **'lần'**
+  String get progressRepsUnit;
+
+  /// Screen reader label of the exercise progress chart
+  ///
+  /// In vi, this message translates to:
+  /// **'Biểu đồ {exercise}, {count} lần ghi. Từ {firstDate}: {first} {unit} đến {lastDate}: {last} {unit}. Các lần ghi được liệt kê bên dưới.'**
+  String progressChartSemantics(String exercise, String count, String firstDate,
+      String first, String lastDate, String last, String unit);
+
   /// No description provided for @deleteRecordTitle.
   ///
   /// In vi, this message translates to:

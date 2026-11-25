@@ -201,6 +201,16 @@
   "noMealPlans": "Chưa có thực đơn nào được lưu.",
   "noWorkoutPlans": "Chưa có buổi tập nào được lưu.",
   "noExerciseLogs": "Chưa có nhật ký bài tập.",
+  "progressTitle": "TIẾN BỘ THEO BÀI TẬP",
+  "progressNeedTwo": "Ghi bài này ít nhất 2 lần để thấy biểu đồ.",
+  "progressSummary": "Mức tạ: {first} → {last} kg. Khối lượng 3 hiệp (tạ × số lần): {firstVolume} → {lastVolume} kg.",
+  "@progressSummary": {"description": "Under the exercise progress chart (CR-P1): weight and weight × reps of the first and last log", "placeholders": {"first": {"type": "String"}, "last": {"type": "String"}, "firstVolume": {"type": "String"}, "lastVolume": {"type": "String"}}},
+  "progressRepsSummary": "Tổng số lần 3 hiệp: {first} → {last}.",
+  "@progressRepsSummary": {"description": "Under the chart of an exercise logged without weight: reps over the three sets, first and last log", "placeholders": {"first": {"type": "String"}, "last": {"type": "String"}}},
+  "progressRepsUnit": "lần",
+  "@progressRepsUnit": {"description": "Unit on the chart axis for reps"},
+  "progressChartSemantics": "Biểu đồ {exercise}, {count} lần ghi. Từ {firstDate}: {first} {unit} đến {lastDate}: {last} {unit}. Các lần ghi được liệt kê bên dưới.",
+  "@progressChartSemantics": {"description": "Screen reader label of the exercise progress chart", "placeholders": {"exercise": {"type": "String"}, "count": {"type": "String"}, "firstDate": {"type": "String"}, "first": {"type": "String"}, "lastDate": {"type": "String"}, "last": {"type": "String"}, "unit": {"type": "String"}}},
   "deleteRecordTitle": "Xóa {record}?",
   "@deleteRecordTitle": {
     "placeholders": {

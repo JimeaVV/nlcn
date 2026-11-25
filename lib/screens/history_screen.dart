@@ -7,6 +7,7 @@ import '../models/recommendation_models.dart';
 import '../widgets/meal_result.dart';
 import '../widgets/workout_result.dart';
 import '../services/database_service.dart';
+import '../widgets/exercise_progress.dart';
 
 /// Which saved records a [HistoryScreen] lists: meal plans under the Food
 /// tab, or workout plans and Progressive Overload logs under Workout.
@@ -278,6 +279,13 @@ class HistoryScreenState extends State<HistoryScreen> {
                 ),
               ),
             ),
+            if (workoutLogs.isNotEmpty) ...[
+              const SizedBox(height: 18),
+              _HistoryHeading(
+                  title: l10n.progressTitle, color: CyberColors.lime),
+              const SizedBox(height: 8),
+              ExerciseProgressCard(logs: workoutLogs),
+            ],
             const SizedBox(height: 18),
             _HistoryHeading(
               title: l10n.historyOverloadLogs,
