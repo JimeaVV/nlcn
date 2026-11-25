@@ -1726,19 +1726,18 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String scanOnlineHint(String model) {
-    String _temp0 = intl.Intl.selectLogic(
-      model,
-      {
-        'flash': 'Gemini Flash 3.8 (dev test, chưa đo) nhận ra các món này.',
-        'other': 'Gemini Lite 3.5 (dev test) nhận ra các món này.',
-      },
-    );
-    return '$_temp0';
+    return '$model (dev test) nhận ra các món này.';
   }
 
   @override
-  String get scanOnlineFellBack =>
-      'Flash 3.8 không trả lời được, nên Gemini Lite 3.5 (dev test) nhận ra các món này.';
+  String scanOnlineHintUnmeasured(String model) {
+    return '$model (dev test, chưa đo) nhận ra các món này.';
+  }
+
+  @override
+  String scanOnlineFellBack(String asked, String model) {
+    return '$asked không trả lời được, nên $model (dev test) nhận ra các món này.';
+  }
 
   @override
   String scanOnlineOthers(String names) {
@@ -1771,32 +1770,4 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get onlineModelLabel => 'Model';
-
-  @override
-  String onlineModelName(String model) {
-    String _temp0 = intl.Intl.selectLogic(
-      model,
-      {
-        'flashLite': 'Lite 3.5',
-        'flash': 'Flash 3.8',
-        'other': 'Gemini',
-      },
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String onlineModelNote(String model) {
-    String _temp0 = intl.Intl.selectLogic(
-      model,
-      {
-        'flashLite':
-            'Đã đo: nhận ra 76,5% món, khoảng 2,4 giây một ảnh, 500 ảnh mỗi ngày.',
-        'flash':
-            'Mạnh hơn nhưng chưa đo, chậm hơn, chỉ 20 ảnh mỗi ngày. Khi quá tải, app tự dùng Lite 3.5.',
-        'other': '',
-      },
-    );
-    return '$_temp0';
-  }
 }

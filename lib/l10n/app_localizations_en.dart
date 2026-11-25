@@ -1750,19 +1750,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String scanOnlineHint(String model) {
-    String _temp0 = intl.Intl.selectLogic(
-      model,
-      {
-        'flash': 'Named by Gemini Flash 3.8 (dev test, not measured).',
-        'other': 'Named by Gemini Lite 3.5 (dev test).',
-      },
-    );
-    return '$_temp0';
+    return 'Named by $model (dev test).';
   }
 
   @override
-  String get scanOnlineFellBack =>
-      'Flash 3.8 could not answer, so Gemini Lite 3.5 (dev test) named these.';
+  String scanOnlineHintUnmeasured(String model) {
+    return 'Named by $model (dev test, not measured).';
+  }
+
+  @override
+  String scanOnlineFellBack(String asked, String model) {
+    return '$asked could not answer, so $model (dev test) named these.';
+  }
 
   @override
   String scanOnlineOthers(String names) {
@@ -1795,32 +1794,4 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onlineModelLabel => 'Model';
-
-  @override
-  String onlineModelName(String model) {
-    String _temp0 = intl.Intl.selectLogic(
-      model,
-      {
-        'flashLite': 'Lite 3.5',
-        'flash': 'Flash 3.8',
-        'other': 'Gemini',
-      },
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String onlineModelNote(String model) {
-    String _temp0 = intl.Intl.selectLogic(
-      model,
-      {
-        'flashLite':
-            'Measured: found 76.5% of the foods, about 2.4 seconds a photo, 500 photos a day.',
-        'flash':
-            'Stronger but not measured yet, slower, only 20 photos a day. When overloaded, the app uses Lite 3.5.',
-        'other': '',
-      },
-    );
-    return '$_temp0';
-  }
 }

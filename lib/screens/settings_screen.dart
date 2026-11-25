@@ -489,7 +489,7 @@ extension on SettingsScreen {
                   for (final model in OnlineModel.values)
                     ButtonSegment(
                       value: model,
-                      label: Text(l10n.onlineModelName(model.name),
+                      label: Text(_online.info(model)?.short ?? model.name,
                           key: ValueKey('online-model-${model.name}')),
                     ),
                 ],
@@ -498,7 +498,7 @@ extension on SettingsScreen {
               ),
             ),
             const SizedBox(height: 8),
-            Text(l10n.onlineModelNote(_online.model.name),
+            Text(_online.info(_online.model)?.noteIn(l10n.localeName) ?? '',
                 key: const ValueKey('online-model-note'),
                 style: TextStyle(color: CyberColors.muted)),
           ],

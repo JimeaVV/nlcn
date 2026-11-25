@@ -16,6 +16,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'helpers/localized_app.dart';
 import 'helpers/vn_food_fixture.dart';
+import 'helpers/online_models.dart';
 
 class _Database extends Fake implements DatabaseService {
   final added = <FoodLogEntry>[];
@@ -135,8 +136,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(online.requests, 1);
-    expect(find.text('Lite 3.5 thấy 2 món'), findsOneWidget);
-    expect(find.textContaining('Gemini Lite 3.5 (dev test) nhận ra'),
+    expect(find.text('${liteModel.short} thấy 2 món'), findsOneWidget);
+    expect(find.textContaining('${liteModel.name} (dev test) nhận ra'),
         findsOneWidget);
     expect(find.byKey(const ValueKey('scan-online-others')), findsOneWidget);
     expect(find.textContaining('mashed potatoes'), findsOneWidget);
@@ -165,32 +166,33 @@ void main() {
   testWidgets('a plate Flash named says it was Flash, which is not measured',
       (tester) async {
     final online = _Online(() async => twoFoods);
-    await _open(tester, online, _Database(), model: OnlineModel.flash);
+    await _open(tester, online, _Database(), model: OnlineModel.strong);
     await tester.pumpAndSettle();
 
-    expect(find.text('Flash 3.8 thấy 2 món'), findsOneWidget);
-    expect(
-        find.textContaining('Flash 3.8 (dev test, chưa đo)'), findsOneWidget);
+    expect(find.text('${strongModel.short} thấy 2 món'), findsOneWidget);
+    expect(find.textContaining('${strongModel.name} (dev test, chưa đo)'),
+        findsOneWidget);
   });
 
   testWidgets('Flash overloaded: the plate is named as Lite\'s, not Flash\'s',
       (tester) async {
     final online = _Online(() async => twoFoods,
-        replyTo: (model) => model == OnlineModel.flash.id ? busy : twoFoods);
-    await _open(tester, online, _Database(), model: OnlineModel.flash);
+        replyTo: (model) => model == strongModel.id ? busy : twoFoods);
+    await _open(tester, online, _Database(), model: OnlineModel.strong);
     await tester.pumpAndSettle();
 
     expect(online.requests, 4);
-    expect(find.text('Lite 3.5 thấy 2 món'), findsOneWidget);
-    expect(find.text('Flash 3.8 thấy 2 món'), findsNothing);
-    expect(find.textContaining('Flash 3.8 không trả lời được'), findsOneWidget);
+    expect(find.text('${liteModel.short} thấy 2 món'), findsOneWidget);
+    expect(find.text('${strongModel.short} thấy 2 món'), findsNothing);
+    expect(find.textContaining('${strongModel.short} không trả lời được'),
+        findsOneWidget);
     expect(find.byType(SnackBar), findsNothing);
   });
 
   testWidgets('overloaded everywhere: the detector plate, and the user is told',
       (tester) async {
     final online = _Online(() async => busy);
-    await _open(tester, online, _Database(), model: OnlineModel.flash);
+    await _open(tester, online, _Database(), model: OnlineModel.strong);
     await tester.pumpAndSettle();
 
     expect(online.requests, 6);
@@ -200,7 +202,7 @@ void main() {
 
   testWidgets('stopping the wait also stops the retries', (tester) async {
     final online = _Online(() async => busy);
-    await _open(tester, online, _Database(), model: OnlineModel.flash);
+    await _open(tester, online, _Database(), model: OnlineModel.strong);
     await tester.pump();
     await tester.pump();
     expect(online.requests, 1);

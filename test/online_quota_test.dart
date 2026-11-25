@@ -7,6 +7,7 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:optifit/services/online_recognizer.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'helpers/online_models.dart';
 
 final _classes = [
   for (final line
@@ -135,7 +136,7 @@ void main() {
     }
     expect(gemini.asked, hasLength(1),
         reason: 'only the first scan reaches Gemini');
-    expect(online.quotaPausedUntil(OnlineModel.flashLite),
+    expect(online.quotaPausedUntil(OnlineModel.lite),
         DateTime.utc(2026, 11, 25, 8));
 
     // After the reset Gemini is asked again.
@@ -180,19 +181,19 @@ void main() {
   });
 
   test('each model has its own quota', () async {
-    final gemini = _Gemini((model) => model == 'gemini-3.8-flash'
+    final gemini = _Gemini((model) => model == strongModel.id
         ? (status: 429, body: _daily)
         : (status: 200, body: _answer()));
     final online = _recognizer(gemini, () => evening);
     await online.setEnabled(true, consent: true);
-    await online.setModel(OnlineModel.flash);
+    await online.setModel(OnlineModel.strong);
 
     expect(await _scan(online), OnlineFailure.quota);
     expect(await _scan(online), OnlineFailure.quota);
-    expect(gemini.asked, ['gemini-3.8-flash']);
+    expect(gemini.asked, [strongModel.id]);
 
-    await online.setModel(OnlineModel.flashLite);
+    await online.setModel(OnlineModel.lite);
     expect(await _scan(online), isNull);
-    expect(gemini.asked, ['gemini-3.8-flash', 'gemini-3.5-flash-lite']);
+    expect(gemini.asked, [strongModel.id, liteModel.id]);
   });
 }

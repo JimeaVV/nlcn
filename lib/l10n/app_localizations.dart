@@ -2965,23 +2965,29 @@ abstract class AppLocalizations {
   /// **'{reason, select, offline{Không có mạng, đã dùng nhận diện trên máy.} timeout{Gemini trả lời quá lâu, đã dùng nhận diện trên máy.} busy{Gemini đang quá tải, đã dùng nhận diện trên máy.} quota{Hết lượt Gemini hôm nay, đã dùng nhận diện trên máy.} other{Gemini bị lỗi, đã dùng nhận diện trên máy.}}'**
   String scanOnlineFailed(String reason);
 
-  /// Chip for the plate built from what Gemini named; count is at least 1, model is the name that answered, from onlineModelName
+  /// Chip for the plate built from what Gemini named; count is at least 1, model is the short name of the model that answered, from online_classes.json
   ///
   /// In vi, this message translates to:
   /// **'{model} thấy {count} món'**
   String scanOnlinePlate(int count, String model);
 
-  /// Hint above the plate Gemini named; model is the OnlineModel name that answered
+  /// Hint above the plate a measured Gemini model named; model is its name from online_classes.json (CR-A2)
   ///
   /// In vi, this message translates to:
-  /// **'{model, select, flash{Gemini Flash 3.8 (dev test, chưa đo) nhận ra các món này.} other{Gemini Lite 3.5 (dev test) nhận ra các món này.}}'**
+  /// **'{model} (dev test) nhận ra các món này.'**
   String scanOnlineHint(String model);
 
-  /// Hint above the plate when the chosen Flash model was overloaded and Flash-Lite answered instead
+  /// Hint above the plate a Gemini model not yet measured named; model is its name from online_classes.json
   ///
   /// In vi, this message translates to:
-  /// **'Flash 3.8 không trả lời được, nên Gemini Lite 3.5 (dev test) nhận ra các món này.'**
-  String get scanOnlineFellBack;
+  /// **'{model} (dev test, chưa đo) nhận ra các món này.'**
+  String scanOnlineHintUnmeasured(String model);
+
+  /// Hint above the plate when the chosen model was overloaded and the lite one answered; asked is the chosen model's short name, model the full name of the one that answered
+  ///
+  /// In vi, this message translates to:
+  /// **'{asked} không trả lời được, nên {model} (dev test) nhận ra các món này.'**
+  String scanOnlineFellBack(String asked, String model);
 
   /// Foods Gemini saw outside the app data, by the English names it gave
   ///
@@ -3036,18 +3042,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Model'**
   String get onlineModelLabel;
-
-  /// Gemini model name on its segment; model is the OnlineModel name
-  ///
-  /// In vi, this message translates to:
-  /// **'{model, select, flashLite{Lite 3.5} flash{Flash 3.8} other{Gemini}}'**
-  String onlineModelName(String model);
-
-  /// What the chosen Gemini model is like; model is the OnlineModel name
-  ///
-  /// In vi, this message translates to:
-  /// **'{model, select, flashLite{Đã đo: nhận ra 76,5% món, khoảng 2,4 giây một ảnh, 500 ảnh mỗi ngày.} flash{Mạnh hơn nhưng chưa đo, chậm hơn, chỉ 20 ảnh mỗi ngày. Khi quá tải, app tự dùng Lite 3.5.} other{}}'**
-  String onlineModelNote(String model);
 }
 
 class _AppLocalizationsDelegate

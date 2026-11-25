@@ -410,8 +410,7 @@ class _ScanResultScreenState extends State<ScanResultScreen> {
                   selected: plate?.dish.code,
                   chosenName: plate?.dish.name(language),
                   detectedCount: _detectedCount,
-                  onlineModel: _fromOnline ? _onlineScan!.model : null,
-                  onlineFellBack: _fromOnline && _onlineScan!.fellBack,
+                  online: _fromOnline ? _onlineScan : null,
                   onlineOthers: _onlineScan?.otherNames ?? const [],
                   onChoose: (code) {
                     Haptics.tap();
@@ -508,8 +507,7 @@ class _DishCard extends StatelessWidget {
     required this.onPickOther,
     this.detectedCount,
     this.onChooseDetected,
-    this.onlineModel,
-    this.onlineFellBack = false,
+    this.online,
     this.onlineOthers = const [],
   });
 
@@ -527,11 +525,9 @@ class _DishCard extends StatelessWidget {
   final int? detectedCount;
   final VoidCallback? onChooseDetected;
 
-  /// The Gemini model that named the foods, when the detector did not.
-  final OnlineModel? onlineModel;
-
-  /// True when [onlineModel] answered because the chosen model could not.
-  final bool onlineFellBack;
+  /// What Gemini named, when the detector did not; says which model
+  /// answered and whether it stood in for the chosen one.
+  final OnlineScan? online;
 
   /// Foods Gemini saw that the app has no data for, by name.
   final List<String> onlineOthers;
@@ -549,7 +545,7 @@ class _DishCard extends StatelessWidget {
           guess,
     ];
     final detected = selected == ScanPlate.detectedPlateCode;
-    final online = onlineModel;
+    final online = this.online;
 
     return CyberCard(
       highlight: true,
@@ -564,9 +560,13 @@ class _DishCard extends StatelessWidget {
           else if (detected)
             Text(
                 online != null
-                    ? onlineFellBack
-                        ? l10n.scanOnlineFellBack
-                        : l10n.scanOnlineHint(online.name)
+                    ? online.fellBack
+                        ? l10n.scanOnlineFellBack(
+                            online.askedInfo.short, online.modelInfo.name)
+                        : online.modelInfo.measured
+                            ? l10n.scanOnlineHint(online.modelInfo.name)
+                            : l10n
+                                .scanOnlineHintUnmeasured(online.modelInfo.name)
                     : detectedCount == 1
                         ? l10n.scanDetectedOneHint
                         : l10n.scanDetectedHint,
@@ -596,8 +596,7 @@ class _DishCard extends StatelessWidget {
                         color: CyberColors.cyan),
                     selected: detected,
                     label: Text(online != null
-                        ? l10n.scanOnlinePlate(
-                            count, l10n.onlineModelName(online.name))
+                        ? l10n.scanOnlinePlate(count, online.modelInfo.short)
                         : l10n.scanDetectedPlate(count)),
                     // Tapped again it keeps what the user changed.
                     onSelected: (_) =>

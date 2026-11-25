@@ -1,6 +1,28 @@
 {
-  "_comment": "Online recognition with Gemini (docs/CHE_DO_ONLINE.md): the model, the instructions and a short description of each detector class. The app and tool/eval/gemini_compare.py build the same prompt from this file, so the app asks what was measured.",
-  "model": "gemini-3.5-flash-lite",
+  "_comment": "Online recognition with Gemini (docs/CHE_DO_ONLINE.md): the models, the instructions and a short description of each detector class. The app and tool/eval/gemini_compare.py build the same prompt from this file, so the app asks what was measured. CR-A2 (docs/bao_tri): a new Gemini model only changes \"models\" here. \"lite\" is the measured one; \"strong\" thinks first, so the app waits longer for it.",
+  "models": {
+    "lite": {
+      "id": "gemini-3.5-flash-lite",
+      "name": "Gemini Lite 3.5",
+      "short": "Lite 3.5",
+      "measured": true,
+      "note": {
+        "vi": "Đã đo: nhận ra 76,5% món, khoảng 2,4 giây một ảnh, 500 ảnh mỗi ngày.",
+        "en": "Measured: found 76.5% of the foods, about 2.4 seconds a photo, 500 photos a day."
+      }
+    },
+    "strong": {
+      "id": "gemini-3.8-flash",
+      "name": "Gemini Flash 3.8",
+      "short": "Flash 3.8",
+      "measured": false,
+      "thinking_level": "low",
+      "note": {
+        "vi": "Mạnh hơn nhưng chưa đo, chậm hơn, chỉ 20 ảnh mỗi ngày. Khi quá tải, app tự dùng Lite 3.5.",
+        "en": "Stronger but not measured yet, slower, only 20 photos a day. When overloaded, the app uses Lite 3.5."
+      }
+    }
+  },
   "other": {
     "id": "other",
     "vi": "món khác",

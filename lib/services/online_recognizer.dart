@@ -78,29 +78,77 @@ DateTime nextPacificMidnight(DateTime now) {
       isUtc: true);
 }
 
-/// The Gemini models a dev test build can use. Only [flashLite] was
-/// measured on the test photos (docs/QUA_TRINH_THUC_HIEN.md, 2026-11-02);
-/// [flash] is stronger but slower, and its free tier allows 20 photos a day.
+/// The two kinds of Gemini model a dev test build can use. Which Gemini
+/// model each one is, its name and its note come from "models" in
+/// [onlineSpecAsset] (CR-A2, docs/bao_tri), so a new Gemini model changes
+/// that file only. [lite] is the measured one
+/// (docs/QUA_TRINH_THUC_HIEN.md, 2026-11-02); [strong] thinks before
+/// answering, so it is given longer.
 enum OnlineModel {
-  flashLite('gemini-3.5-flash-lite', onlineTimeout, Duration(seconds: 20)),
-  // It thinks before answering; low thinking keeps a scan to seconds.
-  flash('gemini-3.8-flash', Duration(seconds: 20), Duration(seconds: 30),
-      thinkingLevel: 'low');
+  lite(onlineTimeout, Duration(seconds: 20)),
+  strong(Duration(seconds: 20), Duration(seconds: 30));
 
-  const OnlineModel(this.id, this.timeout, this.totalWait,
-      {this.thinkingLevel});
-
-  final String id;
+  const OnlineModel(this.timeout, this.totalWait);
 
   /// How long one try may take.
   final Duration timeout;
 
   /// How long a scan may wait in all, retries and fallback included.
   final Duration totalWait;
+
+  /// The kind saved in settings. Builds before CR-A2 saved the Gemini id.
+  static OnlineModel fromSaved(String? saved) {
+    for (final model in values) {
+      if (model.name == saved) return model;
+    }
+    if (saved != null &&
+        saved.startsWith('gemini') &&
+        !saved.contains('lite')) {
+      return strong;
+    }
+    return lite;
+  }
+}
+
+/// One Gemini model as [onlineSpecAsset] describes it.
+class OnlineModelInfo {
+  const OnlineModelInfo({
+    required this.id,
+    required this.name,
+    required this.short,
+    required this.measured,
+    this.thinkingLevel,
+    this.note = const {},
+  });
+
+  factory OnlineModelInfo.parse(Map<String, dynamic> json) => OnlineModelInfo(
+        id: json['id'] as String,
+        name: json['name'] as String,
+        short: json['short'] as String,
+        measured: json['measured'] as bool? ?? false,
+        thinkingLevel: json['thinking_level'] as String?,
+        note: {
+          for (final MapEntry(:key, :value)
+              in ((json['note'] as Map?) ?? const {}).entries)
+            '$key': '$value',
+        },
+      );
+
+  /// What the API is asked for, e.g. `gemini-3.5-flash-lite`.
+  final String id;
+
+  /// Shown in sentences ("Gemini Lite 3.5") and on chips ("Lite 3.5").
+  final String name;
+  final String short;
+
+  /// Whether its numbers were measured on the test photos.
+  final bool measured;
   final String? thinkingLevel;
 
-  static OnlineModel byId(String? id) =>
-      values.firstWhere((model) => model.id == id, orElse: () => values.first);
+  /// What it is like, by language code.
+  final Map<String, String> note;
+
+  String noteIn(String language) => note[language] ?? note['en'] ?? '';
 }
 
 /// The long side of the photo that is sent.
@@ -113,7 +161,7 @@ final _endpoint =
 /// detector classes, exactly as tool/eval/gemini_compare.py builds them.
 class OnlineSpec {
   const OnlineSpec({
-    required this.model,
+    required this.models,
     required this.prompt,
     required this.schema,
     required this.classes,
@@ -132,6 +180,12 @@ class OnlineSpec {
       throw FormatException('$onlineSpecAsset does not match the detector '
           'classes: missing ${missing.join(', ')}; extra ${extra.join(', ')}');
     }
+    final models = spec['models'] as Map<String, dynamic>;
+    final unknown = OnlineModel.values.where((m) => models[m.name] == null);
+    if (unknown.isNotEmpty) {
+      throw FormatException('$onlineSpecAsset has no model for '
+          '${unknown.map((m) => m.name).join(', ')}');
+    }
     final prompt = [
       for (final line in spec['instructions'] as List)
         (line as String).replaceAll('{other}', otherId),
@@ -140,7 +194,11 @@ class OnlineSpec {
       '- $otherId: ${other['vi']} / ${other['en']}',
     ].join('\n');
     return OnlineSpec(
-      model: spec['model'] as String,
+      models: {
+        for (final model in OnlineModel.values)
+          model:
+              OnlineModelInfo.parse(models[model.name] as Map<String, dynamic>),
+      },
       prompt: prompt,
       classes: classes,
       other: otherId,
@@ -179,7 +237,10 @@ class OnlineSpec {
           if (line.trim().isNotEmpty) line.trim(),
       ]);
 
-  final String model;
+  final Map<OnlineModel, OnlineModelInfo> models;
+
+  /// The measured model, which tool/eval/gemini_compare.py asks by default.
+  String get model => models[OnlineModel.lite]!.id;
   final String prompt;
   final Map<String, dynamic> schema;
   final List<String> classes;
@@ -208,19 +269,26 @@ class OnlineScan {
   const OnlineScan({
     required this.foods,
     required this.classes,
-    this.model = OnlineModel.flashLite,
+    required this.models,
+    this.model = OnlineModel.lite,
     OnlineModel? asked,
   }) : asked = asked ?? model;
 
   final List<OnlineFood> foods;
   final List<String> classes;
 
-  /// The model that answered. Only Flash-Lite's numbers were measured, so
+  /// The model that answered. Only the lite one was measured, so
   /// the screen says which one this was.
   final OnlineModel model;
 
   /// The model the user picked, when overload made another one answer.
   final OnlineModel asked;
+
+  /// Names and notes of the models, from [OnlineSpec.models].
+  final Map<OnlineModel, OnlineModelInfo> models;
+
+  OnlineModelInfo get modelInfo => models[model]!;
+  OnlineModelInfo get askedInfo => models[asked]!;
 
   bool get fellBack => model != asked;
 
@@ -243,7 +311,7 @@ class OnlineScan {
   factory OnlineScan.fromResponse(
     String body,
     OnlineSpec spec, {
-    OnlineModel model = OnlineModel.flashLite,
+    OnlineModel model = OnlineModel.lite,
     OnlineModel? asked,
   }) {
     String? answer(Object? node) {
@@ -267,6 +335,7 @@ class OnlineScan {
     return OnlineScan(
       model: model,
       asked: asked,
+      models: spec.models,
       classes: spec.classes,
       foods: [
         for (final food in foods.whereType<Map<String, dynamic>>())
@@ -362,6 +431,7 @@ class OnlineRecognizer extends ChangeNotifier {
         _post = post ?? _httpPost,
         _bundle = bundle,
         _spec = spec == null ? null : Future.value(spec),
+        _loadedSpec = spec,
         _readPhoto = readPhoto ?? _preparedPhoto;
 
   static final instance = OnlineRecognizer();
@@ -373,7 +443,7 @@ class OnlineRecognizer extends ChangeNotifier {
   static const _consentKey = 'online_consent';
   static const _modelKey = 'online_model';
   static String _quotaKey(OnlineModel model) =>
-      'online_quota_until_${model.id}';
+      'online_quota_until_${model.name}';
 
   /// Raised when the consent text changes, so it is asked again.
   static const consentVersion = 1;
@@ -393,6 +463,7 @@ class OnlineRecognizer extends ChangeNotifier {
   final AssetBundle? _bundle;
   final Future<Uint8List> Function(String) _readPhoto;
   Future<OnlineSpec>? _spec;
+  OnlineSpec? _loadedSpec;
   bool _enabled = false;
   bool _consented = false;
   bool _loaded = false;
@@ -411,7 +482,7 @@ class OnlineRecognizer extends ChangeNotifier {
 
   Future<void> _pauseQuota(OnlineModel model, DateTime until) async {
     _quotaUntil[model] = until;
-    debugPrint('${model.id} quota used up, no requests until $until');
+    debugPrint('${model.name} quota used up, no requests until $until');
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setInt(_quotaKey(model), until.millisecondsSinceEpoch);
@@ -422,6 +493,9 @@ class OnlineRecognizer extends ChangeNotifier {
 
   /// The model scans are sent to; the measured one until the user picks.
   OnlineModel get model => _model;
+
+  /// Which Gemini model [model] is, once [load] read [onlineSpecAsset].
+  OnlineModelInfo? info(OnlineModel model) => _loadedSpec?.models[model];
 
   /// False in builds without a key: the settings card is hidden.
   bool get available => apiKey.isNotEmpty;
@@ -438,7 +512,7 @@ class OnlineRecognizer extends ChangeNotifier {
       final prefs = await SharedPreferences.getInstance();
       _enabled = prefs.getBool(_enabledKey) ?? false;
       _consented = (prefs.getInt(_consentKey) ?? 0) >= consentVersion;
-      _model = OnlineModel.byId(prefs.getString(_modelKey));
+      _model = OnlineModel.fromSaved(prefs.getString(_modelKey));
       for (final model in OnlineModel.values) {
         final until = prefs.getInt(_quotaKey(model));
         if (until != null) {
@@ -447,6 +521,14 @@ class OnlineRecognizer extends ChangeNotifier {
       }
     } catch (error) {
       debugPrint('Online settings not read: $error');
+    }
+    if (available && _loadedSpec == null) {
+      try {
+        _loadedSpec = await (_spec ??= OnlineSpec.load(_bundle ?? rootBundle));
+      } catch (error) {
+        _spec = null;
+        debugPrint('Online models not read: $error');
+      }
     }
     notifyListeners();
   }
@@ -473,7 +555,7 @@ class OnlineRecognizer extends ChangeNotifier {
     notifyListeners();
     try {
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(_modelKey, model.id);
+      await prefs.setString(_modelKey, model.name);
     } catch (error) {
       debugPrint('Online settings not saved: $error');
     }
@@ -497,15 +579,15 @@ class OnlineRecognizer extends ChangeNotifier {
     final OnlineSpec spec;
     final Uint8List photo;
     try {
-      spec = await (_spec ??= OnlineSpec.load(_bundle ?? rootBundle));
+      spec = _loadedSpec =
+          await (_spec ??= OnlineSpec.load(_bundle ?? rootBundle));
       photo = await _readPhoto(imagePath);
     } catch (error) {
       _spec = null;
       throw OnlineScanException(OnlineFailure.failed, '$error');
     }
     final asked = _model;
-    final fallback =
-        asked == OnlineModel.flashLite ? null : OnlineModel.flashLite;
+    final fallback = asked == OnlineModel.lite ? null : OnlineModel.lite;
     final total = _totalWait ?? asked.totalWait;
     final clock = Stopwatch()..start();
     // The time Flash-Lite needs stays free for the fallback.
@@ -527,7 +609,7 @@ class OnlineRecognizer extends ChangeNotifier {
               (cancelled?.call() ?? false)) {
             rethrow;
           }
-          debugPrint('${model.id} overloaded (${error.kind.name}), retrying');
+          debugPrint('${model.name} overloaded (${error.kind.name}), retrying');
           await Future<void>.delayed(delay);
           if (cancelled?.call() ?? false) rethrow;
         }
@@ -542,7 +624,7 @@ class OnlineRecognizer extends ChangeNotifier {
           (cancelled?.call() ?? false)) {
         rethrow;
       }
-      debugPrint('${asked.id} overloaded, asking ${fallback.id}');
+      debugPrint('${asked.name} overloaded, asking ${fallback.name}');
       return askRetrying(fallback, total);
     }
   }
@@ -551,7 +633,7 @@ class OnlineRecognizer extends ChangeNotifier {
   Future<OnlineScan> _ask(OnlineModel model, OnlineModel asked, OnlineSpec spec,
       Uint8List photo, Duration wait) async {
     final body = utf8.encode(jsonEncode({
-      'model': model.id,
+      'model': spec.models[model]!.id,
       'input': [
         {'type': 'text', 'text': spec.prompt},
         {
@@ -567,7 +649,8 @@ class OnlineRecognizer extends ChangeNotifier {
       },
       'generation_config': {
         'seed': 0,
-        if (model.thinkingLevel case final level?) 'thinking_level': level,
+        if (spec.models[model]!.thinkingLevel case final level?)
+          'thinking_level': level,
       },
       'store': false,
     }));

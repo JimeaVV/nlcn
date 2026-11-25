@@ -164,9 +164,14 @@ Chỉ phải đổi chỗ lấy key và địa chỉ gửi (mục 6); phần cò
   đặt trong header `x-goog-api-key`.
 - Dùng `dart:io` `HttpClient`, nên không cần thêm package `http`. Trong test
   thì thay bằng client giả.
-- Model `gemini-3.5-flash-lite` là model đã đo và là mặc định. Tên model
-  ghi trong `assets/models/online_classes.json`.
-- Trong Cài đặt có thể đổi sang `gemini-3.8-flash` (`OnlineModel.flash`).
+- Model `gemini-3.5-flash-lite` là model đã đo và là mặc định
+  (`OnlineModel.lite`).
+- Từ CR-A2 (`docs/bao_tri`), mục `models` trong
+  `assets/models/online_classes.json` ghi mỗi loại (`lite`, `strong`) là
+  model Gemini nào: id gửi lên API, tên hiện trong app, đã đo hay chưa,
+  `thinking_level` và ghi chú vi/en. Đổi sang model Gemini mới thì chỉ sửa
+  mục này; code, chuỗi giao diện và test đều đọc từ đây.
+- Trong Cài đặt có thể đổi sang `gemini-3.8-flash` (`OnlineModel.strong`).
   - Người dùng muốn thử model này vì nó mạnh hơn, dù chưa được đo.
   - Model này suy nghĩ trước khi trả lời, nên app gửi
     `thinking_level: low` và chờ tối đa 20 giây thay cho 8 giây.
