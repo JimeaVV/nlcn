@@ -637,3 +637,37 @@ phân tích ảnh hưởng, cách sửa và cách kiểm thử. Kế hoạch và
   test qua, 45 ảnh màn hình vẽ không tràn.
 - **Còn lại:** đo sai số số gam Gemini đoán với số cân thật (mục 8 của
   `CHE_DO_ONLINE.md`), rồi mới quyết định có cho app tự dùng hay không.
+
+### 2026-11-25 · CR-V3 · Tách file màn kết quả quét
+
+- **Vấn đề:** `lib/screens/scan_result_screen.dart` dài 1.322 dòng (lúc lập
+  kế hoạch là 1.291, CR-P3 thêm vào). Một file chứa cả state của màn hình,
+  thẻ món, khung phát hiện món trên ảnh, thẻ thành phần và thanh tổng. Sửa
+  một phần dễ làm hỏng phần khác. Đây cũng là file hay phải sửa nhất khi
+  thêm tính năng quét.
+- **Phân tích ảnh hưởng:**
+  - Chỉ đổi cấu trúc, không đổi hành vi.
+  - File mới trong `lib/screens/scan_result/`: `dish_card.dart` (180 dòng),
+    `detection_boxes.dart` (178), `components_card.dart` (339),
+    `total_bar.dart` (173). Màn hình còn 494 dòng.
+  - `test/box_labels_test.dart` đổi import sang `detection_boxes.dart`, nơi
+    có hàm `placeBoxLabels`.
+  - Không file nào khác import các phần này.
+- **Thiết kế:**
+  - Mỗi thẻ là một thư viện riêng, có widget công khai `ScanDishCard`,
+    `DetectionBoxes`, `ScanComponentsCard`, `ScanTotalBar`, và có tham số
+    `key` như luật lint yêu cầu.
+  - Các phần chỉ dùng trong một thẻ vẫn để riêng tư trong file đó, ví dụ
+    `_ComponentRow`, `_EstimateChip`, `_Badge`, `_BoxesPainter`, `_Totals`,
+    `_MacroSplit`, `_portions`, `_seconds`.
+  - Mỗi file chỉ import thứ nó dùng, nên nhìn import là biết thẻ đó phụ
+    thuộc vào đâu.
+  - Phương án đã cân nhắc: dùng `part`/`part of` để giữ nguyên tên riêng
+    tư. Không chọn vì các phần vẫn dính chung một thư viện, không tách được
+    phụ thuộc.
+- **Kiểm thử (chứng minh không đổi hành vi):**
+  - `flutter analyze` sạch, `dart format` sạch.
+  - 314 test qua, gồm `scan_flow_test`, `scan_plate_test`,
+    `scan_online_test`, `box_labels_test`.
+  - Vẽ 45 ảnh màn hình (`tool/ui_screenshots`) bằng code trước khi tách và
+    sau khi tách, rồi so từng byte: **45/45 ảnh giống hệt nhau**.
