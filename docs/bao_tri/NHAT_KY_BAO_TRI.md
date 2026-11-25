@@ -711,3 +711,29 @@ phân tích ảnh hưởng, cách sửa và cách kiểm thử. Kế hoạch và
   - Hướng sửa đề xuất: đặt lại nhắc bữa ăn mỗi lần mở app, giống nhắc uống
     nước. Cách này cũng xử lý trường hợp người dùng thu hồi quyền báo thức
     chính xác.
+
+### 2026-11-25 · Theo dõi thông báo buổi tối trên build 165
+
+- **Người dùng báo:** "thấy thông báo ok rồi báo đúng lúc" (khoảng 22:07).
+- **Đối chiếu bằng adb** (`dumpsys usagestats`, `logcat -b all` từ 19:25,
+  `dumpsys alarm`):
+
+  | Giờ hẹn | Loại | Hiện lúc | Ghi chú |
+  |---|---|---|---|
+  | 14:15 (bữa trưa) | Bữa ăn | 16:52:39 | Quá giờ, hiện khi người dùng mở app. Sau đó được hẹn lại 14:15 ngày mai |
+  | 18:00 | Uống nước | 18:01:05 | Trễ khoảng 1 phút |
+  | 19:30 (bữa tối) | Bữa ăn | không hiện | Không có trong logcat, không còn trong lịch |
+  | 20:00 | Uống nước | không hiện | Không có trong logcat, không còn trong lịch |
+  | 22:00 | Uống nước | 22:00:00 | Đúng giờ. Logcat: AlarmManager gửi báo thức, app khởi động bằng broadcast, thông báo id 1007 được đăng trong 0,4 giây |
+
+- **Kết luận tạm:**
+  - Khi báo thức chính xác chạy, thông báo tới đúng giờ (22:00:00) hoặc gần
+    đúng (18:01). Không còn trễ hàng giờ như lỗi CR-C3 ban đầu.
+  - Bữa trưa không bị mất như ghi ở mục trước. Nó quá giờ (không chạy lúc
+    14:15 trước khi cập nhật app), hiện khi mở app rồi được hẹn lại.
+  - **Vấn đề còn mở:** nhắc bữa tối 19:30 và nhắc nước 20:00 biến khỏi lịch
+    trong khoảng 16:5x tới 19:25 mà không chạy. Bộ đếm của AlarmManager cho
+    app tăng từ 6 lên 9, khớp với 16:52, 18:00, 22:00. Chưa rõ nguyên nhân:
+    app chỉ huỷ báo thức nhắc nước khi xếp lại, và HyperOS có đóng băng tiến
+    trình app (`freezeUid`).
+  - Cần theo dõi thêm, và cân nhắc xếp lại cả nhắc bữa ăn mỗi khi mở app.
