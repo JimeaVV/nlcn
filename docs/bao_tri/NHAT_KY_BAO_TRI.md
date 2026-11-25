@@ -384,3 +384,140 @@ phân tích ảnh hưởng, cách sửa và cách kiểm thử. Kế hoạch và
   mở, nên chưa thấy được báo thức chính xác có thoát hạn mức nhóm RARE hay
   không. Cách kiểm: sau vài giờ không mở app, đọc lịch sử báo thức xem nhắc
   14:00 và 19:30 có tới đúng giờ không.
+
+### 2026-11-25 · CR-A3 · Nhắc uống nước lặp hằng ngày, không hết sau 7 ngày
+
+- **Vấn đề:** nhắc uống nước được xếp sẵn từng cái một cho 7 ngày tới
+  (`waterReminderDays = 7`), vì mỗi cái mang một câu nhắc ngẫu nhiên. Không
+  mở app quá 7 ngày thì hết nhắc. Màn Cài đặt phải dặn người dùng "mở app ít
+  nhất 7 ngày một lần".
+- **Phân tích ảnh hưởng:**
+  - `water_reminder_service.dart`: `planWaterReminders` và cách hẹn giờ.
+  - Bỏ câu dặn 7 ngày trong `waterRemindersBody` (vi/en).
+  - `test/water_reminder_test.dart`.
+  - Màn Cài đặt và nhắc bữa ăn không đổi.
+- **Đặc tả:**
+  - Mỗi giờ nhắc trong ngày (theo khoảng cách và khung giờ đã chọn) là một
+    thông báo lặp lại mỗi ngày đúng giờ đó, không bao giờ hết.
+  - Giờ đã qua hôm nay, hoặc hôm nay đã uống đủ, thì bắt đầu từ ngày mai.
+  - Câu nhắc vẫn ngẫu nhiên, không trùng hai cái liền nhau. Mỗi lần mở app
+    thì chọn câu mới.
+- **Thiết kế:** dùng `matchDateTimeComponents: DateTimeComponents.time` của
+  flutter_local_notifications. Nhắc bữa ăn vốn đã lặp hằng ngày theo cách
+  này. Đổi lại, một giờ nhắc giữ nguyên một câu cho tới lần mở app sau. Số
+  báo thức giảm mạnh: nhắc mỗi giờ từ 8:00 tới 22:00 từ khoảng 100 cái
+  xuống 15 cái. Điều này cũng giúp CR-C3, vì ít báo thức hơn trong hạn mức
+  của nhóm chờ.
+- **Kiểm thử:** viết lại 4 test kế hoạch và 2 test bộ điều khiển. Test kiểm
+  tra: giờ đã qua dời sang mai; uống đủ thì mọi giờ dời sang mai; 15 thông
+  báo cho nhắc mỗi giờ; không tạo thông báo cho các ngày sau. 305 test qua.
+
+### 2026-11-25 · CR-A2 · Đọc model Gemini từ `online_classes.json`
+
+- **Vấn đề:** id model (`gemini-3.5-flash-lite`, `gemini-3.8-flash`) nằm
+  trong enum `OnlineModel`. Tên hiện trên giao diện nằm cứng trong 4 chuỗi
+  l10n, test ghi thẳng id và tên. Lần đổi Flash 3.8 sang Hydrogen 4 (commit
+  `2f7dfe9`, nhánh NLCN) phải sửa 13 file.
+- **Phân tích ảnh hưởng:**
+  - `online_recognizer.dart`: enum, `OnlineSpec`, `OnlineScan`.
+  - `scan_result_screen.dart`, `settings_screen.dart`.
+  - `assets/models/online_classes.json`.
+  - l10n: bỏ `onlineModelName`, `onlineModelNote`; sửa `scanOnlineHint`,
+    `scanOnlineFellBack`; thêm `scanOnlineHintUnmeasured`.
+  - `tool/eval/gemini_compare.py` (`--print-request`).
+  - 3 file test và helper mới `test/helpers/online_models.dart`.
+  - `docs/CHE_DO_ONLINE.md`.
+- **Đặc tả:** đổi sang model Gemini khác thì chỉ sửa mục `models` trong
+  `online_classes.json`. Không phải sửa code, chuỗi giao diện hay test. Lựa
+  chọn model đã lưu từ bản cũ vẫn giữ.
+- **Thiết kế:**
+  - Enum chỉ còn 2 loại `lite` và `strong`, kèm thời gian chờ của từng loại
+    (loại `strong` suy nghĩ trước nên được chờ lâu hơn).
+  - Mỗi loại trong JSON có: `id`, `name` (trong câu), `short` (trên nút),
+    `measured`, `thinking_level`, `note` vi/en.
+  - Chuỗi giao diện nhận tên qua tham số.
+  - Cài đặt lưu tên loại thay cho id. `OnlineModel.fromSaved` đổi id cũ sang
+    loại tương ứng.
+  - Phương án đã cân nhắc: đổi enum thành danh sách model tuỳ ý trong JSON.
+    Không chọn vì app chỉ cần 2 vai trò, và thời gian chờ gắn với vai trò.
+- **Kiểm thử:** thêm 4 test:
+  - mọi loại đều có đủ thông tin trong JSON;
+  - đổi `strong` sang một model giả `gemini-9-pro` chỉ bằng JSON thì app gửi
+    đúng id mới và hiện đúng tên mới;
+  - JSON thiếu một loại thì bị từ chối;
+  - lựa chọn lưu từ bản cũ (`gemini-3.8-flash`) được giữ.
+
+  Test giao diện đọc tên từ JSON nên không còn ghi cứng "Lite 3.5" hay
+  "Flash 3.8". 300 test qua, 45 ảnh màn hình vẽ không tràn.
+
+### 2026-11-25 · CR-A1 · Khoá Gemini không còn nằm trong APK
+
+- **Vấn đề:** khoá được đưa vào lúc build (`--dart-define=GEMINI_API_KEY`),
+  nên nằm trong mã đã biên dịch. CR-V1 đã quét build 163 và thấy khoá trong
+  `libapp.so`.
+- **Quyết định:** cách này đảo lại quyết định ngày 02/11 (dùng khoá của
+  nhóm đưa vào lúc build, để người thử không phải biết API key là gì). Cách
+  mới vẫn dùng khoá của nhóm, nhưng người thử dán một lần trong Cài đặt thay
+  vì khoá nằm sẵn trong APK.
+- **Phân tích ảnh hưởng:**
+  - `online_recognizer.dart`: bỏ `geminiApiKey`, thêm `onlineModeBuild`,
+    `OnlineKeyStore`, `setKey`, `hasKey`.
+  - `settings_screen.dart`: ô dán khoá, khoá công tắc khi chưa có khoá.
+  - 6 chuỗi vi/en mới.
+  - Thêm package `flutter_secure_storage` 11.2.0.
+  - Tài liệu: `docs/CHE_DO_ONLINE.md` mục 4, `docs/MODEL_CONTRACT.md`,
+    skill `build-apk`.
+  - Cách build bản dev test đổi từ `GEMINI_API_KEY=<khoá>` sang
+    `ONLINE_MODE=true`. Rủi ro: ai build theo cách cũ sẽ ra bản không có
+    chế độ online.
+- **Đặc tả:**
+  - Không bản build nào chứa khoá.
+  - Bản có `ONLINE_MODE` hiện thẻ Gemini với ô dán khoá. Chỉ lưu khoá đúng
+    dạng (`AIza` và 35 ký tự). Sau khi lưu chỉ hiện 4 ký tự cuối, có nút
+    xoá. Chưa có khoá thì không bật được, không gửi request.
+  - Bản không có `ONLINE_MODE` không hiện thẻ và không đọc khoá.
+- **Thiết kế:** khoá lưu bằng `flutter_secure_storage` (mã hoá bằng khoá
+  trong Android Keystore), không lưu trong SharedPreferences, vì
+  SharedPreferences có thể nằm trong bản sao lưu tự động của Android.
+  Phương án đã cân nhắc: một proxy giữ khoá. Không chọn vì app không có
+  server.
+- **Kiểm thử:** `test/online_key_test.dart`, 5 test:
+  - kiểm tra dạng khoá;
+  - bản không có chế độ online thì không đọc khoá;
+  - chưa có khoá thì không gửi gì;
+  - khoá lưu, đọc lại, gửi đúng header, xoá được;
+  - màn Cài đặt: khoá sai báo lỗi, khoá đúng lưu và chỉ hiện "…abcd", xoá
+    thì ô dán hiện lại.
+
+  Khoá giả trong test được ghép lúc chạy, nên `check_secrets.py repo` vẫn
+  sạch. 305 test qua.
+- **Việc người dùng phải làm sau khi cài bản mới:** dán khoá Gemini vào
+  Cài đặt một lần. Bản mới phải build với `--dart-define=ONLINE_MODE=true`.
+
+### 2026-11-25 · CR-A4 · Nâng cấp thư viện
+
+- **Trước:** `flutter pub get` báo 47 package có bản mới không tương thích.
+  Nhiều package trực tiếp còn ở bản cũ trong phạm vi cho phép.
+- **Đã làm:**
+  - Bước 1 (`flutter pub upgrade`): 32 package lên bản mới nhất trong phạm
+    vi, gồm camera 0.12.2, file_picker 13.4.1, image 4.13.1, sqflite 2.4.6,
+    shared_preferences 2.5.6, archive 4.7.1.
+  - Bước 2: `flutter_lints` từ 4 lên 6. Luật mới bắt 1 chỗ (dấu `<>` trong
+    chú thích của `groupDiaryEntries`), đã sửa.
+  - Tổng cộng so với bản gốc: 34 package đổi phiên bản, thêm 6 package của
+    `flutter_secure_storage` (CR-A1).
+- **Không nâng, và lý do:**
+  - `flutter_local_notifications` 23: cần AGP 9.1.1 (dự án đang 9.0.1),
+    `compileSdk` 37 và Android platform 37 (máy mới có 35 và 36). Đây là
+    nâng cấp bộ công cụ Android, cần build Gradle và thử trên máy riêng, nên
+    giữ 22.3.3.
+  - `tflite_flutter` đã ở bản mới nhất (0.12.1). Lỗi với model INT8 chưa có
+    bản sửa, app tiếp tục dùng model float16 như card ghi.
+  - `intl`, `meta`, `vector_math`, `material_color_utilities`, `test_api`
+    bị Flutter SDK khoá phiên bản.
+- **Sau:** còn 26 package có bản mới không tương thích, chủ yếu là các
+  package Flutter SDK khoá và họ `flutter_local_notifications` 23.
+- **Kiểm thử:** sau mỗi bước, `flutter analyze` sạch, 305 test qua, 45 ảnh
+  màn hình vẽ không tràn, `dart format` sạch.
+- **Chưa kiểm chứng:** chưa build APK và chạy trên điện thoại với các thư
+  viện mới (camera, file_picker, sqflite có phần chạy trên Android).
