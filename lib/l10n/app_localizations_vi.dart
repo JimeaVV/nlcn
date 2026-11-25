@@ -1755,6 +1755,28 @@ class AppLocalizationsVi extends AppLocalizations {
       'Mất mạng hay Gemini lỗi thì app dùng nhận diện trên máy.';
 
   @override
+  String get onlineKeyLabel => 'Khoá Gemini API';
+
+  @override
+  String get onlineKeySave => 'Lưu khoá';
+
+  @override
+  String onlineKeySaved(String ending) {
+    return 'Đã lưu khoá …$ending';
+  }
+
+  @override
+  String get onlineKeyRemove => 'Xoá khoá';
+
+  @override
+  String get onlineKeyInvalid =>
+      'Khoá không đúng dạng: khoá Gemini bắt đầu bằng AIza và dài 39 ký tự.';
+
+  @override
+  String get onlineKeyNote =>
+      'Dán khoá lấy từ Google AI Studio. Khoá chỉ lưu trên máy này, được Android mã hoá, không nằm trong file APK.';
+
+  @override
   String get onlineBody =>
       'Bản thử nghiệm, dùng khoá API của nhóm. Khi bật, mỗi lần quét app gửi ảnh món ăn tới Gemini của Google. Gemini chỉ cho biết trên đĩa có món gì; số gam lấy theo khẩu phần thường, kcal và macro vẫn lấy từ dữ liệu có nguồn của app. Trên bộ ảnh thử, Gemini nhận ra 76,5% món, nhận diện trên máy 56,4%.';
 

@@ -649,10 +649,11 @@ Thiết kế và lý do nằm ở `docs/CHE_DO_ONLINE.md`. Số đo nằm trong
 - detector hạ ngưỡng cho số báo sai bằng Gemini thì tìm được 65.6%.
 
 - **Khi nào chạy:**
-  - Chỉ trong bản build có key, tức build bằng
-    `--dart-define=GEMINI_API_KEY=...`. Key không nằm trong repo.
+  - Chỉ trong bản build có `--dart-define=ONLINE_MODE=true`, và chỉ sau
+    khi người thử đã dán key trong Cài đặt (CR-A1, `docs/CHE_DO_ONLINE.md`
+    mục 4). Key không nằm trong repo hay APK.
   - Người dùng phải bật công tắc trong Cài đặt, sau khi đã đồng ý gửi ảnh.
-  - Bản không có key (CI, release) không có chế độ này và không gọi mạng.
+  - Bản không có chế độ online (CI, release) không gọi mạng.
 - **Đầu vào:**
   - Ảnh chụp, xoay đúng chiều, thu về cạnh dài tối đa 1024 px, lưu lại
     thành JPEG không có EXIF.

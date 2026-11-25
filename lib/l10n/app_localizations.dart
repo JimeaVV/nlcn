@@ -3013,6 +3013,42 @@ abstract class AppLocalizations {
   /// **'Mất mạng hay Gemini lỗi thì app dùng nhận diện trên máy.'**
   String get onlineNote;
 
+  /// No description provided for @onlineKeyLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khoá Gemini API'**
+  String get onlineKeyLabel;
+
+  /// No description provided for @onlineKeySave.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưu khoá'**
+  String get onlineKeySave;
+
+  /// The saved Gemini key, shown by its last four characters only (CR-A1)
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu khoá …{ending}'**
+  String onlineKeySaved(String ending);
+
+  /// No description provided for @onlineKeyRemove.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xoá khoá'**
+  String get onlineKeyRemove;
+
+  /// No description provided for @onlineKeyInvalid.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khoá không đúng dạng: khoá Gemini bắt đầu bằng AIza và dài 39 ký tự.'**
+  String get onlineKeyInvalid;
+
+  /// No description provided for @onlineKeyNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dán khoá lấy từ Google AI Studio. Khoá chỉ lưu trên máy này, được Android mã hoá, không nằm trong file APK.'**
+  String get onlineKeyNote;
+
   /// Info dialog of the online recognition card
   ///
   /// In vi, this message translates to:

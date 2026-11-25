@@ -5,6 +5,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:image/image.dart' as img;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
@@ -12,10 +13,41 @@ import 'package:timezone/timezone.dart' as tz;
 
 import 'tflite_food_recognizer.dart' show modelFolder;
 
-/// The Gemini key, set only in test builds with
-/// `flutter build apk --dart-define=GEMINI_API_KEY=...`. Builds without it
-/// (CI, release) have no online mode at all.
-const geminiApiKey = String.fromEnvironment('GEMINI_API_KEY');
+/// True only in dev test builds, made with
+/// `flutter build apk --dart-define=ONLINE_MODE=true`; other builds (CI,
+/// release) have no online mode at all. The Gemini key is not part of any
+/// build (CR-A1, docs/bao_tri): anyone with the APK could read it out. The
+/// tester pastes it in Settings, and Android keeps it encrypted.
+const onlineModeBuild = bool.fromEnvironment('ONLINE_MODE');
+
+/// Whether [key] looks like a Google API key as AI Studio makes it.
+bool looksLikeGeminiKey(String key) =>
+    RegExp(r'^AIza[0-9A-Za-z_\-]{35}$').hasMatch(key.trim());
+
+/// Where the pasted Gemini key is kept; tests swap in a fake.
+abstract class OnlineKeyStore {
+  Future<String?> read();
+
+  /// Saves [key], or forgets the saved one when null.
+  Future<void> write(String? key);
+}
+
+/// The key in Android's encrypted storage (a Keystore key), outside the
+/// app's settings and its backups.
+class SecureOnlineKeyStore implements OnlineKeyStore {
+  const SecureOnlineKeyStore();
+
+  static const _storage = FlutterSecureStorage();
+  static const _name = 'gemini_api_key';
+
+  @override
+  Future<String?> read() => _storage.read(key: _name);
+
+  @override
+  Future<void> write(String? key) => key == null
+      ? _storage.delete(key: _name)
+      : _storage.write(key: _name, value: key);
+}
 
 /// The model, instructions and class descriptions, shared with
 /// tool/eval/gemini_compare.py so the app asks what was measured.
@@ -413,10 +445,13 @@ Future<({int status, String body})> _httpPost(
 
 /// Optional online recognition with Gemini, for test builds only
 /// (docs/CHE_DO_ONLINE.md). Off by default; a photo is sent only when the
-/// build has a key and the user turned it on after agreeing to send photos.
+/// tester saved a key and turned it on after agreeing to send photos.
 class OnlineRecognizer extends ChangeNotifier {
+  /// [apiKey] stands in for a saved key, in tests and screenshots.
   OnlineRecognizer({
-    this.apiKey = geminiApiKey,
+    String? apiKey,
+    bool? onlineBuild,
+    OnlineKeyStore keyStore = const SecureOnlineKeyStore(),
     OnlinePost? post,
     AssetBundle? bundle,
     OnlineSpec? spec,
@@ -425,7 +460,12 @@ class OnlineRecognizer extends ChangeNotifier {
     Duration? totalWait,
     this.retryDelays = onlineRetryDelays,
     DateTime Function()? clock,
-  })  : _now = clock ?? DateTime.now,
+  })  : _key = apiKey?.trim() ?? '',
+        _keyGiven = apiKey != null,
+        onlineBuild =
+            onlineBuild ?? (onlineModeBuild || (apiKey?.isNotEmpty ?? false)),
+        _keyStore = keyStore,
+        _now = clock ?? DateTime.now,
         _timeout = timeout,
         _totalWait = totalWait,
         _post = post ?? _httpPost,
@@ -448,7 +488,11 @@ class OnlineRecognizer extends ChangeNotifier {
   /// Raised when the consent text changes, so it is asked again.
   static const consentVersion = 1;
 
-  final String apiKey;
+  /// True in builds with the online mode; see [onlineModeBuild].
+  final bool onlineBuild;
+  final OnlineKeyStore _keyStore;
+  final bool _keyGiven;
+  String _key;
 
   /// How long one try may take; the model's own time unless set.
   Duration get timeout => _timeout ?? _model.timeout;
@@ -497,13 +541,36 @@ class OnlineRecognizer extends ChangeNotifier {
   /// Which Gemini model [model] is, once [load] read [onlineSpecAsset].
   OnlineModelInfo? info(OnlineModel model) => _loadedSpec?.models[model];
 
-  /// False in builds without a key: the settings card is hidden.
-  bool get available => apiKey.isNotEmpty;
+  /// False in builds without the online mode: the settings card is hidden.
+  bool get available => onlineBuild;
+
+  /// True once the tester saved a Gemini key.
+  bool get hasKey => _key.isNotEmpty;
+
+  /// The saved key's last four characters, to tell keys apart; the key
+  /// itself is never shown again.
+  String? get keyEnding => hasKey ? _key.substring(_key.length - 4) : null;
 
   bool get consented => _consented;
 
   /// True when scans may send their photo.
-  bool get enabled => available && _enabled && _consented;
+  bool get enabled => available && hasKey && _enabled && _consented;
+
+  /// Saves the tester's Gemini key, or forgets it when [key] is null.
+  /// Returns false, saving nothing, when [key] does not look like one.
+  Future<bool> setKey(String? key) async {
+    final trimmed = key?.trim();
+    if (trimmed != null && !looksLikeGeminiKey(trimmed)) return false;
+    try {
+      await _keyStore.write(trimmed);
+    } catch (error) {
+      debugPrint('Gemini key not saved: $error');
+      return false;
+    }
+    _key = trimmed ?? '';
+    notifyListeners();
+    return true;
+  }
 
   Future<void> load() async {
     if (_loaded) return;
@@ -521,6 +588,13 @@ class OnlineRecognizer extends ChangeNotifier {
       }
     } catch (error) {
       debugPrint('Online settings not read: $error');
+    }
+    if (available && !_keyGiven) {
+      try {
+        _key = (await _keyStore.read())?.trim() ?? '';
+      } catch (error) {
+        debugPrint('Gemini key not read: $error');
+      }
     }
     if (available && _loadedSpec == null) {
       try {
@@ -658,7 +732,7 @@ class OnlineRecognizer extends ChangeNotifier {
     try {
       response = await _post(
               _endpoint,
-              {'Content-Type': 'application/json', 'x-goog-api-key': apiKey},
+              {'Content-Type': 'application/json', 'x-goog-api-key': _key},
               body)
           .timeout(wait);
     } on TimeoutException {

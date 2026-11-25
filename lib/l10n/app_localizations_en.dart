@@ -1779,6 +1779,28 @@ class AppLocalizationsEn extends AppLocalizations {
       'Without network, or if Gemini fails, the app uses on-device recognition.';
 
   @override
+  String get onlineKeyLabel => 'Gemini API key';
+
+  @override
+  String get onlineKeySave => 'Save key';
+
+  @override
+  String onlineKeySaved(String ending) {
+    return 'Key saved …$ending';
+  }
+
+  @override
+  String get onlineKeyRemove => 'Remove key';
+
+  @override
+  String get onlineKeyInvalid =>
+      'This is not a Gemini key: it starts with AIza and is 39 characters long.';
+
+  @override
+  String get onlineKeyNote =>
+      'Paste a key from Google AI Studio. It stays on this phone, encrypted by Android, and is not in the APK.';
+
+  @override
   String get onlineBody =>
       'A test build with the team\'s API key. When on, each scan sends the food photo to Google\'s Gemini. Gemini only says which foods are on the plate; grams follow the usual portion, and kcal and macros still come from the app\'s sourced data. On the test photos Gemini found 76.5% of the foods, on-device recognition 56.4%.';
 

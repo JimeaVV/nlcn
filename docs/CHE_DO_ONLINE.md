@@ -103,35 +103,32 @@ detector chạy cùng lúc.
 
 ## 4. Key Gemini
 
-**Ban đầu chọn để người dùng tự nhập key. Bản đã làm dùng key của nhóm**,
-vì người dùng thường không biết API key là gì (người dùng quyết định ngày
-2026-11-02).
+**Từ CR-A1 (`docs/bao_tri`, 2026-11-25), không bản build nào chứa key.**
+Trước đó key của nhóm được đưa vào lúc build (người dùng quyết định ngày
+2026-11-02, vì người dùng thường không biết API key là gì). Cách đó có rủi
+ro: ai có file APK cũng lấy được key ra. CR-V1 đã kiểm chứng điều này: quét
+build 163 thấy key nằm trong `libapp.so`.
 
-- Key đưa vào lúc build:
+- Bản dev test build với cờ bật chế độ online, cờ này không phải bí mật:
 
   ```
-  flutter build apk --dart-define=GEMINI_API_KEY=<key>
+  flutter build apk --dart-define=ONLINE_MODE=true
   ```
 
-  Code đọc bằng `String.fromEnvironment`. Key không nằm trong repo, CI hay
-  bất kỳ file nào được commit. Trên máy Người A, key lấy từ biến môi trường
-  `GEMINI_API_KEY` của tài khoản người dùng.
-- Build không có key thì mục Cài đặt bị ẩn và app không gọi mạng.
-- **Rủi ro, và vì sao vẫn chấp nhận:**
-  - Ai có file APK cũng lấy được key ra, vì key nằm trong mã đã biên dịch.
-  - Key thuộc project miễn phí, chưa gắn thẻ thanh toán, nên tệ nhất là hết
-    500 lần gọi trong ngày, không mất tiền.
-  - Chỉ gửi APK cho người thử, không đăng công khai.
-  - Bị lộ thì xoá key trong AI Studio, tạo key mới rồi build lại.
+- Trong Cài đặt, thẻ Gemini có ô dán key. Người thử dán key của nhóm (hoặc
+  key của mình) một lần.
+  - App kiểm tra key đúng dạng của Google (`AIza` và 35 ký tự) rồi mới lưu.
+  - Key lưu bằng `flutter_secure_storage`: dữ liệu được mã hoá bằng khoá
+    trong Android Keystore, nằm ngoài SharedPreferences và ngoài file sao
+    lưu của app.
+  - Sau khi lưu, app chỉ hiện 4 ký tự cuối, có nút xoá key.
+  - Chưa có key thì công tắc gửi ảnh bị khoá.
+- Build không có `ONLINE_MODE` (CI, release) thì thẻ Gemini bị ẩn, app không
+  đọc key và không gọi mạng.
+- Key vẫn là của project miễn phí: bị lộ thì xoá key trong AI Studio, tạo
+  key mới rồi dán lại trên các máy thử, không phải build lại.
 - Hạn mức Flash-Lite là 15 lần gọi một phút và 500 lần một ngày, tính
-  chung cho mọi máy dùng bản dev test.
-
-Nếu sau này phát hành rộng hơn, có hai cách để APK không chứa key:
-
-- người dùng tự nhập key, lưu bằng `flutter_secure_storage`;
-- một proxy nhỏ giữ key.
-
-Chỉ phải đổi chỗ lấy key và địa chỉ gửi (mục 6); phần còn lại giữ nguyên.
+  chung cho mọi máy dùng cùng key.
 
 ## 5. Quyền riêng tư
 

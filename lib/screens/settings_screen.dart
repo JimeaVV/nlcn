@@ -469,12 +469,16 @@ extension on SettingsScreen {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            _OnlineKeyField(online: _online),
             SwitchListTile(
               key: const ValueKey('online-switch'),
               contentPadding: EdgeInsets.zero,
               title: Text(l10n.onlineSwitch),
               value: _online.enabled,
-              onChanged: (value) => _toggleOnline(context, value),
+              // A key comes first (CR-A1): no build carries one.
+              onChanged: _online.hasKey
+                  ? (value) => _toggleOnline(context, value)
+                  : null,
             ),
             Text(l10n.onlineNote, style: TextStyle(color: CyberColors.muted)),
             const SizedBox(height: 14),
@@ -694,6 +698,90 @@ extension on SettingsScreen {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// The tester's Gemini key (CR-A1, docs/bao_tri): a field to paste it in,
+/// then only its last four characters and a way to remove it.
+class _OnlineKeyField extends StatefulWidget {
+  const _OnlineKeyField({required this.online});
+
+  final OnlineRecognizer online;
+
+  @override
+  State<_OnlineKeyField> createState() => _OnlineKeyFieldState();
+}
+
+class _OnlineKeyFieldState extends State<_OnlineKeyField> {
+  final _controller = TextEditingController();
+  bool _invalid = false;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    final saved = await widget.online.setKey(_controller.text);
+    if (!mounted) return;
+    setState(() => _invalid = !saved);
+    if (saved) _controller.clear();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final online = widget.online;
+    final muted = TextStyle(color: CyberColors.muted);
+    if (online.hasKey) {
+      return Row(
+        children: [
+          const Icon(Icons.key_rounded, size: 20),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(l10n.onlineKeySaved(online.keyEnding!),
+                key: const ValueKey('online-key-saved')),
+          ),
+          TextButton(
+            key: const ValueKey('online-key-remove'),
+            onPressed: () async {
+              await online.setEnabled(false);
+              await online.setKey(null);
+            },
+            child: Text(l10n.onlineKeyRemove),
+          ),
+        ],
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextField(
+          key: const ValueKey('online-key-field'),
+          controller: _controller,
+          obscureText: true,
+          autocorrect: false,
+          enableSuggestions: false,
+          decoration: InputDecoration(
+            labelText: l10n.onlineKeyLabel,
+            errorText: _invalid ? l10n.onlineKeyInvalid : null,
+            errorMaxLines: 3,
+          ),
+          onSubmitted: (_) => _save(),
+        ),
+        const SizedBox(height: 6),
+        Text(l10n.onlineKeyNote, style: muted),
+        Align(
+          alignment: Alignment.centerRight,
+          child: TextButton(
+            key: const ValueKey('online-key-save'),
+            onPressed: _save,
+            child: Text(l10n.onlineKeySave),
+          ),
+        ),
+      ],
     );
   }
 }
