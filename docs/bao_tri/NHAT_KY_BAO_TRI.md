@@ -671,3 +671,43 @@ phân tích ảnh hưởng, cách sửa và cách kiểm thử. Kế hoạch và
     `scan_online_test`, `box_labels_test`.
   - Vẽ 45 ảnh màn hình (`tool/ui_screenshots`) bằng code trước khi tách và
     sau khi tách, rồi so từng byte: **45/45 ảnh giống hệt nhau**.
+
+### 2026-11-25 · Build 165 trên điện thoại
+
+- **Bản build:** build 165 (versionCode 2165) từ `4bdd6a6`, có
+  `ONLINE_MODE=true`, không truyền khoá. Phiên NLCN build, ký release và cài
+  đè lúc 16:46.
+  - `check_secrets.py apk` sạch. Phiên NLCN dò đúng khoá của người dùng trong
+    mọi file của APK và không thấy. Vậy CR-A1 có tác dụng trên bản thật.
+  - Dữ liệu giữ nguyên. Mở app lần đầu không crash: logcat không có lỗi
+    Flutter, `MissingPluginException` hay `PlatformException` sau khi nâng
+    thư viện (CR-A4).
+- **Lịch báo thức đọc bằng adb lúc 16:5x:**
+  - Còn quyền báo thức chính xác. App có 10 báo thức, tất cả `window=0`
+    (chính xác).
+  - Nhắc uống nước (CR-A3): 8 giờ nhắc mỗi ngày (8:00 tới 22:00, cách 2
+    giờ), không còn xếp sẵn 7 ngày. Hôm nay còn 18:00, 20:00, 22:00, ngày mai
+    bắt đầu từ 8:00. Trước đó build 164 có 56 báo thức.
+  - Nhắc bữa ăn: còn 19:30 hôm nay và 8:00 ngày mai. Nhắc bữa trưa (14:15
+    trong lịch lúc build 164) **không còn trong lịch**.
+- **Thông báo đã hiện hôm nay** (`dumpsys usagestats`,
+  `NOTIFICATION_INTERRUPTION`):
+  - 11:27:21: nhắc bữa ăn, ngay sau khi cài build 164. Báo thức quá giờ được
+    plugin đặt lại khi cập nhật app, nên hiện ngay.
+  - 12:44:50: nhắc uống nước, đúng lúc app được chuyển lên nhóm ACTIVE. Lúc
+    này chưa có quyền báo thức chính xác, khớp với lỗi CR-C3.
+  - 16:03:35: nhắc uống nước 16:00, sau khi đã có quyền. Trễ 3,5 phút, thay
+    vì trễ hàng giờ như trước. Lúc đó app ở nhóm WORKING_SET (20), chưa phải
+    RARE.
+  - Không có bản ghi cho nhắc nước 14:00 và nhắc trưa 14:15. Có một lần
+    người dùng xem thông báo lúc 14:03:47.
+- **Nhận xét:**
+  - CR-C3 cải thiện rõ: thông báo quan sát được sau khi cấp quyền trễ vài
+    phút, không còn trễ hàng giờ. Vẫn chưa thấy trường hợp app ở nhóm RARE.
+  - **Vấn đề mới:** nhắc bữa ăn chỉ được đặt khi người dùng đổi cài đặt.
+    Mở app không đặt lại (khác nhắc uống nước). Sau khi cập nhật app, Android
+    xoá báo thức, chỉ còn plugin đặt lại từ bộ nhớ đệm của nó. Lần này nhắc
+    trưa bị mất mà không rõ lý do.
+  - Hướng sửa đề xuất: đặt lại nhắc bữa ăn mỗi lần mở app, giống nhắc uống
+    nước. Cách này cũng xử lý trường hợp người dùng thu hồi quyền báo thức
+    chính xác.
