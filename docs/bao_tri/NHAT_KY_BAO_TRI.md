@@ -521,3 +521,119 @@ phân tích ảnh hưởng, cách sửa và cách kiểm thử. Kế hoạch và
   màn hình vẽ không tràn, `dart format` sạch.
 - **Chưa kiểm chứng:** chưa build APK và chạy trên điện thoại với các thư
   viện mới (camera, file_picker, sqflite có phần chạy trên Android).
+
+### 2026-11-25 · CR-P1 · Biểu đồ tiến bộ cho từng bài tập
+
+- **Vấn đề:** màn Lịch sử tập chỉ liệt kê nhật ký Progressive Overload theo
+  từng dòng. Muốn biết một bài có tiến bộ không thì phải tự đọc ngày và
+  số. Biểu đồ duy nhất trong app là cân nặng.
+- **Phân tích ảnh hưởng:**
+  - `history_screen.dart`: thêm thẻ "TIẾN BỘ THEO BÀI TẬP" phía trên nhật
+    ký.
+  - Widget mới `exercise_progress.dart`.
+  - Tách phần vẽ của `weight_trend_chart.dart` thành `trend_chart.dart` dùng
+    chung. Biểu đồ cân nặng ở màn Hồ sơ giữ nguyên giao diện.
+  - 6 chuỗi vi/en.
+  - Database không đổi: dùng lại bảng nhật ký bài tập sẵn có.
+- **Đặc tả:**
+  - Thẻ chỉ hiện khi có nhật ký.
+  - Chọn bài tập bằng danh sách thả xuống, bài tập gần nhất có từ 2 lần ghi
+    được chọn sẵn.
+  - Bài có tạ: vẽ mức tạ theo thời gian, kèm dòng "Mức tạ: đầu → cuối kg.
+    Khối lượng 3 hiệp (tạ × số lần): đầu → cuối kg".
+  - Bài không tạ (hít đất, kéo xà): vẽ tổng số lần của 3 hiệp.
+  - Mới 1 lần ghi thì báo cần ít nhất 2 lần.
+  - Trình đọc màn hình đọc được nhãn tóm tắt của biểu đồ.
+- **Thiết kế:** vẽ bằng `CustomPainter` như biểu đồ cân nặng, không thêm
+  thư viện biểu đồ. Phương án đã cân nhắc: thêm `fl_chart`. Không chọn vì
+  app đã có sẵn cách vẽ và không cần tương tác phức tạp.
+- **Phát hiện thêm:** nhãn trình đọc màn hình của biểu đồ bị gộp vào nút
+  thả xuống bên cạnh, nên không đọc được. Đã thêm `container: true` cho
+  `Semantics`. Biểu đồ cân nặng dùng chung widget nên cũng được sửa.
+- **Kiểm thử:** `test/exercise_progress_test.dart`, 4 test:
+  - nhóm nhật ký theo bài, sắp theo lần tập gần nhất;
+  - bài không tạ vẽ theo số lần, bài có tạ vẽ theo kg, đổi bài trong danh
+    sách thả xuống thì vẽ lại, kiểm tra cả nhãn trình đọc màn hình;
+  - 1 lần ghi thì không vẽ;
+  - không có nhật ký thì không có thẻ.
+
+  309 test qua.
+
+### 2026-11-25 · CR-P2 · Thêm 27 bài tập mức Pro
+
+- **Vấn đề:** dữ liệu có 96 bài, chỉ 9 bài mức Pro. Routine Pro có 9 bài,
+  nên phần lớn là bài dễ hơn. Đo bằng chính engine của app, routine Pro 90
+  phút có số bài Pro: Push 2/9, Pull 1/9, Legs 3/8, Core 2/9.
+- **Phân tích ảnh hưởng:**
+  - `backend/data/gym-ex-dataset.csv` thêm 27 dòng.
+  - Sinh lại `assets/data/recommendations.json` bằng
+    `tool/generate_recommendation_assets.py` (chỉ thêm, không đổi món ăn).
+  - `lib/engine/fitness_engine.dart` (xem phần phát hiện thêm).
+  - `test/recommendation_service_test.dart`: số bài 96 thành 123.
+- **Đặc tả:** mỗi buổi Push và Core có đủ 9 bài Pro. Buổi Pull và Legs có
+  đa số là bài Pro. Routine Beginner không bao giờ có bài Pro.
+- **Thiết kế:** thêm các bài nâng cao phổ biến, chia theo buổi:
+  - Push: push press, Z press, handstand push-up, paused bench press, archer
+    push-up, ring dip, JM press.
+  - Pull: weighted pull-up, archer pull-up, muscle-up, Pendlay row, seal
+    row, deficit deadlift, rack pull, weighted chin-up.
+  - Legs: pistol squat, pause back squat, barbell jump squat, Nordic
+    hamstring curl, sumo deadlift.
+  - Core: dragon flag, L-sit, toes-to-bar, standing ab rollout, hanging
+    windshield wiper, weighted decline sit-up, landmine 180.
+
+  Nhóm cơ, dụng cụ và mức độ do nhóm xếp theo cách phân loại thường gặp,
+  nên cần người có chuyên môn xem lại. Không thêm bài "Pro" cho cẳng tay,
+  bắp chân và cơ đùi trong, đùi ngoài, vì các nhóm này không có biến thể
+  nâng cao rõ ràng. Engine vẫn chia lượt cho mọi nhóm cơ của buổi, nên Pull
+  và Legs vẫn có vài bài không phải Pro.
+- **Phát hiện thêm và đã sửa:** sau khi thêm dữ liệu, routine Beginner
+  Legs 15–45 phút xuất hiện "Pistol squat" (mức Pro). Nguyên nhân là engine
+  lấp thời gian còn lại bằng bất kỳ bài nào vừa thời gian, kể cả bài điểm
+  0. Đã thêm luật: bỏ qua bài cao hơn mức mục tiêu từ 2 bậc trở lên. Test
+  mới thất bại khi chưa có luật này và qua khi có.
+- **Kết quả:** routine Pro 90 phút có số bài Pro: Push 9/9, Pull 6/9, Legs
+  5/8, Core 9/9. Routine Beginner và Intermediate cho cùng kết quả như cũ,
+  trừ 2 trường hợp đã giải thích (Beginner Legs được sửa bằng luật mới;
+  Intermediate Core 90 phút đổi Ab bicycle thành Landmine 180, cao hơn đúng
+  1 bậc, theo cách engine vẫn ưu tiên bài dùng tạ đòn).
+- **Kiểm thử:** `test/exercise_data_test.dart`, 3 test:
+  - tên không trùng, mức độ và dụng cụ đều là giá trị app biết;
+  - routine Pro 90 phút đạt số bài Pro ở trên;
+  - routine Beginner không có bài Pro, ở mọi buổi và mọi thời lượng từ 15
+    tới 180 phút.
+
+  312 test qua.
+
+### 2026-11-25 · CR-P3 · Gợi ý số gam Gemini đoán
+
+- **Vấn đề:** Gemini trả số gam cho từng món (`grams`), nhưng app bỏ qua.
+  Người dùng luôn bắt đầu từ khẩu phần thường và phải tự bấm cộng trừ.
+- **Ràng buộc:** kế hoạch ghi phải đo số gam Gemini đoán với số cân thật
+  trước khi dùng (`docs/CHE_DO_ONLINE.md` mục 8). Nhóm chưa có dữ liệu cân
+  thật, nên không cho app tự dùng số này.
+- **Phân tích ảnh hưởng:**
+  - `online_recognizer.dart`: `OnlineScan.estimatedGrams`.
+  - `scan_plate.dart`: `PlateItem.estimatedGrams`, `offeredGrams`.
+    `ScanPlate.online` nhận số gam đoán.
+  - `scan_result_screen.dart`: nút gợi ý trong dòng món. Phần mới viết
+    thành widget riêng `_EstimateChip` để file không phình thêm, vì CR-V3
+    sẽ tách file này.
+  - 1 chuỗi vi/en, `docs/CHE_DO_ONLINE.md`.
+- **Đặc tả:**
+  - Món tính theo gam mà Gemini có đoán gam thì có nút "Dùng số gam Gemini
+    đoán: … g (chưa kiểm chứng)", làm tròn tới 10 g.
+  - Bấm thì lượng ăn đổi theo số đó và nút ẩn đi.
+  - Mặc định vẫn là khẩu phần thường.
+  - Món đếm theo cái (trứng, chả giò), món Gemini không đoán gam, và món
+    ngoài danh sách lớp thì không có nút.
+  - Một lớp Gemini nêu hai lần thì lấy lần đầu.
+- **Kiểm thử:** thêm 2 test vào `test/scan_online_test.dart`:
+  - cơm đoán 263 g hiện nút "260 g", tôm đoán 0 g không có nút, bấm nút rồi
+    lưu thì nhật ký ghi 260 g;
+  - `estimatedGrams` giữ số đầu tiên của mỗi lớp, bỏ món ngoài danh sách.
+
+  Test cũ "dùng khẩu phần thường, không dùng 300 g của Gemini" vẫn qua. 314
+  test qua, 45 ảnh màn hình vẽ không tràn.
+- **Còn lại:** đo sai số số gam Gemini đoán với số cân thật (mục 8 của
+  `CHE_DO_ONLINE.md`), rồi mới quyết định có cho app tự dùng hay không.
