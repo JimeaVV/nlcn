@@ -1496,7 +1496,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String waterRemindersBody(String goal) {
-    return 'Mỗi lần nhắc là một câu ngẫu nhiên. Hôm nào đã uống đủ $goal thì app thôi nhắc. Mở app ít nhất 7 ngày một lần để nhắc không bị ngắt.';
+    return 'Mỗi lần nhắc là một câu ngẫu nhiên. Hôm nào đã uống đủ $goal thì app thôi nhắc.';
   }
 
   @override

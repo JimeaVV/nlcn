@@ -676,7 +676,7 @@
   "collectDeleteBody": "Deleted photos cannot be recovered. The food diary is not affected.",
   "collectDeleted": "Kept photos deleted.",
   "waterRemindersTitle": "Water reminders",
-  "waterRemindersBody": "Each reminder is one of five messages at random. Once you have drunk {goal} in a day, the rest of that day stays quiet. Open the app at least once a week so the reminders keep coming.",
+  "waterRemindersBody": "Each reminder is one of five messages at random. Once you have drunk {goal} in a day, the rest of that day stays quiet.",
   "@waterRemindersBody": {
     "placeholders": {
       "goal": {

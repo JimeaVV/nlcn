@@ -1195,7 +1195,7 @@
   "collectDeleteBody": "Ảnh đã xóa không lấy lại được. Nhật ký ăn không bị ảnh hưởng.",
   "collectDeleted": "Đã xóa ảnh đã gom.",
   "waterRemindersTitle": "Nhắc uống nước",
-  "waterRemindersBody": "Mỗi lần nhắc là một câu ngẫu nhiên. Hôm nào đã uống đủ {goal} thì app thôi nhắc. Mở app ít nhất 7 ngày một lần để nhắc không bị ngắt.",
+  "waterRemindersBody": "Mỗi lần nhắc là một câu ngẫu nhiên. Hôm nào đã uống đủ {goal} thì app thôi nhắc.",
   "@waterRemindersBody": {
     "placeholders": {
       "goal": {

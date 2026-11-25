@@ -1505,7 +1505,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String waterRemindersBody(String goal) {
-    return 'Each reminder is one of five messages at random. Once you have drunk $goal in a day, the rest of that day stays quiet. Open the app at least once a week so the reminders keep coming.';
+    return 'Each reminder is one of five messages at random. Once you have drunk $goal in a day, the rest of that day stays quiet.';
   }
 
   @override

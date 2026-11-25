@@ -2644,7 +2644,7 @@ abstract class AppLocalizations {
   /// No description provided for @waterRemindersBody.
   ///
   /// In vi, this message translates to:
-  /// **'Mỗi lần nhắc là một câu ngẫu nhiên. Hôm nào đã uống đủ {goal} thì app thôi nhắc. Mở app ít nhất 7 ngày một lần để nhắc không bị ngắt.'**
+  /// **'Mỗi lần nhắc là một câu ngẫu nhiên. Hôm nào đã uống đủ {goal} thì app thôi nhắc.'**
   String waterRemindersBody(String goal);
 
   /// No description provided for @waterRemindersSwitch.

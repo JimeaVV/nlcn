@@ -74,7 +74,9 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   group('plan', () {
-    test('every 2 hours from 8:00 to 22:00, only after now', () {
+    // CR-A3 (docs/bao_tri): one daily reminder per time, instead of a week
+    // of one-off ones that stopped when the app was not opened for 7 days.
+    test('every 2 hours from 8:00 to 22:00, past times start tomorrow', () {
       final plan = planWaterReminders(
           now: _now,
           everyHours: 2,
@@ -82,15 +84,12 @@ void main() {
           to: _ten,
           goalReachedToday: false,
           texts: _texts,
-          random: Random(1),
-          days: 2);
+          random: Random(1));
       expect([
         for (final r in plan) _hm(r.when)
       ], [
-        '22 10:00', '22 12:00', '22 14:00', '22 16:00', '22 18:00', //
-        '22 20:00', '22 22:00',
-        '23 8:00', '23 10:00', '23 12:00', '23 14:00', '23 16:00', //
-        '23 18:00', '23 20:00', '23 22:00',
+        '23 8:00', '22 10:00', '22 12:00', '22 14:00', '22 16:00', //
+        '22 18:00', '22 20:00', '22 22:00',
       ]);
       final ids = {for (final r in plan) r.id};
       expect(ids, hasLength(plan.length));
@@ -110,20 +109,18 @@ void main() {
           texts: _texts,
           random: Random(7));
       final titles = [for (final r in plan) r.title];
-      final known = {for (final m in _texts.messages) m.title};
-      expect(known, hasLength(5));
-      expect(titles.toSet(), known, reason: 'a week uses all five');
+      expect(titles.toSet().length, greaterThan(1));
       for (var i = 1; i < titles.length; i++) {
         expect(titles[i], isNot(titles[i - 1]));
       }
       for (final r in plan) {
         expect(_texts.messages, contains((title: r.title, body: r.body)));
       }
-      // A week of hourly reminders stays far below Android's 500 alarms.
-      expect(plan.length, lessThan(7 * 16));
+      // One alarm per time of day, 15 for hourly ones, not 7 days of them.
+      expect(plan, hasLength(15));
     });
 
-    test('reaching the goal skips the rest of today', () {
+    test('reaching the goal starts every reminder tomorrow', () {
       final plan = planWaterReminders(
           now: _now,
           everyHours: 2,
@@ -131,10 +128,10 @@ void main() {
           to: _ten,
           goalReachedToday: true,
           texts: _texts,
-          random: Random(1),
-          days: 2);
+          random: Random(1));
       expect(_hm(plan.first.when), '23 8:00');
       expect(plan, hasLength(8));
+      expect(plan.every((r) => r.when.day == 23), isTrue);
     });
 
     test('an hour and a half apart', () {
@@ -145,8 +142,7 @@ void main() {
           to: _ten,
           goalReachedToday: false,
           texts: _texts,
-          random: Random(1),
-          days: 1);
+          random: Random(1));
       expect([for (final r in plan) _hm(r.when)].take(3),
           ['22 8:00', '22 9:30', '22 11:00']);
       expect(_hm(plan.last.when), '22 21:30');
@@ -180,11 +176,9 @@ void main() {
               const TimeOfDay(hour: 21, minute: 0),
               texts: _texts, goalReachedToday: false),
           isTrue);
-      expect(_hm(scheduler.scheduled!.first.when), '22 10:00');
-      expect(
-          scheduler.scheduled![1].when
-              .difference(scheduler.scheduled!.first.when),
-          const Duration(hours: 3));
+      // 7:00 has passed today, so it starts tomorrow; 10:00 is next.
+      expect([for (final r in scheduler.scheduled!) _hm(r.when)],
+          ['23 7:00', '22 10:00', '22 13:00', '22 16:00', '22 19:00']);
 
       final again = WaterReminderController(scheduler: _Scheduler());
       await again.load();
@@ -242,8 +236,9 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('water-every-4.0')));
     await tester.pumpAndSettle();
     expect(water.everyHours, 4);
-    expect([for (final r in scheduler.scheduled!.take(5)) _hm(r.when)],
-        ['23 8:00', '23 12:00', '23 16:00', '23 20:00', '24 8:00']);
+    // Four daily reminders, each repeating; nothing is scheduled for 24.
+    expect([for (final r in scheduler.scheduled!) _hm(r.when)],
+        ['23 8:00', '23 12:00', '23 16:00', '23 20:00']);
     expect(find.text('1,5 tiếng'), findsOneWidget);
     expect(meals.cancelled, 0, reason: 'meal reminders are left alone');
   });
