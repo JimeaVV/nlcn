@@ -3027,6 +3027,12 @@ abstract class AppLocalizations {
   /// **'{asked} không trả lời được, nên {model} (dev test) nhận ra các món này.'**
   String scanOnlineFellBack(String asked, String model);
 
+  /// Chip under a food Gemini named: its gram guess, not checked against weighed food; tapping uses it (CR-P3)
+  ///
+  /// In vi, this message translates to:
+  /// **'Dùng số gam Gemini đoán: {grams} g (chưa kiểm chứng)'**
+  String scanGeminiEstimate(String grams);
+
   /// Foods Gemini saw outside the app data, by the English names it gave
   ///
   /// In vi, this message translates to:

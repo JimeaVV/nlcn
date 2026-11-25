@@ -82,6 +82,10 @@ detector chạy cùng lúc.
 - Lượng ăn:
   - **Bản đầu dùng `typicalPortion` như detector, không dùng số gam của
     Gemini.** Số gam của Gemini chưa được đo.
+  - Từ CR-P3 (`docs/bao_tri`), món tính theo gam có thêm nút "Dùng số gam
+    Gemini đoán: … g (chưa kiểm chứng)", làm tròn tới 10 g. Mặc định vẫn là
+    khẩu phần thường, người dùng bấm thì mới dùng số của Gemini. Món đếm
+    theo cái và món Gemini không đoán gam thì không có nút.
   - Khi đã so số gam Gemini đoán với số cân thật của Nutrition5k (mục 8), và
     sai số nhỏ hơn `typicalPortion`, thì mới dùng số gam Gemini, giới hạn
     trong khoảng 0.25–3 lần khẩu phần thường. Lúc đó số này vẫn ghi là "ước

@@ -1766,6 +1766,11 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String scanGeminiEstimate(String grams) {
+    return 'Dùng số gam Gemini đoán: $grams g (chưa kiểm chứng)';
+  }
+
+  @override
   String scanOnlineOthers(String names) {
     return 'Gemini còn thấy (app chưa có dữ liệu): $names';
   }

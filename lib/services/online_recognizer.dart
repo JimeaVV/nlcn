@@ -332,6 +332,15 @@ class OnlineScan {
             food.code,
       ];
 
+  /// Gemini's gram guess for each detector class it named, when it gave
+  /// one. Not checked against weighed food, so the plate only offers it
+  /// (CR-P3, docs/bao_tri).
+  Map<String, double> get estimatedGrams => {
+        for (final food in foods.reversed)
+          if (classes.contains(food.code) && (food.grams ?? 0) > 0)
+            food.code: food.grams!,
+      };
+
   /// Foods outside the classes: shown by name only, with no nutrition.
   List<String> get otherNames => [
         for (final food in foods)

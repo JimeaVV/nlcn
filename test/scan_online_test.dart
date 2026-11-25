@@ -154,6 +154,57 @@ void main() {
     expect(database.added.first.calories, closeTo(195, 1e-9));
   });
 
+  // CR-P3 (docs/bao_tri): Gemini's gram guess is offered, not used by
+  // itself, since it was never checked against weighed food.
+  testWidgets("Gemini's gram guess can be used for a food", (tester) async {
+    final database = _Database();
+    final online = _Online(() async => (
+          status: 200,
+          body: _answer([
+            {'class': 'com', 'name': 'rice', 'grams': 263},
+            {'class': 'tom', 'name': 'shrimp', 'grams': 0},
+          ]),
+        ));
+    await _open(tester, online, database);
+    await tester.pumpAndSettle();
+
+    // The usual 150 g stays until the user takes the guess, rounded to 10 g.
+    final rice = find.byKey(const ValueKey('estimate-com'));
+    expect(rice, findsOneWidget);
+    expect(find.text('Dùng số gam Gemini đoán: 260 g (chưa kiểm chứng)'),
+        findsOneWidget);
+    expect(find.byKey(const ValueKey('estimate-tom')), findsNothing,
+        reason: 'no guess, no offer');
+
+    await tester.ensureVisible(rice);
+    await tester.tap(rice);
+    await tester.pumpAndSettle();
+    expect(rice, findsNothing, reason: 'the amount is the guess now');
+
+    await tester.tap(find.byKey(const ValueKey('scan-save')));
+    await tester.pumpAndSettle();
+    expect(database.added.first.name, 'Cơm');
+    expect(database.added.first.grams, 260);
+  });
+
+  test('the guess is kept per class, first answer first, grams only', () {
+    final scan = OnlineScan.fromResponse(
+      _answer([
+        {'class': 'com', 'name': 'rice', 'grams': 200},
+        {'class': 'com', 'name': 'more rice', 'grams': 50},
+        {'class': 'trung', 'name': 'egg', 'grams': 55},
+        {'class': 'other', 'name': 'sauce', 'grams': 20},
+      ]),
+      OnlineSpec.parse(
+          File('assets/models/online_classes.json').readAsStringSync(), [
+        for (final line
+            in File('assets/models/detector_classes.txt').readAsLinesSync())
+          if (line.trim().isNotEmpty) line.trim(),
+      ]),
+    );
+    expect(scan.estimatedGrams, {'com': 200, 'trung': 55});
+  });
+
   final twoFoods = (
     status: 200,
     body: _answer([

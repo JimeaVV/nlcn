@@ -199,7 +199,8 @@ class _ScanResultScreenState extends State<ScanResultScreen> {
   ScanPlate? get _detectedPlate {
     if (_foundCodes.isEmpty) return null;
     final plate = _fromOnline
-        ? ScanPlate.online(widget.data, _foundCodes, _detection)
+        ? ScanPlate.online(widget.data, _foundCodes, _detection,
+            estimatedGrams: _onlineScan!.estimatedGrams)
         : ScanPlate.detected(widget.data, _detection);
     return plate.items.isEmpty ? null : plate;
   }
@@ -1075,6 +1076,17 @@ class _ComponentRow extends StatelessWidget {
                         Text(detail,
                             style: TextStyle(
                                 color: CyberColors.muted, fontSize: 12)),
+                        if (item.offeredGrams case final grams?)
+                          _EstimateChip(
+                            key: ValueKey('estimate-${item.component.code}'),
+                            label: l10n.scanGeminiEstimate(
+                                context.formatMeasurement(grams)),
+                            onPressed: () {
+                              Haptics.tap();
+                              item.amount = grams;
+                              onChanged();
+                            },
+                          ),
                       ],
                     ),
                   ),
@@ -1104,6 +1116,26 @@ class _ComponentRow extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Offers Gemini's gram guess for one food (CR-P3); tapping uses it.
+class _EstimateChip extends StatelessWidget {
+  const _EstimateChip(
+      {super.key, required this.label, required this.onPressed});
+
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(top: 4),
+        child: ActionChip(
+          avatar: Icon(Icons.cloud_outlined, size: 16, color: CyberColors.cyan),
+          label: Text(label, style: const TextStyle(fontSize: 12)),
+          visualDensity: VisualDensity.compact,
+          onPressed: onPressed,
+        ),
+      );
 }
 
 class _Badge extends StatelessWidget {

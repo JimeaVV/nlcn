@@ -1790,6 +1790,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String scanGeminiEstimate(String grams) {
+    return 'Use Gemini\'s guess: $grams g (not checked)';
+  }
+
+  @override
   String scanOnlineOthers(String names) {
     return 'Gemini also saw (no data in the app): $names';
   }

@@ -1334,6 +1334,8 @@
   "@scanOnlineHintUnmeasured": {"description": "Hint above the plate a Gemini model not yet measured named; model is its name from online_classes.json", "placeholders": {"model": {"type": "String"}}},
   "scanOnlineFellBack": "{asked} không trả lời được, nên {model} (dev test) nhận ra các món này.",
   "@scanOnlineFellBack": {"description": "Hint above the plate when the chosen model was overloaded and the lite one answered; asked is the chosen model's short name, model the full name of the one that answered", "placeholders": {"asked": {"type": "String"}, "model": {"type": "String"}}},
+  "scanGeminiEstimate": "Dùng số gam Gemini đoán: {grams} g (chưa kiểm chứng)",
+  "@scanGeminiEstimate": {"description": "Chip under a food Gemini named: its gram guess, not checked against weighed food; tapping uses it (CR-P3)", "placeholders": {"grams": {"type": "String"}}},
   "scanOnlineOthers": "Gemini còn thấy (app chưa có dữ liệu): {names}",
   "@scanOnlineOthers": {"description": "Foods Gemini saw outside the app data, by the English names it gave", "placeholders": {"names": {"type": "String"}}},
   "onlineTitle": "Gemini (dev test)",

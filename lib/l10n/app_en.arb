@@ -820,6 +820,7 @@
   "@scanOnlineHintUnmeasured": {"description": "Hint above the plate a Gemini model not yet measured named; model is its name from online_classes.json", "placeholders": {"model": {"type": "String"}}},
   "scanOnlineFellBack": "{asked} could not answer, so {model} (dev test) named these.",
   "@scanOnlineFellBack": {"description": "Hint above the plate when the chosen model was overloaded and the lite one answered; asked is the chosen model's short name, model the full name of the one that answered", "placeholders": {"asked": {"type": "String"}, "model": {"type": "String"}}},
+  "scanGeminiEstimate": "Use Gemini's guess: {grams} g (not checked)",
   "scanOnlineOthers": "Gemini also saw (no data in the app): {names}",
   "@scanOnlineOthers": {"description": "Foods Gemini saw outside the app data, by the English names it gave", "placeholders": {"names": {"type": "String"}}},
   "onlineTitle": "Gemini (dev test)",
