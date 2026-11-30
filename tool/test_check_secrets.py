@@ -15,6 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_secrets  # noqa: E402
 
 FAKE = ('AIza' + 'Sy' + 'x' * 33).encode()
+CLAUDE = ('sk-' + 'ant-' + 'api03-' + 'y' * 90).encode()
 
 
 class CheckSecretsTest(unittest.TestCase):
@@ -24,6 +25,17 @@ class CheckSecretsTest(unittest.TestCase):
         self.assertIn('lib/x.dart', hits[0])
         self.assertNotIn(FAKE.decode(), hits[0])
         self.assertIn('39 characters', hits[0])
+
+    def test_finds_a_claude_key_and_never_prints_it(self):
+        hits = check_secrets.scan('lib/x.dart', b"k = '" + CLAUDE + b"'")
+        self.assertEqual(len(hits), 1)
+        self.assertIn('Claude', hits[0])
+        self.assertIn('sk-ant-...', hits[0])
+        self.assertNotIn(CLAUDE.decode(), hits[0])
+        self.assertIn(f'{len(CLAUDE)} characters', hits[0])
+        # The app's own prefix check and short test strings are not keys.
+        self.assertEqual(check_secrets.scan('t', b"'sk-ant-'"), [])
+        self.assertEqual(check_secrets.scan('t', CLAUDE[:30]), [])
 
     def test_ignores_short_and_test_keys(self):
         self.assertEqual(check_secrets.scan('t', b"apiKey: 'test-key'"), [])
