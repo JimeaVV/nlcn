@@ -195,11 +195,14 @@ void main() {
 
   // CR-A2 (docs/bao_tri): which Gemini model each kind is lives in
   // online_classes.json only.
-  test('every kind of model has its Gemini model in the spec', () {
+  test('every kind of model has its model in the spec', () {
     final spec = _spec();
     for (final model in OnlineModel.values) {
       final info = spec.models[model]!;
-      expect(info.id, startsWith('gemini'));
+      expect(
+          info.id,
+          startsWith(
+              info.provider == OnlineProvider.google ? 'gemini' : 'claude'));
       expect(info.name, isNotEmpty);
       expect(info.short, isNotEmpty);
       expect(info.noteIn('vi'), isNotEmpty);
@@ -246,6 +249,21 @@ void main() {
     (json['models'] as Map).remove('strong');
     expect(() => OnlineSpec.parse(jsonEncode(json), _classes),
         throwsFormatException);
+  });
+
+  // CR-A5: the strong Gemini model is Gemini 4 Hydrogen again, with low
+  // thinking (3.8 s on a test photo; 59.4 s without).
+  test('a saved Flash 3.8 choice becomes Hydrogen 4', () async {
+    expect(strongModel.id, 'gemini-4-hydrogen');
+    expect(strongModel.thinkingLevel, 'low');
+    expect(strongModel.measured, isFalse);
+    SharedPreferences.setMockInitialValues(
+        {'online_model': 'gemini-3.8-flash'});
+    final online = OnlineRecognizer(apiKey: 'test-key', spec: _spec());
+    await online.load();
+    expect(online.model, OnlineModel.strong);
+    expect(online.info(online.model)!.id, 'gemini-4-hydrogen');
+    expect(online.info(online.model)!.short, 'Hydrogen 4');
   });
 
   test('the choice saved by builds before CR-A2 is kept', () async {

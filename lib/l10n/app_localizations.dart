@@ -2988,7 +2988,7 @@ abstract class AppLocalizations {
   /// Shown while only the online answer is awaited
   ///
   /// In vi, this message translates to:
-  /// **'Đang hỏi Gemini (dev test)…'**
+  /// **'Đang hỏi model online (dev test)…'**
   String get scanAskingOnline;
 
   /// Button: stop waiting for Gemini and use the on-device result
@@ -2997,10 +2997,10 @@ abstract class AppLocalizations {
   /// **'Dùng kết quả trên máy'**
   String get scanUseOffline;
 
-  /// Snackbar when online recognition gave no answer; reason is offline, timeout, busy, quota or failed
+  /// Snackbar when online recognition gave no answer; reason is offline, timeout, busy, quota, refused or failed
   ///
   /// In vi, this message translates to:
-  /// **'{reason, select, offline{Không có mạng, đã dùng nhận diện trên máy.} timeout{Gemini trả lời quá lâu, đã dùng nhận diện trên máy.} busy{Gemini đang quá tải, đã dùng nhận diện trên máy.} quota{Hết lượt Gemini hôm nay, đã dùng nhận diện trên máy.} other{Gemini bị lỗi, đã dùng nhận diện trên máy.}}'**
+  /// **'{reason, select, offline{Không có mạng, đã dùng nhận diện trên máy.} timeout{Model online trả lời quá lâu, đã dùng nhận diện trên máy.} busy{Model online đang quá tải, đã dùng nhận diện trên máy.} quota{Model online hết lượt, đã dùng nhận diện trên máy.} refused{Claude từ chối ảnh này, đã dùng nhận diện trên máy.} other{Model online bị lỗi, đã dùng nhận diện trên máy.}}'**
   String scanOnlineFailed(String reason);
 
   /// Chip for the plate built from what Gemini named; count is at least 1, model is the short name of the model that answered, from online_classes.json
@@ -3030,31 +3030,31 @@ abstract class AppLocalizations {
   /// Chip under a food Gemini named: its gram guess, not checked against weighed food; tapping uses it (CR-P3)
   ///
   /// In vi, this message translates to:
-  /// **'Dùng số gam Gemini đoán: {grams} g (chưa kiểm chứng)'**
+  /// **'Dùng số gam AI đoán: {grams} g (chưa kiểm chứng)'**
   String scanGeminiEstimate(String grams);
 
   /// Foods Gemini saw outside the app data, by the English names it gave
   ///
   /// In vi, this message translates to:
-  /// **'Gemini còn thấy (app chưa có dữ liệu): {names}'**
+  /// **'AI còn thấy (app chưa có dữ liệu): {names}'**
   String scanOnlineOthers(String names);
 
   /// Settings card title; only in test builds with a Gemini key
   ///
   /// In vi, this message translates to:
-  /// **'Gemini (dev test)'**
+  /// **'Nhận diện online (dev test)'**
   String get onlineTitle;
 
   /// Settings switch
   ///
   /// In vi, this message translates to:
-  /// **'Gửi ảnh cho Gemini khi quét'**
+  /// **'Gửi ảnh cho model online khi quét'**
   String get onlineSwitch;
 
   /// Note under the switch
   ///
   /// In vi, this message translates to:
-  /// **'Mất mạng hay Gemini lỗi thì app dùng nhận diện trên máy.'**
+  /// **'Mất mạng hay model online lỗi thì app dùng nhận diện trên máy.'**
   String get onlineNote;
 
   /// No description provided for @onlineKeyLabel.
@@ -3093,22 +3093,46 @@ abstract class AppLocalizations {
   /// **'Dán khoá lấy từ Google AI Studio. Khoá chỉ lưu trên máy này, được Android mã hoá, không nằm trong file APK.'**
   String get onlineKeyNote;
 
+  /// Label of the field for the tester's Claude key (CR-A5)
+  ///
+  /// In vi, this message translates to:
+  /// **'Khoá Claude API'**
+  String get onlineClaudeKeyLabel;
+
+  /// Error when the pasted text is not a Claude key
+  ///
+  /// In vi, this message translates to:
+  /// **'Khoá không đúng dạng: khoá Claude bắt đầu bằng sk-ant-.'**
+  String get onlineClaudeKeyInvalid;
+
+  /// Under the Claude key field: where the key comes from and where it is kept
+  ///
+  /// In vi, this message translates to:
+  /// **'Dán khoá lấy từ Claude Console. Khoá chỉ lưu trên máy này, được Android mã hoá, tách riêng khoá Gemini, không nằm trong file APK.'**
+  String get onlineClaudeKeyNote;
+
+  /// Under the model choice when the chosen model's key is not saved; provider is google or anthropic
+  ///
+  /// In vi, this message translates to:
+  /// **'{provider, select, anthropic{Model này cần khoá Claude.} other{Model này cần khoá Gemini.}}'**
+  String onlineNeedsKey(String provider);
+
   /// Info dialog of the online recognition card
   ///
   /// In vi, this message translates to:
-  /// **'Bản thử nghiệm, dùng khoá API của nhóm. Khi bật, mỗi lần quét app gửi ảnh món ăn tới Gemini của Google. Gemini chỉ cho biết trên đĩa có món gì; số gam lấy theo khẩu phần thường, kcal và macro vẫn lấy từ dữ liệu có nguồn của app. Trên bộ ảnh thử, Gemini nhận ra 76,5% món, nhận diện trên máy 56,4%.'**
+  /// **'Bản thử nghiệm, dùng khoá API của nhóm. Khi bật, mỗi lần quét app gửi ảnh món ăn tới model đã chọn: Gemini của Google hoặc Claude của Anthropic. Model chỉ cho biết trên đĩa có món gì và đoán số gam; kcal và macro vẫn lấy từ dữ liệu có nguồn của app. Trên bộ ảnh thử, Gemini Lite 3.5 nhận ra 76,5% món, nhận diện trên máy 56,4%; các model khác chưa đo.'**
   String get onlineBody;
 
   /// Consent dialog title
   ///
   /// In vi, this message translates to:
-  /// **'Gửi ảnh lên Google?'**
+  /// **'Gửi ảnh lên dịch vụ AI?'**
   String get onlineConsentTitle;
 
   /// Consent dialog before online recognition is first turned on
   ///
   /// In vi, this message translates to:
-  /// **'Mỗi lần quét, ảnh món ăn được gửi tới Gemini của Google để nhận món. Ảnh đã được thu nhỏ và bỏ vị trí, thông tin máy chụp; app không gửi gì khác. Bản dev test dùng gói miễn phí, nên Google có thể dùng ảnh để cải thiện sản phẩm của họ. Tắt lúc nào cũng được trong Cài đặt.'**
+  /// **'Mỗi lần quét, ảnh món ăn được gửi tới model đã chọn để nhận món: Gemini của Google hoặc Claude của Anthropic. Ảnh đã được thu nhỏ và bỏ vị trí, thông tin máy chụp; app không gửi gì khác. Với Gemini, bản dev test dùng gói miễn phí, nên Google có thể dùng ảnh để cải thiện sản phẩm của họ. Tắt lúc nào cũng được trong Cài đặt.'**
   String get onlineConsentBody;
 
   /// Consent dialog: agree

@@ -45,6 +45,7 @@ OnlineRecognizer _online(_Store store,
     OnlineRecognizer(
       onlineBuild: onlineBuild,
       keyStore: store,
+      claudeKeyStore: _Store(),
       spec: OnlineSpec.parse(
           File('assets/models/online_classes.json').readAsStringSync(),
           _classes),
@@ -165,7 +166,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('online-key-save')));
     await tester.pumpAndSettle();
     expect(store.saved, _key);
-    expect(find.text('Đã lưu khoá …abcd'), findsOneWidget);
+    expect(find.text('Gemini · Đã lưu khoá …abcd'), findsOneWidget);
     expect(find.textContaining(_key), findsNothing);
     expect(
         tester
@@ -177,5 +178,31 @@ void main() {
     await tester.pumpAndSettle();
     expect(store.saved, isNull);
     expect(find.byKey(const ValueKey('online-key-field')), findsOneWidget);
+
+    // CR-A5: a Claude model needs the Claude key, in its own field.
+    await tester.tap(find.byKey(const ValueKey('online-model-sonnet')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('online-needs-key')), findsOneWidget);
+    expect(find.text('Model này cần khoá Claude.'), findsOneWidget);
+    final claudeKey = 'sk-ant-${'api03'}-${'q' * 40}wxyz';
+    await tester.enterText(
+        find.byKey(const ValueKey('online-claude-key-field')), _key);
+    await tester.tap(find.byKey(const ValueKey('online-claude-key-save')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('khoá Claude bắt đầu bằng sk-ant-'),
+        findsOneWidget);
+    await tester.enterText(
+        find.byKey(const ValueKey('online-claude-key-field')), claudeKey);
+    await tester.tap(find.byKey(const ValueKey('online-claude-key-save')));
+    await tester.pumpAndSettle();
+    expect(find.text('Claude · Đã lưu khoá …wxyz'), findsOneWidget);
+    expect(find.textContaining(claudeKey), findsNothing);
+    expect(store.saved, isNull, reason: 'the Gemini key is not touched');
+    expect(find.byKey(const ValueKey('online-needs-key')), findsNothing);
+    expect(
+        tester
+            .widget<SwitchListTile>(find.byKey(const ValueKey('online-switch')))
+            .onChanged,
+        isNotNull);
   });
 }

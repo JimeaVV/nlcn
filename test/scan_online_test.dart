@@ -171,7 +171,7 @@ void main() {
     // The usual 150 g stays until the user takes the guess, rounded to 10 g.
     final rice = find.byKey(const ValueKey('estimate-com'));
     expect(rice, findsOneWidget);
-    expect(find.text('Dùng số gam Gemini đoán: 260 g (chưa kiểm chứng)'),
+    expect(find.text('Dùng số gam AI đoán: 260 g (chưa kiểm chứng)'),
         findsOneWidget);
     expect(find.byKey(const ValueKey('estimate-tom')), findsNothing,
         reason: 'no guess, no offer');
@@ -248,7 +248,7 @@ void main() {
 
     expect(online.requests, 6);
     expect(find.text('Đĩa có 2 món'), findsOneWidget);
-    expect(find.textContaining('Gemini đang quá tải'), findsOneWidget);
+    expect(find.textContaining('Model online đang quá tải'), findsOneWidget);
   });
 
   testWidgets('stopping the wait also stops the retries', (tester) async {
@@ -275,7 +275,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Đĩa có 2 món'), findsOneWidget);
-    expect(find.textContaining('Hết lượt Gemini hôm nay'), findsOneWidget);
+    expect(find.textContaining('Model online hết lượt'), findsOneWidget);
   });
 
   testWidgets('the user can stop waiting for Gemini', (tester) async {
@@ -285,7 +285,7 @@ void main() {
     await tester.pump();
     await tester.pump();
 
-    expect(find.text('Đang hỏi Gemini (dev test)…'), findsOneWidget);
+    expect(find.text('Đang hỏi model online (dev test)…'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('scan-use-offline')));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));

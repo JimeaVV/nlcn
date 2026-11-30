@@ -1,5 +1,5 @@
 {
-  "_comment": "Online recognition with Gemini (docs/CHE_DO_ONLINE.md): the models, the instructions and a short description of each detector class. The app and tool/eval/gemini_compare.py build the same prompt from this file, so the app asks what was measured. CR-A2 (docs/bao_tri): a new Gemini model only changes \"models\" here. \"lite\" is the measured one; \"strong\" thinks first, so the app waits longer for it.",
+  "_comment": "Online recognition with Gemini or Claude (docs/CHE_DO_ONLINE.md): the models, the instructions and a short description of each detector class. The app and tool/eval/gemini_compare.py build the same prompt from this file, so the app asks what was measured. CR-A2 (docs/bao_tri): a new Gemini model only changes \"models\" here. \"lite\" is the measured one; \"strong\" thinks first, so the app waits longer for it.",
   "models": {
     "lite": {
       "id": "gemini-3.5-flash-lite",
@@ -12,14 +12,52 @@
       }
     },
     "strong": {
-      "id": "gemini-3.8-flash",
-      "name": "Gemini Flash 3.8",
-      "short": "Flash 3.8",
+      "id": "gemini-4-hydrogen",
+      "name": "Gemini Hydrogen 4",
+      "short": "Hydrogen 4",
       "measured": false,
       "thinking_level": "low",
       "note": {
-        "vi": "Mạnh hơn nhưng chưa đo, chậm hơn, chỉ 20 ảnh mỗi ngày. Khi quá tải, app tự dùng Lite 3.5.",
-        "en": "Stronger but not measured yet, slower, only 20 photos a day. When overloaded, the app uses Lite 3.5."
+        "vi": "Gemini 4, mới nhất, chưa đo trên bộ ảnh thử. Một ảnh thử: 3,8 giây với thinking low. Giá và giới hạn miễn phí: chưa đo. Khi quá tải, app tự dùng Lite 3.5.",
+        "en": "Gemini 4, newest, not measured on the test photos yet. One test photo: 3.8 seconds with low thinking. Price and free limit: not measured. When overloaded, the app uses Lite 3.5."
+      }
+    },
+    "haiku": {
+      "id": "claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "short": "Haiku 5.5",
+      "provider": "anthropic",
+      "measured": false,
+      "effort": "low",
+      "note": {
+        "vi": "Claude nhanh và rẻ nhất: 0,10 USD mỗi 1 triệu token vào, 0,50 USD ra. Cần khoá Claude. Chưa đo trên bộ ảnh thử.",
+        "en": "The quickest, cheapest Claude: USD 0.10 per million input tokens, 0.50 output. Needs a Claude key. Not measured on the test photos yet."
+      }
+    },
+    "sonnet": {
+      "id": "claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5",
+      "short": "Sonnet 5.5",
+      "provider": "anthropic",
+      "measured": false,
+      "effort": "low",
+      "server_fallback": true,
+      "note": {
+        "vi": "Claude cân bằng: 2 USD mỗi 1 triệu token vào, 10 USD ra. Cần khoá Claude. Chưa đo. Khi quá tải, app tự dùng Haiku 5.5.",
+        "en": "The balanced Claude: USD 2 per million input tokens, 10 output. Needs a Claude key. Not measured yet. When overloaded, the app uses Haiku 5.5."
+      }
+    },
+    "opus": {
+      "id": "claude-opus-5-5",
+      "name": "Claude Opus 5.5",
+      "short": "Opus 5.5",
+      "provider": "anthropic",
+      "measured": false,
+      "effort": "low",
+      "server_fallback": true,
+      "note": {
+        "vi": "Claude mạnh nhất: 4 USD mỗi 1 triệu token vào, 20 USD ra. Luôn suy nghĩ trước khi trả lời, nên chậm hơn. Cần khoá Claude. Chưa đo. Khi quá tải, app tự dùng Haiku 5.5.",
+        "en": "The strongest Claude: USD 4 per million input tokens, 20 output. It always thinks before answering, so it is slower. Needs a Claude key. Not measured yet. When overloaded, the app uses Haiku 5.5."
       }
     }
   },

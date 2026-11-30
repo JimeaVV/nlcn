@@ -423,7 +423,7 @@ class SettingsScreen extends StatelessWidget {
 
 extension on SettingsScreen {
   /// Turning online recognition on asks first, once, whether photos may be
-  /// sent to Google.
+  /// sent to Google or Anthropic.
   Future<void> _toggleOnline(BuildContext context, bool value) async {
     final online = _online;
     if (!value || online.consented) return online.setEnabled(value);
@@ -463,13 +463,17 @@ extension on SettingsScreen {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _OnlineKeyField(online: _online),
+            const SizedBox(height: 8),
+            _OnlineKeyField(
+                online: _online, provider: OnlineProvider.anthropic),
             SwitchListTile(
               key: const ValueKey('online-switch'),
               contentPadding: EdgeInsets.zero,
               title: Text(l10n.onlineSwitch),
               value: _online.enabled,
-              // A key comes first (CR-A1): no build carries one.
-              onChanged: _online.hasKey
+              // A key comes first (CR-A1): no build carries one. It must be
+              // the chosen model's key (CR-A5).
+              onChanged: _online.hasKeyFor(_online.model)
                   ? (value) => _toggleOnline(context, value)
                   : null,
             ),
@@ -478,26 +482,30 @@ extension on SettingsScreen {
             Text(l10n.onlineModelLabel,
                 style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 8),
-            SizedBox(
-              width: double.infinity,
-              child: SegmentedButton<OnlineModel>(
-                showSelectedIcon: false,
-                segments: [
-                  for (final model in OnlineModel.values)
-                    ButtonSegment(
-                      value: model,
-                      label: Text(_online.info(model)?.short ?? model.name,
-                          key: ValueKey('online-model-${model.name}')),
-                    ),
-                ],
-                selected: {_online.model},
-                onSelectionChanged: (value) => _online.setModel(value.single),
-              ),
+            // Five models do not fit one row at 360 px, so chips wrap.
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final model in OnlineModel.values)
+                  ChoiceChip(
+                    label: Text(_online.info(model)?.short ?? model.name,
+                        key: ValueKey('online-model-${model.name}')),
+                    selected: _online.model == model,
+                    onSelected: (_) => _online.setModel(model),
+                  ),
+              ],
             ),
             const SizedBox(height: 8),
             Text(_online.info(_online.model)?.noteIn(l10n.localeName) ?? '',
                 key: const ValueKey('online-model-note'),
                 style: TextStyle(color: CyberColors.muted)),
+            if (!_online.hasKeyFor(_online.model)) ...[
+              const SizedBox(height: 4),
+              Text(l10n.onlineNeedsKey(_online.providerOf(_online.model).name),
+                  key: const ValueKey('online-needs-key'),
+                  style: TextStyle(color: CyberColors.warning)),
+            ],
           ],
         ),
       ),
@@ -697,10 +705,13 @@ extension on SettingsScreen {
 
 /// The tester's Gemini key (CR-A1, docs/bao_tri): a field to paste it in,
 /// then only its last four characters and a way to remove it.
+/// The field for one provider's key: Gemini (CR-A1) or Claude (CR-A5).
 class _OnlineKeyField extends StatefulWidget {
-  const _OnlineKeyField({required this.online});
+  const _OnlineKeyField(
+      {required this.online, this.provider = OnlineProvider.google});
 
   final OnlineRecognizer online;
+  final OnlineProvider provider;
 
   @override
   State<_OnlineKeyField> createState() => _OnlineKeyFieldState();
@@ -716,8 +727,17 @@ class _OnlineKeyFieldState extends State<_OnlineKeyField> {
     super.dispose();
   }
 
+  bool get _claude => widget.provider == OnlineProvider.anthropic;
+
+  /// Keys of the Gemini field stay as they were, so tests and screenshots
+  /// still find them.
+  ValueKey<String> _id(String part) =>
+      ValueKey(_claude ? 'online-claude-key-$part' : 'online-key-$part');
+
   Future<void> _save() async {
-    final saved = await widget.online.setKey(_controller.text);
+    final saved = _claude
+        ? await widget.online.setClaudeKey(_controller.text)
+        : await widget.online.setKey(_controller.text);
     if (!mounted) return;
     setState(() => _invalid = !saved);
     if (saved) _controller.clear();
@@ -728,20 +748,26 @@ class _OnlineKeyFieldState extends State<_OnlineKeyField> {
     final l10n = context.l10n;
     final online = widget.online;
     final muted = TextStyle(color: CyberColors.muted);
-    if (online.hasKey) {
+    final ending = _claude ? online.claudeKeyEnding : online.keyEnding;
+    if (ending != null) {
       return Row(
         children: [
-          const Icon(Icons.key_rounded, size: 20),
+          Icon(_claude ? Icons.vpn_key_outlined : Icons.key_rounded, size: 20),
           const SizedBox(width: 12),
           Expanded(
-            child: Text(l10n.onlineKeySaved(online.keyEnding!),
-                key: const ValueKey('online-key-saved')),
+            child: Text(
+                '${_claude ? 'Claude' : 'Gemini'} · ${l10n.onlineKeySaved(ending)}',
+                key: _id('saved')),
           ),
           TextButton(
-            key: const ValueKey('online-key-remove'),
+            key: _id('remove'),
             onPressed: () async {
-              await online.setEnabled(false);
-              await online.setKey(null);
+              if (online.providerOf(online.model) == widget.provider) {
+                await online.setEnabled(false);
+              }
+              _claude
+                  ? await online.setClaudeKey(null)
+                  : await online.setKey(null);
             },
             child: Text(l10n.onlineKeyRemove),
           ),
@@ -752,24 +778,30 @@ class _OnlineKeyFieldState extends State<_OnlineKeyField> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         TextField(
-          key: const ValueKey('online-key-field'),
+          key: _id('field'),
           controller: _controller,
           obscureText: true,
           autocorrect: false,
           enableSuggestions: false,
           decoration: InputDecoration(
-            labelText: l10n.onlineKeyLabel,
-            errorText: _invalid ? l10n.onlineKeyInvalid : null,
+            labelText:
+                _claude ? l10n.onlineClaudeKeyLabel : l10n.onlineKeyLabel,
+            errorText: _invalid
+                ? (_claude
+                    ? l10n.onlineClaudeKeyInvalid
+                    : l10n.onlineKeyInvalid)
+                : null,
             errorMaxLines: 3,
           ),
           onSubmitted: (_) => _save(),
         ),
         const SizedBox(height: 6),
-        Text(l10n.onlineKeyNote, style: muted),
+        Text(_claude ? l10n.onlineClaudeKeyNote : l10n.onlineKeyNote,
+            style: muted),
         Align(
           alignment: Alignment.centerRight,
           child: TextButton(
-            key: const ValueKey('online-key-save'),
+            key: _id('save'),
             onPressed: _save,
             child: Text(l10n.onlineKeySave),
           ),

@@ -672,10 +672,15 @@ Thiết kế và lý do nằm ở `docs/CHE_DO_ONLINE.md`. Số đo nằm trong
 - **Model:** người dùng chọn trong Cài đặt.
   - Mặc định `gemini-3.5-flash-lite`, model đã đo và ghi trong
     `online_classes.json`. Chờ tối đa 8 giây.
-  - Có thể chọn `gemini-3.8-flash`, model mạnh hơn nhưng **chưa đo**. Model
-    này chạy với `thinking_level: low` và chờ tối đa 20 giây. Gói miễn phí
-    chỉ cho 20 ảnh mỗi ngày.
-  - Câu lệnh và schema của hai model giống nhau.
+  - Có thể chọn `gemini-4-hydrogen` (CR-A5, thay `gemini-3.8-flash`),
+    **chưa đo**. Model này chạy với `thinking_level: low` và chờ tối đa 20
+    giây. Giá và giới hạn miễn phí chưa đo.
+  - Có thể chọn ba model Claude (CR-A5): `claude-haiku-5-5`,
+    `claude-sonnet-5-5`, `claude-opus-5-5`, **chưa đo**, cần khoá Claude
+    riêng. Gọi Messages API, ép JSON bằng `output_config.format`.
+  - Câu lệnh và schema của mọi model giống nhau (với Claude, schema thêm
+    `additionalProperties: false`). AI chỉ trả tên món và số gam; số dinh
+    dưỡng vẫn lấy từ CSV.
 - **App dùng câu trả lời thế nào:**
   - Mỗi lớp xuất hiện một lần, đổi sang thành phần bằng bảng ở mục 7.1,
     giống detector.

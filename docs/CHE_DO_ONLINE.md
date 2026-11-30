@@ -63,9 +63,10 @@ chụp ảnh ─┬─ detector (≈0.2 s) ────────────�
   nút thì app cũng ngừng thử lại.
 - Không hiện kết quả offline trước rồi mới thay bằng kết quả online, vì
   người dùng có thể đang sửa đĩa thì bị thay mất.
-- Kết quả ghi rõ model đã trả lời ("Lite 3.5 thấy 2 món", "Flash 3.8 thấy
-  2 món"), vì 76,5% là số của Lite, còn Flash 3.8 chưa đo. Nếu Flash không
-  trả lời được thì ghi là Lite đã nhận.
+- Kết quả ghi rõ model đã trả lời ("Lite 3.5 thấy 2 món", "Hydrogen 4 thấy
+  2 món", "Haiku 5.5 thấy 2 món"), vì 76,5% là số của Lite, các model khác
+  chưa đo. Nếu model đã chọn không trả lời được thì ghi model nào đã nhận
+  thay.
 - Ghi nhật ký ăn vẫn dùng `FoodLogSource.camera`, không cần sửa database.
 
 ## 3. Từ câu trả lời của Gemini tới đĩa
@@ -119,8 +120,14 @@ build 163 thấy key nằm trong `libapp.so`.
   flutter build apk --dart-define=ONLINE_MODE=true
   ```
 
-- Trong Cài đặt, thẻ Gemini có ô dán key. Người thử dán key của nhóm (hoặc
-  key của mình) một lần.
+- Trong Cài đặt, thẻ nhận diện online có ô dán key Gemini và, từ CR-A5,
+  ô dán key Claude riêng. Người thử dán key của nhóm (hoặc key của mình)
+  một lần.
+  - Key Claude kiểm tra dạng `sk-ant-…`, lưu bằng `flutter_secure_storage`
+    dưới tên riêng (`claude_api_key`), tách khỏi key Gemini: xoá key này
+    không đụng key kia.
+  - Công tắc gửi ảnh chỉ mở khi đã có key của nhà cung cấp chạy model đang
+    chọn; thiếu thì Cài đặt ghi "Model này cần khoá Claude/Gemini".
   - App kiểm tra key đúng dạng của Google (`AIza` và 35 ký tự) rồi mới lưu.
   - Key lưu bằng `flutter_secure_storage`: dữ liệu được mã hoá bằng khoá
     trong Android Keystore, nằm ngoài SharedPreferences và ngoài file sao
@@ -172,24 +179,56 @@ build 163 thấy key nằm trong `libapp.so`.
   model Gemini nào: id gửi lên API, tên hiện trong app, đã đo hay chưa,
   `thinking_level` và ghi chú vi/en. Đổi sang model Gemini mới thì chỉ sửa
   mục này; code, chuỗi giao diện và test đều đọc từ đây.
-- Trong Cài đặt có thể đổi sang `gemini-3.8-flash` (`OnlineModel.strong`).
-  - Người dùng muốn thử model này vì nó mạnh hơn, dù chưa được đo.
+- Trong Cài đặt có thể đổi sang `gemini-4-hydrogen` (`OnlineModel.strong`,
+  CR-A5 trong `docs/bao_tri`, 2026-11-30; trước đó là `gemini-3.8-flash`).
+  - Người dùng muốn thử Gemini 4, dù chưa được đo trên bộ ảnh thử.
   - Model này suy nghĩ trước khi trả lời, nên app gửi
-    `thinking_level: low` và chờ tối đa 20 giây thay cho 8 giây.
-  - Gói miễn phí của model này chỉ có 5 lần gọi một phút và 20 lần một
-    ngày.
-  - Muốn đo thì chạy `gemini_compare.py --model gemini-3.8-flash --thinking
+    `thinking_level: low` và chờ tối đa 20 giây thay cho 8 giây. Với một ảnh
+    test (request giống app), đặt `low` thì trả lời sau 3,8 giây và nhận ra
+    cơm, gà; không đặt thì mất 59,4 giây.
+  - Giá và giới hạn gói miễn phí: chưa đo.
+  - Ai đã chọn Flash 3.8 (lưu id `gemini-3.8-flash` hoặc loại `strong`) thì
+    app tự chuyển sang Hydrogen.
+  - Muốn đo thì chạy `gemini_compare.py --model gemini-4-hydrogen --thinking
     low`.
-- **Quá tải (503 hoặc quá thời gian chờ):** Flash 3.8 hay gặp, đo ở
-  `docs/QUA_TRINH_THUC_HIEN.md` (2026-11-04).
+- **Model Claude (CR-A5):** có thể chọn `claude-haiku-5-5`,
+  `claude-sonnet-5-5`, `claude-opus-5-5` (`OnlineModel.haiku`, `sonnet`,
+  `opus`). Khai báo trong `online_classes.json` như model Gemini, thêm
+  `"provider": "anthropic"`, `effort` và `server_fallback`. Chưa model nào
+  được đo.
+  - Gọi Messages API bằng HTTP thô (Dart không có SDK chính thức):
+    `POST https://api.anthropic.com/v1/messages`, header `x-api-key`,
+    `anthropic-version: 2026-10-21`, `content-type: application/json`.
+  - Request: ảnh (content block `image`, base64 JPEG) rồi đúng câu lệnh của
+    Gemini. Câu trả lời bị ép theo schema bằng `output_config.format`
+    (`json_schema`), cùng 21 lớp + `other`, `name`, `grams`; mọi object có
+    `additionalProperties: false`. Không prefill câu trả lời, không gửi
+    `temperature`. `max_tokens` 4096 để đủ chỗ cho phần suy nghĩ.
+  - `output_config.effort: low` cho cả ba model. Opus 5.5 không tắt được
+    suy nghĩ, effort thấp giúp nó trả lời nhanh hơn.
+  - Sonnet và Opus gửi `fallbacks: "default"` (header
+    `anthropic-beta: server-side-fallback-2026-07-01`): khi model từ chối vì
+    lý do an toàn, API tự chạy lại bằng model dự phòng Anthropic khuyên
+    dùng. Haiku 5.5 không có fallback phía server.
+  - App đọc `stop_reason` trước khi đọc nội dung: `refusal` thì báo "Claude
+    từ chối ảnh này" (`OnlineFailure.refused`), `max_tokens` thì báo lỗi; cả
+    hai đều chuyển sang kết quả offline.
+  - Lỗi: 429 thì tạm ngừng gọi model đó 1 phút (Claude không có hạn mức
+    theo ngày như Gemini); 500, 503, 529 là quá tải; 401, 403 là khoá sai.
+  - Giá (mỗi 1 triệu token vào/ra): Haiku 0,10/0,50 USD, Sonnet 2/10 USD,
+    Opus 4/20 USD.
+- **Quá tải (503, 529 hoặc quá thời gian chờ):** Flash 3.8 từng gặp liên tục,
+  đo ở `docs/QUA_TRINH_THUC_HIEN.md` (2026-11-04).
   - App hỏi lại cùng model, tối đa 2 lần, cách 1 giây rồi 3 giây, nếu còn
     đủ ít nhất 4 giây.
-  - Đang dùng Flash mà vẫn lỗi thì chuyển sang Lite, cũng được hỏi lại như
-    vậy trong thời gian còn lại. Lựa chọn trong Cài đặt không đổi.
-  - Tổng thời gian chờ: 20 giây với Lite, 30 giây với Flash. Flash dùng tối
-    đa 22 giây, còn 8 giây dành cho Lite.
-- **Không gửi lại khi gặp 429:** báo "Hết lượt Gemini hôm nay" và chuyển ngay
-  sang kết quả offline, kể cả khi đang dùng Flash mà Lite còn lượt.
+  - Vẫn lỗi thì chuyển sang model nhanh hơn của cùng nhà cung cấp (cùng
+    khoá): Hydrogen sang Lite, Sonnet hoặc Opus sang Haiku. Lựa chọn trong
+    Cài đặt không đổi.
+  - Tổng thời gian chờ: Lite 20 giây, Hydrogen 30 giây, Haiku 25 giây,
+    Sonnet 35 giây, Opus 45 giây. Phần thời gian của model dự phòng được
+    giữ lại cho nó.
+- **Không gửi lại khi gặp 429:** báo hết lượt và chuyển ngay sang kết quả
+  offline, kể cả khi model dự phòng còn lượt.
   - Sau 429, model đó tạm ngừng gọi (CR-C2, `docs/bao_tri`). Các lần quét
     sau báo hết lượt và dùng kết quả offline ngay, không gửi request.
     Thời điểm gọi lại đọc từ lỗi của Google (`quotaResumesAt`):
