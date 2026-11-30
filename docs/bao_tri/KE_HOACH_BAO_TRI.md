@@ -47,6 +47,7 @@ Cột "Kiểm chứng" cho biết căn cứ đã có tới đâu. CR ghi "cần 
 | CR-A2 | Tên model Gemini đổi liên tục, mỗi lần đổi phải sửa code, chuỗi hiển thị, test và hợp đồng | Đổi Flash 3.8 sang Gemini 4 Hydrogen (commit `2f7dfe9`, ngoài nhánh này) chạm 13 file | `OnlineModel` enum, `online_classes.json`, l10n | Đã kiểm chứng |
 | CR-A3 | Nhắc uống nước chỉ được xếp 7 ngày; không mở app quá 7 ngày thì hết nhắc | `waterReminderDays = 7`; màn Cài đặt dặn "mở app ít nhất 7 ngày một lần" | `water_reminder_service.dart` | Đã kiểm chứng; hướng sửa là lịch lặp hoặc tác vụ nền |
 | CR-A4 | Thư viện cũ: 47 package có bản mới không tương thích; `tflite_flutter 0.12.1` lỗi với model INT8 | Kết quả `flutter pub get`; `MODEL_CONTRACT.md` mục 7.2 | `pubspec.yaml`, code dùng thư viện | Đã kiểm chứng |
+| CR-A5 | Model online không theo kịp môi trường: Gemini 4 Hydrogen đã ra nhưng model "strong" trên nhánh này vẫn là `gemini-3.8-flash`; người dùng có khoá Claude API nhưng app chỉ gọi được Gemini | Yêu cầu của người dùng qua phiên NLCN (2026-11-30); bên NLCN đã đổi sang Hydrogen ở commit `2f7dfe9`, đo một ảnh: thinking low 3,8 s, không đặt 59,4 s | `online_recognizer.dart`, `online_classes.json`, Cài đặt, l10n, `check_secrets.py` | Đã kiểm chứng |
 
 ### 3.3. Perfective (hoàn thiện)
 | Mã | Vấn đề | Căn cứ | Phần bị ảnh hưởng | Kiểm chứng |
@@ -62,9 +63,17 @@ Cột "Kiểm chứng" cho biết căn cứ đã có tới đâu. CR ghi "cần 
 | CR-V2 | CI không kiểm tra `dart format` và không chạy ảnh golden giao diện | Lần đổi sang Hydrogen, `dart format` sắp lại cả 3 file; golden trong `tool/ui_screenshots` chỉ chạy tay | `ci.yml` | Đã kiểm chứng |
 | CR-V3 | `scan_result_screen.dart` dài 1.291 dòng, khó sửa mà không làm hỏng chỗ khác | Kích thước file | Màn kết quả quét và test của nó | Đã kiểm chứng |
 
-Tổng cộng 3 corrective, 4 adaptive, 3 perfective, 3 preventive. Đề bài cần
+Tổng cộng 3 corrective, 5 adaptive, 3 perfective, 3 preventive. Đề bài cần
 tối thiểu 3, 3, 3, 2, nên còn dư để bỏ CR nào không tái hiện được hoặc quá
 lớn.
+
+CR-A5 thêm ngày 2026-11-30, sau khi 13 CR đầu đã xong. Xếp vào thích ứng
+(adaptive), không phải hoàn thiện, vì nguyên nhân nằm ở môi trường bên
+ngoài: Google ra model Gemini mới, và có thêm một nhà cung cấp AI người dùng
+đã có khoá. Chức năng của app (nhận món từ ảnh, số gam, số dinh dưỡng lấy từ
+CSV) giữ nguyên; chỉ nơi gửi ảnh và cách gọi thay đổi theo môi trường. Đây
+cũng là phần tiếp nối CR-A1 (khoá không nằm trong APK) và CR-A2 (model khai
+báo trong `online_classes.json`).
 
 ## 4. Thứ tự làm đề xuất
 1. Tái hiện CR-C1, C2, C3 trên bản gốc. Đây là phần "cài đặt, sử dụng, tìm
@@ -85,7 +94,7 @@ người đều có đủ bốn loại bảo trì để trình bày.
 
 | Thành viên | Vùng code | CR phụ trách |
 |---|---|---|
-| Nguyễn Chí Trường Giang (B2303868) | Gemini online và màn quét: `online_recognizer.dart`, `scan_result_screen.dart`, cách build, CI chặn lộ khoá | C2, A1, A2, P3, V1, V3 (6 CR: 1 sửa lỗi, 2 thích nghi, 1 hoàn thiện, 2 phòng ngừa) |
+| Nguyễn Chí Trường Giang (B2303868) | Gemini online và màn quét: `online_recognizer.dart`, `scan_result_screen.dart`, cách build, CI chặn lộ khoá | C2, A1, A2, A5, P3, V1, V3 (7 CR: 1 sửa lỗi, 3 thích nghi, 1 hoàn thiện, 2 phòng ngừa) |
 | Nguyễn Khánh Vinh (B2303908) | Model nhận diện, thông báo nhắc, bài tập, thư viện, CI chung: `assets/models`, `tool/eval`, hai service nhắc, `history_screen.dart`, `recommendations.json`, `pubspec.yaml`, `ci.yml` | C1, C3, A3, A4, P1, P2, V2 (7 CR: 2 sửa lỗi, 2 thích nghi, 2 hoàn thiện, 1 phòng ngừa) |
 
 Lý do ghép như vậy:
