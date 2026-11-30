@@ -242,8 +242,8 @@ void main() {
             variantsCsv: File('assets/data/vn_food/food_variants.csv')
                 .readAsStringSync()),
         // The dish model is unsure and wrong, as with rice and chicken.
-        recognizer: _Recognizer(const FoodRecognition(
-            dishes: {'pho_bo': 0.49, 'com_tam': 0.06})),
+        recognizer: _Recognizer(
+            const FoodRecognition(dishes: {'pho_bo': 0.49, 'com_tam': 0.06})),
         detector: _Detector(['com', 'tom', 'heo']),
         database: database,
       ),

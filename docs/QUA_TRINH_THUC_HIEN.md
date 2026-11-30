@@ -3567,6 +3567,37 @@ ra giữ nguyên. File giảm từ 37.9 MB xuống 19.1 MB.
   dòng dài trong `online_recognizer.dart` và hai file test.
 - **Chưa làm:** chưa đo độ chính xác của Hydrogen trên 459 ảnh.
 
+### 2026-11-30 · Gộp nhánh bảo trì vào nhánh NLCN để có Hydrogen 4 và model Claude
+
+**Vì sao:** người dùng có khoá Claude API, muốn chọn được model Claude và
+dùng lại Gemini 4 Hydrogen. Phần này thuộc môn Bảo trì nên được làm thành
+CR-A5 trên nhánh `baotri/project2`. CR-A5 dựa trên các CR trước của nhánh đó:
+dán khoá trong Cài đặt (A1), danh sách model trong `online_classes.json`
+(A2), tạm ngừng khi hết lượt (C2), chặn lộ khoá (V1), tách màn kết quả quét
+(V3) và nâng thư viện (A4). Vì vậy không lấy riêng được vài commit, mà phải
+gộp cả nhánh (36 commit tính từ `baotri-goc`) vào `feature/contract-1.5`.
+
+**Đã làm:**
+- Gộp `baotri/project2` (tới commit `b7f22d3`) vào `feature/contract-1.5`.
+- 10 file xung đột đều do commit `2f7dfe9` (đổi sang Hydrogen theo cách cũ,
+  bằng enum). CR-A5 đã làm lại việc này theo cách mới, nên lấy bản của nhánh
+  bảo trì cho cả 10 file.
+- `docs/MODEL_CONTRACT.md` lên 1.10: model Gemini thứ hai là
+  `gemini-4-hydrogen`, thêm `claude-haiku-5-5`, `claude-sonnet-5-5`,
+  `claude-opus-5-5` với khoá riêng. Nhánh bảo trì đã sửa mục 10 nhưng giữ số
+  1.9.
+- Từ nay bản dev test của nhánh NLCN cũng build bằng
+  `--dart-define=ONLINE_MODE=true`, khoá dán trong Cài đặt, không đóng khoá
+  vào APK.
+- Nhánh bảo trì giữ nguyên để nộp môn Bảo trì; nhật ký của nó ở
+  `docs/bao_tri/NHAT_KY_BAO_TRI.md`.
+
+**Kiểm tra:** `flutter gen-l10n` không đổi file nào, `flutter analyze` không
+lỗi, `dart format` không đổi file nào, `flutter test` qua hết,
+`python tool/check_vn_food.py` OK, `python tool/check_secrets.py repo` không
+thấy khoá. Hydrogen và ba model Claude chưa được đo trên 459 ảnh test (tốn
+tiền API, chờ người dùng duyệt).
+
 ---
 
 ## 3. Việc còn tồn đọng

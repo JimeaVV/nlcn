@@ -37,9 +37,10 @@ nào thì phải báo người kia, tăng `contract_version` và ghi vào
     `assets/models/online_classes.json`. Model, lớp và thành phần khác
     không đổi.
   - 1.10: model Gemini thứ hai trong Cài đặt đổi từ `gemini-3.8-flash` sang
-    `gemini-4-hydrogen` (mục 10). Câu lệnh, schema và Lite mặc định không
-    đổi.
-- Cập nhật: 2026-11-13
+    `gemini-4-hydrogen`, và có thêm ba model Claude (`claude-haiku-5-5`,
+    `claude-sonnet-5-5`, `claude-opus-5-5`) với khoá riêng (mục 10, từ CR-A5
+    của nhánh bảo trì). Câu lệnh, 21 lớp và Lite mặc định không đổi.
+- Cập nhật: 2026-11-30
 
 ---
 
@@ -652,10 +653,11 @@ Thiết kế và lý do nằm ở `docs/CHE_DO_ONLINE.md`. Số đo nằm trong
 - detector hạ ngưỡng cho số báo sai bằng Gemini thì tìm được 65.6%.
 
 - **Khi nào chạy:**
-  - Chỉ trong bản build có key, tức build bằng
-    `--dart-define=GEMINI_API_KEY=...`. Key không nằm trong repo.
+  - Chỉ trong bản build có `--dart-define=ONLINE_MODE=true`, và chỉ sau
+    khi người thử đã dán key trong Cài đặt (CR-A1, `docs/CHE_DO_ONLINE.md`
+    mục 4). Key không nằm trong repo hay APK.
   - Người dùng phải bật công tắc trong Cài đặt, sau khi đã đồng ý gửi ảnh.
-  - Bản không có key (CI, release) không có chế độ này và không gọi mạng.
+  - Bản không có chế độ online (CI, release) không gọi mạng.
 - **Đầu vào:**
   - Ảnh chụp, xoay đúng chiều, thu về cạnh dài tối đa 1024 px, lưu lại
     thành JPEG không có EXIF.
@@ -674,11 +676,15 @@ Thiết kế và lý do nằm ở `docs/CHE_DO_ONLINE.md`. Số đo nằm trong
 - **Model:** người dùng chọn trong Cài đặt.
   - Mặc định `gemini-3.5-flash-lite`, model đã đo và ghi trong
     `online_classes.json`. Chờ tối đa 8 giây.
-  - Có thể chọn `gemini-4-hydrogen` (Gemini 4 Hydrogen, từ v1.10, thay
-    `gemini-3.8-flash`), **chưa đo**. Model này chạy với
-    `thinking_level: low` và chờ tối đa 20 giây. Chưa rõ giới hạn của gói
-    miễn phí. Ai đã chọn Flash 3.8 thì app chuyển sang Hydrogen.
-  - Câu lệnh và schema của hai model giống nhau.
+  - Có thể chọn `gemini-4-hydrogen` (CR-A5, thay `gemini-3.8-flash`),
+    **chưa đo**. Model này chạy với `thinking_level: low` và chờ tối đa 20
+    giây. Giá và giới hạn miễn phí chưa đo.
+  - Có thể chọn ba model Claude (CR-A5): `claude-haiku-5-5`,
+    `claude-sonnet-5-5`, `claude-opus-5-5`, **chưa đo**, cần khoá Claude
+    riêng. Gọi Messages API, ép JSON bằng `output_config.format`.
+  - Câu lệnh và schema của mọi model giống nhau (với Claude, schema thêm
+    `additionalProperties: false`). AI chỉ trả tên món và số gam; số dinh
+    dưỡng vẫn lấy từ CSV.
 - **App dùng câu trả lời thế nào:**
   - Mỗi lớp xuất hiện một lần, đổi sang thành phần bằng bảng ở mục 7.1,
     giống detector.
@@ -698,12 +704,12 @@ Thiết kế và lý do nằm ở `docs/CHE_DO_ONLINE.md`. Số đo nằm trong
 - **Khi model quá tải** (HTTP 503 hoặc quá thời gian chờ):
   - App hỏi lại cùng model, tối đa 2 lần, cách 1 giây rồi 3 giây, nếu còn
     đủ ít nhất 4 giây.
-  - Tổng thời gian chờ cho một ảnh: 20 giây với Lite, 30 giây với Hydrogen.
-  - Đang dùng Hydrogen mà vẫn lỗi thì app chuyển sang Lite, cũng được hỏi
-    lại như vậy trong thời gian còn lại. Hydrogen được dùng tối đa 22 giây
-    để ít nhất 8 giây dành cho Lite.
+  - Tổng thời gian chờ cho một ảnh: 20 giây với Lite, 30 giây với Flash.
+  - Đang dùng Flash mà vẫn lỗi thì app chuyển sang Lite, cũng được hỏi lại
+    như vậy trong thời gian còn lại. Flash được dùng tối đa 22 giây để ít
+    nhất 8 giây dành cho Lite.
   - Màn kết quả ghi model thật sự đã trả lời. Đã chuyển sang Lite thì không
-    ghi là Hydrogen.
+    ghi là Flash.
 - **Khi không có câu trả lời:** mất mạng, hết lượt (HTTP 429), quá tải sau
   khi đã thử lại, lỗi khác, hoặc JSON hỏng. App dùng đĩa của detector và báo
   lý do bằng một dòng. HTTP 429, lỗi khác và mất mạng không được thử lại, và

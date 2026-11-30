@@ -36,13 +36,13 @@ void main() {
     expect(identical(data[0], data[1]), isTrue);
     expect(bundle.reads, 1);
     expect(data[0].foods, hasLength(160));
-    expect(data[0].exercises, hasLength(96));
+    expect(data[0].exercises, hasLength(123));
     final service = RecommendationService(datasets: repository);
     expect(await service.health(), {
       'status': 'ok',
       'mode': 'offline',
       'food_rows': 160,
-      'gym_rows': 96,
+      'gym_rows': 123,
     });
     expect(bundle.reads, 1);
   });

@@ -704,6 +704,44 @@ abstract class AppLocalizations {
   /// **'Chưa có nhật ký bài tập.'**
   String get noExerciseLogs;
 
+  /// No description provided for @progressTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'TIẾN BỘ THEO BÀI TẬP'**
+  String get progressTitle;
+
+  /// No description provided for @progressNeedTwo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi bài này ít nhất 2 lần để thấy biểu đồ.'**
+  String get progressNeedTwo;
+
+  /// Under the exercise progress chart (CR-P1): weight and weight × reps of the first and last log
+  ///
+  /// In vi, this message translates to:
+  /// **'Mức tạ: {first} → {last} kg. Khối lượng 3 hiệp (tạ × số lần): {firstVolume} → {lastVolume} kg.'**
+  String progressSummary(
+      String first, String last, String firstVolume, String lastVolume);
+
+  /// Under the chart of an exercise logged without weight: reps over the three sets, first and last log
+  ///
+  /// In vi, this message translates to:
+  /// **'Tổng số lần 3 hiệp: {first} → {last}.'**
+  String progressRepsSummary(String first, String last);
+
+  /// Unit on the chart axis for reps
+  ///
+  /// In vi, this message translates to:
+  /// **'lần'**
+  String get progressRepsUnit;
+
+  /// Screen reader label of the exercise progress chart
+  ///
+  /// In vi, this message translates to:
+  /// **'Biểu đồ {exercise}, {count} lần ghi. Từ {firstDate}: {first} {unit} đến {lastDate}: {last} {unit}. Các lần ghi được liệt kê bên dưới.'**
+  String progressChartSemantics(String exercise, String count, String firstDate,
+      String first, String lastDate, String last, String unit);
+
   /// No description provided for @deleteRecordTitle.
   ///
   /// In vi, this message translates to:
@@ -2401,6 +2439,18 @@ abstract class AppLocalizations {
   /// **'Chưa được cấp quyền thông báo. Hãy bật trong Cài đặt của Android.'**
   String get remindersDenied;
 
+  /// No description provided for @remindersExactHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhắc có thể tới trễ vì máy chưa cho app đặt báo thức đúng giờ.'**
+  String get remindersExactHint;
+
+  /// No description provided for @remindersExactAllow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cho phép'**
+  String get remindersExactAllow;
+
   /// No description provided for @remindersChangeTime.
   ///
   /// In vi, this message translates to:
@@ -2632,7 +2682,7 @@ abstract class AppLocalizations {
   /// No description provided for @waterRemindersBody.
   ///
   /// In vi, this message translates to:
-  /// **'Mỗi lần nhắc là một câu ngẫu nhiên. Hôm nào đã uống đủ {goal} thì app thôi nhắc. Mở app ít nhất 7 ngày một lần để nhắc không bị ngắt.'**
+  /// **'Mỗi lần nhắc là một câu ngẫu nhiên. Hôm nào đã uống đủ {goal} thì app thôi nhắc.'**
   String waterRemindersBody(String goal);
 
   /// No description provided for @waterRemindersSwitch.
@@ -2938,7 +2988,7 @@ abstract class AppLocalizations {
   /// Shown while only the online answer is awaited
   ///
   /// In vi, this message translates to:
-  /// **'Đang hỏi Gemini (dev test)…'**
+  /// **'Đang hỏi model online (dev test)…'**
   String get scanAskingOnline;
 
   /// Button: stop waiting for Gemini and use the on-device result
@@ -2947,70 +2997,142 @@ abstract class AppLocalizations {
   /// **'Dùng kết quả trên máy'**
   String get scanUseOffline;
 
-  /// Snackbar when online recognition gave no answer; reason is offline, timeout, busy, quota or failed
+  /// Snackbar when online recognition gave no answer; reason is offline, timeout, busy, quota, refused or failed
   ///
   /// In vi, this message translates to:
-  /// **'{reason, select, offline{Không có mạng, đã dùng nhận diện trên máy.} timeout{Gemini trả lời quá lâu, đã dùng nhận diện trên máy.} busy{Gemini đang quá tải, đã dùng nhận diện trên máy.} quota{Hết lượt Gemini hôm nay, đã dùng nhận diện trên máy.} other{Gemini bị lỗi, đã dùng nhận diện trên máy.}}'**
+  /// **'{reason, select, offline{Không có mạng, đã dùng nhận diện trên máy.} timeout{Model online trả lời quá lâu, đã dùng nhận diện trên máy.} busy{Model online đang quá tải, đã dùng nhận diện trên máy.} quota{Model online hết lượt, đã dùng nhận diện trên máy.} refused{Claude từ chối ảnh này, đã dùng nhận diện trên máy.} other{Model online bị lỗi, đã dùng nhận diện trên máy.}}'**
   String scanOnlineFailed(String reason);
 
-  /// Chip for the plate built from what Gemini named; count is at least 1, model is the name that answered, from onlineModelName
+  /// Chip for the plate built from what Gemini named; count is at least 1, model is the short name of the model that answered, from online_classes.json
   ///
   /// In vi, this message translates to:
   /// **'{model} thấy {count} món'**
   String scanOnlinePlate(int count, String model);
 
-  /// Hint above the plate Gemini named; model is the OnlineModel name that answered
+  /// Hint above the plate a measured Gemini model named; model is its name from online_classes.json (CR-A2)
   ///
   /// In vi, this message translates to:
-  /// **'{model, select, hydrogen{Gemini Hydrogen 4 (dev test, chưa đo) nhận ra các món này.} other{Gemini Lite 3.5 (dev test) nhận ra các món này.}}'**
+  /// **'{model} (dev test) nhận ra các món này.'**
   String scanOnlineHint(String model);
 
-  /// Hint above the plate when the chosen Flash model was overloaded and Flash-Lite answered instead
+  /// Hint above the plate a Gemini model not yet measured named; model is its name from online_classes.json
   ///
   /// In vi, this message translates to:
-  /// **'Hydrogen 4 không trả lời được, nên Gemini Lite 3.5 (dev test) nhận ra các món này.'**
-  String get scanOnlineFellBack;
+  /// **'{model} (dev test, chưa đo) nhận ra các món này.'**
+  String scanOnlineHintUnmeasured(String model);
+
+  /// Hint above the plate when the chosen model was overloaded and the lite one answered; asked is the chosen model's short name, model the full name of the one that answered
+  ///
+  /// In vi, this message translates to:
+  /// **'{asked} không trả lời được, nên {model} (dev test) nhận ra các món này.'**
+  String scanOnlineFellBack(String asked, String model);
+
+  /// Chip under a food Gemini named: its gram guess, not checked against weighed food; tapping uses it (CR-P3)
+  ///
+  /// In vi, this message translates to:
+  /// **'Dùng số gam AI đoán: {grams} g (chưa kiểm chứng)'**
+  String scanGeminiEstimate(String grams);
 
   /// Foods Gemini saw outside the app data, by the English names it gave
   ///
   /// In vi, this message translates to:
-  /// **'Gemini còn thấy (app chưa có dữ liệu): {names}'**
+  /// **'AI còn thấy (app chưa có dữ liệu): {names}'**
   String scanOnlineOthers(String names);
 
   /// Settings card title; only in test builds with a Gemini key
   ///
   /// In vi, this message translates to:
-  /// **'Gemini (dev test)'**
+  /// **'Nhận diện online (dev test)'**
   String get onlineTitle;
 
   /// Settings switch
   ///
   /// In vi, this message translates to:
-  /// **'Gửi ảnh cho Gemini khi quét'**
+  /// **'Gửi ảnh cho model online khi quét'**
   String get onlineSwitch;
 
   /// Note under the switch
   ///
   /// In vi, this message translates to:
-  /// **'Mất mạng hay Gemini lỗi thì app dùng nhận diện trên máy.'**
+  /// **'Mất mạng hay model online lỗi thì app dùng nhận diện trên máy.'**
   String get onlineNote;
+
+  /// No description provided for @onlineKeyLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khoá Gemini API'**
+  String get onlineKeyLabel;
+
+  /// No description provided for @onlineKeySave.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưu khoá'**
+  String get onlineKeySave;
+
+  /// The saved Gemini key, shown by its last four characters only (CR-A1)
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu khoá …{ending}'**
+  String onlineKeySaved(String ending);
+
+  /// No description provided for @onlineKeyRemove.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xoá khoá'**
+  String get onlineKeyRemove;
+
+  /// No description provided for @onlineKeyInvalid.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khoá không đúng dạng: khoá Gemini bắt đầu bằng AIza và dài 39 ký tự.'**
+  String get onlineKeyInvalid;
+
+  /// No description provided for @onlineKeyNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dán khoá lấy từ Google AI Studio. Khoá chỉ lưu trên máy này, được Android mã hoá, không nằm trong file APK.'**
+  String get onlineKeyNote;
+
+  /// Label of the field for the tester's Claude key (CR-A5)
+  ///
+  /// In vi, this message translates to:
+  /// **'Khoá Claude API'**
+  String get onlineClaudeKeyLabel;
+
+  /// Error when the pasted text is not a Claude key
+  ///
+  /// In vi, this message translates to:
+  /// **'Khoá không đúng dạng: khoá Claude bắt đầu bằng sk-ant-.'**
+  String get onlineClaudeKeyInvalid;
+
+  /// Under the Claude key field: where the key comes from and where it is kept
+  ///
+  /// In vi, this message translates to:
+  /// **'Dán khoá lấy từ Claude Console. Khoá chỉ lưu trên máy này, được Android mã hoá, tách riêng khoá Gemini, không nằm trong file APK.'**
+  String get onlineClaudeKeyNote;
+
+  /// Under the model choice when the chosen model's key is not saved; provider is google or anthropic
+  ///
+  /// In vi, this message translates to:
+  /// **'{provider, select, anthropic{Model này cần khoá Claude.} other{Model này cần khoá Gemini.}}'**
+  String onlineNeedsKey(String provider);
 
   /// Info dialog of the online recognition card
   ///
   /// In vi, this message translates to:
-  /// **'Bản thử nghiệm, dùng khoá API của nhóm. Khi bật, mỗi lần quét app gửi ảnh món ăn tới Gemini của Google. Gemini chỉ cho biết trên đĩa có món gì; số gam lấy theo khẩu phần thường, kcal và macro vẫn lấy từ dữ liệu có nguồn của app. Trên bộ ảnh thử, Gemini nhận ra 76,5% món, nhận diện trên máy 56,4%.'**
+  /// **'Bản thử nghiệm, dùng khoá API của nhóm. Khi bật, mỗi lần quét app gửi ảnh món ăn tới model đã chọn: Gemini của Google hoặc Claude của Anthropic. Model chỉ cho biết trên đĩa có món gì và đoán số gam; kcal và macro vẫn lấy từ dữ liệu có nguồn của app. Trên bộ ảnh thử, Gemini Lite 3.5 nhận ra 76,5% món, nhận diện trên máy 56,4%; các model khác chưa đo.'**
   String get onlineBody;
 
   /// Consent dialog title
   ///
   /// In vi, this message translates to:
-  /// **'Gửi ảnh lên Google?'**
+  /// **'Gửi ảnh lên dịch vụ AI?'**
   String get onlineConsentTitle;
 
   /// Consent dialog before online recognition is first turned on
   ///
   /// In vi, this message translates to:
-  /// **'Mỗi lần quét, ảnh món ăn được gửi tới Gemini của Google để nhận món. Ảnh đã được thu nhỏ và bỏ vị trí, thông tin máy chụp; app không gửi gì khác. Bản dev test dùng gói miễn phí, nên Google có thể dùng ảnh để cải thiện sản phẩm của họ. Tắt lúc nào cũng được trong Cài đặt.'**
+  /// **'Mỗi lần quét, ảnh món ăn được gửi tới model đã chọn để nhận món: Gemini của Google hoặc Claude của Anthropic. Ảnh đã được thu nhỏ và bỏ vị trí, thông tin máy chụp; app không gửi gì khác. Với Gemini, bản dev test dùng gói miễn phí, nên Google có thể dùng ảnh để cải thiện sản phẩm của họ. Tắt lúc nào cũng được trong Cài đặt.'**
   String get onlineConsentBody;
 
   /// Consent dialog: agree
@@ -3024,18 +3146,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Model'**
   String get onlineModelLabel;
-
-  /// Gemini model name on its segment; model is the OnlineModel name
-  ///
-  /// In vi, this message translates to:
-  /// **'{model, select, flashLite{Lite 3.5} hydrogen{Hydrogen 4} other{Gemini}}'**
-  String onlineModelName(String model);
-
-  /// What the chosen Gemini model is like; model is the OnlineModel name
-  ///
-  /// In vi, this message translates to:
-  /// **'{model, select, flashLite{Đã đo: nhận ra 76,5% món, khoảng 2,4 giây một ảnh, 500 ảnh mỗi ngày.} hydrogen{Gemini 4, mới nhất, chưa đo. Chưa rõ giới hạn mỗi ngày. Khi quá tải, app tự dùng Lite 3.5.} other{}}'**
-  String onlineModelNote(String model);
 }
 
 class _AppLocalizationsDelegate

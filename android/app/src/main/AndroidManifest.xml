@@ -17,11 +17,15 @@
         android:name="android.hardware.camera.any"
         android:required="false"
         tools:replace="android:required" />
-    <!-- Meal reminders: local notifications, asked for when switched on, and
-         rescheduled after a restart. No exact-alarm permission: reminders
-         are inexact and may come a few minutes late. -->
+    <!-- Meal and water reminders: local notifications, asked for when
+         switched on, and rescheduled after a restart. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- CR-C3 (docs/bao_tri): exact alarms, so reminders come on time.
+         Android 13+ does not grant it on install; Settings asks for it and
+         reminders stay inexact until the user allows it. USE_EXACT_ALARM is
+         for alarm clock and calendar apps only. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <!-- Only for the optional online recognition of test builds that carry a
          Gemini key (docs/CHE_DO_ONLINE.md); nothing else uses the network,
          and builds without a key never connect. -->

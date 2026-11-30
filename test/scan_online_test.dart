@@ -16,6 +16,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'helpers/localized_app.dart';
 import 'helpers/vn_food_fixture.dart';
+import 'helpers/online_models.dart';
 
 class _Database extends Fake implements DatabaseService {
   final added = <FoodLogEntry>[];
@@ -135,8 +136,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(online.requests, 1);
-    expect(find.text('Lite 3.5 thấy 2 món'), findsOneWidget);
-    expect(find.textContaining('Gemini Lite 3.5 (dev test) nhận ra'),
+    expect(find.text('${liteModel.short} thấy 2 món'), findsOneWidget);
+    expect(find.textContaining('${liteModel.name} (dev test) nhận ra'),
         findsOneWidget);
     expect(find.byKey(const ValueKey('scan-online-others')), findsOneWidget);
     expect(find.textContaining('mashed potatoes'), findsOneWidget);
@@ -153,6 +154,57 @@ void main() {
     expect(database.added.first.calories, closeTo(195, 1e-9));
   });
 
+  // CR-P3 (docs/bao_tri): Gemini's gram guess is offered, not used by
+  // itself, since it was never checked against weighed food.
+  testWidgets("Gemini's gram guess can be used for a food", (tester) async {
+    final database = _Database();
+    final online = _Online(() async => (
+          status: 200,
+          body: _answer([
+            {'class': 'com', 'name': 'rice', 'grams': 263},
+            {'class': 'tom', 'name': 'shrimp', 'grams': 0},
+          ]),
+        ));
+    await _open(tester, online, database);
+    await tester.pumpAndSettle();
+
+    // The usual 150 g stays until the user takes the guess, rounded to 10 g.
+    final rice = find.byKey(const ValueKey('estimate-com'));
+    expect(rice, findsOneWidget);
+    expect(find.text('Dùng số gam AI đoán: 260 g (chưa kiểm chứng)'),
+        findsOneWidget);
+    expect(find.byKey(const ValueKey('estimate-tom')), findsNothing,
+        reason: 'no guess, no offer');
+
+    await tester.ensureVisible(rice);
+    await tester.tap(rice);
+    await tester.pumpAndSettle();
+    expect(rice, findsNothing, reason: 'the amount is the guess now');
+
+    await tester.tap(find.byKey(const ValueKey('scan-save')));
+    await tester.pumpAndSettle();
+    expect(database.added.first.name, 'Cơm');
+    expect(database.added.first.grams, 260);
+  });
+
+  test('the guess is kept per class, first answer first, grams only', () {
+    final scan = OnlineScan.fromResponse(
+      _answer([
+        {'class': 'com', 'name': 'rice', 'grams': 200},
+        {'class': 'com', 'name': 'more rice', 'grams': 50},
+        {'class': 'trung', 'name': 'egg', 'grams': 55},
+        {'class': 'other', 'name': 'sauce', 'grams': 20},
+      ]),
+      OnlineSpec.parse(
+          File('assets/models/online_classes.json').readAsStringSync(), [
+        for (final line
+            in File('assets/models/detector_classes.txt').readAsLinesSync())
+          if (line.trim().isNotEmpty) line.trim(),
+      ]),
+    );
+    expect(scan.estimatedGrams, {'com': 200, 'trung': 55});
+  });
+
   final twoFoods = (
     status: 200,
     body: _answer([
@@ -165,43 +217,43 @@ void main() {
   testWidgets('a plate Flash named says it was Flash, which is not measured',
       (tester) async {
     final online = _Online(() async => twoFoods);
-    await _open(tester, online, _Database(), model: OnlineModel.hydrogen);
+    await _open(tester, online, _Database(), model: OnlineModel.strong);
     await tester.pumpAndSettle();
 
-    expect(find.text('Hydrogen 4 thấy 2 món'), findsOneWidget);
-    expect(
-        find.textContaining('Hydrogen 4 (dev test, chưa đo)'), findsOneWidget);
+    expect(find.text('${strongModel.short} thấy 2 món'), findsOneWidget);
+    expect(find.textContaining('${strongModel.name} (dev test, chưa đo)'),
+        findsOneWidget);
   });
 
   testWidgets('Flash overloaded: the plate is named as Lite\'s, not Flash\'s',
       (tester) async {
     final online = _Online(() async => twoFoods,
-        replyTo: (model) => model == OnlineModel.hydrogen.id ? busy : twoFoods);
-    await _open(tester, online, _Database(), model: OnlineModel.hydrogen);
+        replyTo: (model) => model == strongModel.id ? busy : twoFoods);
+    await _open(tester, online, _Database(), model: OnlineModel.strong);
     await tester.pumpAndSettle();
 
     expect(online.requests, 4);
-    expect(find.text('Lite 3.5 thấy 2 món'), findsOneWidget);
-    expect(find.text('Hydrogen 4 thấy 2 món'), findsNothing);
-    expect(
-        find.textContaining('Hydrogen 4 không trả lời được'), findsOneWidget);
+    expect(find.text('${liteModel.short} thấy 2 món'), findsOneWidget);
+    expect(find.text('${strongModel.short} thấy 2 món'), findsNothing);
+    expect(find.textContaining('${strongModel.short} không trả lời được'),
+        findsOneWidget);
     expect(find.byType(SnackBar), findsNothing);
   });
 
   testWidgets('overloaded everywhere: the detector plate, and the user is told',
       (tester) async {
     final online = _Online(() async => busy);
-    await _open(tester, online, _Database(), model: OnlineModel.hydrogen);
+    await _open(tester, online, _Database(), model: OnlineModel.strong);
     await tester.pumpAndSettle();
 
     expect(online.requests, 6);
     expect(find.text('Đĩa có 2 món'), findsOneWidget);
-    expect(find.textContaining('Gemini đang quá tải'), findsOneWidget);
+    expect(find.textContaining('Model online đang quá tải'), findsOneWidget);
   });
 
   testWidgets('stopping the wait also stops the retries', (tester) async {
     final online = _Online(() async => busy);
-    await _open(tester, online, _Database(), model: OnlineModel.hydrogen);
+    await _open(tester, online, _Database(), model: OnlineModel.strong);
     await tester.pump();
     await tester.pump();
     expect(online.requests, 1);
@@ -223,7 +275,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Đĩa có 2 món'), findsOneWidget);
-    expect(find.textContaining('Hết lượt Gemini hôm nay'), findsOneWidget);
+    expect(find.textContaining('Model online hết lượt'), findsOneWidget);
   });
 
   testWidgets('the user can stop waiting for Gemini', (tester) async {
@@ -233,7 +285,7 @@ void main() {
     await tester.pump();
     await tester.pump();
 
-    expect(find.text('Đang hỏi Gemini (dev test)…'), findsOneWidget);
+    expect(find.text('Đang hỏi model online (dev test)…'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('scan-use-offline')));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));

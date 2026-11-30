@@ -5,15 +5,60 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:image/image.dart' as img;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:timezone/data/latest.dart' as tz_data;
+import 'package:timezone/timezone.dart' as tz;
 
 import 'tflite_food_recognizer.dart' show modelFolder;
 
-/// The Gemini key, set only in test builds with
-/// `flutter build apk --dart-define=GEMINI_API_KEY=...`. Builds without it
-/// (CI, release) have no online mode at all.
-const geminiApiKey = String.fromEnvironment('GEMINI_API_KEY');
+/// True only in dev test builds, made with
+/// `flutter build apk --dart-define=ONLINE_MODE=true`; other builds (CI,
+/// release) have no online mode at all. The Gemini key is not part of any
+/// build (CR-A1, docs/bao_tri): anyone with the APK could read it out. The
+/// tester pastes it in Settings, and Android keeps it encrypted.
+const onlineModeBuild = bool.fromEnvironment('ONLINE_MODE');
+
+/// Whether [key] looks like a Google API key as AI Studio makes it.
+bool looksLikeGeminiKey(String key) =>
+    RegExp(r'^AIza[0-9A-Za-z_\-]{35}$').hasMatch(key.trim());
+
+/// Whether [key] looks like a Claude API key as the Claude Console makes it
+/// (CR-A5, docs/bao_tri).
+bool looksLikeClaudeKey(String key) =>
+    RegExp(r'^sk-ant-[0-9A-Za-z_\-]{20,}$').hasMatch(key.trim());
+
+/// Who runs a model, and so which key it needs.
+enum OnlineProvider { google, anthropic }
+
+/// Where a pasted key is kept; tests swap in a fake.
+abstract class OnlineKeyStore {
+  Future<String?> read();
+
+  /// Saves [key], or forgets the saved one when null.
+  Future<void> write(String? key);
+}
+
+/// The key in Android's encrypted storage (a Keystore key), outside the
+/// app's settings and its backups.
+class SecureOnlineKeyStore implements OnlineKeyStore {
+  /// The Gemini key; [SecureOnlineKeyStore.claude] keeps the Claude key
+  /// under its own name, so removing one never touches the other.
+  const SecureOnlineKeyStore() : _name = 'gemini_api_key';
+  const SecureOnlineKeyStore.claude() : _name = 'claude_api_key';
+
+  static const _storage = FlutterSecureStorage();
+  final String _name;
+
+  @override
+  Future<String?> read() => _storage.read(key: _name);
+
+  @override
+  Future<void> write(String? key) => key == null
+      ? _storage.delete(key: _name)
+      : _storage.write(key: _name, value: key);
+}
 
 /// The model, instructions and class descriptions, shared with
 /// tool/eval/gemini_compare.py so the app asks what was measured.
@@ -31,35 +76,154 @@ const onlineRetryDelays = [Duration(seconds: 1), Duration(seconds: 3)];
 /// answer took 2.4 s.
 const onlineMinAttempt = Duration(seconds: 4);
 
-/// The Gemini models a dev test build can use. Only [flashLite] was
-/// measured on the test photos (docs/QUA_TRINH_THUC_HIEN.md, 2026-11-02);
-/// [hydrogen] (Gemini 4 Hydrogen) is newer and not measured yet; its free
-/// tier limits are not known.
+/// After a 429 that says neither "per day" nor how long to wait, scans skip
+/// Gemini for this long. Short, so a per-minute limit does not block a day.
+const onlineQuotaPause = Duration(minutes: 1);
+
+/// When scans may ask Gemini again after the 429 whose body is [body]
+/// (CR-C2, docs/bao_tri). Google's error lists the quota that ran out
+/// (`QuotaFailure`) and may say how long to wait (`RetryInfo`):
+/// - a per-day quota resets at midnight Pacific time;
+/// - otherwise the `retryDelay` it gives;
+/// - otherwise [onlineQuotaPause].
+DateTime quotaResumesAt(String body, DateTime now) {
+  Object? details;
+  try {
+    details = ((jsonDecode(body) as Map)['error'] as Map?)?['details'];
+  } catch (_) {}
+  var daily = false;
+  Duration? retry;
+  for (final detail in details is List ? details.whereType<Map>() : <Map>[]) {
+    final violations = detail['violations'];
+    for (final violation
+        in violations is List ? violations.whereType<Map>() : <Map>[]) {
+      if ('${violation['quotaId']}'.contains('PerDay')) daily = true;
+    }
+    final delay = RegExp(r'^(\d+(?:\.\d+)?)s$')
+        .firstMatch('${detail['retryDelay'] ?? ''}');
+    if (delay != null) {
+      retry =
+          Duration(milliseconds: (double.parse(delay.group(1)!) * 1000).ceil());
+    }
+  }
+  if (daily) return nextPacificMidnight(now);
+  return now.add(retry ?? onlineQuotaPause);
+}
+
+/// The first midnight in Los Angeles after [now], when Gemini's daily free
+/// quota resets, in UTC.
+DateTime nextPacificMidnight(DateTime now) {
+  if (!tz.timeZoneDatabase.isInitialized) tz_data.initializeTimeZones();
+  final la = tz.getLocation('America/Los_Angeles');
+  final there = tz.TZDateTime.from(now, la);
+  final midnight = tz.TZDateTime(la, there.year, there.month, there.day + 1);
+  return DateTime.fromMillisecondsSinceEpoch(midnight.millisecondsSinceEpoch,
+      isUtc: true);
+}
+
+/// The kinds of model a dev test build can use. Which model each one is,
+/// who runs it, its name and its note come from "models" in
+/// [onlineSpecAsset] (CR-A2, docs/bao_tri), so a new model changes that file
+/// only. [lite] is the measured Gemini model (docs/QUA_TRINH_THUC_HIEN.md,
+/// 2026-11-02); [strong] is the Gemini model that thinks before answering.
+/// [haiku], [sonnet] and [opus] are Claude models (CR-A5), none measured
+/// yet, so they get longer waits.
 enum OnlineModel {
-  flashLite('gemini-3.5-flash-lite', onlineTimeout, Duration(seconds: 20)),
-  // It thinks before answering: with low thinking a test photo took 3.8 s,
-  // without it 59 s.
-  hydrogen('gemini-4-hydrogen', Duration(seconds: 20), Duration(seconds: 30),
-      thinkingLevel: 'low');
+  lite(onlineTimeout, Duration(seconds: 20)),
+  strong(Duration(seconds: 20), Duration(seconds: 30)),
+  haiku(Duration(seconds: 15), Duration(seconds: 25)),
+  sonnet(Duration(seconds: 20), Duration(seconds: 35)),
+  opus(Duration(seconds: 25), Duration(seconds: 45));
 
-  const OnlineModel(this.id, this.timeout, this.totalWait,
-      {this.thinkingLevel});
-
-  final String id;
+  const OnlineModel(this.timeout, this.totalWait);
 
   /// How long one try may take.
   final Duration timeout;
 
   /// How long a scan may wait in all, retries and fallback included.
   final Duration totalWait;
+
+  /// The quicker model of the same provider that answers when this one is
+  /// overloaded, or null. It needs the same key, so it can always be asked.
+  OnlineModel? get fallback => switch (this) {
+        strong => lite,
+        sonnet || opus => haiku,
+        lite || haiku => null,
+      };
+
+  /// The kind saved in settings. Builds before CR-A2 saved the Gemini id.
+  static OnlineModel fromSaved(String? saved) {
+    for (final model in values) {
+      if (model.name == saved) return model;
+    }
+    if (saved != null &&
+        saved.startsWith('gemini') &&
+        !saved.contains('lite')) {
+      return strong;
+    }
+    return lite;
+  }
+}
+
+/// One model as [onlineSpecAsset] describes it.
+class OnlineModelInfo {
+  const OnlineModelInfo({
+    required this.id,
+    required this.name,
+    required this.short,
+    required this.measured,
+    this.provider = OnlineProvider.google,
+    this.thinkingLevel,
+    this.effort,
+    this.serverFallback = false,
+    this.note = const {},
+  });
+
+  factory OnlineModelInfo.parse(Map<String, dynamic> json) => OnlineModelInfo(
+        id: json['id'] as String,
+        name: json['name'] as String,
+        short: json['short'] as String,
+        measured: json['measured'] as bool? ?? false,
+        provider: OnlineProvider.values
+            .byName(json['provider'] as String? ?? OnlineProvider.google.name),
+        thinkingLevel: json['thinking_level'] as String?,
+        effort: json['effort'] as String?,
+        serverFallback: json['server_fallback'] as bool? ?? false,
+        note: {
+          for (final MapEntry(:key, :value)
+              in ((json['note'] as Map?) ?? const {}).entries)
+            '$key': '$value',
+        },
+      );
+
+  /// What the API is asked for, e.g. `gemini-3.5-flash-lite`.
+  final String id;
+
+  /// Google (Gemini) or Anthropic (Claude): where requests go, which key.
+  final OnlineProvider provider;
+
+  /// Shown in sentences ("Gemini Lite 3.5") and on chips ("Lite 3.5").
+  final String name;
+  final String short;
+
+  /// Whether its numbers were measured on the test photos.
+  final bool measured;
+
+  /// Gemini's `thinking_level`.
   final String? thinkingLevel;
 
-  /// Gemini 4 Hydrogen replaced Flash 3.8, so a saved Flash choice
-  /// becomes Hydrogen.
-  static OnlineModel byId(String? id) => id == 'gemini-3.8-flash'
-      ? hydrogen
-      : values.firstWhere((model) => model.id == id,
-          orElse: () => values.first);
+  /// Claude's `output_config.effort`: how much it thinks. Claude Opus 5.5
+  /// cannot turn thinking off, so a low effort keeps it quick.
+  final String? effort;
+
+  /// Claude only: let the API answer with its recommended model when this
+  /// one declines on safety grounds (`fallbacks: "default"`).
+  final bool serverFallback;
+
+  /// What it is like, by language code.
+  final Map<String, String> note;
+
+  String noteIn(String language) => note[language] ?? note['en'] ?? '';
 }
 
 /// The long side of the photo that is sent.
@@ -68,11 +232,22 @@ const onlineMaxSide = 1024;
 final _endpoint =
     Uri.parse('https://generativelanguage.googleapis.com/v1beta/interactions');
 
+/// The Claude Messages API. Dart has no Anthropic SDK, so the app sends the
+/// request itself (CR-A5).
+final claudeEndpoint = Uri.parse('https://api.anthropic.com/v1/messages');
+const claudeApiVersion = '2026-10-21';
+
+/// Beta header for `fallbacks: "default"`.
+const claudeFallbackBeta = 'server-side-fallback-2026-07-01';
+
+/// Room for Claude's thinking plus the short JSON answer.
+const claudeMaxTokens = 4096;
+
 /// The prompt and answer schema built from [onlineSpecAsset] and the
 /// detector classes, exactly as tool/eval/gemini_compare.py builds them.
 class OnlineSpec {
   const OnlineSpec({
-    required this.model,
+    required this.models,
     required this.prompt,
     required this.schema,
     required this.classes,
@@ -91,6 +266,12 @@ class OnlineSpec {
       throw FormatException('$onlineSpecAsset does not match the detector '
           'classes: missing ${missing.join(', ')}; extra ${extra.join(', ')}');
     }
+    final models = spec['models'] as Map<String, dynamic>;
+    final unknown = OnlineModel.values.where((m) => models[m.name] == null);
+    if (unknown.isNotEmpty) {
+      throw FormatException('$onlineSpecAsset has no model for '
+          '${unknown.map((m) => m.name).join(', ')}');
+    }
     final prompt = [
       for (final line in spec['instructions'] as List)
         (line as String).replaceAll('{other}', otherId),
@@ -99,7 +280,11 @@ class OnlineSpec {
       '- $otherId: ${other['vi']} / ${other['en']}',
     ].join('\n');
     return OnlineSpec(
-      model: spec['model'] as String,
+      models: {
+        for (final model in OnlineModel.values)
+          model:
+              OnlineModelInfo.parse(models[model.name] as Map<String, dynamic>),
+      },
       prompt: prompt,
       classes: classes,
       other: otherId,
@@ -138,7 +323,29 @@ class OnlineSpec {
           if (line.trim().isNotEmpty) line.trim(),
       ]);
 
-  final String model;
+  final Map<OnlineModel, OnlineModelInfo> models;
+
+  /// [schema] as Claude's structured outputs need it: every object closed
+  /// with `additionalProperties: false`. Same classes, names and grams.
+  Map<String, dynamic> get claudeSchema {
+    Object? closed(Object? node) {
+      if (node is Map) {
+        final copy = <String, dynamic>{
+          for (final MapEntry(:key, :value) in node.entries)
+            '$key': closed(value),
+        };
+        if (copy['type'] == 'object') copy['additionalProperties'] = false;
+        return copy;
+      }
+      if (node is List) return [for (final item in node) closed(item)];
+      return node;
+    }
+
+    return closed(schema) as Map<String, dynamic>;
+  }
+
+  /// The measured model, which tool/eval/gemini_compare.py asks by default.
+  String get model => models[OnlineModel.lite]!.id;
   final String prompt;
   final Map<String, dynamic> schema;
   final List<String> classes;
@@ -167,19 +374,26 @@ class OnlineScan {
   const OnlineScan({
     required this.foods,
     required this.classes,
-    this.model = OnlineModel.flashLite,
+    required this.models,
+    this.model = OnlineModel.lite,
     OnlineModel? asked,
   }) : asked = asked ?? model;
 
   final List<OnlineFood> foods;
   final List<String> classes;
 
-  /// The model that answered. Only Flash-Lite's numbers were measured, so
+  /// The model that answered. Only the lite one was measured, so
   /// the screen says which one this was.
   final OnlineModel model;
 
   /// The model the user picked, when overload made another one answer.
   final OnlineModel asked;
+
+  /// Names and notes of the models, from [OnlineSpec.models].
+  final Map<OnlineModel, OnlineModelInfo> models;
+
+  OnlineModelInfo get modelInfo => models[model]!;
+  OnlineModelInfo get askedInfo => models[asked]!;
 
   bool get fellBack => model != asked;
 
@@ -190,6 +404,15 @@ class OnlineScan {
               foods.take(i).every((earlier) => earlier.code != food.code))
             food.code,
       ];
+
+  /// Gemini's gram guess for each detector class it named, when it gave
+  /// one. Not checked against weighed food, so the plate only offers it
+  /// (CR-P3, docs/bao_tri).
+  Map<String, double> get estimatedGrams => {
+        for (final food in foods.reversed)
+          if (classes.contains(food.code) && (food.grams ?? 0) > 0)
+            food.code: food.grams!,
+      };
 
   /// Foods outside the classes: shown by name only, with no nutrition.
   List<String> get otherNames => [
@@ -202,7 +425,7 @@ class OnlineScan {
   factory OnlineScan.fromResponse(
     String body,
     OnlineSpec spec, {
-    OnlineModel model = OnlineModel.flashLite,
+    OnlineModel model = OnlineModel.lite,
     OnlineModel? asked,
   }) {
     String? answer(Object? node) {
@@ -226,6 +449,7 @@ class OnlineScan {
     return OnlineScan(
       model: model,
       asked: asked,
+      models: spec.models,
       classes: spec.classes,
       foods: [
         for (final food in foods.whereType<Map<String, dynamic>>())
@@ -247,8 +471,12 @@ enum OnlineFailure {
   /// HTTP 503: the model has no room right now.
   busy,
 
-  /// HTTP 429: today's calls are used up, so asking again cannot help.
+  /// HTTP 429: the calls are used up, so asking again before the quota
+  /// resets cannot help. Later scans skip that model until then.
   quota,
+
+  /// Claude declined the photo on safety grounds (`stop_reason: refusal`).
+  refused,
   failed;
 
   /// Overload passes, so these are worth another try or another model.
@@ -300,12 +528,19 @@ Future<({int status, String body})> _httpPost(
   }
 }
 
-/// Optional online recognition with Gemini, for test builds only
+/// Optional online recognition with Gemini or Claude, for test builds only
 /// (docs/CHE_DO_ONLINE.md). Off by default; a photo is sent only when the
-/// build has a key and the user turned it on after agreeing to send photos.
+/// tester saved the key of the chosen model's provider and turned it on
+/// after agreeing to send photos.
 class OnlineRecognizer extends ChangeNotifier {
+  /// [apiKey] and [claudeKey] stand in for saved keys, in tests and
+  /// screenshots.
   OnlineRecognizer({
-    this.apiKey = geminiApiKey,
+    String? apiKey,
+    String? claudeKey,
+    bool? onlineBuild,
+    OnlineKeyStore keyStore = const SecureOnlineKeyStore(),
+    OnlineKeyStore claudeKeyStore = const SecureOnlineKeyStore.claude(),
     OnlinePost? post,
     AssetBundle? bundle,
     OnlineSpec? spec,
@@ -313,11 +548,26 @@ class OnlineRecognizer extends ChangeNotifier {
     Duration? timeout,
     Duration? totalWait,
     this.retryDelays = onlineRetryDelays,
-  })  : _timeout = timeout,
+    DateTime Function()? clock,
+  })  : _key = apiKey?.trim() ?? '',
+        // A key given here means a test or screenshot: neither key is then
+        // read from the phone's storage.
+        _keyGiven = apiKey != null || claudeKey != null,
+        _claudeKey = claudeKey?.trim() ?? '',
+        _claudeKeyGiven = claudeKey != null || apiKey != null,
+        onlineBuild = onlineBuild ??
+            (onlineModeBuild ||
+                (apiKey?.isNotEmpty ?? false) ||
+                (claudeKey?.isNotEmpty ?? false)),
+        _keyStore = keyStore,
+        _claudeKeyStore = claudeKeyStore,
+        _now = clock ?? DateTime.now,
+        _timeout = timeout,
         _totalWait = totalWait,
         _post = post ?? _httpPost,
         _bundle = bundle,
         _spec = spec == null ? null : Future.value(spec),
+        _loadedSpec = spec,
         _readPhoto = readPhoto ?? _preparedPhoto;
 
   static final instance = OnlineRecognizer();
@@ -328,11 +578,21 @@ class OnlineRecognizer extends ChangeNotifier {
   static const _enabledKey = 'online_recognition';
   static const _consentKey = 'online_consent';
   static const _modelKey = 'online_model';
+  static String _quotaKey(OnlineModel model) =>
+      'online_quota_until_${model.name}';
 
-  /// Raised when the consent text changes, so it is asked again.
-  static const consentVersion = 1;
+  /// Raised when the consent text changes, so it is asked again. Version 2
+  /// (CR-A5) also names Claude by Anthropic.
+  static const consentVersion = 2;
 
-  final String apiKey;
+  /// True in builds with the online mode; see [onlineModeBuild].
+  final bool onlineBuild;
+  final OnlineKeyStore _keyStore;
+  final bool _keyGiven;
+  String _key;
+  final OnlineKeyStore _claudeKeyStore;
+  final bool _claudeKeyGiven;
+  String _claudeKey;
 
   /// How long one try may take; the model's own time unless set.
   Duration get timeout => _timeout ?? _model.timeout;
@@ -347,21 +607,107 @@ class OnlineRecognizer extends ChangeNotifier {
   final AssetBundle? _bundle;
   final Future<Uint8List> Function(String) _readPhoto;
   Future<OnlineSpec>? _spec;
+  OnlineSpec? _loadedSpec;
   bool _enabled = false;
   bool _consented = false;
   bool _loaded = false;
   OnlineModel _model = OnlineModel.values.first;
+  final DateTime Function() _now;
+
+  /// Per model, when its quota resets after a 429; kept across restarts.
+  final Map<OnlineModel, DateTime> _quotaUntil = {};
+
+  /// When [model] may be asked again, or null when it may be asked now.
+  DateTime? quotaPausedUntil(OnlineModel model) {
+    final until = _quotaUntil[model];
+    if (until == null || !_now().isBefore(until)) return null;
+    return until;
+  }
+
+  Future<void> _pauseQuota(OnlineModel model, DateTime until) async {
+    _quotaUntil[model] = until;
+    debugPrint('${model.name} quota used up, no requests until $until');
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setInt(_quotaKey(model), until.millisecondsSinceEpoch);
+    } catch (error) {
+      debugPrint('Quota pause not saved: $error');
+    }
+  }
 
   /// The model scans are sent to; the measured one until the user picks.
   OnlineModel get model => _model;
 
-  /// False in builds without a key: the settings card is hidden.
-  bool get available => apiKey.isNotEmpty;
+  /// Which model [model] is, once [load] read [onlineSpecAsset].
+  OnlineModelInfo? info(OnlineModel model) => _loadedSpec?.models[model];
+
+  /// Who runs [model]: from [onlineSpecAsset] once read, else by kind.
+  OnlineProvider providerOf(OnlineModel model) =>
+      info(model)?.provider ??
+      (model == OnlineModel.lite || model == OnlineModel.strong
+          ? OnlineProvider.google
+          : OnlineProvider.anthropic);
+
+  /// Whether the key [model] needs is saved.
+  bool hasKeyFor(OnlineModel model) => switch (providerOf(model)) {
+        OnlineProvider.google => hasKey,
+        OnlineProvider.anthropic => hasClaudeKey,
+      };
+
+  /// False in builds without the online mode: the settings card is hidden.
+  bool get available => onlineBuild;
+
+  /// True once the tester saved a Gemini key.
+  bool get hasKey => _key.isNotEmpty;
+
+  /// The saved key's last four characters, to tell keys apart; the key
+  /// itself is never shown again.
+  String? get keyEnding => hasKey ? _key.substring(_key.length - 4) : null;
+
+  /// True once the tester saved a Claude key (CR-A5).
+  bool get hasClaudeKey => _claudeKey.isNotEmpty;
+
+  /// The saved Claude key's last four characters.
+  String? get claudeKeyEnding =>
+      hasClaudeKey ? _claudeKey.substring(_claudeKey.length - 4) : null;
 
   bool get consented => _consented;
 
-  /// True when scans may send their photo.
-  bool get enabled => available && _enabled && _consented;
+  /// True when scans may send their photo: the chosen model's key is saved.
+  bool get enabled => available && hasKeyFor(_model) && _enabled && _consented;
+
+  /// Saves the tester's Gemini key, or forgets it when [key] is null.
+  /// Returns false, saving nothing, when [key] does not look like one.
+  Future<bool> setKey(String? key) async {
+    final trimmed = key?.trim();
+    if (trimmed != null && !looksLikeGeminiKey(trimmed)) return false;
+    try {
+      await _keyStore.write(trimmed);
+    } catch (error) {
+      debugPrint('Gemini key not saved: $error');
+      return false;
+    }
+    _key = trimmed ?? '';
+    notifyListeners();
+    return true;
+  }
+
+  /// Saves the tester's Claude key, or forgets it when [key] is null. Kept
+  /// apart from the Gemini key. Returns false, saving nothing, when [key]
+  /// does not look like one.
+  Future<bool> setClaudeKey(String? key) async {
+    final trimmed = key?.trim();
+    if (trimmed != null && !looksLikeClaudeKey(trimmed)) return false;
+    try {
+      await _claudeKeyStore.write(trimmed);
+    } catch (error) {
+      debugPrint('Claude key not saved: $error');
+      return false;
+    }
+    _claudeKey = trimmed ?? '';
+    notifyListeners();
+    return true;
+  }
 
   Future<void> load() async {
     if (_loaded) return;
@@ -370,9 +716,37 @@ class OnlineRecognizer extends ChangeNotifier {
       final prefs = await SharedPreferences.getInstance();
       _enabled = prefs.getBool(_enabledKey) ?? false;
       _consented = (prefs.getInt(_consentKey) ?? 0) >= consentVersion;
-      _model = OnlineModel.byId(prefs.getString(_modelKey));
+      _model = OnlineModel.fromSaved(prefs.getString(_modelKey));
+      for (final model in OnlineModel.values) {
+        final until = prefs.getInt(_quotaKey(model));
+        if (until != null) {
+          _quotaUntil[model] = DateTime.fromMillisecondsSinceEpoch(until);
+        }
+      }
     } catch (error) {
       debugPrint('Online settings not read: $error');
+    }
+    if (available && !_keyGiven) {
+      try {
+        _key = (await _keyStore.read())?.trim() ?? '';
+      } catch (error) {
+        debugPrint('Gemini key not read: $error');
+      }
+    }
+    if (available && !_claudeKeyGiven) {
+      try {
+        _claudeKey = (await _claudeKeyStore.read())?.trim() ?? '';
+      } catch (error) {
+        debugPrint('Claude key not read: $error');
+      }
+    }
+    if (available && _loadedSpec == null) {
+      try {
+        _loadedSpec = await (_spec ??= OnlineSpec.load(_bundle ?? rootBundle));
+      } catch (error) {
+        _spec = null;
+        debugPrint('Online models not read: $error');
+      }
     }
     notifyListeners();
   }
@@ -399,36 +773,43 @@ class OnlineRecognizer extends ChangeNotifier {
     notifyListeners();
     try {
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(_modelKey, model.id);
+      await prefs.setString(_modelKey, model.name);
     } catch (error) {
       debugPrint('Online settings not saved: $error');
     }
   }
 
-  /// What Gemini sees on the photo. Throws [OnlineScanException]; never
-  /// called unless [enabled].
+  /// What the chosen model sees on the photo. Throws [OnlineScanException];
+  /// never called unless [enabled].
   ///
-  /// An overloaded model (503 or no answer in time) is asked again, then
-  /// Flash-Lite answers instead. The quota and other errors are not retried.
+  /// An overloaded model (503, Claude's 529, or no answer in time) is asked
+  /// again, then its [OnlineModel.fallback] answers instead (Flash-Lite for
+  /// Gemini, Haiku for Claude). The quota and other errors are not retried.
+  /// After a 429 the model is not asked again until its quota resets
+  /// ([quotaResumesAt]); those scans fail with [OnlineFailure.quota] at once.
   /// Once [cancelled] returns true nothing more is sent.
   Future<OnlineScan> recognize(String imagePath,
       {bool Function()? cancelled}) async {
     if (!enabled) throw const OnlineScanException(OnlineFailure.failed, 'off');
+    if (quotaPausedUntil(_model) case final until?) {
+      throw OnlineScanException(
+          OnlineFailure.quota, 'paused until ${until.toIso8601String()}');
+    }
     final OnlineSpec spec;
     final Uint8List photo;
     try {
-      spec = await (_spec ??= OnlineSpec.load(_bundle ?? rootBundle));
+      spec = _loadedSpec =
+          await (_spec ??= OnlineSpec.load(_bundle ?? rootBundle));
       photo = await _readPhoto(imagePath);
     } catch (error) {
       _spec = null;
       throw OnlineScanException(OnlineFailure.failed, '$error');
     }
     final asked = _model;
-    final fallback =
-        asked == OnlineModel.flashLite ? null : OnlineModel.flashLite;
+    final fallback = asked.fallback;
     final total = _totalWait ?? asked.totalWait;
     final clock = Stopwatch()..start();
-    // The time Flash-Lite needs stays free for the fallback.
+    // The time the fallback needs stays free for it.
     final askedUntil =
         fallback == null ? total : total - (_timeout ?? fallback.timeout);
     Future<OnlineScan> askRetrying(OnlineModel model, Duration until) async {
@@ -447,7 +828,7 @@ class OnlineRecognizer extends ChangeNotifier {
               (cancelled?.call() ?? false)) {
             rethrow;
           }
-          debugPrint('${model.id} overloaded (${error.kind.name}), retrying');
+          debugPrint('${model.name} overloaded (${error.kind.name}), retrying');
           await Future<void>.delayed(delay);
           if (cancelled?.call() ?? false) rethrow;
         }
@@ -462,16 +843,23 @@ class OnlineRecognizer extends ChangeNotifier {
           (cancelled?.call() ?? false)) {
         rethrow;
       }
-      debugPrint('${asked.id} overloaded, asking ${fallback.id}');
+      debugPrint('${asked.name} overloaded, asking ${fallback.name}');
       return askRetrying(fallback, total);
     }
   }
 
   /// One request to [model]; [asked] is the model the user picked.
   Future<OnlineScan> _ask(OnlineModel model, OnlineModel asked, OnlineSpec spec,
-      Uint8List photo, Duration wait) async {
+          Uint8List photo, Duration wait) =>
+      switch (spec.models[model]!.provider) {
+        OnlineProvider.google => _askGemini(model, asked, spec, photo, wait),
+        OnlineProvider.anthropic => _askClaude(model, asked, spec, photo, wait),
+      };
+
+  Future<OnlineScan> _askGemini(OnlineModel model, OnlineModel asked,
+      OnlineSpec spec, Uint8List photo, Duration wait) async {
     final body = utf8.encode(jsonEncode({
-      'model': model.id,
+      'model': spec.models[model]!.id,
       'input': [
         {'type': 'text', 'text': spec.prompt},
         {
@@ -487,7 +875,8 @@ class OnlineRecognizer extends ChangeNotifier {
       },
       'generation_config': {
         'seed': 0,
-        if (model.thinkingLevel case final level?) 'thinking_level': level,
+        if (spec.models[model]!.thinkingLevel case final level?)
+          'thinking_level': level,
       },
       'store': false,
     }));
@@ -495,7 +884,7 @@ class OnlineRecognizer extends ChangeNotifier {
     try {
       response = await _post(
               _endpoint,
-              {'Content-Type': 'application/json', 'x-goog-api-key': apiKey},
+              {'Content-Type': 'application/json', 'x-goog-api-key': _key},
               body)
           .timeout(wait);
     } on TimeoutException {
@@ -504,6 +893,7 @@ class OnlineRecognizer extends ChangeNotifier {
       throw OnlineScanException(OnlineFailure.offline, '$error');
     }
     if (response.status == 429) {
+      await _pauseQuota(model, quotaResumesAt(response.body, _now()));
       throw OnlineScanException(OnlineFailure.quota, _short(response.body));
     }
     if (response.status == 503) {
@@ -512,6 +902,104 @@ class OnlineRecognizer extends ChangeNotifier {
     if (response.status != 200) {
       throw OnlineScanException(OnlineFailure.failed,
           'HTTP ${response.status}: ${_short(response.body)}');
+    }
+    try {
+      return OnlineScan.fromResponse(response.body, spec,
+          model: model, asked: asked);
+    } catch (error) {
+      throw OnlineScanException(OnlineFailure.failed, '$error');
+    }
+  }
+
+  /// The Claude request for [model] (CR-A5): the photo, then the same
+  /// instructions as Gemini's, the answer held to [OnlineSpec.claudeSchema].
+  /// The last message is the user's: Claude no longer takes a prefilled
+  /// answer. No temperature: API version 2026-10-21 refuses it.
+  static Map<String, dynamic> claudeRequest(
+      OnlineModelInfo info, OnlineSpec spec, Uint8List photo) {
+    return {
+      'model': info.id,
+      'max_tokens': claudeMaxTokens,
+      'messages': [
+        {
+          'role': 'user',
+          'content': [
+            {
+              'type': 'image',
+              'source': {
+                'type': 'base64',
+                'media_type': 'image/jpeg',
+                'data': base64Encode(photo),
+              },
+            },
+            {'type': 'text', 'text': spec.prompt},
+          ],
+        },
+      ],
+      'output_config': {
+        if (info.effort case final effort?) 'effort': effort,
+        'format': {'type': 'json_schema', 'schema': spec.claudeSchema},
+      },
+      if (info.serverFallback) 'fallbacks': 'default',
+    };
+  }
+
+  Future<OnlineScan> _askClaude(OnlineModel model, OnlineModel asked,
+      OnlineSpec spec, Uint8List photo, Duration wait) async {
+    final info = spec.models[model]!;
+    final body = utf8.encode(jsonEncode(claudeRequest(info, spec, photo)));
+    final ({int status, String body}) response;
+    try {
+      response = await _post(
+              claudeEndpoint,
+              {
+                'content-type': 'application/json',
+                'x-api-key': _claudeKey,
+                'anthropic-version': claudeApiVersion,
+                if (info.serverFallback) 'anthropic-beta': claudeFallbackBeta,
+              },
+              body)
+          .timeout(wait);
+    } on TimeoutException {
+      throw const OnlineScanException(OnlineFailure.timeout);
+    } on IOException catch (error) {
+      throw OnlineScanException(OnlineFailure.offline, '$error');
+    }
+    switch (response.status) {
+      case 200:
+        break;
+      case 429:
+        // Claude's 429 carries no daily quota: wait the short pause.
+        await _pauseQuota(model, quotaResumesAt(response.body, _now()));
+        throw OnlineScanException(OnlineFailure.quota, _short(response.body));
+      case 500 || 503 || 529:
+        throw OnlineScanException(OnlineFailure.busy, _short(response.body));
+      case 401 || 403:
+        throw OnlineScanException(OnlineFailure.failed,
+            'Claude key rejected (HTTP ${response.status})');
+      default:
+        throw OnlineScanException(OnlineFailure.failed,
+            'HTTP ${response.status}: ${_short(response.body)}');
+    }
+    final Map<String, dynamic> message;
+    try {
+      message = jsonDecode(response.body) as Map<String, dynamic>;
+    } catch (error) {
+      throw OnlineScanException(OnlineFailure.failed, '$error');
+    }
+    // Read stop_reason before the content: a refusal or a cut-off answer
+    // may not match the schema.
+    switch (message['stop_reason']) {
+      case 'refusal':
+        final category = (message['stop_details'] as Map?)?['category'];
+        throw OnlineScanException(OnlineFailure.refused,
+            'Claude declined (${category ?? 'no category'})');
+      case 'max_tokens':
+        throw const OnlineScanException(
+            OnlineFailure.failed, 'Claude answer cut off at max_tokens');
+    }
+    if (message['model'] != info.id) {
+      debugPrint('${info.id} declined; ${message['model']} answered instead');
     }
     try {
       return OnlineScan.fromResponse(response.body, spec,

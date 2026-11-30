@@ -366,7 +366,7 @@ def main():
     args = ap.parse_args()
     if args.print_request:
         with open(args.print_request, 'w', encoding='utf-8', newline='\n') as f:
-            json.dump({'model': ONLINE['model'], 'prompt': PROMPT, 'schema': SCHEMA}, f, ensure_ascii=False, indent=2)
+            json.dump({'model': ONLINE['models']['lite']['id'], 'prompt': PROMPT, 'schema': SCHEMA}, f, ensure_ascii=False, indent=2)
             f.write('\n')
         return
     if not args.images:

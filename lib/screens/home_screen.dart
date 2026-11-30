@@ -110,8 +110,8 @@ class _HomeScreenState extends State<HomeScreen> {
       final plates = await detector;
       if (!mounted) return;
       logged = await Navigator.of(context).push<bool>(MaterialPageRoute(
-        builder: (_) => ScanScreen(
-            datasets: datasets, recognizer: model, detector: plates),
+        builder: (_) =>
+            ScanScreen(datasets: datasets, recognizer: model, detector: plates),
       ));
     } finally {
       _scanning = false;
@@ -164,6 +164,7 @@ class _HomeScreenState extends State<HomeScreen> {
       TodayScreen(
         key: todayKey,
         waterReminders: widget.waterReminders,
+        reminders: widget.reminders,
         onOpenDiary: () => _openFoodTab(_FoodTab.diary),
         onOpenWorkout: () => _select(_Section.workout),
         onOpenProfile: () => _select(_Section.profile),

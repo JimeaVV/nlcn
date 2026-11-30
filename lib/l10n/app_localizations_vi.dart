@@ -344,6 +344,32 @@ class AppLocalizationsVi extends AppLocalizations {
   String get noExerciseLogs => 'Chưa có nhật ký bài tập.';
 
   @override
+  String get progressTitle => 'TIẾN BỘ THEO BÀI TẬP';
+
+  @override
+  String get progressNeedTwo => 'Ghi bài này ít nhất 2 lần để thấy biểu đồ.';
+
+  @override
+  String progressSummary(
+      String first, String last, String firstVolume, String lastVolume) {
+    return 'Mức tạ: $first → $last kg. Khối lượng 3 hiệp (tạ × số lần): $firstVolume → $lastVolume kg.';
+  }
+
+  @override
+  String progressRepsSummary(String first, String last) {
+    return 'Tổng số lần 3 hiệp: $first → $last.';
+  }
+
+  @override
+  String get progressRepsUnit => 'lần';
+
+  @override
+  String progressChartSemantics(String exercise, String count, String firstDate,
+      String first, String lastDate, String last, String unit) {
+    return 'Biểu đồ $exercise, $count lần ghi. Từ $firstDate: $first $unit đến $lastDate: $last $unit. Các lần ghi được liệt kê bên dưới.';
+  }
+
+  @override
   String deleteRecordTitle(String record) {
     return 'Xóa $record?';
   }
@@ -1353,6 +1379,13 @@ class AppLocalizationsVi extends AppLocalizations {
       'Chưa được cấp quyền thông báo. Hãy bật trong Cài đặt của Android.';
 
   @override
+  String get remindersExactHint =>
+      'Nhắc có thể tới trễ vì máy chưa cho app đặt báo thức đúng giờ.';
+
+  @override
+  String get remindersExactAllow => 'Cho phép';
+
+  @override
   String remindersChangeTime(String meal) {
     return 'Đổi giờ nhắc $meal';
   }
@@ -1489,7 +1522,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String waterRemindersBody(String goal) {
-    return 'Mỗi lần nhắc là một câu ngẫu nhiên. Hôm nào đã uống đủ $goal thì app thôi nhắc. Mở app ít nhất 7 ngày một lần để nhắc không bị ngắt.';
+    return 'Mỗi lần nhắc là một câu ngẫu nhiên. Hôm nào đã uống đủ $goal thì app thôi nhắc.';
   }
 
   @override
@@ -1692,7 +1725,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get scanAskingOnline => 'Đang hỏi Gemini (dev test)…';
+  String get scanAskingOnline => 'Đang hỏi model online (dev test)…';
 
   @override
   String get scanUseOffline => 'Dùng kết quả trên máy';
@@ -1703,10 +1736,11 @@ class AppLocalizationsVi extends AppLocalizations {
       reason,
       {
         'offline': 'Không có mạng, đã dùng nhận diện trên máy.',
-        'timeout': 'Gemini trả lời quá lâu, đã dùng nhận diện trên máy.',
-        'busy': 'Gemini đang quá tải, đã dùng nhận diện trên máy.',
-        'quota': 'Hết lượt Gemini hôm nay, đã dùng nhận diện trên máy.',
-        'other': 'Gemini bị lỗi, đã dùng nhận diện trên máy.',
+        'timeout': 'Model online trả lời quá lâu, đã dùng nhận diện trên máy.',
+        'busy': 'Model online đang quá tải, đã dùng nhận diện trên máy.',
+        'quota': 'Model online hết lượt, đã dùng nhận diện trên máy.',
+        'refused': 'Claude từ chối ảnh này, đã dùng nhận diện trên máy.',
+        'other': 'Model online bị lỗi, đã dùng nhận diện trên máy.',
       },
     );
     return '$_temp0';
@@ -1719,78 +1753,98 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String scanOnlineHint(String model) {
+    return '$model (dev test) nhận ra các món này.';
+  }
+
+  @override
+  String scanOnlineHintUnmeasured(String model) {
+    return '$model (dev test, chưa đo) nhận ra các món này.';
+  }
+
+  @override
+  String scanOnlineFellBack(String asked, String model) {
+    return '$asked không trả lời được, nên $model (dev test) nhận ra các món này.';
+  }
+
+  @override
+  String scanGeminiEstimate(String grams) {
+    return 'Dùng số gam AI đoán: $grams g (chưa kiểm chứng)';
+  }
+
+  @override
+  String scanOnlineOthers(String names) {
+    return 'AI còn thấy (app chưa có dữ liệu): $names';
+  }
+
+  @override
+  String get onlineTitle => 'Nhận diện online (dev test)';
+
+  @override
+  String get onlineSwitch => 'Gửi ảnh cho model online khi quét';
+
+  @override
+  String get onlineNote =>
+      'Mất mạng hay model online lỗi thì app dùng nhận diện trên máy.';
+
+  @override
+  String get onlineKeyLabel => 'Khoá Gemini API';
+
+  @override
+  String get onlineKeySave => 'Lưu khoá';
+
+  @override
+  String onlineKeySaved(String ending) {
+    return 'Đã lưu khoá …$ending';
+  }
+
+  @override
+  String get onlineKeyRemove => 'Xoá khoá';
+
+  @override
+  String get onlineKeyInvalid =>
+      'Khoá không đúng dạng: khoá Gemini bắt đầu bằng AIza và dài 39 ký tự.';
+
+  @override
+  String get onlineKeyNote =>
+      'Dán khoá lấy từ Google AI Studio. Khoá chỉ lưu trên máy này, được Android mã hoá, không nằm trong file APK.';
+
+  @override
+  String get onlineClaudeKeyLabel => 'Khoá Claude API';
+
+  @override
+  String get onlineClaudeKeyInvalid =>
+      'Khoá không đúng dạng: khoá Claude bắt đầu bằng sk-ant-.';
+
+  @override
+  String get onlineClaudeKeyNote =>
+      'Dán khoá lấy từ Claude Console. Khoá chỉ lưu trên máy này, được Android mã hoá, tách riêng khoá Gemini, không nằm trong file APK.';
+
+  @override
+  String onlineNeedsKey(String provider) {
     String _temp0 = intl.Intl.selectLogic(
-      model,
+      provider,
       {
-        'hydrogen':
-            'Gemini Hydrogen 4 (dev test, chưa đo) nhận ra các món này.',
-        'other': 'Gemini Lite 3.5 (dev test) nhận ra các món này.',
+        'anthropic': 'Model này cần khoá Claude.',
+        'other': 'Model này cần khoá Gemini.',
       },
     );
     return '$_temp0';
   }
 
   @override
-  String get scanOnlineFellBack =>
-      'Hydrogen 4 không trả lời được, nên Gemini Lite 3.5 (dev test) nhận ra các món này.';
-
-  @override
-  String scanOnlineOthers(String names) {
-    return 'Gemini còn thấy (app chưa có dữ liệu): $names';
-  }
-
-  @override
-  String get onlineTitle => 'Gemini (dev test)';
-
-  @override
-  String get onlineSwitch => 'Gửi ảnh cho Gemini khi quét';
-
-  @override
-  String get onlineNote =>
-      'Mất mạng hay Gemini lỗi thì app dùng nhận diện trên máy.';
-
-  @override
   String get onlineBody =>
-      'Bản thử nghiệm, dùng khoá API của nhóm. Khi bật, mỗi lần quét app gửi ảnh món ăn tới Gemini của Google. Gemini chỉ cho biết trên đĩa có món gì; số gam lấy theo khẩu phần thường, kcal và macro vẫn lấy từ dữ liệu có nguồn của app. Trên bộ ảnh thử, Gemini nhận ra 76,5% món, nhận diện trên máy 56,4%.';
+      'Bản thử nghiệm, dùng khoá API của nhóm. Khi bật, mỗi lần quét app gửi ảnh món ăn tới model đã chọn: Gemini của Google hoặc Claude của Anthropic. Model chỉ cho biết trên đĩa có món gì và đoán số gam; kcal và macro vẫn lấy từ dữ liệu có nguồn của app. Trên bộ ảnh thử, Gemini Lite 3.5 nhận ra 76,5% món, nhận diện trên máy 56,4%; các model khác chưa đo.';
 
   @override
-  String get onlineConsentTitle => 'Gửi ảnh lên Google?';
+  String get onlineConsentTitle => 'Gửi ảnh lên dịch vụ AI?';
 
   @override
   String get onlineConsentBody =>
-      'Mỗi lần quét, ảnh món ăn được gửi tới Gemini của Google để nhận món. Ảnh đã được thu nhỏ và bỏ vị trí, thông tin máy chụp; app không gửi gì khác. Bản dev test dùng gói miễn phí, nên Google có thể dùng ảnh để cải thiện sản phẩm của họ. Tắt lúc nào cũng được trong Cài đặt.';
+      'Mỗi lần quét, ảnh món ăn được gửi tới model đã chọn để nhận món: Gemini của Google hoặc Claude của Anthropic. Ảnh đã được thu nhỏ và bỏ vị trí, thông tin máy chụp; app không gửi gì khác. Với Gemini, bản dev test dùng gói miễn phí, nên Google có thể dùng ảnh để cải thiện sản phẩm của họ. Tắt lúc nào cũng được trong Cài đặt.';
 
   @override
   String get onlineConsentAccept => 'Đồng ý gửi';
 
   @override
   String get onlineModelLabel => 'Model';
-
-  @override
-  String onlineModelName(String model) {
-    String _temp0 = intl.Intl.selectLogic(
-      model,
-      {
-        'flashLite': 'Lite 3.5',
-        'hydrogen': 'Hydrogen 4',
-        'other': 'Gemini',
-      },
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String onlineModelNote(String model) {
-    String _temp0 = intl.Intl.selectLogic(
-      model,
-      {
-        'flashLite':
-            'Đã đo: nhận ra 76,5% món, khoảng 2,4 giây một ảnh, 500 ảnh mỗi ngày.',
-        'hydrogen':
-            'Gemini 4, mới nhất, chưa đo. Chưa rõ giới hạn mỗi ngày. Khi quá tải, app tự dùng Lite 3.5.',
-        'other': '',
-      },
-    );
-    return '$_temp0';
-  }
 }

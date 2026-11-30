@@ -38,6 +38,32 @@ class LocalNotifications {
         true;
   }
 
+  AndroidFlutterLocalNotificationsPlugin? get _android =>
+      plugin.resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin>();
+
+  /// True when Android lets the app set exact alarms: always before
+  /// Android 12, and on 12+ once the user allowed it in Settings.
+  Future<bool> canScheduleExact() async {
+    await ready();
+    return await _android?.canScheduleExactNotifications() ?? false;
+  }
+
+  /// Opens Android's "Alarms & reminders" setting for the app; true when
+  /// exact alarms are allowed afterwards.
+  Future<bool> requestExact() async {
+    await ready();
+    return await _android?.requestExactAlarmsPermission() ?? false;
+  }
+
+  /// How reminders are scheduled (CR-C3, docs/bao_tri): exact when allowed.
+  /// Inexact alarms count against the app's standby bucket, and in the
+  /// RARE bucket Android lets one through an hour, so reminders came late
+  /// and several at once.
+  Future<AndroidScheduleMode> scheduleMode() async => await canScheduleExact()
+      ? AndroidScheduleMode.exactAllowWhileIdle
+      : AndroidScheduleMode.inexactAllowWhileIdle;
+
   /// Cancels the scheduled notifications whose id is in [first, last], and
   /// leaves the others alone.
   Future<void> cancelRange(int first, int last) async {

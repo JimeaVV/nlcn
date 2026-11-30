@@ -2338,6 +2338,168 @@
       "muscle_group": "Forearms",
       "equipment": "Cable",
       "level": "Beginner"
+    },
+    {
+      "name": "Push press",
+      "muscle_group": "Shoulders",
+      "equipment": "Barbell",
+      "level": "Pro"
+    },
+    {
+      "name": "Barbell Z press",
+      "muscle_group": "Shoulders",
+      "equipment": "Barbell",
+      "level": "Pro"
+    },
+    {
+      "name": "Handstand push-up",
+      "muscle_group": "Shoulders",
+      "equipment": "Body Only",
+      "level": "Pro"
+    },
+    {
+      "name": "Paused bench press",
+      "muscle_group": "Chest",
+      "equipment": "Barbell",
+      "level": "Pro"
+    },
+    {
+      "name": "Archer push-up",
+      "muscle_group": "Chest",
+      "equipment": "Body Only",
+      "level": "Pro"
+    },
+    {
+      "name": "Ring dip",
+      "muscle_group": "Triceps",
+      "equipment": "Other",
+      "level": "Pro"
+    },
+    {
+      "name": "JM press",
+      "muscle_group": "Triceps",
+      "equipment": "Barbell",
+      "level": "Pro"
+    },
+    {
+      "name": "Weighted pull-up",
+      "muscle_group": "Lats",
+      "equipment": "Other",
+      "level": "Pro"
+    },
+    {
+      "name": "Archer pull-up",
+      "muscle_group": "Lats",
+      "equipment": "Body Only",
+      "level": "Pro"
+    },
+    {
+      "name": "Muscle-up",
+      "muscle_group": "Lats",
+      "equipment": "Body Only",
+      "level": "Pro"
+    },
+    {
+      "name": "Pendlay row",
+      "muscle_group": "Middle Back",
+      "equipment": "Barbell",
+      "level": "Pro"
+    },
+    {
+      "name": "Seal row",
+      "muscle_group": "Middle Back",
+      "equipment": "Barbell",
+      "level": "Pro"
+    },
+    {
+      "name": "Deficit deadlift",
+      "muscle_group": "Lower Back",
+      "equipment": "Barbell",
+      "level": "Pro"
+    },
+    {
+      "name": "Rack pull",
+      "muscle_group": "Traps",
+      "equipment": "Barbell",
+      "level": "Pro"
+    },
+    {
+      "name": "Weighted chin-up",
+      "muscle_group": "Biceps",
+      "equipment": "Other",
+      "level": "Pro"
+    },
+    {
+      "name": "Pistol squat",
+      "muscle_group": "Quadriceps",
+      "equipment": "Body Only",
+      "level": "Pro"
+    },
+    {
+      "name": "Pause back squat",
+      "muscle_group": "Quadriceps",
+      "equipment": "Barbell",
+      "level": "Pro"
+    },
+    {
+      "name": "Barbell jump squat",
+      "muscle_group": "Quadriceps",
+      "equipment": "Barbell",
+      "level": "Pro"
+    },
+    {
+      "name": "Nordic hamstring curl",
+      "muscle_group": "Hamstrings",
+      "equipment": "Body Only",
+      "level": "Pro"
+    },
+    {
+      "name": "Sumo deadlift",
+      "muscle_group": "Glutes",
+      "equipment": "Barbell",
+      "level": "Pro"
+    },
+    {
+      "name": "Dragon flag",
+      "muscle_group": "Abdominals",
+      "equipment": "Body Only",
+      "level": "Pro"
+    },
+    {
+      "name": "L-sit",
+      "muscle_group": "Abdominals",
+      "equipment": "Body Only",
+      "level": "Pro"
+    },
+    {
+      "name": "Toes-to-bar",
+      "muscle_group": "Abdominals",
+      "equipment": "Body Only",
+      "level": "Pro"
+    },
+    {
+      "name": "Standing ab rollout",
+      "muscle_group": "Abdominals",
+      "equipment": "Other",
+      "level": "Pro"
+    },
+    {
+      "name": "Hanging windshield wiper",
+      "muscle_group": "Abdominals",
+      "equipment": "Body Only",
+      "level": "Pro"
+    },
+    {
+      "name": "Weighted decline sit-up",
+      "muscle_group": "Abdominals",
+      "equipment": "Other",
+      "level": "Pro"
+    },
+    {
+      "name": "Landmine 180",
+      "muscle_group": "Abdominals",
+      "equipment": "Barbell",
+      "level": "Pro"
     }
   ]
 }

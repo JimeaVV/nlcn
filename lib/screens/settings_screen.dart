@@ -60,18 +60,11 @@ class SettingsScreen extends StatelessWidget {
 
   DatabaseService get _database => database ?? DatabaseService.instance;
 
-  ({String title, String body}) Function(MealSlot) _reminderTexts(
-          AppLocalizations l10n) =>
-      (meal) => (
-            title: l10n.reminderNotificationTitle(l10n.mealSlotLabel(meal)),
-            body: l10n.reminderNotificationBody,
-          );
-
   Future<void> _toggleReminders(BuildContext context, bool value) async {
     final l10n = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
     final allowed = await reminders!.setEnabled(value,
-        texts: _reminderTexts(l10n), channelName: l10n.reminderChannel);
+        texts: mealReminderTexts(l10n), channelName: l10n.reminderChannel);
     if (!allowed) {
       messenger.showSnackBar(SnackBar(content: Text(l10n.remindersDenied)));
     }
@@ -86,7 +79,20 @@ class SettingsScreen extends StatelessWidget {
     );
     if (time == null) return;
     await controller.setTime(meal, time,
-        texts: _reminderTexts(l10n), channelName: l10n.reminderChannel);
+        texts: mealReminderTexts(l10n), channelName: l10n.reminderChannel);
+  }
+
+  /// Asks Android for exact alarms (CR-C3), then schedules the meal and
+  /// water reminders again so they use them.
+  Future<void> _allowExactReminders(BuildContext context) async {
+    final l10n = context.l10n;
+    final allowed = await reminders!.allowExact(
+        texts: mealReminderTexts(l10n), channelName: l10n.reminderChannel);
+    if (allowed) {
+      await waterReminders?.refresh(
+          texts: WaterReminderTexts.of(l10n),
+          goalReachedToday: await _waterGoalReached());
+    }
   }
 
   /// Whether today's water already reaches the goal; reminders then skip
@@ -143,7 +149,7 @@ class SettingsScreen extends StatelessWidget {
     await localeController.setLanguage(language);
     final l10n = lookupAppLocalizations(language.locale);
     await reminders?.refresh(
-        texts: _reminderTexts(l10n), channelName: l10n.reminderChannel);
+        texts: mealReminderTexts(l10n), channelName: l10n.reminderChannel);
     await waterReminders?.refresh(
         texts: WaterReminderTexts.of(l10n),
         goalReachedToday: await _waterGoalReached());
@@ -417,7 +423,7 @@ class SettingsScreen extends StatelessWidget {
 
 extension on SettingsScreen {
   /// Turning online recognition on asks first, once, whether photos may be
-  /// sent to Google.
+  /// sent to Google or Anthropic.
   Future<void> _toggleOnline(BuildContext context, bool value) async {
     final online = _online;
     if (!value || online.consented) return online.setEnabled(value);
@@ -456,38 +462,50 @@ extension on SettingsScreen {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            _OnlineKeyField(online: _online),
+            const SizedBox(height: 8),
+            _OnlineKeyField(
+                online: _online, provider: OnlineProvider.anthropic),
             SwitchListTile(
               key: const ValueKey('online-switch'),
               contentPadding: EdgeInsets.zero,
               title: Text(l10n.onlineSwitch),
               value: _online.enabled,
-              onChanged: (value) => _toggleOnline(context, value),
+              // A key comes first (CR-A1): no build carries one. It must be
+              // the chosen model's key (CR-A5).
+              onChanged: _online.hasKeyFor(_online.model)
+                  ? (value) => _toggleOnline(context, value)
+                  : null,
             ),
             Text(l10n.onlineNote, style: TextStyle(color: CyberColors.muted)),
             const SizedBox(height: 14),
             Text(l10n.onlineModelLabel,
                 style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 8),
-            SizedBox(
-              width: double.infinity,
-              child: SegmentedButton<OnlineModel>(
-                showSelectedIcon: false,
-                segments: [
-                  for (final model in OnlineModel.values)
-                    ButtonSegment(
-                      value: model,
-                      label: Text(l10n.onlineModelName(model.name),
-                          key: ValueKey('online-model-${model.name}')),
-                    ),
-                ],
-                selected: {_online.model},
-                onSelectionChanged: (value) => _online.setModel(value.single),
-              ),
+            // Five models do not fit one row at 360 px, so chips wrap.
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final model in OnlineModel.values)
+                  ChoiceChip(
+                    label: Text(_online.info(model)?.short ?? model.name,
+                        key: ValueKey('online-model-${model.name}')),
+                    selected: _online.model == model,
+                    onSelected: (_) => _online.setModel(model),
+                  ),
+              ],
             ),
             const SizedBox(height: 8),
-            Text(l10n.onlineModelNote(_online.model.name),
+            Text(_online.info(_online.model)?.noteIn(l10n.localeName) ?? '',
                 key: const ValueKey('online-model-note'),
                 style: TextStyle(color: CyberColors.muted)),
+            if (!_online.hasKeyFor(_online.model)) ...[
+              const SizedBox(height: 4),
+              Text(l10n.onlineNeedsKey(_online.providerOf(_online.model).name),
+                  key: const ValueKey('online-needs-key'),
+                  style: TextStyle(color: CyberColors.warning)),
+            ],
           ],
         ),
       ),
@@ -661,9 +679,134 @@ extension on SettingsScreen {
                 ),
                 onTap: () => _pickReminderTime(context, entry.key),
               ),
+            if (controller.enabled && !controller.exactAllowed)
+              Padding(
+                key: const ValueKey('reminders-exact-hint'),
+                padding: const EdgeInsets.only(top: 4),
+                child: Row(
+                  children: [
+                    const Icon(Icons.alarm_off_rounded, size: 20),
+                    const SizedBox(width: 12),
+                    Expanded(child: Text(l10n.remindersExactHint)),
+                    TextButton(
+                      key: const ValueKey('reminders-allow-exact'),
+                      onPressed: () => _allowExactReminders(context),
+                      child: Text(l10n.remindersExactAllow),
+                    ),
+                  ],
+                ),
+              ),
           ],
         ),
       ),
+    );
+  }
+}
+
+/// The tester's Gemini key (CR-A1, docs/bao_tri): a field to paste it in,
+/// then only its last four characters and a way to remove it.
+/// The field for one provider's key: Gemini (CR-A1) or Claude (CR-A5).
+class _OnlineKeyField extends StatefulWidget {
+  const _OnlineKeyField(
+      {required this.online, this.provider = OnlineProvider.google});
+
+  final OnlineRecognizer online;
+  final OnlineProvider provider;
+
+  @override
+  State<_OnlineKeyField> createState() => _OnlineKeyFieldState();
+}
+
+class _OnlineKeyFieldState extends State<_OnlineKeyField> {
+  final _controller = TextEditingController();
+  bool _invalid = false;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  bool get _claude => widget.provider == OnlineProvider.anthropic;
+
+  /// Keys of the Gemini field stay as they were, so tests and screenshots
+  /// still find them.
+  ValueKey<String> _id(String part) =>
+      ValueKey(_claude ? 'online-claude-key-$part' : 'online-key-$part');
+
+  Future<void> _save() async {
+    final saved = _claude
+        ? await widget.online.setClaudeKey(_controller.text)
+        : await widget.online.setKey(_controller.text);
+    if (!mounted) return;
+    setState(() => _invalid = !saved);
+    if (saved) _controller.clear();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final online = widget.online;
+    final muted = TextStyle(color: CyberColors.muted);
+    final ending = _claude ? online.claudeKeyEnding : online.keyEnding;
+    if (ending != null) {
+      return Row(
+        children: [
+          Icon(_claude ? Icons.vpn_key_outlined : Icons.key_rounded, size: 20),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+                '${_claude ? 'Claude' : 'Gemini'} · ${l10n.onlineKeySaved(ending)}',
+                key: _id('saved')),
+          ),
+          TextButton(
+            key: _id('remove'),
+            onPressed: () async {
+              if (online.providerOf(online.model) == widget.provider) {
+                await online.setEnabled(false);
+              }
+              _claude
+                  ? await online.setClaudeKey(null)
+                  : await online.setKey(null);
+            },
+            child: Text(l10n.onlineKeyRemove),
+          ),
+        ],
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextField(
+          key: _id('field'),
+          controller: _controller,
+          obscureText: true,
+          autocorrect: false,
+          enableSuggestions: false,
+          decoration: InputDecoration(
+            labelText:
+                _claude ? l10n.onlineClaudeKeyLabel : l10n.onlineKeyLabel,
+            errorText: _invalid
+                ? (_claude
+                    ? l10n.onlineClaudeKeyInvalid
+                    : l10n.onlineKeyInvalid)
+                : null,
+            errorMaxLines: 3,
+          ),
+          onSubmitted: (_) => _save(),
+        ),
+        const SizedBox(height: 6),
+        Text(_claude ? l10n.onlineClaudeKeyNote : l10n.onlineKeyNote,
+            style: muted),
+        Align(
+          alignment: Alignment.centerRight,
+          child: TextButton(
+            key: _id('save'),
+            onPressed: _save,
+            child: Text(l10n.onlineKeySave),
+          ),
+        ),
+      ],
     );
   }
 }
