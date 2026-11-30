@@ -783,3 +783,74 @@ phân tích ảnh hưởng, cách sửa và cách kiểm thử. Kế hoạch và
     `NO_RESTRICT_APP` nên được để yên). Đây là cài đặt hệ thống, người dùng
     tự đổi. Chưa thử với MacroRunner; nếu thử thấy hiệu quả thì thêm một dòng
     hướng dẫn trong Settings cho máy Xiaomi.
+
+### 2026-11-30 · CR-A5 · Gemini 4 Hydrogen và ba model Claude
+
+- **Tiếp nhận:** người dùng nhờ phiên NLCN chuyển việc sang nhánh này vì
+  thuộc môn Bảo trì: đưa Gemini 4 Hydrogen lại thành model "strong", thêm
+  lựa chọn model Claude (người dùng đã có khoá Claude API). Xếp loại thích
+  ứng, lý do ghi trong kế hoạch mục 3.2. Người phụ trách: Giang (vùng Gemini
+  online). Phụ thuộc CR-A1 (khoá không nằm trong APK) và CR-A2 (model khai
+  báo trong `online_classes.json`).
+- **Hiện trạng (tái hiện bằng đọc code):** `online_classes.json` ghi
+  `strong` là `gemini-3.8-flash`; `OnlineRecognizer` chỉ có một khoá
+  (Gemini) và chỉ gọi Interactions API của Google.
+- **Phân tích ảnh hưởng:**
+  - `lib/services/online_recognizer.dart`: thêm `OnlineProvider`, ba loại
+    model `haiku`, `sonnet`, `opus` (kèm thời gian chờ và model dự phòng
+    `fallback`), trường `provider`, `effort`, `server_fallback` trong
+    `OnlineModelInfo`, `OnlineSpec.claudeSchema`, khoá Claude
+    (`setClaudeKey`, `hasClaudeKey`, `hasKeyFor`), `_askClaude`,
+    `OnlineFailure.refused`. `consentVersion` lên 2 vì lời đồng ý giờ nhắc
+    cả Anthropic.
+  - `assets/models/online_classes.json`: `strong` thành Hydrogen, thêm ba
+    model Claude.
+  - `lib/screens/settings_screen.dart`: ô dán khoá Claude riêng, chọn model
+    bằng chip (5 model không vừa một hàng ở 360 px), dòng "Model này cần
+    khoá …".
+  - l10n vi/en: bỏ chữ "Gemini" ghi cứng ở các chuỗi chung, thêm 4 chuỗi.
+  - `tool/check_secrets.py`: bắt cả khoá Claude (`sk-ant-…`).
+  - Tài liệu: `docs/CHE_DO_ONLINE.md`, `docs/MODEL_CONTRACT.md`.
+  - Không đổi: cách ghép đĩa, số dinh dưỡng (vẫn lấy từ CSV), database.
+  - Rủi ro: gọi Claude tốn tiền thật; chưa đo trên bộ ảnh thử.
+- **Đặc tả:**
+  - Chọn được 5 model: Lite 3.5, Hydrogen 4, Haiku 5.5, Sonnet 5.5, Opus
+    5.5. Lựa chọn Flash 3.8 đã lưu thành Hydrogen.
+  - Model Claude cần khoá Claude, dán trong Cài đặt, lưu tách khỏi khoá
+    Gemini; thiếu khoá của model đang chọn thì không bật được.
+  - Claude trả cùng schema (21 lớp + `other`, `name`, `grams`). Từ chối
+    (`refusal`) hay bị cắt (`max_tokens`) thì báo rõ và dùng kết quả trên
+    máy.
+  - Không khoá nào nằm trong repo hay APK.
+- **Thiết kế:**
+  - Gọi `POST https://api.anthropic.com/v1/messages` bằng HTTP thô (Dart
+    không có SDK chính thức), header `x-api-key`,
+    `anthropic-version: 2026-10-21`. Ảnh là content block `image` base64,
+    đặt trước câu lệnh. Ép JSON bằng `output_config.format`
+    (`json_schema`), không prefill, không `temperature`, `max_tokens` 4096.
+  - `effort: low` cho cả ba model (Opus 5.5 không tắt được suy nghĩ). Sonnet
+    và Opus gửi `fallbacks: "default"` với header
+    `server-side-fallback-2026-07-01`, theo skill claude-api; Haiku 5.5
+    không có fallback phía server.
+  - Quá tải (500, 503, 529, hết giờ): hỏi lại rồi chuyển sang model nhanh
+    hơn cùng nhà cung cấp (Sonnet, Opus sang Haiku), để không cần khoá
+    khác. 429: tạm ngừng model đó 1 phút. 401, 403: báo khoá sai.
+  - Phương án đã cân nhắc: dự phòng sang Gemini Lite khi Claude quá tải.
+    Không chọn vì người thử có thể chỉ có khoá Claude.
+- **Kiểm thử:**
+  - `test/online_claude_test.dart`, 12 test: model đọc từ JSON; request
+    đúng URL, header, ảnh, câu lệnh, schema đóng, effort, không prefill;
+    Sonnet, Opus có fallback; đọc câu trả lời; refusal; max_tokens; 429 tạm
+    ngừng; 529 hỏi lại rồi Haiku trả lời; khoá sai; khoá Claude tách khoá
+    Gemini; cần đúng khoá của model; lời đồng ý cũ phải hỏi lại.
+  - `test/online_recognizer_test.dart`: test mới "a saved Flash 3.8 choice
+    becomes Hydrogen 4"; `test/online_key_test.dart`: ô khoá Claude trong
+    Cài đặt.
+  - `tool/test_check_secrets.py`: thêm test khoá Claude (5/5 qua).
+  - `flutter gen-l10n`, `flutter analyze` sạch, `dart format` sạch,
+    `flutter test` 330 test qua (trước 317), 45 ảnh màn hình vẽ không tràn,
+    `python tool/check_vn_food.py` OK, `check_secrets.py repo` sạch.
+- **Chưa làm:** chưa gọi API thật (chưa có khoá trên máy này, và đo tốn
+  tiền). Đề xuất đo Hydrogen và ba model Claude trên 459 ảnh test như đã đo
+  Lite; ước tính thô Haiku khoảng 0,1 USD, Sonnet 2–3 USD, Opus từ 5 USD.
+  Chờ người dùng duyệt.
