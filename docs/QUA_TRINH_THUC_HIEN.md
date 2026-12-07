@@ -3598,6 +3598,10 @@ lỗi, `dart format` không đổi file nào, `flutter test` qua hết,
 thấy khoá. Hydrogen và ba model Claude chưa được đo trên 459 ảnh test (tốn
 tiền API, chờ người dùng duyệt).
 
+Bản build 166 (dev test, `ONLINE_MODE=true`, versionCode 2166) đã cài đè lên
+điện thoại test: chữ ký khớp chứng chỉ release, `check_secrets.py apk` không
+thấy khoá, app mở không crash.
+
 ---
 
 ## 3. Việc còn tồn đọng
