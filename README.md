@@ -1,154 +1,135 @@
-# OptiFit — offline Android app
+# MacroRunner: offline Android app for Vietnamese food and training
 
-OptiFit generates meal plans, workout routines and Progressive Overload targets
-entirely on the device. The Android APK includes its food and exercise datasets.
-No server, API address, Python installation or internet connection is required
-to use the installed app.
+MacroRunner photographs a meal, recognises the dish and the foods on the plate,
+and estimates its calories and macros from a sourced Vietnamese nutrition
+table. It also plans Vietnamese meals, builds workout routines and suggests
+Progressive Overload targets. Everything, including the three recognition
+models, runs on the phone. The app is the NLCN project of a two-person team
+(`docs/PHAN_CONG.md`) and grew out of OptiFit 1.0, the NLCSN project
+(<https://github.com/JimeaVV/nlcsn>). `docs/THAY_DOI_TU_NLCSN.md` lists what
+changed since then, in Vietnamese.
 
-Version 1.2 adds a separate Vietnamese profile screen with lose/maintain/gain
-goals, independent calorie/protein overrides, daily weight history and a chart.
-Save the profile first, then generate a meal plan from the Meal tab. Profile
-and weight changes invalidate outdated meal recommendations.
+In the code the app keeps its old name: Dart package `optifit`, application ID
+`io.github.jimeavv.optifit`. Changing the ID would make Android treat it as a
+different app and lose the user's data.
 
-The interface is available in Vietnamese (default) and English. Switch the
-language under Settings (gear icon in the top bar); the choice is saved on the
-device.
+## What the app does
 
-Navigation: the bottom bar is *Today · Food · Scan · Workout · Profile*.
-Scan is a raised action button in the middle (manual logging until the
-on-device recognition model ships). Food has top tabs *Diary · Meal plan ·
-Saved*, Workout has *Session · History*. Settings (language, theme, clearing
-saved plans and logs) is the gear icon in the top bar.
+- **Scan.** The in-app camera takes a photo; three TFLite models read it:
+  - `food_v1.tflite`, EfficientNetB3 with two heads: one of 91 dishes (plus
+    `khac` for dishes the app does not know) and 25 components. Test top-1
+    87.1%, top-3 95.0% on 22,229 photos.
+  - `detector.tflite`, YOLO11s, finds 21 kinds of food on a plate (rice,
+    chicken, pork, egg, vegetables…).
+  - `meat_classifier.tflite`, MobileNetV3, takes a second look at each meat
+    box. With the detector it finds 58.4% of the foods (455/779) on 460 cơm
+    phần test photos, with 187 wrong finds.
 
-The Diary tab records what the user actually ate per day and meal: foods from
-the bundled dataset by weight, custom dishes by calories/macros, or a whole
-generated plan via "Log to today's diary". Totals are compared with the profile
-targets. Entries keep a nutrition snapshot plus a `source`
-(`manual`/`mealPlan`/`camera`) and optional `confidence`, so future on-device
-food recognition can write to the same table.
+  The user confirms the dish, components and portion before anything is
+  logged. Thresholds come from the model cards in `assets/models/`, so a new
+  model needs no code change.
+- **Diary.** Meals per day, search without diacritics, favourites, recent
+  foods, water. Entries keep a nutrition snapshot, so later dataset fixes do
+  not change past days.
+- **Meal plan.** Whole Vietnamese dishes or a cơm phần (rice, one or two
+  mains, vegetables, soup) composed by Branch & Bound with protein and calorie
+  bounds, at most 300,000 nodes and a seed, so the same seed gives the same
+  plan.
+- **Workout.** 123 exercises (38 Beginner, 49 Intermediate, 36 Pro), routines
+  by level and time, Progressive Overload from the last two sessions, a rest
+  timer and a progress chart per exercise.
+- **Today, profile, reminders.** Calorie ring, macros, water, streak, weight
+  history, an adaptive TDEE from logged data, meal and water reminders (exact
+  alarms when Android allows them), a home screen widget, JSON backup and
+  restore. Vietnamese (default) and English.
+
+### Optional online mode (test builds only)
+
+Builds made with `--dart-define=ONLINE_MODE=true` can also send the photo to
+Gemini (Lite 3.5, Hydrogen 4) or Claude (Haiku, Sonnet, Opus 5.5). The tester
+pastes their own API key in Settings; Android stores it encrypted, and no key
+is in the repository or any APK. The model only names foods from the
+detector's 21 classes; calories still come from the app's CSV files. CI and
+release builds have no online mode and never connect. Details:
+`docs/CHE_DO_ONLINE.md`.
+
+## Install
+
+Every push to `main` builds signed APKs in GitHub Actions and publishes them
+as the rolling [`latest` release](https://github.com/JimeaVV/nlcn/releases/tag/latest).
+Pick `OptiFit-…-arm64-v8a.apk` for current phones (the file name still uses
+the old name), copy it to the phone and install it. The installed app works
+offline from its first launch.
 
 ## Run and build
 
-Install Flutter and the Android SDK on the development computer, then run:
+Flutter 3.44.4 and the Android SDK are needed on the development computer.
 
 ```powershell
 flutter pub get
 flutter run
+flutter build apk --release --split-per-abi
 ```
 
-Build an installable Android APK:
+Release builds use the project key when `android/key.properties` exists
+(git-ignored; it points to a keystore kept outside the repository). Without
+it they fall back to the debug key, which builds but cannot update an install
+signed with the real key. Keep the keystore backed up: without it no
+installed copy can ever be updated.
+
+## Checks
+
+GitHub Actions (`.github/workflows/ci.yml`) runs on every pull request into
+`main` and blocks the merge until it is green:
 
 ```powershell
-flutter build apk --release
+flutter gen-l10n               # lib/l10n must match the .arb files
+dart format --output=none --set-exit-if-changed lib test tool
+flutter analyze
+flutter test                   # 330 tests
+flutter test tool/ui_screenshots --update-goldens   # screens render without overflow
+python tool/check_vn_food.py   # every nutrition number has a source
+python tool/check_secrets.py repo
 ```
 
-The output is `build/app/outputs/flutter-apk/app-release.apk`.
-
-**Signing.** Release builds use the OptiFit key when `android/key.properties`
-exists (git-ignored; it points to a keystore kept outside the repository).
-Without it they fall back to the debug key, which still builds but cannot
-update an install signed with the real key. Every push to `main` also builds
-signed APKs in GitHub Actions and publishes them as the rolling
-[`latest` release](https://github.com/JimeaVV/nlcn/releases/tag/latest);
-pick `OptiFit-…-arm64-v8a.apk` for current phones. Copy it to your
-Android phone and install it. Initial dependency downloads during development
-may require internet; the installed application works offline, including on its
-first launch. The release manifest has no INTERNET permission. Debug/profile
-builds retain the permission used by Flutter's development tools.
-
-The application ID is unchanged. SQLite version 3 adds goal settings and daily
-weight measurements without deleting existing profiles or saved histories;
-the old current weight becomes one baseline on its original saved date.
-Earlier profiles retain a lose-weight goal and use the updated estimate until
-the user chooses a different goal or sets a manual target. Saved plans keep
-their original targets. Android also requires matching signing keys to update
-an existing installation. Release builds are signed with the
-project key described above; keep the keystore backed up, because without it
-no installed copy can ever be updated.
+The release workflow also checks the APK signature against
+`RELEASE_CERT_SHA256` and scans the APKs for API keys before publishing.
 
 ## Project structure
 
-- `lib/engine/`: pure Dart calorie calculations, meal search, workout ranking and
-  Progressive Overload rules, ported from the original Python backend.
-- `lib/engine/nutrition_targets.dart`: goal-based starting estimates and manual
-  targets, shared by the profile preview and background meal planner.
-- `lib/screens/profile_screen.dart`: profile, daily weigh-ins and local chart.
-- `lib/screens/home_screen.dart`, `lib/widgets/optifit_bottom_bar.dart`,
-  `lib/widgets/section_tabs.dart`: navigation; `today_screen.dart` is the daily
-  overview and `scan_screen.dart` the Scan entry point.
-- `lib/screens/diary_screen.dart`, `lib/widgets/food_log_sheet.dart`,
-  `lib/models/food_log_entry.dart`: the food diary (SQLite `food_log`).
-- `lib/l10n/`: Vietnamese (`app_vi.arb`, template) and English (`app_en.arb`)
-  strings. Code is generated by `flutter gen-l10n`, which also runs during
-  `flutter pub get`/`flutter run`. Engine errors carry codes that the UI
-  translates, so no user-facing text is produced inside `lib/engine/`.
-- `lib/services/recommendation_service.dart`: local asynchronous recommendations;
-  CPU work is delegated to a worker isolate so Android UI animations stay responsive.
-- `lib/services/dataset_repository.dart`: validates and caches the packaged data.
-- `assets/data/recommendations.json`: 160 foods and 96 exercises included in the APK.
-- `lib/services/database_service.dart`: SQLite profile, saved plans, workout
-  logs, weights and the food diary (schema version 4).
-- `test/`: engine, packaged-asset, worker-service, model and widget regression tests.
-- `backend/`: original Python implementation retained as an algorithm reference;
-  the app does not execute it or communicate with FastAPI.
-- `tool/generate_recommendation_assets.py`: optional maintainer tool to refresh the
-  checked-in JSON from `backend/data/`. Python is only needed when using this tool.
+- `lib/screens/`, `lib/widgets/`: screens and shared widgets;
+  `lib/screens/scan_result/` holds the cards of the scan result screen.
+- `lib/services/`: SQLite (schema version 6), dataset loading, the TFLite
+  recogniser, detector and meat classifier, the online recogniser,
+  notifications, backup, the home screen widget.
+- `lib/engine/`: pure Dart nutrition targets, meal planners, workout ranking,
+  Progressive Overload and adaptive TDEE, ported from the original Python
+  backend and extended.
+- `lib/l10n/`: Vietnamese (`app_vi.arb`, template) and English strings,
+  generated by `flutter gen-l10n`.
+- `assets/models/`: the three models, their label files and model cards,
+  and `online_classes.json` for the online mode.
+- `assets/data/vn_food/`: dishes, components, portions and variants with
+  their sources (Vietnamese National Institute of Nutrition first, then USDA
+  FoodData Central; recipe-based rows are marked as estimates).
+- `assets/data/recommendations.json`: exercises and the original food list.
+- `tool/train/`: training notebooks (`train_food_model.py`,
+  `train_detector.py`, `train_meat_classifier.py`) with smoke tests; training
+  runs on Kaggle or Colab.
+- `docs/MODEL_CONTRACT.md`: the agreement between app and models (dish and
+  component lists, input and output formats, model card lines), version 1.10.
+- `docs/QUA_TRINH_THUC_HIEN.md`: the project log, in Vietnamese.
+- `backend/`: the original Python implementation, kept as an algorithm
+  reference; the app does not use it.
 
-## Verification
+## Limits
 
-```powershell
-flutter analyze
-flutter test
-flutter build apk --release
-```
-
-GitHub Actions (`.github/workflows/ci.yml`) runs on every pull request into
-`main` and every push to `main`: it checks that `lib/l10n` matches
-`flutter gen-l10n`, then runs `flutter analyze`, `flutter test` and
-`python tool/check_vn_food.py`. Merge a pull request only when CI is green.
-
-Install the release APK, enable airplane mode, save the profile and generate a
-meal. Check workout generation, exercise logging, a new/backdated weigh-in,
-and persisted profile/weight/plan histories after restarting.
-
-## Dataset maintenance
-
-To regenerate the bundled data after editing the source CSV files:
-
-```powershell
-python tool/generate_recommendation_assets.py
-```
-
-Commit the regenerated asset and rebuild the APK. Existing installations receive
-the new dataset with the app update; no network download is used at runtime.
-
-## Algorithm scope
-
-Nutrition targets use the existing Mifflin-St Jeor BMR and activity factors.
-The app's initial goal estimates are 90%/100%/110% of TDEE for lose/maintain/gain;
-these are editable product defaults, not clinically validated prescriptions.
-Protein starts at the existing 1.8 g/kg and can be overridden independently.
-The new flow supports adults 18–100; the calorie input floor of 1000 kcal is
-a guardrail, not a statement that this intake suits every person. The adult
-scope and lower-bound rationale are documented by
-[NIDDK](https://www.niddk.nih.gov/bwp). The protein starting value lies within
-the range discussed for athletes by
-[NIH ODS](https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/).
-The user's manually entered target is kept when weight or goal changes; clear
-that target to return to the estimate. Weight is recorded once per calendar
-day; editing the same day replaces its value. Backdated entries do not replace
-the latest current weight. Deleting all recommendation archives preserves the
-profile and weight history.
-
-Meal search uses a sampled candidate pool and a 1.5-second budget per meal, so it
-does not guarantee a global optimum or attainment of every daily target. The
-result shows signed calorie/protein differences and flags plans outside ±5%
-calories or ±10% protein. These tolerances describe the recommendation's match
-to the saved target, not nutritional safety, and are not an intake log. Dart's
-seeded RNG is repeatable within Dart, but does not select the same foods as
-Python's RNG. Workout data still has limited Beginner coverage and no Pro rows;
-the UI explicitly reports when it uses another level.
-
-Camera recognition is a future feature. To preserve offline operation it will
-need an on-device model bundled with the app, plus user-confirmed portions and a
-separate prepared-dish nutrition dataset.
+- Pork and chicken are the weakest classes on cơm phần photos, and no public
+  set of Vietnamese cơm phần photos with a box per food exists yet.
+- The test set has no photos taken by the team, so 87.1% may be higher than
+  real use. Cơm gà, phở gà and cháo have no test photos.
+- Default portions and unit weights are the team's estimates, not weighed.
+  The app does not estimate grams from the photo; the online mode offers
+  Gemini's gram guess as an unverified suggestion only.
+- Nutrition targets use Mifflin-St Jeor and editable defaults for adults
+  18–100. They are product defaults, not medical advice.

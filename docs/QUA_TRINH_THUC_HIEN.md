@@ -3539,6 +3539,23 @@ ra giữ nguyên. File giảm từ 37.9 MB xuống 19.1 MB.
 - **Kiểm tra:** `flutter gen-l10n` không đổi file, `flutter analyze` không
   báo lỗi, `check_vn_food.py` OK, `flutter test` qua hết 286 test.
 
+### 2026-11-05 · Cập nhật tài liệu thay đổi và thêm bản tóm gọn để báo cáo
+
+- **Vì sao:** từ ngày 02/11 đã có thêm thay đổi, và người dùng cần một bản
+  ngắn để đọc khi báo cáo hôm nay.
+- **Đã làm:**
+  - `docs/THAY_DOI_TU_NLCSN.md` và bản Word: mốc so sánh chuyển sang `main`
+    `37dfa61` (đã gộp PR #15), 251 test. Thêm phần sửa ngôn ngữ thông báo,
+    bản release mới, và phần Gemini tự thử lại rồi chuyển model khi quá tải
+    (nhánh riêng, 274 test, build dev test 161).
+  - Thêm mục "Tóm gọn để đọc khi báo cáo" ở đầu tài liệu. Mục tồn đọng bỏ
+    việc gộp 2 commit, thêm 3 việc: đo Flash 3.8, đổi tên file APK trên
+    release, ảnh của cơm gà, phở gà, cháo.
+- **Kiểm tra:** PR, CI và release đọc bằng `gh`. Đọc `results.json` của model
+  1.5: `com_ga`, `pho_ga`, `chao` không có trong tập test. File Word qua bước
+  kiểm tra XML, mở bằng Word và xuất PDF để xem lại. Chỉ sửa tài liệu nên
+  không chạy `flutter test`.
+
 ### 2026-11-13 · Đổi model Gemini thứ hai từ Flash 3.8 sang Gemini 4 Hydrogen
 
 - **Vì sao:** Gemini 4 Hydrogen vừa ra, người dùng muốn dùng nó thay cho
@@ -3602,25 +3619,79 @@ Bản build 166 (dev test, `ONLINE_MODE=true`, versionCode 2166) đã cài đè 
 điện thoại test: chữ ký khớp chứng chỉ release, `check_secrets.py apk` không
 thấy khoá, app mở không crash.
 
+### 2026-12-07 · Cập nhật tài liệu thay đổi, README và danh sách tồn đọng để chốt đề tài
+
+- **Vì sao:** người dùng chốt đề tài. Tài liệu thay đổi còn ghi classifier
+  thịt và Gemini "chưa vào app", contract cũ và 251 test; README còn tên
+  OptiFit, bản 1.2 và câu "chưa có model nhận diện"; danh sách tồn đọng ở
+  mục 3 có 12/14 mục chưa tick dù phần lớn đã xong.
+- **Đã làm:**
+  - `docs/THAY_DOI_TU_NLCSN.md` và bản Word: mốc "sau" chuyển sang
+    `feature/contract-1.5` `9db7d8b` (07/12). Thêm mục 2.4 (model phân loại
+    thịt), 2.5 (chế độ online: 2 model Gemini, 3 model Claude, khóa dán
+    trong Cài đặt), các CR của môn Bảo trì (nhắc đúng giờ, 123 bài tập,
+    biểu đồ tiến bộ, ngưỡng dưa leo, cà chua 0,32, CI kiểm tra định dạng và
+    khóa API), 330 test. Sửa câu "bản release không có quyền INTERNET": từ
+    05/11 manifest có quyền này, nhưng bản không bật `ONLINE_MODE` không gọi
+    mạng. Ghi rõ `main` và release `latest` còn ở `1b70f48` (05/11), thiếu
+    39 commit.
+  - `README.md` viết lại theo app hiện tại: tên MacroRunner, 3 model, chế
+    độ online, các bước CI, cấu trúc thư mục, hạn chế.
+  - Mục 3 dưới đây: tick các việc đã xong, ghi việc nào làm khác kế hoạch,
+    thêm các việc còn lại.
+- **Kiểm tra:** `flutter analyze` không báo lỗi, `flutter test` qua 330
+  test, `check_vn_food.py` OK (chạy trước khi sửa; lần này chỉ sửa tài
+  liệu). Số liệu đối chiếu với nhật ký này, nhật ký bảo trì, các model card
+  và `gh release view latest`. File Word qua bước kiểm tra XML, mở bằng Word
+  và xuất PDF (17 trang) để xem lại.
+
 ---
 
 ## 3. Việc còn tồn đọng
-- [ ] Chốt contract v1.0 (danh sách món và thành phần), điền tên hai người
-  vào `PHAN_CONG.md`.
-- [ ] Gom ảnh vào `dataset/vnfood/` kèm `SOURCES.md`.
-- [ ] Script dọn dữ liệu, gán nhãn sơ bộ, trang duyệt ảnh.
-- [ ] Notebook Colab để train (chia dữ liệu, các thí nghiệm, đánh giá, xuất
-  `.tflite`) trong `tool/train/`.
-- [ ] Điền số liệu `assets/data/vn_food/components.csv` và khẩu phần
-  `dishes.csv` (khung đã có; chạy `tool/check_vn_food.py`).
-- [x] Màn chụp ảnh, xác nhận món và thành phần, chỉnh khẩu phần (chạy
-  với `NoModelRecognizer`).
-- [ ] Gắn model thật: cài `FoodRecognizer` bằng `tflite_flutter`.
-- [ ] Giai đoạn YOLO (tuần 5–7): gán khung, train, đếm số lượng.
-- [ ] Mở rộng dữ liệu bài tập (đang 96/2918 bài, thiếu Beginner/Pro).
-- [ ] Benchmark Branch & Bound so với greedy/vét cạn (số node, thời gian,
-  độ lệch mục tiêu).
-- [ ] Progressive Overload dựa vào lịch sử tập; biểu đồ tiến bộ từng bài.
+
+Đã xong (cập nhật 07/12/2026):
+- [x] Chốt contract (nay ở 1.10: 91 món, 25 thành phần, detector 21 lớp,
+  classifier thịt, chế độ online).
+- [x] Dữ liệu ảnh: không gom vào `dataset/vnfood/` như kế hoạch, mà notebook
+  tải thẳng các bộ công khai (VietFood67, VinaFood21, 30VNFoods, 20FoodVN,
+  Food-101, MyFood, FoodInsSeg), bỏ ảnh trùng bằng average hash. Nguồn ghi
+  trong `MODEL_CARD.md` và `DETECTOR_CARD.md`.
+- [x] Gán nhãn sơ bộ: khung detector tự khoanh bằng Grounding DINO
+  (`autolabel_detector.py`). Không làm trang duyệt ảnh.
+- [x] Notebook train trong `tool/train/` (model món, detector, classifier
+  thịt), chạy trên Kaggle và Colab, có smoke test.
+- [x] Số liệu `components.csv` và khẩu phần `dishes.csv` có nguồn,
+  `check_vn_food.py` chạy trong CI.
+- [x] Màn chụp ảnh, xác nhận món và thành phần, chỉnh khẩu phần.
+- [x] Gắn model thật bằng `tflite_flutter` (EfficientNetB3 int8).
+- [x] Giai đoạn YOLO: detector YOLO11s 21 lớp, đếm trứng, chả giò, bánh mì
+  theo số khung; classifier thịt chạy sau detector.
+- [x] Mở rộng dữ liệu bài tập: 123 bài (38 Beginner, 49 Intermediate, 36
+  Pro).
+- [x] Progressive Overload xét 2 buổi liền nhau; biểu đồ tiến bộ từng bài.
 - [x] Đổi `applicationId` sang `io.github.jimeavv.optifit`.
 - [x] Tạo keystore release riêng, tự đăng APK lên GitHub Release.
-- [ ] Chạy thử trên điện thoại thật: đổi ngôn ngữ, Nhật ký, ghi thực đơn.
+- [x] Chạy thử trên điện thoại thật (build 139 đến 166): quét món, đổi ngôn
+  ngữ, nhật ký, nhắc nhở.
+
+Làm khác kế hoạch:
+- [ ] Benchmark Branch & Bound so với greedy và vét cạn: chưa làm. Đã đo
+  Branch & Bound có và không có cận calo trên 150 hồ sơ mỗi mục tiêu
+  (`tool/bench_meal_planner.dart`).
+
+Còn lại:
+- [ ] Điền tên Người B vào `docs/PHAN_CONG.md`.
+- [ ] Gộp 39 commit của `feature/contract-1.5` vào `main` để bản phát hành
+  `latest` có các thay đổi từ 05/11 (chỉ làm khi người dùng bảo).
+- [ ] Đổi tên file APK trên release từ `OptiFit-...` sang `MacroRunner-...`
+  (`.github/workflows/release.yml`).
+- [ ] Ảnh tự chụp cho tập test (contract yêu cầu ít nhất 30%), nhất là cơm
+  gà, phở gà, cháo.
+- [ ] Heo và gà trên ảnh cơm phần còn yếu; cần ảnh cơm phần Việt Nam có khung
+  từng món.
+- [ ] Đo Gemini 4 Hydrogen và 3 model Claude trên 459 ảnh cơm phần (tốn tiền
+  API, chờ người dùng duyệt).
+- [ ] Cân thực tế khẩu phần mặc định; đo số gam Gemini đoán với số cân thật.
+- [ ] Đồng hồ nghỉ giữa hiệp chưa có thông báo khi app chạy nền.
+- [ ] Thử đặt Tiết kiệm pin "Không hạn chế" cho app trên HyperOS để nhắc
+  không bị giữ.
