@@ -5,7 +5,7 @@ Hai bên làm song song, chỉ dựa vào những gì ghi ở đây. Muốn đ�
 nào thì phải báo người kia, tăng `contract_version` và ghi vào
 `docs/QUA_TRINH_THUC_HIEN.md`.
 
-- `contract_version`: **1.9**
+- `contract_version`: **1.10**
   - 1.0: hai người chốt 40 món ở mục 2 và các thành phần ở mục 3;
   - 1.1: thêm cách ghi ngưỡng trong `MODEL_CARD.md` và những gì app kiểm
     tra khi nạp model (mục 6);
@@ -36,7 +36,11 @@ nào thì phải báo người kia, tăng `contract_version` và ghi vào
     Gemini dùng đúng 21 lớp của detector. Câu lệnh và mô tả lớp nằm trong
     `assets/models/online_classes.json`. Model, lớp và thành phần khác
     không đổi.
-- Cập nhật: 2026-11-05
+  - 1.10: model Gemini thứ hai trong Cài đặt đổi từ `gemini-3.8-flash` sang
+    `gemini-4-hydrogen`, và có thêm ba model Claude (`claude-haiku-5-5`,
+    `claude-sonnet-5-5`, `claude-opus-5-5`) với khoá riêng (mục 10, từ CR-A5
+    của nhánh bảo trì). Câu lệnh, 21 lớp và Lite mặc định không đổi.
+- Cập nhật: 2026-11-30
 
 ---
 
@@ -649,10 +653,11 @@ Thiết kế và lý do nằm ở `docs/CHE_DO_ONLINE.md`. Số đo nằm trong
 - detector hạ ngưỡng cho số báo sai bằng Gemini thì tìm được 65.6%.
 
 - **Khi nào chạy:**
-  - Chỉ trong bản build có key, tức build bằng
-    `--dart-define=GEMINI_API_KEY=...`. Key không nằm trong repo.
+  - Chỉ trong bản build có `--dart-define=ONLINE_MODE=true`, và chỉ sau
+    khi người thử đã dán key trong Cài đặt (CR-A1, `docs/CHE_DO_ONLINE.md`
+    mục 4). Key không nằm trong repo hay APK.
   - Người dùng phải bật công tắc trong Cài đặt, sau khi đã đồng ý gửi ảnh.
-  - Bản không có key (CI, release) không có chế độ này và không gọi mạng.
+  - Bản không có chế độ online (CI, release) không gọi mạng.
 - **Đầu vào:**
   - Ảnh chụp, xoay đúng chiều, thu về cạnh dài tối đa 1024 px, lưu lại
     thành JPEG không có EXIF.
@@ -671,10 +676,15 @@ Thiết kế và lý do nằm ở `docs/CHE_DO_ONLINE.md`. Số đo nằm trong
 - **Model:** người dùng chọn trong Cài đặt.
   - Mặc định `gemini-3.5-flash-lite`, model đã đo và ghi trong
     `online_classes.json`. Chờ tối đa 8 giây.
-  - Có thể chọn `gemini-3.8-flash`, model mạnh hơn nhưng **chưa đo**. Model
-    này chạy với `thinking_level: low` và chờ tối đa 20 giây. Gói miễn phí
-    chỉ cho 20 ảnh mỗi ngày.
-  - Câu lệnh và schema của hai model giống nhau.
+  - Có thể chọn `gemini-4-hydrogen` (CR-A5, thay `gemini-3.8-flash`),
+    **chưa đo**. Model này chạy với `thinking_level: low` và chờ tối đa 20
+    giây. Giá và giới hạn miễn phí chưa đo.
+  - Có thể chọn ba model Claude (CR-A5): `claude-haiku-5-5`,
+    `claude-sonnet-5-5`, `claude-opus-5-5`, **chưa đo**, cần khoá Claude
+    riêng. Gọi Messages API, ép JSON bằng `output_config.format`.
+  - Câu lệnh và schema của mọi model giống nhau (với Claude, schema thêm
+    `additionalProperties: false`). AI chỉ trả tên món và số gam; số dinh
+    dưỡng vẫn lấy từ CSV.
 - **App dùng câu trả lời thế nào:**
   - Mỗi lớp xuất hiện một lần, đổi sang thành phần bằng bảng ở mục 7.1,
     giống detector.

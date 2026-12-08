@@ -7,9 +7,27 @@ import 'package:optifit/models/meat_classification.dart';
 import 'package:optifit/models/plate_detection.dart';
 
 const _detectorClasses = [
-  'com', 'bun', 'mi', 'banh_mi_o', 'ga', 'thit_kho', 'thit_nuong', 'heo',
-  'bo', 'ca', 'tom', 'muc', 'trung', 'dau_hu', 'cha', 'cha_gio', 'rau',
-  'dua_leo_ca_chua', 'do_chua', 'khoai_tay_chien', 'canh',
+  'com',
+  'bun',
+  'mi',
+  'banh_mi_o',
+  'ga',
+  'thit_kho',
+  'thit_nuong',
+  'heo',
+  'bo',
+  'ca',
+  'tom',
+  'muc',
+  'trung',
+  'dau_hu',
+  'cha',
+  'cha_gio',
+  'rau',
+  'dua_leo_ca_chua',
+  'do_chua',
+  'khoai_tay_chien',
+  'canh',
 ];
 const _meatClasses = 'ga\nthit_kho\nthit_nuong\nheo\nbo\nca\ntom\nkhac\n';
 
@@ -29,7 +47,16 @@ DetectedFood _food(String code, double score,
 
 /// Classifier probabilities: [sure] for [code], the rest spread evenly.
 Map<String, double> _says(String code, double sure) {
-  const all = ['ga', 'thit_kho', 'thit_nuong', 'heo', 'bo', 'ca', 'tom', 'khac'];
+  const all = [
+    'ga',
+    'thit_kho',
+    'thit_nuong',
+    'heo',
+    'bo',
+    'ca',
+    'tom',
+    'khac'
+  ];
   return {
     for (final c in all) c: c == code ? sure : (1 - sure) / (all.length - 1),
   };
@@ -53,15 +80,14 @@ void main() {
 
     test('a floor needs a rescue threshold and is at least 0.10', () {
       expect(_labels('box_floor: 0.2\n').boxFloor, isNull);
-      expect(_labels('box_floor: 0.05\nthreshold_rescue: 0.6\n').boxFloor,
-          isNull);
+      expect(
+          _labels('box_floor: 0.05\nthreshold_rescue: 0.6\n').boxFloor, isNull);
     });
 
     test('classes must be detector classes plus khac', () {
       expect(
           () => MeatLabels.parse(
-              classesTxt: 'ga\npizza\nkhac',
-              detectorClasses: _detectorClasses),
+              classesTxt: 'ga\npizza\nkhac', detectorClasses: _detectorClasses),
           throwsFormatException);
       expect(
           () => MeatLabels.parse(
@@ -113,15 +139,11 @@ void main() {
       (1, 3, 1): 109.548,
     };
     for (final channelsFirst in [false, true]) {
-      final crop = cropForClassifier(
-          (
-            input: channelsFirst ? first : last,
-            letterbox: letterbox,
-            channelsFirst: channelsFirst,
-          ),
-          box,
-          pad: 0.1,
-          size: 5);
+      final crop = cropForClassifier((
+        input: channelsFirst ? first : last,
+        letterbox: letterbox,
+        channelsFirst: channelsFirst,
+      ), box, pad: 0.1, size: 5);
       for (final MapEntry(key: (i, j, c), :value) in expected.entries) {
         expect(crop[(i * 5 + j) * 3 + c], closeTo(value, 1e-2),
             reason: '($i, $j, $c), channels first: $channelsFirst');
@@ -145,15 +167,17 @@ void main() {
       // 0.9^0.5 × 0.05 against 0.001^0.5 × 0.6: heo stays.
       final heo = _food('heo', 0.9, scores: {'heo': 0.9, 'ga': 0.001});
       final says = {..._says('ga', 0.6), 'heo': 0.05};
-      expect(refineMeat([heo], [says], voting, iouLimit: 0.5).single.code,
-          'heo');
+      expect(
+          refineMeat([heo], [says], voting, iouLimit: 0.5).single.code, 'heo');
     });
 
     test('a tentative box stays only when the classifier vouches for it', () {
       final low = _food('ga', 0.3, tentative: true, scores: {'ga': 0.3});
-      expect(refineMeat([low], [_says('ga', 0.7)], voting, iouLimit: 0.5)
-          .single
-          .tentative, isFalse);
+      expect(
+          refineMeat([low], [_says('ga', 0.7)], voting, iouLimit: 0.5)
+              .single
+              .tentative,
+          isFalse);
       expect(refineMeat([low], [_says('ga', 0.5)], voting, iouLimit: 0.5),
           isEmpty);
       expect(refineMeat([low], [null], voting, iouLimit: 0.5), isEmpty);

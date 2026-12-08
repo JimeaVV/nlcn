@@ -11,6 +11,7 @@ import '../models/user_profile.dart';
 import '../models/weight_entry.dart';
 import '../services/database_service.dart';
 import '../services/home_widget_sync.dart';
+import '../services/reminder_service.dart';
 import '../services/water_reminder_service.dart';
 import '../widgets/cyber_card.dart';
 import '../widgets/error_box.dart';
@@ -29,10 +30,14 @@ class TodayScreen extends StatefulWidget {
     this.onOpenProfile,
     this.onScan,
     this.waterReminders,
+    this.reminders,
   });
 
   /// Scheduled again whenever the day's water is known or changes.
   final WaterReminderController? waterReminders;
+
+  /// Meal reminders, scheduled again once when the app opens.
+  final ReminderController? reminders;
 
   final DatabaseService? database;
   final VoidCallback? onOpenDiary;
@@ -65,6 +70,9 @@ class TodayScreenState extends State<TodayScreen> {
   void initState() {
     super.initState();
     refresh();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _refreshMealReminders();
+    });
   }
 
   Future<void> refresh() async {
@@ -153,6 +161,22 @@ class TodayScreenState extends State<TodayScreen> {
       texts: WaterReminderTexts.of(context.l10n),
       goalReachedToday: _water >= waterTargetMl,
     );
+  }
+
+  /// Schedules the meal reminders again once per app start, even when the
+  /// day's numbers fail to load, as the water reminders are: a reminder
+  /// HyperOS held while the app was frozen has no next day until it is
+  /// released (CR-C3, docs/bao_tri).
+  void _refreshMealReminders() {
+    final reminders = widget.reminders;
+    if (reminders == null) return;
+    final l10n = context.l10n;
+    reminders
+        .refresh(
+            texts: mealReminderTexts(l10n), channelName: l10n.reminderChannel)
+        .catchError((Object error) {
+      debugPrint('Could not schedule meal reminders: $error');
+    });
   }
 
   /// The home-screen widget shows the same numbers as this screen.
@@ -333,7 +357,8 @@ class _WaterCard extends StatelessWidget {
     return CyberCard(
       key: const ValueKey('today-water'),
       title: l10n.waterTitle,
-      trailing: InfoButton(title: l10n.waterTitle, paragraphs: [l10n.waterNote]),
+      trailing:
+          InfoButton(title: l10n.waterTitle, paragraphs: [l10n.waterNote]),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

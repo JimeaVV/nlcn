@@ -11,14 +11,12 @@ import 'local_notifications.dart';
 /// How often a water reminder may come, in hours.
 const waterReminderIntervals = [1.0, 1.5, 2.0, 3.0, 4.0];
 
-/// Days of reminders scheduled ahead. Each one has its own message, so they
-/// cannot repeat by themselves; opening the app schedules the next days.
-const waterReminderDays = 7;
-
 /// Notification ids of the water reminders, apart from the meal ones.
 const waterReminderIds = (first: 1000, last: 1999);
 
-/// One water notification: when it comes and what it says.
+/// One water notification: when it first comes and what it says. It then
+/// comes back every day at the same time (CR-A3, docs/bao_tri), so the
+/// reminders keep coming when the app is not opened.
 class WaterReminder {
   const WaterReminder({
     required this.id,
@@ -53,10 +51,11 @@ class WaterReminderTexts {
   final String channelName;
 }
 
-/// Every [everyHours] from [from] to [to] (both included), for [days] days
-/// starting today, after [now]. Today is left out once [goalReachedToday].
-/// Each reminder gets a message at random, never the same one twice in a
-/// row.
+/// One daily reminder every [everyHours] from [from] to [to] (both
+/// included). Each first comes today when that time is still after [now]
+/// and not [goalReachedToday], otherwise tomorrow, then daily. Each gets a
+/// message at random, never the same one twice in a row; opening the app
+/// picks new ones.
 List<WaterReminder> planWaterReminders({
   required DateTime now,
   required double everyHours,
@@ -65,32 +64,31 @@ List<WaterReminder> planWaterReminders({
   required bool goalReachedToday,
   required WaterReminderTexts texts,
   required Random random,
-  int days = waterReminderDays,
 }) {
   final step = Duration(minutes: (everyHours * 60).round());
   final reminders = <WaterReminder>[];
   int? last;
-  for (var day = goalReachedToday ? 1 : 0; day < days; day++) {
-    final end =
-        DateTime(now.year, now.month, now.day + day, to.hour, to.minute);
-    for (var when = DateTime(
-            now.year, now.month, now.day + day, from.hour, from.minute);
-        !when.isAfter(end);
-        when = when.add(step)) {
-      if (!when.isAfter(now)) continue;
-      var pick = random.nextInt(texts.messages.length);
-      if (pick == last && texts.messages.length > 1) {
-        pick = (pick + 1 + random.nextInt(texts.messages.length - 1)) %
-            texts.messages.length;
-      }
-      last = pick;
-      reminders.add(WaterReminder(
-        id: waterReminderIds.first + reminders.length,
-        when: when,
-        title: texts.messages[pick].title,
-        body: texts.messages[pick].body,
-      ));
+  final end = DateTime(now.year, now.month, now.day, to.hour, to.minute);
+  for (var today =
+          DateTime(now.year, now.month, now.day, from.hour, from.minute);
+      !today.isAfter(end);
+      today = today.add(step)) {
+    final when = !goalReachedToday && today.isAfter(now)
+        ? today
+        : DateTime(
+            today.year, today.month, today.day + 1, today.hour, today.minute);
+    var pick = random.nextInt(texts.messages.length);
+    if (pick == last && texts.messages.length > 1) {
+      pick = (pick + 1 + random.nextInt(texts.messages.length - 1)) %
+          texts.messages.length;
     }
+    last = pick;
+    reminders.add(WaterReminder(
+      id: waterReminderIds.first + reminders.length,
+      when: when,
+      title: texts.messages[pick].title,
+      body: texts.messages[pick].body,
+    ));
   }
   return reminders;
 }
@@ -99,7 +97,8 @@ List<WaterReminder> planWaterReminders({
 abstract class WaterReminderScheduler {
   Future<bool> requestPermission();
 
-  /// Replaces every scheduled water reminder with [reminders].
+  /// Replaces every scheduled water reminder with [reminders], each
+  /// repeating daily.
   Future<void> schedule(List<WaterReminder> reminders,
       {required String channelName});
 
@@ -107,7 +106,8 @@ abstract class WaterReminderScheduler {
   Future<void> cancelAll();
 }
 
-/// One-off local notifications, scheduled inexactly like the meal ones.
+/// Daily local notifications, exact when Android allows it, like the meal
+/// ones.
 class LocalWaterReminderScheduler implements WaterReminderScheduler {
   final _notifications = LocalNotifications.instance;
 
@@ -118,6 +118,7 @@ class LocalWaterReminderScheduler implements WaterReminderScheduler {
   Future<void> schedule(List<WaterReminder> reminders,
       {required String channelName}) async {
     await cancelAll();
+    final mode = await _notifications.scheduleMode();
     for (final reminder in reminders) {
       await _notifications.plugin.zonedSchedule(
         id: reminder.id,
@@ -127,7 +128,8 @@ class LocalWaterReminderScheduler implements WaterReminderScheduler {
         notificationDetails: NotificationDetails(
           android: AndroidNotificationDetails('water_reminders', channelName),
         ),
-        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        androidScheduleMode: mode,
+        matchDateTimeComponents: DateTimeComponents.time,
       );
     }
   }
@@ -228,9 +230,9 @@ class WaterReminderController extends ChangeNotifier {
     return true;
   }
 
-  /// Schedules the next [waterReminderDays] days again: when the app opens,
-  /// when water is logged (reaching the goal ends today's reminders) and
-  /// after a setting changes.
+  /// Schedules the daily reminders again: when the app opens (new
+  /// messages), when water is logged (reaching the goal ends today's
+  /// reminders) and after a setting changes.
   Future<void> refresh(
       {required WaterReminderTexts texts, required bool goalReachedToday}) {
     // One at a time: two overlapping runs could each cancel before the

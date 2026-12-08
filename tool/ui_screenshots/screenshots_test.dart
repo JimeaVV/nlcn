@@ -234,11 +234,16 @@ class _Detector implements FoodDetector {
   @override
   Future<PlateDetection> detect(String imagePath) async =>
       const PlateDetection(foods: [
-        DetectedFood(code: 'com', score: .93, box: Rect.fromLTRB(.05, .3, .5, .9)),
-        DetectedFood(code: 'ga', score: .88, box: Rect.fromLTRB(.5, .15, .9, .55)),
-        DetectedFood(code: 'trung', score: .81, box: Rect.fromLTRB(.55, .6, .75, .85)),
-        DetectedFood(code: 'trung', score: .77, box: Rect.fromLTRB(.75, .6, .95, .85)),
-        DetectedFood(code: 'heo', score: .52, box: Rect.fromLTRB(.1, .05, .45, .3)),
+        DetectedFood(
+            code: 'com', score: .93, box: Rect.fromLTRB(.05, .3, .5, .9)),
+        DetectedFood(
+            code: 'ga', score: .88, box: Rect.fromLTRB(.5, .15, .9, .55)),
+        DetectedFood(
+            code: 'trung', score: .81, box: Rect.fromLTRB(.55, .6, .75, .85)),
+        DetectedFood(
+            code: 'trung', score: .77, box: Rect.fromLTRB(.75, .6, .95, .85)),
+        DetectedFood(
+            code: 'heo', score: .52, box: Rect.fromLTRB(.1, .05, .45, .3)),
       ], width: 1200, height: 900);
 }
 
@@ -266,7 +271,11 @@ OnlineRecognizer _online() {
                 'text': jsonEncode({
                   'foods': [
                     {'class': 'com', 'name': 'white rice', 'grams': 200},
-                    {'class': 'ga', 'name': 'sliced chicken breast', 'grams': 120},
+                    {
+                      'class': 'ga',
+                      'name': 'sliced chicken breast',
+                      'grams': 120
+                    },
                     {'class': 'trung', 'name': 'fried egg', 'grams': 50},
                     {'class': 'other', 'name': 'mashed potatoes', 'grams': 80},
                     {'class': 'other', 'name': 'sliced carrots', 'grams': 30},

@@ -346,6 +346,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noExerciseLogs => 'No exercise logs yet.';
 
   @override
+  String get progressTitle => 'PROGRESS BY EXERCISE';
+
+  @override
+  String get progressNeedTwo => 'Log this exercise twice to see a chart.';
+
+  @override
+  String progressSummary(
+      String first, String last, String firstVolume, String lastVolume) {
+    return 'Weight: $first → $last kg. Volume over 3 sets (weight × reps): $firstVolume → $lastVolume kg.';
+  }
+
+  @override
+  String progressRepsSummary(String first, String last) {
+    return 'Reps over 3 sets: $first → $last.';
+  }
+
+  @override
+  String get progressRepsUnit => 'reps';
+
+  @override
+  String progressChartSemantics(String exercise, String count, String firstDate,
+      String first, String lastDate, String last, String unit) {
+    return 'Chart of $exercise, $count logs. From $firstDate: $first $unit to $lastDate: $last $unit. The logs are listed below.';
+  }
+
+  @override
   String deleteRecordTitle(String record) {
     return 'Delete $record?';
   }
@@ -1364,6 +1390,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Notifications are not allowed. Turn them on in Android settings.';
 
   @override
+  String get remindersExactHint =>
+      'Reminders may come late: the phone has not allowed this app to set exact alarms.';
+
+  @override
+  String get remindersExactAllow => 'Allow';
+
+  @override
   String remindersChangeTime(String meal) {
     return 'Change the $meal reminder time';
   }
@@ -1498,7 +1531,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String waterRemindersBody(String goal) {
-    return 'Each reminder is one of five messages at random. Once you have drunk $goal in a day, the rest of that day stays quiet. Open the app at least once a week so the reminders keep coming.';
+    return 'Each reminder is one of five messages at random. Once you have drunk $goal in a day, the rest of that day stays quiet.';
   }
 
   @override
@@ -1709,7 +1742,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get scanAskingOnline => 'Asking Gemini (dev test)…';
+  String get scanAskingOnline => 'Asking the online model (dev test)…';
 
   @override
   String get scanUseOffline => 'Use the on-device result';
@@ -1720,11 +1753,15 @@ class AppLocalizationsEn extends AppLocalizations {
       reason,
       {
         'offline': 'No network, so on-device recognition is used.',
-        'timeout': 'Gemini took too long, so on-device recognition is used.',
-        'busy': 'Gemini is overloaded, so on-device recognition is used.',
+        'timeout':
+            'The online model took too long, so on-device recognition is used.',
+        'busy':
+            'The online model is overloaded, so on-device recognition is used.',
         'quota':
-            'No Gemini requests left today, so on-device recognition is used.',
-        'other': 'Gemini failed, so on-device recognition is used.',
+            'No requests left for the online model, so on-device recognition is used.',
+        'refused':
+            'Claude declined this photo, so on-device recognition is used.',
+        'other': 'The online model failed, so on-device recognition is used.',
       },
     );
     return '$_temp0';
@@ -1743,77 +1780,98 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String scanOnlineHint(String model) {
+    return 'Named by $model (dev test).';
+  }
+
+  @override
+  String scanOnlineHintUnmeasured(String model) {
+    return 'Named by $model (dev test, not measured).';
+  }
+
+  @override
+  String scanOnlineFellBack(String asked, String model) {
+    return '$asked could not answer, so $model (dev test) named these.';
+  }
+
+  @override
+  String scanGeminiEstimate(String grams) {
+    return 'Use the AI\'s guess: $grams g (not checked)';
+  }
+
+  @override
+  String scanOnlineOthers(String names) {
+    return 'The AI also saw (no data in the app): $names';
+  }
+
+  @override
+  String get onlineTitle => 'Online recognition (dev test)';
+
+  @override
+  String get onlineSwitch => 'Send scans to the online model';
+
+  @override
+  String get onlineNote =>
+      'Without network, or if the online model fails, the app uses on-device recognition.';
+
+  @override
+  String get onlineKeyLabel => 'Gemini API key';
+
+  @override
+  String get onlineKeySave => 'Save key';
+
+  @override
+  String onlineKeySaved(String ending) {
+    return 'Key saved …$ending';
+  }
+
+  @override
+  String get onlineKeyRemove => 'Remove key';
+
+  @override
+  String get onlineKeyInvalid =>
+      'This is not a Gemini key: it starts with AIza and is 39 characters long.';
+
+  @override
+  String get onlineKeyNote =>
+      'Paste a key from Google AI Studio. It stays on this phone, encrypted by Android, and is not in the APK.';
+
+  @override
+  String get onlineClaudeKeyLabel => 'Claude API key';
+
+  @override
+  String get onlineClaudeKeyInvalid =>
+      'This is not a Claude key: it starts with sk-ant-.';
+
+  @override
+  String get onlineClaudeKeyNote =>
+      'Paste a key from the Claude Console. It stays on this phone, encrypted by Android, apart from the Gemini key, and is not in the APK.';
+
+  @override
+  String onlineNeedsKey(String provider) {
     String _temp0 = intl.Intl.selectLogic(
-      model,
+      provider,
       {
-        'flash': 'Named by Gemini Flash 3.8 (dev test, not measured).',
-        'other': 'Named by Gemini Lite 3.5 (dev test).',
+        'anthropic': 'This model needs a Claude key.',
+        'other': 'This model needs a Gemini key.',
       },
     );
     return '$_temp0';
   }
 
   @override
-  String get scanOnlineFellBack =>
-      'Flash 3.8 could not answer, so Gemini Lite 3.5 (dev test) named these.';
-
-  @override
-  String scanOnlineOthers(String names) {
-    return 'Gemini also saw (no data in the app): $names';
-  }
-
-  @override
-  String get onlineTitle => 'Gemini (dev test)';
-
-  @override
-  String get onlineSwitch => 'Send scans to Gemini';
-
-  @override
-  String get onlineNote =>
-      'Without network, or if Gemini fails, the app uses on-device recognition.';
-
-  @override
   String get onlineBody =>
-      'A test build with the team\'s API key. When on, each scan sends the food photo to Google\'s Gemini. Gemini only says which foods are on the plate; grams follow the usual portion, and kcal and macros still come from the app\'s sourced data. On the test photos Gemini found 76.5% of the foods, on-device recognition 56.4%.';
+      'A test build with the team\'s API key. When on, each scan sends the food photo to the chosen model: Google\'s Gemini or Anthropic\'s Claude. The model only says which foods are on the plate and guesses grams; kcal and macros still come from the app\'s sourced data. On the test photos Gemini Lite 3.5 found 76.5% of the foods, on-device recognition 56.4%; the other models are not measured yet.';
 
   @override
-  String get onlineConsentTitle => 'Send photos to Google?';
+  String get onlineConsentTitle => 'Send photos to an AI service?';
 
   @override
   String get onlineConsentBody =>
-      'Each scan sends the food photo to Google\'s Gemini to name the foods. The photo is shrunk and stripped of location and camera data; nothing else is sent. This dev test uses the free tier, so Google may use the photos to improve its products. You can turn it off any time in Settings.';
+      'Each scan sends the food photo to the chosen model to name the foods: Google\'s Gemini or Anthropic\'s Claude. The photo is shrunk and stripped of location and camera data; nothing else is sent. For Gemini this dev test uses the free tier, so Google may use the photos to improve its products. You can turn it off any time in Settings.';
 
   @override
   String get onlineConsentAccept => 'Send photos';
 
   @override
   String get onlineModelLabel => 'Model';
-
-  @override
-  String onlineModelName(String model) {
-    String _temp0 = intl.Intl.selectLogic(
-      model,
-      {
-        'flashLite': 'Lite 3.5',
-        'flash': 'Flash 3.8',
-        'other': 'Gemini',
-      },
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String onlineModelNote(String model) {
-    String _temp0 = intl.Intl.selectLogic(
-      model,
-      {
-        'flashLite':
-            'Measured: found 76.5% of the foods, about 2.4 seconds a photo, 500 photos a day.',
-        'flash':
-            'Stronger but not measured yet, slower, only 20 photos a day. When overloaded, the app uses Lite 3.5.',
-        'other': '',
-      },
-    );
-    return '$_temp0';
-  }
 }

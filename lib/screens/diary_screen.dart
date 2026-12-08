@@ -517,7 +517,7 @@ class DiaryGroup {
 
 final _dishName = RegExp(r'^(.+) \((.+)\)$');
 
-/// Neighbouring entries named "<part> (<dish>)" with the same dish form one
+/// Neighbouring entries named `<part> (<dish>)` with the same dish form one
 /// group; everything else stays on its own, in the same order.
 List<DiaryGroup> groupDiaryEntries(List<FoodLogEntry> entries) {
   final groups = <DiaryGroup>[];

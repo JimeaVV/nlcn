@@ -1,8 +1,8 @@
 """Gemini against our offline plate detector, on the same photos and scored
 the same way: for each photo, which of the 21 detector classes are on it.
 
-    python tool/eval/gemini_compare.py --images <yolo dir> --model gemini-3.8-flash
-    python tool/eval/gemini_compare.py --images <yolo dir> --model gemini-3.8-flash \\
+    python tool/eval/gemini_compare.py --images <yolo dir> --model gemini-4-hydrogen
+    python tool/eval/gemini_compare.py --images <yolo dir> --model gemini-4-hydrogen \\
         --detector <best.pt> --out report.md
     python tool/eval/gemini_compare.py --print-request test/fixtures/gemini_request.json
 
@@ -366,7 +366,7 @@ def main():
     args = ap.parse_args()
     if args.print_request:
         with open(args.print_request, 'w', encoding='utf-8', newline='\n') as f:
-            json.dump({'model': ONLINE['model'], 'prompt': PROMPT, 'schema': SCHEMA}, f, ensure_ascii=False, indent=2)
+            json.dump({'model': ONLINE['models']['lite']['id'], 'prompt': PROMPT, 'schema': SCHEMA}, f, ensure_ascii=False, indent=2)
             f.write('\n')
         return
     if not args.images:

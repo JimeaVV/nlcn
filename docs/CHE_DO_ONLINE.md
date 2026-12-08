@@ -63,9 +63,10 @@ chụp ảnh ─┬─ detector (≈0.2 s) ────────────�
   nút thì app cũng ngừng thử lại.
 - Không hiện kết quả offline trước rồi mới thay bằng kết quả online, vì
   người dùng có thể đang sửa đĩa thì bị thay mất.
-- Kết quả ghi rõ model đã trả lời ("Lite 3.5 thấy 2 món", "Flash 3.8 thấy
-  2 món"), vì 76,5% là số của Lite, còn Flash 3.8 chưa đo. Nếu Flash không
-  trả lời được thì ghi là Lite đã nhận.
+- Kết quả ghi rõ model đã trả lời ("Lite 3.5 thấy 2 món", "Hydrogen 4 thấy
+  2 món", "Haiku 5.5 thấy 2 món"), vì 76,5% là số của Lite, các model khác
+  chưa đo. Nếu model đã chọn không trả lời được thì ghi model nào đã nhận
+  thay.
 - Ghi nhật ký ăn vẫn dùng `FoodLogSource.camera`, không cần sửa database.
 
 ## 3. Từ câu trả lời của Gemini tới đĩa
@@ -82,6 +83,10 @@ detector chạy cùng lúc.
 - Lượng ăn:
   - **Bản đầu dùng `typicalPortion` như detector, không dùng số gam của
     Gemini.** Số gam của Gemini chưa được đo.
+  - Từ CR-P3 (`docs/bao_tri`), món tính theo gam có thêm nút "Dùng số gam
+    Gemini đoán: … g (chưa kiểm chứng)", làm tròn tới 10 g. Mặc định vẫn là
+    khẩu phần thường, người dùng bấm thì mới dùng số của Gemini. Món đếm
+    theo cái và món Gemini không đoán gam thì không có nút.
   - Khi đã so số gam Gemini đoán với số cân thật của Nutrition5k (mục 8), và
     sai số nhỏ hơn `typicalPortion`, thì mới dùng số gam Gemini, giới hạn
     trong khoảng 0.25–3 lần khẩu phần thường. Lúc đó số này vẫn ghi là "ước
@@ -103,35 +108,38 @@ detector chạy cùng lúc.
 
 ## 4. Key Gemini
 
-**Ban đầu chọn để người dùng tự nhập key. Bản đã làm dùng key của nhóm**,
-vì người dùng thường không biết API key là gì (người dùng quyết định ngày
-2026-11-02).
+**Từ CR-A1 (`docs/bao_tri`, 2026-11-25), không bản build nào chứa key.**
+Trước đó key của nhóm được đưa vào lúc build (người dùng quyết định ngày
+2026-11-02, vì người dùng thường không biết API key là gì). Cách đó có rủi
+ro: ai có file APK cũng lấy được key ra. CR-V1 đã kiểm chứng điều này: quét
+build 163 thấy key nằm trong `libapp.so`.
 
-- Key đưa vào lúc build:
+- Bản dev test build với cờ bật chế độ online, cờ này không phải bí mật:
 
   ```
-  flutter build apk --dart-define=GEMINI_API_KEY=<key>
+  flutter build apk --dart-define=ONLINE_MODE=true
   ```
 
-  Code đọc bằng `String.fromEnvironment`. Key không nằm trong repo, CI hay
-  bất kỳ file nào được commit. Trên máy Người A, key lấy từ biến môi trường
-  `GEMINI_API_KEY` của tài khoản người dùng.
-- Build không có key thì mục Cài đặt bị ẩn và app không gọi mạng.
-- **Rủi ro, và vì sao vẫn chấp nhận:**
-  - Ai có file APK cũng lấy được key ra, vì key nằm trong mã đã biên dịch.
-  - Key thuộc project miễn phí, chưa gắn thẻ thanh toán, nên tệ nhất là hết
-    500 lần gọi trong ngày, không mất tiền.
-  - Chỉ gửi APK cho người thử, không đăng công khai.
-  - Bị lộ thì xoá key trong AI Studio, tạo key mới rồi build lại.
+- Trong Cài đặt, thẻ nhận diện online có ô dán key Gemini và, từ CR-A5,
+  ô dán key Claude riêng. Người thử dán key của nhóm (hoặc key của mình)
+  một lần.
+  - Key Claude kiểm tra dạng `sk-ant-…`, lưu bằng `flutter_secure_storage`
+    dưới tên riêng (`claude_api_key`), tách khỏi key Gemini: xoá key này
+    không đụng key kia.
+  - Công tắc gửi ảnh chỉ mở khi đã có key của nhà cung cấp chạy model đang
+    chọn; thiếu thì Cài đặt ghi "Model này cần khoá Claude/Gemini".
+  - App kiểm tra key đúng dạng của Google (`AIza` và 35 ký tự) rồi mới lưu.
+  - Key lưu bằng `flutter_secure_storage`: dữ liệu được mã hoá bằng khoá
+    trong Android Keystore, nằm ngoài SharedPreferences và ngoài file sao
+    lưu của app.
+  - Sau khi lưu, app chỉ hiện 4 ký tự cuối, có nút xoá key.
+  - Chưa có key thì công tắc gửi ảnh bị khoá.
+- Build không có `ONLINE_MODE` (CI, release) thì thẻ Gemini bị ẩn, app không
+  đọc key và không gọi mạng.
+- Key vẫn là của project miễn phí: bị lộ thì xoá key trong AI Studio, tạo
+  key mới rồi dán lại trên các máy thử, không phải build lại.
 - Hạn mức Flash-Lite là 15 lần gọi một phút và 500 lần một ngày, tính
-  chung cho mọi máy dùng bản dev test.
-
-Nếu sau này phát hành rộng hơn, có hai cách để APK không chứa key:
-
-- người dùng tự nhập key, lưu bằng `flutter_secure_storage`;
-- một proxy nhỏ giữ key.
-
-Chỉ phải đổi chỗ lấy key và địa chỉ gửi (mục 6); phần còn lại giữ nguyên.
+  chung cho mọi máy dùng cùng key.
 
 ## 5. Quyền riêng tư
 
@@ -164,29 +172,72 @@ Chỉ phải đổi chỗ lấy key và địa chỉ gửi (mục 6); phần cò
   đặt trong header `x-goog-api-key`.
 - Dùng `dart:io` `HttpClient`, nên không cần thêm package `http`. Trong test
   thì thay bằng client giả.
-- Model `gemini-3.5-flash-lite` là model đã đo và là mặc định. Tên model
-  ghi trong `assets/models/online_classes.json`.
-- Trong Cài đặt có thể đổi sang `gemini-3.8-flash` (`OnlineModel.flash`).
-  - Người dùng muốn thử model này vì nó mạnh hơn, dù chưa được đo.
+- Model `gemini-3.5-flash-lite` là model đã đo và là mặc định
+  (`OnlineModel.lite`).
+- Từ CR-A2 (`docs/bao_tri`), mục `models` trong
+  `assets/models/online_classes.json` ghi mỗi loại (`lite`, `strong`) là
+  model Gemini nào: id gửi lên API, tên hiện trong app, đã đo hay chưa,
+  `thinking_level` và ghi chú vi/en. Đổi sang model Gemini mới thì chỉ sửa
+  mục này; code, chuỗi giao diện và test đều đọc từ đây.
+- Trong Cài đặt có thể đổi sang `gemini-4-hydrogen` (`OnlineModel.strong`,
+  CR-A5 trong `docs/bao_tri`, 2026-11-30; trước đó là `gemini-3.8-flash`).
+  - Người dùng muốn thử Gemini 4, dù chưa được đo trên bộ ảnh thử.
   - Model này suy nghĩ trước khi trả lời, nên app gửi
-    `thinking_level: low` và chờ tối đa 20 giây thay cho 8 giây.
-  - Gói miễn phí của model này chỉ có 5 lần gọi một phút và 20 lần một
-    ngày.
-  - Muốn đo thì chạy `gemini_compare.py --model gemini-3.8-flash --thinking
+    `thinking_level: low` và chờ tối đa 20 giây thay cho 8 giây. Với một ảnh
+    test (request giống app), đặt `low` thì trả lời sau 3,8 giây và nhận ra
+    cơm, gà; không đặt thì mất 59,4 giây.
+  - Giá và giới hạn gói miễn phí: chưa đo.
+  - Ai đã chọn Flash 3.8 (lưu id `gemini-3.8-flash` hoặc loại `strong`) thì
+    app tự chuyển sang Hydrogen.
+  - Muốn đo thì chạy `gemini_compare.py --model gemini-4-hydrogen --thinking
     low`.
-- **Quá tải (503 hoặc quá thời gian chờ):** Flash 3.8 hay gặp, đo ở
-  `docs/QUA_TRINH_THUC_HIEN.md` (2026-11-04).
+- **Model Claude (CR-A5):** có thể chọn `claude-haiku-5-5`,
+  `claude-sonnet-5-5`, `claude-opus-5-5` (`OnlineModel.haiku`, `sonnet`,
+  `opus`). Khai báo trong `online_classes.json` như model Gemini, thêm
+  `"provider": "anthropic"`, `effort` và `server_fallback`. Chưa model nào
+  được đo.
+  - Gọi Messages API bằng HTTP thô (Dart không có SDK chính thức):
+    `POST https://api.anthropic.com/v1/messages`, header `x-api-key`,
+    `anthropic-version: 2026-10-21`, `content-type: application/json`.
+  - Request: ảnh (content block `image`, base64 JPEG) rồi đúng câu lệnh của
+    Gemini. Câu trả lời bị ép theo schema bằng `output_config.format`
+    (`json_schema`), cùng 21 lớp + `other`, `name`, `grams`; mọi object có
+    `additionalProperties: false`. Không prefill câu trả lời, không gửi
+    `temperature`. `max_tokens` 4096 để đủ chỗ cho phần suy nghĩ.
+  - `output_config.effort: low` cho cả ba model. Opus 5.5 không tắt được
+    suy nghĩ, effort thấp giúp nó trả lời nhanh hơn.
+  - Sonnet và Opus gửi `fallbacks: "default"` (header
+    `anthropic-beta: server-side-fallback-2026-07-01`): khi model từ chối vì
+    lý do an toàn, API tự chạy lại bằng model dự phòng Anthropic khuyên
+    dùng. Haiku 5.5 không có fallback phía server.
+  - App đọc `stop_reason` trước khi đọc nội dung: `refusal` thì báo "Claude
+    từ chối ảnh này" (`OnlineFailure.refused`), `max_tokens` thì báo lỗi; cả
+    hai đều chuyển sang kết quả offline.
+  - Lỗi: 429 thì tạm ngừng gọi model đó 1 phút (Claude không có hạn mức
+    theo ngày như Gemini); 500, 503, 529 là quá tải; 401, 403 là khoá sai.
+  - Giá (mỗi 1 triệu token vào/ra): Haiku 0,10/0,50 USD, Sonnet 2/10 USD,
+    Opus 4/20 USD.
+- **Quá tải (503, 529 hoặc quá thời gian chờ):** Flash 3.8 từng gặp liên tục,
+  đo ở `docs/QUA_TRINH_THUC_HIEN.md` (2026-11-04).
   - App hỏi lại cùng model, tối đa 2 lần, cách 1 giây rồi 3 giây, nếu còn
     đủ ít nhất 4 giây.
-  - Đang dùng Flash mà vẫn lỗi thì chuyển sang Lite, cũng được hỏi lại như
-    vậy trong thời gian còn lại. Lựa chọn trong Cài đặt không đổi.
-  - Tổng thời gian chờ: 20 giây với Lite, 30 giây với Flash. Flash dùng tối
-    đa 22 giây, còn 8 giây dành cho Lite.
-- **Không gửi lại khi gặp 429:** báo "Hết lượt Gemini hôm nay" và chuyển ngay
-  sang kết quả offline, kể cả khi đang dùng Flash mà Lite còn lượt.
-  - Chưa làm phần tạm ngừng gọi tới nửa đêm giờ Thái Bình Dương (lúc Google
-    đặt lại hạn mức). Mỗi lần quét vẫn thử gọi một lần, rồi chuyển sang
-    offline ngay.
+  - Vẫn lỗi thì chuyển sang model nhanh hơn của cùng nhà cung cấp (cùng
+    khoá): Hydrogen sang Lite, Sonnet hoặc Opus sang Haiku. Lựa chọn trong
+    Cài đặt không đổi.
+  - Tổng thời gian chờ: Lite 20 giây, Hydrogen 30 giây, Haiku 25 giây,
+    Sonnet 35 giây, Opus 45 giây. Phần thời gian của model dự phòng được
+    giữ lại cho nó.
+- **Không gửi lại khi gặp 429:** báo hết lượt và chuyển ngay sang kết quả
+  offline, kể cả khi model dự phòng còn lượt.
+  - Sau 429, model đó tạm ngừng gọi (CR-C2, `docs/bao_tri`). Các lần quét
+    sau báo hết lượt và dùng kết quả offline ngay, không gửi request.
+    Thời điểm gọi lại đọc từ lỗi của Google (`quotaResumesAt`):
+    - hạn mức theo ngày (`quotaId` có `PerDay`): tới nửa đêm giờ Los
+      Angeles, lúc Google đặt lại hạn mức;
+    - có `retryDelay` (ví dụ hạn mức theo phút): sau khoảng đó;
+    - không đọc được: sau 1 phút.
+  - Mỗi model có mốc riêng, lưu trong SharedPreferences nên mở lại app vẫn
+    giữ. Flash hết lượt thì chuyển sang Lite trong Cài đặt vẫn gọi được.
 - Mỗi lần gọi Lite chờ tối đa 8 giây (trung vị đo được là 2.4 s). Ảnh đã nén
   còn khoảng 100–300 KB.
 

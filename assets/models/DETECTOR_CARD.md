@@ -14,7 +14,7 @@ threshold_box_trung: 0.26
 threshold_box_dau_hu: 0.32
 threshold_box_cha: 0.38
 threshold_box_cha_gio: 0.40
-threshold_box_dua_leo_ca_chua: 0.16
+threshold_box_dua_leo_ca_chua: 0.32
 threshold_box_do_chua: 0.68
 threshold_box_canh: 0.68
 threshold_iou: 0.5
@@ -24,6 +24,7 @@ threshold_iou: 0.5
 - Test: mAP50 0.748, mAP50-95 0.649, precision 0.780, recall 0.676
 - Files: detector.tflite 37.9 MB, detector_int8.tflite 9.9 MB
 - In the app: detector.tflite with float16 weights, 19.1 MB, made from the float32 file by tool/train/tflite_to_fp16.py; input and output stay float32. On the 459 FoodInsSeg test photos (cơm phần) it finds the same foods as the float32 file on all 459, and with these thresholds finds 56.2% of the foods on them (437/778) with 183 wrong finds; the 2026-10-27 detector found about 56% (on the half its thresholds were not tuned on) with about 0.5 wrong finds a photo
+- 2026-11-25, CR-C1 (docs/bao_tri): threshold_box_dua_leo_ca_chua raised from 0.16 to 0.32, so the app reports cucumber or tomato on fewer plates that have none; the team chose fewer wrong finds over finding every one. Best F1 on the 470 FoodInsSeg val photos was 0.18, next to 0.16, so this is a trade, not a fix of the model. On the test photos (docs/bao_tri/tai_hien/cr_c1_tune.py, 460 photos, one more than above): cucumber/tomato found 84/125 instead of 93/125, wrong 13 instead of 26; all foods, detector alone 429/779 with 170 wrong (was 438/779, 183); with the meat classifier as the app runs it 455/779 with 187 wrong (was 464/779, 200)
 - Trained in Kaggle version 11, tested and exported in version 14 from the same best.pt (version 11 ran out of GPU memory after training)
 
 | class | test boxes | mAP50 | mAP50-95 |

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:optifit/screens/scan_result_screen.dart';
+import 'package:optifit/screens/scan_result/detection_boxes.dart';
 
 bool _overlap(Rect a, Rect b) {
   final both = a.intersect(b);

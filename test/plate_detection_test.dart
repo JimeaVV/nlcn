@@ -11,9 +11,27 @@ import 'package:optifit/models/vn_food.dart';
 import 'package:optifit/services/food_detector.dart';
 
 const _classes = [
-  'com', 'bun', 'mi', 'banh_mi_o', 'ga', 'thit_kho', 'thit_nuong', 'heo',
-  'bo', 'ca', 'tom', 'muc', 'trung', 'dau_hu', 'cha', 'cha_gio', 'rau',
-  'dua_leo_ca_chua', 'do_chua', 'khoai_tay_chien', 'canh',
+  'com',
+  'bun',
+  'mi',
+  'banh_mi_o',
+  'ga',
+  'thit_kho',
+  'thit_nuong',
+  'heo',
+  'bo',
+  'ca',
+  'tom',
+  'muc',
+  'trung',
+  'dau_hu',
+  'cha',
+  'cha_gio',
+  'rau',
+  'dua_leo_ca_chua',
+  'do_chua',
+  'khoai_tay_chien',
+  'canh',
 ];
 
 const _labels = DetectorLabels(classes: _classes);
@@ -57,7 +75,8 @@ VnFoodData _realData() {
 void main() {
   group('labels', () {
     test('every contract class has an app food', () {
-      final labels = DetectorLabels.parse(classesTxt: '${_classes.join('\n')}\n');
+      final labels =
+          DetectorLabels.parse(classesTxt: '${_classes.join('\n')}\n');
       expect(labels.classes, _classes);
       expect(labels.thresholdBox, 0.35);
       expect(labels.thresholdIou, 0.5);
@@ -93,8 +112,13 @@ void main() {
       expect(labels.classes, _classes);
       expect(card.readAsStringSync(), contains('contract_version: 1.7'));
       expect(card.readAsStringSync(), isNot(contains('not finished')));
-      expect(RegExp('^threshold_box:', multiLine: true)
-          .hasMatch(card.readAsStringSync()), isTrue);
+      expect(
+          RegExp('^threshold_box:', multiLine: true)
+              .hasMatch(card.readAsStringSync()),
+          isTrue);
+      // CR-C1 (docs/bao_tri): at 0.16 it reported cucumber or tomato on 26
+      // of 335 test plates without them; the team chose fewer wrong finds.
+      expect(labels.thresholdFor('dua_leo_ca_chua'), 0.32);
     });
 
     test('an unknown class rejects the detector', () {
@@ -161,8 +185,11 @@ void main() {
         ('ga', 0.3, 0.7, 0.5, 0.2, 0.2), // dropped: chicken needs 0.38
       ]);
       const labels = DetectorLabels(
-          classes: _classes, thresholdBox: 0.38, classThresholds: {'com': 0.16});
-      expect([for (final f in decodeDetections(out, shape, labels, box)) f.code],
+          classes: _classes,
+          thresholdBox: 0.38,
+          classThresholds: {'com': 0.16});
+      expect(
+          [for (final f in decodeDetections(out, shape, labels, box)) f.code],
           ['com']);
     });
 
@@ -211,15 +238,16 @@ void main() {
                 box: Rect.fromLTWH(i * 0.2, 0.1, 0.2, 0.2)),
         ], width: 1000, height: 750);
 
-    test('rice and chicken breast are two rows, logged by their own names',
-        () {
+    test('rice and chicken breast are two rows, logged by their own names', () {
       final scanned = ScanPlate.detected(data, plate(['com', 'ga']));
       expect(scanned.isDetected, isTrue);
       expect([for (final i in scanned.items) i.component.code], ['com', 'ga']);
       expect(scanned.dish.nameVi, 'Cơm + Thịt gà');
       expect(scanned.items.first.confidence, closeTo(0.9, 1e-9));
       final entries = scanned.toEntries(
-          date: DateTime(2026, 10, 24), meal: MealSlot.lunch, languageCode: 'vi');
+          date: DateTime(2026, 10, 24),
+          meal: MealSlot.lunch,
+          languageCode: 'vi');
       expect([for (final e in entries) e.name], ['Cơm', 'Thịt gà']);
     });
 

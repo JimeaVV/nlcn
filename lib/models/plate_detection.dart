@@ -213,7 +213,9 @@ List<DetectedFood> decodeDetections(
   }
   final unit = largest > 2 ? letterbox.size.toDouble() : 1.0;
 
-  final thresholds = [for (final code in labels.classes) labels.thresholdFor(code)];
+  final thresholds = [
+    for (final code in labels.classes) labels.thresholdFor(code)
+  ];
   final lowest = [
     for (final (i, code) in labels.classes.indexed)
       math.min(thresholds[i], floors[code] ?? thresholds[i]),
@@ -264,8 +266,7 @@ List<DetectedFood> keepBestBoxes(List<DetectedFood> foods, double iouLimit) {
   final kept = <DetectedFood>[];
   for (final food in sorted) {
     if (kept.every((other) =>
-        other.code != food.code ||
-        _overlap(other.box, food.box) <= iouLimit)) {
+        other.code != food.code || _overlap(other.box, food.box) <= iouLimit)) {
       kept.add(food);
     }
   }

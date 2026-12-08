@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:optifit/core/cyber_theme.dart';
 import 'package:optifit/core/locale_controller.dart';
 import 'package:optifit/l10n/app_localizations.dart';
+import 'package:optifit/l10n/app_localizations_vi.dart';
 import 'package:optifit/models/food_log_entry.dart';
 import 'package:optifit/screens/settings_screen.dart';
 import 'package:optifit/services/backup_service.dart';
@@ -18,6 +19,12 @@ class _Scheduler implements ReminderScheduler {
   List<MealReminder>? scheduled;
   var cancelled = 0;
 
+  /// Whether Android allows exact alarms, and what the user answers when
+  /// asked.
+  bool exact = true;
+  bool grantExact = true;
+  var exactRequests = 0;
+
   @override
   Future<bool> requestPermission() async => allow;
 
@@ -30,6 +37,15 @@ class _Scheduler implements ReminderScheduler {
   Future<void> cancelAll() async {
     cancelled++;
     scheduled = null;
+  }
+
+  @override
+  Future<bool> exactAllowed() async => exact;
+
+  @override
+  Future<bool> requestExact() async {
+    exactRequests++;
+    return exact = grantExact;
   }
 }
 
@@ -152,6 +168,80 @@ void main() {
     expect(
         scheduler.scheduled!.singleWhere((r) => r.meal == MealSlot.dinner).time,
         const TimeOfDay(hour: 20, minute: 15));
+  });
+
+  // CR-C3 (docs/bao_tri): inexact reminders came hours late and together.
+  testWidgets(
+      'without exact alarms Settings says reminders may be late and asks',
+      (tester) async {
+    final scheduler = _Scheduler()..exact = false;
+    final water = _WaterScheduler();
+    final reminders = ReminderController(scheduler: scheduler);
+    final waterReminders = WaterReminderController(scheduler: water);
+    await reminders.setEnabled(true,
+        texts: (meal) => (title: '$meal', body: ''), channelName: 'test');
+    await waterReminders.setEnabled(true,
+        texts: WaterReminderTexts.of(AppLocalizationsVi()),
+        goalReachedToday: false);
+    water.scheduled = null;
+    await _mount(tester, reminders: reminders, waterReminders: waterReminders);
+
+    expect(reminders.exactAllowed, isFalse);
+    expect(find.byKey(const ValueKey('reminders-exact-hint')), findsOneWidget);
+    expect(find.textContaining('Nhắc có thể tới trễ'), findsOneWidget);
+
+    scheduler.scheduled = null;
+    await tester.tap(find.byKey(const ValueKey('reminders-allow-exact')));
+    await tester.pumpAndSettle();
+    expect(scheduler.exactRequests, 1);
+    expect(reminders.exactAllowed, isTrue);
+    expect(scheduler.scheduled, hasLength(3),
+        reason: 'meal reminders are scheduled again, now exact');
+    expect(water.scheduled, isNotNull,
+        reason: 'water reminders are scheduled again too');
+    expect(find.byKey(const ValueKey('reminders-exact-hint')), findsNothing);
+  });
+
+  testWidgets('a refused exact-alarm request keeps the hint', (tester) async {
+    final scheduler = _Scheduler()
+      ..exact = false
+      ..grantExact = false;
+    final reminders = ReminderController(scheduler: scheduler);
+    await reminders.setEnabled(true,
+        texts: (meal) => (title: '$meal', body: ''), channelName: 'test');
+    await _mount(tester, reminders: reminders);
+
+    await tester.tap(find.byKey(const ValueKey('reminders-allow-exact')));
+    await tester.pumpAndSettle();
+    expect(reminders.exactAllowed, isFalse);
+    expect(scheduler.scheduled, hasLength(3), reason: 'still scheduled');
+    expect(find.byKey(const ValueKey('reminders-exact-hint')), findsOneWidget);
+  });
+
+  testWidgets('with exact alarms or reminders off there is no hint',
+      (tester) async {
+    final allowed = ReminderController(scheduler: _Scheduler());
+    await allowed.setEnabled(true,
+        texts: (meal) => (title: '$meal', body: ''), channelName: 'test');
+    await _mount(tester, reminders: allowed);
+    expect(find.byKey(const ValueKey('reminders-exact-hint')), findsNothing);
+
+    final off = ReminderController(scheduler: _Scheduler()..exact = false);
+    await off.setEnabled(true,
+        texts: (meal) => (title: '$meal', body: ''), channelName: 'test');
+    await off.setEnabled(false,
+        texts: (meal) => (title: '$meal', body: ''), channelName: 'test');
+    expect(off.exactAllowed, isFalse);
+    await _mount(tester, reminders: off);
+    expect(find.byKey(const ValueKey('reminders-exact-hint')), findsNothing);
+  });
+
+  test('loading saved reminders reads whether alarms can be exact', () async {
+    SharedPreferences.setMockInitialValues({'reminders_enabled': true});
+    final reminders =
+        ReminderController(scheduler: _Scheduler()..exact = false);
+    await reminders.load();
+    expect(reminders.exactAllowed, isFalse);
   });
 
   testWidgets('switching the language schedules the reminders in it',

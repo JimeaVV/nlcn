@@ -15,6 +15,7 @@ class PlateItem {
     this.confidence,
     this.uncertain = false,
     this.suggested = false,
+    this.estimatedGrams,
   });
 
   /// Replaced by [refine] when the user picks the part and cooking.
@@ -37,6 +38,19 @@ class PlateItem {
   /// Outside the dish's recipe, offered because the model saw it; the screen
   /// lists these apart from the dish.
   final bool suggested;
+
+  /// Gemini's guess of the grams on the plate (CR-P3). Not measured against
+  /// weighed food, so it is offered, never used by itself.
+  final double? estimatedGrams;
+
+  /// [estimatedGrams] on the amount steps, when it can replace [amount]:
+  /// the item is weighed in grams and the guess differs from it.
+  double? get offeredGrams {
+    final guess = estimatedGrams;
+    if (guess == null || inUnits) return null;
+    final rounded = math.max(step, (guess / step).round() * step);
+    return rounded == amount ? null : rounded;
+  }
 
   double get step => inUnits ? 0.5 : 10;
 
@@ -174,12 +188,17 @@ class ScanPlate {
   /// usual portion, eggs, spring rolls and bread one unit per detector box
   /// when the detector boxed them too. Gemini gives no score, so the items
   /// carry none.
+  /// [estimatedGrams] is Gemini's guess by detector class, offered on each
+  /// item next to the usual portion (CR-P3).
   factory ScanPlate.online(
-          VnFoodData data, List<String> codes, PlateDetection detection) =>
-      ScanPlate._found(data, codes, detection, scored: false);
+          VnFoodData data, List<String> codes, PlateDetection detection,
+          {Map<String, double> estimatedGrams = const {}}) =>
+      ScanPlate._found(data, codes, detection,
+          scored: false, estimates: estimatedGrams);
 
-  factory ScanPlate._found(VnFoodData data, List<String> codes,
-      PlateDetection detection, {required bool scored}) {
+  factory ScanPlate._found(
+      VnFoodData data, List<String> codes, PlateDetection detection,
+      {required bool scored, Map<String, double> estimates = const {}}) {
     final items = <PlateItem>[];
     for (final code in codes) {
       final component = detectedComponent(data, code);
@@ -198,6 +217,7 @@ class ScanPlate {
             ? detection.count(code).toDouble()
             : typical.amount,
         confidence: scored ? detection.score(code) : null,
+        estimatedGrams: estimates[code],
       ));
     }
     String names(String language) =>

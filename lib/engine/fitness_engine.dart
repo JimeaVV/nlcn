@@ -66,6 +66,9 @@ Map<String, dynamic> recommendWorkoutRoutine(
     final equipment = exercise['equipment'] as String;
     final level = exercise['level'] as String;
     final rank = _levelRanks[level.trim().toLowerCase()];
+    // Never two levels up: a Beginner routine gets no Pro exercise, even
+    // when one is the only thing that fits the time left (CR-P2).
+    if (rank != null && rank - targetRank > 1) continue;
     var score =
         rank == null ? 0 : math.max(0, 6 - (rank - targetRank).abs() * 3);
     final normalizedEquipment = equipment.toLowerCase();
