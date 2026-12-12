@@ -6,7 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:tflite_flutter/tflite_flutter.dart';
 
 import '../models/meat_classification.dart';
-import 'tflite_food_recognizer.dart' show modelFolder;
+import 'model_paths.dart';
 
 /// Where the optional meat classifier ships (docs/MODEL_CONTRACT.md §9).
 const meatClassifierAsset = '$modelFolder/meat_classifier.tflite';

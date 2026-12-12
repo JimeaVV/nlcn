@@ -1874,4 +1874,86 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onlineModelLabel => 'Model';
+
+  @override
+  String get onlineTitleWeb => 'AI food recognition';
+
+  @override
+  String get onlineBodyWeb =>
+      'When on, each scan sends the food photo through the group\'s server to the chosen model: Google\'s Gemini or Anthropic\'s Claude. The model only says which foods are on the plate and guesses the grams; kcal and macros still come from the app\'s sourced data. On the test photos, Gemini Lite 3.5 found 76.5% of foods; Claude Haiku is not measured yet. The web version has no on-device recognition: with AI off, pick foods by hand.';
+
+  @override
+  String get onlineConsentBodyWeb =>
+      'Each scan sends the food photo through the group\'s server to the chosen model to name the foods: Google\'s Gemini or Anthropic\'s Claude. The photo is shrunk and stripped of location and camera data; your diary and profile are not sent. Gemini runs on the free tier, so Google may use photos to improve its products. You can turn this off any time in Settings.';
+
+  @override
+  String get onlineInviteLabel => 'Invite code';
+
+  @override
+  String get onlineInviteSave => 'Save code';
+
+  @override
+  String onlineInviteSaved(String ending) {
+    return 'Code saved …$ending';
+  }
+
+  @override
+  String get onlineInviteRemove => 'Remove code';
+
+  @override
+  String get onlineInviteNote =>
+      'Type the invite code from whoever sent you the link. It stays in this browser only.';
+
+  @override
+  String scanOnlineFailedWeb(String reason) {
+    String _temp0 = intl.Intl.selectLogic(
+      reason,
+      {
+        'offline': 'No network, please pick the foods by hand.',
+        'timeout': 'The AI took too long, please pick the foods by hand.',
+        'busy': 'The AI is overloaded, please pick the foods by hand.',
+        'quota': 'No AI scans left today, please pick the foods by hand.',
+        'refused': 'Claude declined this photo, please pick the foods by hand.',
+        'invite': 'The invite code is wrong, please check it in Settings.',
+        'other': 'The AI failed, please pick the foods by hand.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scanOnlineHintWeb(String model) {
+    return 'Named by $model.';
+  }
+
+  @override
+  String scanOnlineHintUnmeasuredWeb(String model) {
+    return 'Named by $model (accuracy not measured).';
+  }
+
+  @override
+  String get scanAiOffWeb =>
+      'Turn on \"AI food recognition\" in Settings to have foods named for you. For now, pick the foods after taking the photo.';
+
+  @override
+  String get scanSkipAiWeb => 'Skip, pick foods by hand';
+
+  @override
+  String get onlineNoteWeb =>
+      'With no network or an AI error, you pick the foods by hand.';
+
+  @override
+  String get scanAskingOnlineWeb => 'Asking the AI…';
+
+  @override
+  String get scanAiOffResultWeb =>
+      'Turn on \"AI food recognition\" in Settings to have foods named for you. For now, pick the foods by hand.';
+
+  @override
+  String get onlineSwitchWeb => 'Use AI to name foods when scanning';
+
+  @override
+  String onlineUnmeasuredNoteWeb(String model) {
+    return '$model is not measured on the test photos yet.';
+  }
 }

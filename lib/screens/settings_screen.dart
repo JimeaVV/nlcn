@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../core/cyber_theme.dart';
@@ -361,8 +362,12 @@ class SettingsScreen extends StatelessWidget {
                 const SizedBox(height: 18),
                 _waterRemindersCard(context, l10n),
               ],
-              const SizedBox(height: 18),
-              _collectCard(context, l10n),
+              // Kept photos live in app files and leave as a zip: the web
+              // build has neither (docs/WEB_VERCEL.md).
+              if (!kIsWeb) ...[
+                const SizedBox(height: 18),
+                _collectCard(context, l10n),
+              ],
               if (_online.available) ...[
                 const SizedBox(height: 18),
                 _onlineCard(context, l10n),
@@ -432,7 +437,8 @@ extension on SettingsScreen {
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: Text(l10n.onlineConsentTitle),
-        content: Text(l10n.onlineConsentBody),
+        content: Text(
+            online.relay ? l10n.onlineConsentBodyWeb : l10n.onlineConsentBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
@@ -452,24 +458,31 @@ extension on SettingsScreen {
   Widget _onlineCard(BuildContext context, AppLocalizations l10n) {
     return CyberCard(
       key: const ValueKey('online-card'),
-      title: l10n.onlineTitle,
+      title: _online.relay ? l10n.onlineTitleWeb : l10n.onlineTitle,
       trailing: InfoButton(
           key: const ValueKey('online-info'),
-          title: l10n.onlineTitle,
-          paragraphs: [l10n.onlineBody]),
+          title: _online.relay ? l10n.onlineTitleWeb : l10n.onlineTitle,
+          paragraphs: [_online.relay ? l10n.onlineBodyWeb : l10n.onlineBody]),
       child: Material(
         type: MaterialType.transparency,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _OnlineKeyField(online: _online),
-            const SizedBox(height: 8),
-            _OnlineKeyField(
-                online: _online, provider: OnlineProvider.anthropic),
+            // The web build sends scans through the relay, which holds the
+            // keys: people there type an invite code instead.
+            if (_online.relay)
+              _InviteField(online: _online)
+            else ...[
+              _OnlineKeyField(online: _online),
+              const SizedBox(height: 8),
+              _OnlineKeyField(
+                  online: _online, provider: OnlineProvider.anthropic),
+            ],
             SwitchListTile(
               key: const ValueKey('online-switch'),
               contentPadding: EdgeInsets.zero,
-              title: Text(l10n.onlineSwitch),
+              title: Text(
+                  _online.relay ? l10n.onlineSwitchWeb : l10n.onlineSwitch),
               value: _online.enabled,
               // A key comes first (CR-A1): no build carries one. It must be
               // the chosen model's key (CR-A5).
@@ -477,7 +490,8 @@ extension on SettingsScreen {
                   ? (value) => _toggleOnline(context, value)
                   : null,
             ),
-            Text(l10n.onlineNote, style: TextStyle(color: CyberColors.muted)),
+            Text(_online.relay ? l10n.onlineNoteWeb : l10n.onlineNote,
+                style: TextStyle(color: CyberColors.muted)),
             const SizedBox(height: 14),
             Text(l10n.onlineModelLabel,
                 style: Theme.of(context).textTheme.titleMedium),
@@ -487,7 +501,7 @@ extension on SettingsScreen {
               spacing: 8,
               runSpacing: 8,
               children: [
-                for (final model in OnlineModel.values)
+                for (final model in _online.offered)
                   ChoiceChip(
                     label: Text(_online.info(model)?.short ?? model.name,
                         key: ValueKey('online-model-${model.name}')),
@@ -497,10 +511,18 @@ extension on SettingsScreen {
               ],
             ),
             const SizedBox(height: 8),
-            Text(_online.info(_online.model)?.noteIn(l10n.localeName) ?? '',
+            // The notes in online_classes.json speak of keys and prices,
+            // which the web build's users never see.
+            Text(
+                switch (_online.info(_online.model)) {
+                  final info? when _online.relay && !info.measured =>
+                    l10n.onlineUnmeasuredNoteWeb(info.name),
+                  final info => info?.noteIn(l10n.localeName) ?? '',
+                },
                 key: const ValueKey('online-model-note'),
                 style: TextStyle(color: CyberColors.muted)),
-            if (!_online.hasKeyFor(_online.model)) ...[
+            // On the web the invite field above already says it is needed.
+            if (!_online.relay && !_online.hasKeyFor(_online.model)) ...[
               const SizedBox(height: 4),
               Text(l10n.onlineNeedsKey(_online.providerOf(_online.model).name),
                   key: const ValueKey('online-needs-key'),
@@ -804,6 +826,82 @@ class _OnlineKeyFieldState extends State<_OnlineKeyField> {
             key: _id('save'),
             onPressed: _save,
             child: Text(l10n.onlineKeySave),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// The invite code of the web build (docs/WEB_VERCEL.md): a field to type
+/// it in, then only its last two characters and a way to remove it.
+class _InviteField extends StatefulWidget {
+  const _InviteField({required this.online});
+
+  final OnlineRecognizer online;
+
+  @override
+  State<_InviteField> createState() => _InviteFieldState();
+}
+
+class _InviteFieldState extends State<_InviteField> {
+  final _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    if (_controller.text.trim().isEmpty) return;
+    await widget.online.setInvite(_controller.text);
+    if (mounted) _controller.clear();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final online = widget.online;
+    if (online.inviteEnding case final ending?) {
+      return Row(
+        children: [
+          const Icon(Icons.confirmation_number_outlined, size: 20),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(l10n.onlineInviteSaved(ending),
+                key: const ValueKey('online-invite-saved')),
+          ),
+          TextButton(
+            key: const ValueKey('online-invite-remove'),
+            onPressed: () async {
+              await online.setEnabled(false);
+              await online.setInvite(null);
+            },
+            child: Text(l10n.onlineInviteRemove),
+          ),
+        ],
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextField(
+          key: const ValueKey('online-invite-field'),
+          controller: _controller,
+          autocorrect: false,
+          enableSuggestions: false,
+          decoration: InputDecoration(labelText: l10n.onlineInviteLabel),
+          onSubmitted: (_) => _save(),
+        ),
+        const SizedBox(height: 6),
+        Text(l10n.onlineInviteNote, style: TextStyle(color: CyberColors.muted)),
+        Align(
+          alignment: Alignment.centerRight,
+          child: TextButton(
+            key: const ValueKey('online-invite-save'),
+            onPressed: _save,
+            child: Text(l10n.onlineInviteSave),
           ),
         ),
       ],

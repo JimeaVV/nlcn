@@ -29,6 +29,7 @@ class ScanDishCard extends StatelessWidget {
     this.onChooseDetected,
     this.online,
     this.onlineOthers = const [],
+    this.relay = false,
   });
 
   final FoodRecognition recognition;
@@ -51,6 +52,9 @@ class ScanDishCard extends StatelessWidget {
 
   /// Foods Gemini saw that the app has no data for, by name.
   final List<String> onlineOthers;
+
+  /// The web build: the AI through the relay is its only recognition.
+  final bool relay;
 
   @override
   Widget build(BuildContext context) {
@@ -75,7 +79,7 @@ class ScanDishCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (!modelAvailable)
-            Text(l10n.scanModelPending,
+            Text(relay ? l10n.scanAiOffResultWeb : l10n.scanModelPending,
                 style: TextStyle(color: CyberColors.muted))
           else if (detected)
             Text(
@@ -83,10 +87,16 @@ class ScanDishCard extends StatelessWidget {
                     ? online.fellBack
                         ? l10n.scanOnlineFellBack(
                             online.askedInfo.short, online.modelInfo.name)
-                        : online.modelInfo.measured
-                            ? l10n.scanOnlineHint(online.modelInfo.name)
-                            : l10n
-                                .scanOnlineHintUnmeasured(online.modelInfo.name)
+                        : switch ((relay, online.modelInfo.measured)) {
+                            (true, true) =>
+                              l10n.scanOnlineHintWeb(online.modelInfo.name),
+                            (true, false) => l10n.scanOnlineHintUnmeasuredWeb(
+                                online.modelInfo.name),
+                            (false, true) =>
+                              l10n.scanOnlineHint(online.modelInfo.name),
+                            (false, false) => l10n.scanOnlineHintUnmeasured(
+                                online.modelInfo.name),
+                          }
                     : detectedCount == 1
                         ? l10n.scanDetectedOneHint
                         : l10n.scanDetectedHint,
