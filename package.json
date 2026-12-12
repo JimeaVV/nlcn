@@ -1,0 +1,15 @@
+{
+  "name": "macrorunner-web-relay",
+  "private": true,
+  "description": "The relay behind the web build's AI scans (docs/WEB_VERCEL.md); the app itself is Flutter.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test web_relay/*.test.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.14.0"
+  }
+}
