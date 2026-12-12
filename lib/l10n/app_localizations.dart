@@ -3146,6 +3146,114 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Model'**
   String get onlineModelLabel;
+
+  /// Title of the AI recognition card in the web build (docs/WEB_VERCEL.md)
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhận diện món bằng AI'**
+  String get onlineTitleWeb;
+
+  /// Info text of the AI recognition card in the web build
+  ///
+  /// In vi, this message translates to:
+  /// **'Khi bật, mỗi lần quét app gửi ảnh món ăn qua máy chủ của nhóm tới model đã chọn: Gemini của Google hoặc Claude của Anthropic. Model chỉ cho biết trên đĩa có món gì và đoán số gam; kcal và macro vẫn lấy từ dữ liệu có nguồn của app. Trên bộ ảnh thử, Gemini Lite 3.5 nhận ra 76,5% món; Claude Haiku chưa đo. Bản web không có nhận diện trên máy: tắt AI thì chọn món bằng tay.'**
+  String get onlineBodyWeb;
+
+  /// Consent dialog text in the web build: photos go through the group's relay
+  ///
+  /// In vi, this message translates to:
+  /// **'Mỗi lần quét, ảnh món ăn được gửi qua máy chủ của nhóm tới model đã chọn để nhận món: Gemini của Google hoặc Claude của Anthropic. Ảnh đã được thu nhỏ và bỏ vị trí, thông tin máy chụp; app không gửi nhật ký hay hồ sơ của bạn. Gemini dùng gói miễn phí, nên Google có thể dùng ảnh để cải thiện sản phẩm của họ. Tắt lúc nào cũng được trong Cài đặt.'**
+  String get onlineConsentBodyWeb;
+
+  /// Label of the invite code field (web build)
+  ///
+  /// In vi, this message translates to:
+  /// **'Mã mời'**
+  String get onlineInviteLabel;
+
+  /// Button that saves the invite code
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưu mã'**
+  String get onlineInviteSave;
+
+  /// The saved invite code, shown by its last two characters
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu mã …{ending}'**
+  String onlineInviteSaved(String ending);
+
+  /// Button that forgets the invite code
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa mã'**
+  String get onlineInviteRemove;
+
+  /// Note under the invite code field
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập mã mời do người gửi link đưa cho bạn. Mã chỉ lưu trong trình duyệt này.'**
+  String get onlineInviteNote;
+
+  /// Snackbar in the web build when the AI gave no answer; reason is offline, timeout, busy, quota, refused, invite or failed
+  ///
+  /// In vi, this message translates to:
+  /// **'{reason, select, offline{Không có mạng, hãy chọn món bằng tay.} timeout{AI trả lời quá lâu, hãy chọn món bằng tay.} busy{AI đang quá tải, hãy chọn món bằng tay.} quota{Hôm nay đã hết lượt quét bằng AI, hãy chọn món bằng tay.} refused{Claude từ chối ảnh này, hãy chọn món bằng tay.} invite{Mã mời không đúng, hãy kiểm tra trong Cài đặt.} other{AI bị lỗi, hãy chọn món bằng tay.}}'**
+  String scanOnlineFailedWeb(String reason);
+
+  /// Hint above the plate a measured model named, web build
+  ///
+  /// In vi, this message translates to:
+  /// **'{model} nhận ra các món này.'**
+  String scanOnlineHintWeb(String model);
+
+  /// Hint above the plate a model not yet measured named, web build
+  ///
+  /// In vi, this message translates to:
+  /// **'{model} nhận ra các món này (chưa đo độ chính xác).'**
+  String scanOnlineHintUnmeasuredWeb(String model);
+
+  /// Dish card hint in the web build when AI recognition is off: there is no on-device model
+  ///
+  /// In vi, this message translates to:
+  /// **'Bật \"Nhận diện món bằng AI\" trong Cài đặt để app tự nhận món. Tạm thời bạn chọn món sau khi chụp.'**
+  String get scanAiOffWeb;
+
+  /// Button that stops waiting for the AI in the web build
+  ///
+  /// In vi, this message translates to:
+  /// **'Bỏ qua, chọn món bằng tay'**
+  String get scanSkipAiWeb;
+
+  /// Note under the AI switch in the web build, which has no on-device recognition
+  ///
+  /// In vi, this message translates to:
+  /// **'Mất mạng hay AI lỗi thì bạn chọn món bằng tay.'**
+  String get onlineNoteWeb;
+
+  /// Shown while the AI is asked, web build
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang hỏi AI…'**
+  String get scanAskingOnlineWeb;
+
+  /// Dish card on the result screen in the web build when AI recognition is off
+  ///
+  /// In vi, this message translates to:
+  /// **'Bật \"Nhận diện món bằng AI\" trong Cài đặt để app tự nhận món. Giờ hãy chọn món bằng tay.'**
+  String get scanAiOffResultWeb;
+
+  /// AI switch in the web build
+  ///
+  /// In vi, this message translates to:
+  /// **'Dùng AI để nhận món khi quét'**
+  String get onlineSwitchWeb;
+
+  /// Note under the model chips in the web build for a model not measured yet; model is its name from online_classes.json
+  ///
+  /// In vi, this message translates to:
+  /// **'{model} chưa được đo trên bộ ảnh thử.'**
+  String onlineUnmeasuredNoteWeb(String model);
 }
 
 class _AppLocalizationsDelegate

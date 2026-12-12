@@ -4,11 +4,11 @@ import '../core/cyber_theme.dart';
 import '../core/locale_controller.dart';
 import '../l10n/l10n.dart';
 import '../services/dataset_repository.dart';
-import '../services/food_detector.dart';
+import '../services/food_detector_base.dart';
 import '../services/food_recognizer.dart';
+import '../services/on_device_models.dart';
 import '../services/recommendation_service.dart';
 import '../services/reminder_service.dart';
-import '../services/tflite_food_recognizer.dart';
 import '../services/water_reminder_service.dart';
 import '../widgets/optifit_bottom_bar.dart';
 import '../widgets/section_tabs.dart';
@@ -64,8 +64,8 @@ class _HomeScreenState extends State<HomeScreen> {
   late final recommendations = RecommendationService(datasets: datasets);
   // Checks once whether a food model is bundled; its interpreter opens on
   // the first photo.
-  late final Future<FoodRecognizer> recognizer = loadFoodRecognizer();
-  late final Future<FoodDetector> detector = loadFoodDetector();
+  late final Future<FoodRecognizer> recognizer = loadOnDeviceRecognizer();
+  late final Future<FoodDetector> detector = loadOnDeviceDetector();
 
   /// Set while Scan is open, so a double tap cannot open a second camera.
   bool _scanning = false;

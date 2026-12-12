@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -10,8 +11,9 @@ import '../l10n/l10n.dart';
 import '../models/food_log_entry.dart';
 import '../services/database_service.dart';
 import '../services/dataset_repository.dart';
-import '../services/food_detector.dart';
+import '../services/food_detector_base.dart';
 import '../services/food_recognizer.dart';
+import '../services/online_recognizer.dart';
 import '../services/scan_camera.dart';
 import '../services/vn_food_repository.dart';
 import '../widgets/food_log_sheet.dart';
@@ -65,6 +67,11 @@ class ScanScreen extends StatefulWidget {
 }
 
 class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
+  /// Whether photos get recognized: by the on-device model, or by the AI,
+  /// which is all the web build has.
+  bool get _recognizes =>
+      widget.recognizer.isAvailable || OnlineRecognizer.instance.enabled;
+
   late final VnFoodRepository _vnFood = widget.vnFood ?? VnFoodRepository();
   ScanCamera? _camera;
   bool _cameraReady = false;
@@ -256,7 +263,8 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
       if (mounted) _message(context.l10n.scanDataFailed);
     } finally {
       _reviewing = false;
-      File(path).delete().ignore();
+      // On the web the photo is a blob in the browser's memory, not a file.
+      if (!kIsWeb) File(path).delete().ignore();
       if (mounted) setState(() => _busy = false);
     }
   }
@@ -295,7 +303,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
       return _Fallback(
         problem: _problem!,
         busy: _busy,
-        modelAvailable: widget.recognizer.isAvailable,
+        modelAvailable: _recognizes,
         onGallery: _gallery,
         onManual: _logManually,
         onRetry: _openCamera,
@@ -403,11 +411,13 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
                     shadows: [Shadow(blurRadius: 6)],
                   ),
                 ),
-                if (!widget.recognizer.isAvailable)
+                if (!_recognizes)
                   Padding(
                     padding: const EdgeInsets.fromLTRB(32, 4, 32, 0),
                     child: Text(
-                      l10n.scanModelPending,
+                      OnlineRecognizer.instance.relay
+                          ? l10n.scanAiOffWeb
+                          : l10n.scanModelPending,
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                           color: Colors.white70,
@@ -602,7 +612,9 @@ class _Fallback extends StatelessWidget {
                 if (!modelAvailable) ...[
                   const SizedBox(height: 6),
                   Text(
-                    l10n.scanModelPending,
+                    OnlineRecognizer.instance.relay
+                        ? l10n.scanAiOffWeb
+                        : l10n.scanModelPending,
                     textAlign: TextAlign.center,
                     style: TextStyle(color: CyberColors.muted, fontSize: 12),
                   ),

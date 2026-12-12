@@ -1847,4 +1847,85 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get onlineModelLabel => 'Model';
+
+  @override
+  String get onlineTitleWeb => 'Nhận diện món bằng AI';
+
+  @override
+  String get onlineBodyWeb =>
+      'Khi bật, mỗi lần quét app gửi ảnh món ăn qua máy chủ của nhóm tới model đã chọn: Gemini của Google hoặc Claude của Anthropic. Model chỉ cho biết trên đĩa có món gì và đoán số gam; kcal và macro vẫn lấy từ dữ liệu có nguồn của app. Trên bộ ảnh thử, Gemini Lite 3.5 nhận ra 76,5% món; Claude Haiku chưa đo. Bản web không có nhận diện trên máy: tắt AI thì chọn món bằng tay.';
+
+  @override
+  String get onlineConsentBodyWeb =>
+      'Mỗi lần quét, ảnh món ăn được gửi qua máy chủ của nhóm tới model đã chọn để nhận món: Gemini của Google hoặc Claude của Anthropic. Ảnh đã được thu nhỏ và bỏ vị trí, thông tin máy chụp; app không gửi nhật ký hay hồ sơ của bạn. Gemini dùng gói miễn phí, nên Google có thể dùng ảnh để cải thiện sản phẩm của họ. Tắt lúc nào cũng được trong Cài đặt.';
+
+  @override
+  String get onlineInviteLabel => 'Mã mời';
+
+  @override
+  String get onlineInviteSave => 'Lưu mã';
+
+  @override
+  String onlineInviteSaved(String ending) {
+    return 'Đã lưu mã …$ending';
+  }
+
+  @override
+  String get onlineInviteRemove => 'Xóa mã';
+
+  @override
+  String get onlineInviteNote =>
+      'Nhập mã mời do người gửi link đưa cho bạn. Mã chỉ lưu trong trình duyệt này.';
+
+  @override
+  String scanOnlineFailedWeb(String reason) {
+    String _temp0 = intl.Intl.selectLogic(
+      reason,
+      {
+        'offline': 'Không có mạng, hãy chọn món bằng tay.',
+        'timeout': 'AI trả lời quá lâu, hãy chọn món bằng tay.',
+        'busy': 'AI đang quá tải, hãy chọn món bằng tay.',
+        'quota': 'Hôm nay đã hết lượt quét bằng AI, hãy chọn món bằng tay.',
+        'refused': 'Claude từ chối ảnh này, hãy chọn món bằng tay.',
+        'invite': 'Mã mời không đúng, hãy kiểm tra trong Cài đặt.',
+        'other': 'AI bị lỗi, hãy chọn món bằng tay.',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scanOnlineHintWeb(String model) {
+    return '$model nhận ra các món này.';
+  }
+
+  @override
+  String scanOnlineHintUnmeasuredWeb(String model) {
+    return '$model nhận ra các món này (chưa đo độ chính xác).';
+  }
+
+  @override
+  String get scanAiOffWeb =>
+      'Bật \"Nhận diện món bằng AI\" trong Cài đặt để app tự nhận món. Tạm thời bạn chọn món sau khi chụp.';
+
+  @override
+  String get scanSkipAiWeb => 'Bỏ qua, chọn món bằng tay';
+
+  @override
+  String get onlineNoteWeb => 'Mất mạng hay AI lỗi thì bạn chọn món bằng tay.';
+
+  @override
+  String get scanAskingOnlineWeb => 'Đang hỏi AI…';
+
+  @override
+  String get scanAiOffResultWeb =>
+      'Bật \"Nhận diện món bằng AI\" trong Cài đặt để app tự nhận món. Giờ hãy chọn món bằng tay.';
+
+  @override
+  String get onlineSwitchWeb => 'Dùng AI để nhận món khi quét';
+
+  @override
+  String onlineUnmeasuredNoteWeb(String model) {
+    return '$model chưa được đo trên bộ ảnh thử.';
+  }
 }

@@ -6,12 +6,14 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:http/http.dart' as http;
 import 'package:image/image.dart' as img;
+import 'package:image_picker/image_picker.dart' show XFile;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
-import 'tflite_food_recognizer.dart' show modelFolder;
+import 'model_paths.dart';
 
 /// True only in dev test builds, made with
 /// `flutter build apk --dart-define=ONLINE_MODE=true`; other builds (CI,
@@ -19,6 +21,22 @@ import 'tflite_food_recognizer.dart' show modelFolder;
 /// build (CR-A1, docs/bao_tri): anyone with the APK could read it out. The
 /// tester pastes it in Settings, and Android keeps it encrypted.
 const onlineModeBuild = bool.fromEnvironment('ONLINE_MODE');
+
+/// The web build (docs/WEB_VERCEL.md) holds no key at all. Its scans go to
+/// the group's relay, `/api/scan` on the same site, which keeps the keys and
+/// asks Gemini or Claude; people type the invite code they were given.
+const relayBuild = kIsWeb;
+
+/// Where the relay answers. `--dart-define=RELAY_URL=...` points a local web
+/// build at another server, such as `vercel dev`.
+const relayUrl = String.fromEnvironment('RELAY_URL', defaultValue: '/api/scan');
+
+/// The models the relay may ask; api/scan.js allows the same ones.
+const relayModels = [OnlineModel.lite, OnlineModel.haiku];
+
+/// The relay adds a hop and may start cold, so each try waits this much
+/// longer.
+const relayExtraWait = Duration(seconds: 4);
 
 /// Whether [key] looks like a Google API key as AI Studio makes it.
 bool looksLikeGeminiKey(String key) =>
@@ -477,6 +495,9 @@ enum OnlineFailure {
 
   /// Claude declined the photo on safety grounds (`stop_reason: refusal`).
   refused,
+
+  /// The relay did not take the invite code (web build).
+  invite,
   failed;
 
   /// Overload passes, so these are worth another try or another model.
@@ -511,6 +532,14 @@ Uint8List prepareOnlinePhoto(Uint8List encoded) {
   return img.encodeJpg(photo, quality: 90);
 }
 
+/// The same request through package:http, which also works in a browser:
+/// the web build has no dart:io sockets.
+Future<({int status, String body})> _portablePost(
+    Uri url, Map<String, String> headers, List<int> body) async {
+  final response = await http.post(url, headers: headers, body: body);
+  return (status: response.statusCode, body: utf8.decode(response.bodyBytes));
+}
+
 Future<({int status, String body})> _httpPost(
     Uri url, Map<String, String> headers, List<int> body) async {
   final client = HttpClient()..connectionTimeout = const Duration(seconds: 5);
@@ -538,6 +567,8 @@ class OnlineRecognizer extends ChangeNotifier {
   OnlineRecognizer({
     String? apiKey,
     String? claudeKey,
+    String? inviteCode,
+    bool? relay,
     bool? onlineBuild,
     OnlineKeyStore keyStore = const SecureOnlineKeyStore(),
     OnlineKeyStore claudeKeyStore = const SecureOnlineKeyStore.claude(),
@@ -555,8 +586,12 @@ class OnlineRecognizer extends ChangeNotifier {
         _keyGiven = apiKey != null || claudeKey != null,
         _claudeKey = claudeKey?.trim() ?? '',
         _claudeKeyGiven = claudeKey != null || apiKey != null,
+        _invite = inviteCode?.trim() ?? '',
+        _inviteGiven = inviteCode != null,
+        relay = relay ?? relayBuild,
         onlineBuild = onlineBuild ??
-            (onlineModeBuild ||
+            ((relay ?? relayBuild) ||
+                onlineModeBuild ||
                 (apiKey?.isNotEmpty ?? false) ||
                 (claudeKey?.isNotEmpty ?? false)),
         _keyStore = keyStore,
@@ -564,7 +599,7 @@ class OnlineRecognizer extends ChangeNotifier {
         _now = clock ?? DateTime.now,
         _timeout = timeout,
         _totalWait = totalWait,
-        _post = post ?? _httpPost,
+        _post = post ?? ((relay ?? relayBuild) ? _portablePost : _httpPost),
         _bundle = bundle,
         _spec = spec == null ? null : Future.value(spec),
         _loadedSpec = spec,
@@ -572,12 +607,14 @@ class OnlineRecognizer extends ChangeNotifier {
 
   static final instance = OnlineRecognizer();
 
+  /// On the web [imagePath] is a blob URL, which XFile also reads.
   static Future<Uint8List> _preparedPhoto(String imagePath) async =>
-      compute(prepareOnlinePhoto, await File(imagePath).readAsBytes());
+      compute(prepareOnlinePhoto, await XFile(imagePath).readAsBytes());
 
   static const _enabledKey = 'online_recognition';
   static const _consentKey = 'online_consent';
   static const _modelKey = 'online_model';
+  static const _inviteKey = 'online_invite_code';
   static String _quotaKey(OnlineModel model) =>
       'online_quota_until_${model.name}';
 
@@ -587,6 +624,12 @@ class OnlineRecognizer extends ChangeNotifier {
 
   /// True in builds with the online mode; see [onlineModeBuild].
   final bool onlineBuild;
+
+  /// True when scans go through the relay with an invite code instead of
+  /// a key ([relayBuild]).
+  final bool relay;
+  final bool _inviteGiven;
+  String _invite;
   final OnlineKeyStore _keyStore;
   final bool _keyGiven;
   String _key;
@@ -595,7 +638,11 @@ class OnlineRecognizer extends ChangeNotifier {
   String _claudeKey;
 
   /// How long one try may take; the model's own time unless set.
-  Duration get timeout => _timeout ?? _model.timeout;
+  Duration get timeout => _timeout ?? _tryTime(_model);
+
+  /// One try's time for [model]; the relay's hop gets [relayExtraWait].
+  Duration _tryTime(OnlineModel model) =>
+      relay ? model.timeout + relayExtraWait : model.timeout;
   final Duration? _timeout;
 
   /// Past this the detector's plate is used; the model's own time unless set.
@@ -648,11 +695,42 @@ class OnlineRecognizer extends ChangeNotifier {
           ? OnlineProvider.google
           : OnlineProvider.anthropic);
 
-  /// Whether the key [model] needs is saved.
-  bool hasKeyFor(OnlineModel model) => switch (providerOf(model)) {
-        OnlineProvider.google => hasKey,
-        OnlineProvider.anthropic => hasClaudeKey,
-      };
+  /// The models offered in Settings: the relay asks only [relayModels].
+  List<OnlineModel> get offered => relay ? relayModels : OnlineModel.values;
+
+  /// True once an invite code was typed in (web build).
+  bool get hasInvite => _invite.isNotEmpty;
+
+  /// The code's last two characters, to tell codes apart.
+  String? get inviteEnding =>
+      hasInvite ? _invite.substring(math.max(0, _invite.length - 2)) : null;
+
+  /// Saves the invite code, or forgets it when [code] is null or blank. The
+  /// relay checks it; the app only keeps it, in the browser's storage.
+  Future<void> setInvite(String? code) async {
+    final trimmed = code?.trim() ?? '';
+    _invite = trimmed;
+    notifyListeners();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (trimmed.isEmpty) {
+        await prefs.remove(_inviteKey);
+      } else {
+        await prefs.setString(_inviteKey, trimmed);
+      }
+    } catch (error) {
+      debugPrint('Invite code not saved: $error');
+    }
+  }
+
+  /// Whether the key [model] needs is saved; through the relay, the invite
+  /// code stands in for every key.
+  bool hasKeyFor(OnlineModel model) => relay
+      ? hasInvite
+      : switch (providerOf(model)) {
+          OnlineProvider.google => hasKey,
+          OnlineProvider.anthropic => hasClaudeKey,
+        };
 
   /// False in builds without the online mode: the settings card is hidden.
   bool get available => onlineBuild;
@@ -717,6 +795,8 @@ class OnlineRecognizer extends ChangeNotifier {
       _enabled = prefs.getBool(_enabledKey) ?? false;
       _consented = (prefs.getInt(_consentKey) ?? 0) >= consentVersion;
       _model = OnlineModel.fromSaved(prefs.getString(_modelKey));
+      if (!offered.contains(_model)) _model = offered.first;
+      if (relay && !_inviteGiven) _invite = prefs.getString(_inviteKey) ?? '';
       for (final model in OnlineModel.values) {
         final until = prefs.getInt(_quotaKey(model));
         if (until != null) {
@@ -726,14 +806,14 @@ class OnlineRecognizer extends ChangeNotifier {
     } catch (error) {
       debugPrint('Online settings not read: $error');
     }
-    if (available && !_keyGiven) {
+    if (available && !relay && !_keyGiven) {
       try {
         _key = (await _keyStore.read())?.trim() ?? '';
       } catch (error) {
         debugPrint('Gemini key not read: $error');
       }
     }
-    if (available && !_claudeKeyGiven) {
+    if (available && !relay && !_claudeKeyGiven) {
       try {
         _claudeKey = (await _claudeKeyStore.read())?.trim() ?? '';
       } catch (error) {
@@ -768,7 +848,7 @@ class OnlineRecognizer extends ChangeNotifier {
   }
 
   Future<void> setModel(OnlineModel model) async {
-    if (model == _model) return;
+    if (model == _model || !offered.contains(model)) return;
     _model = model;
     notifyListeners();
     try {
@@ -807,16 +887,17 @@ class OnlineRecognizer extends ChangeNotifier {
     }
     final asked = _model;
     final fallback = asked.fallback;
-    final total = _totalWait ?? asked.totalWait;
+    final total = _totalWait ??
+        asked.totalWait + (relay ? relayExtraWait : Duration.zero);
     final clock = Stopwatch()..start();
     // The time the fallback needs stays free for it.
     final askedUntil =
-        fallback == null ? total : total - (_timeout ?? fallback.timeout);
+        fallback == null ? total : total - (_timeout ?? _tryTime(fallback));
     Future<OnlineScan> askRetrying(OnlineModel model, Duration until) async {
       for (var retries = 0;; retries++) {
         try {
           final left = until - clock.elapsed;
-          final wait = _timeout ?? model.timeout;
+          final wait = _timeout ?? _tryTime(model);
           return await _ask(
               model, asked, spec, photo, wait < left ? wait : left);
         } on OnlineScanException catch (error) {
@@ -851,10 +932,64 @@ class OnlineRecognizer extends ChangeNotifier {
   /// One request to [model]; [asked] is the model the user picked.
   Future<OnlineScan> _ask(OnlineModel model, OnlineModel asked, OnlineSpec spec,
           Uint8List photo, Duration wait) =>
-      switch (spec.models[model]!.provider) {
-        OnlineProvider.google => _askGemini(model, asked, spec, photo, wait),
-        OnlineProvider.anthropic => _askClaude(model, asked, spec, photo, wait),
-      };
+      relay
+          ? _askRelay(model, asked, spec, photo, wait)
+          : switch (spec.models[model]!.provider) {
+              OnlineProvider.google =>
+                _askGemini(model, asked, spec, photo, wait),
+              OnlineProvider.anthropic =>
+                _askClaude(model, asked, spec, photo, wait),
+            };
+
+  /// One request through the relay (api/scan.js, docs/WEB_VERCEL.md). It
+  /// sends only the photo, the kind of model and the invite code: the relay
+  /// builds the same request as [_askGemini] or [claudeRequest] itself, adds
+  /// its key, and answers `{"text": <the model's JSON>}`.
+  Future<OnlineScan> _askRelay(OnlineModel model, OnlineModel asked,
+      OnlineSpec spec, Uint8List photo, Duration wait) async {
+    final body = utf8.encode(
+        jsonEncode({'model': model.name, 'image': base64Encode(photo)}));
+    final ({int status, String body}) response;
+    try {
+      response = await _post(
+              Uri.base.resolve(relayUrl),
+              {'content-type': 'application/json', 'x-invite-code': _invite},
+              body)
+          .timeout(wait);
+    } on TimeoutException {
+      throw const OnlineScanException(OnlineFailure.timeout);
+    } on http.ClientException catch (error) {
+      throw OnlineScanException(OnlineFailure.offline, '$error');
+    } on IOException catch (error) {
+      throw OnlineScanException(OnlineFailure.offline, '$error');
+    }
+    switch (response.status) {
+      case 200:
+        break;
+      case 401 || 403:
+        throw OnlineScanException(OnlineFailure.invite, _short(response.body));
+      case 429:
+        // The model's quota, or the code's scans for the day: the relay
+        // answers in Google's shape, so the pause is read the same way.
+        await _pauseQuota(model, quotaResumesAt(response.body, _now()));
+        throw OnlineScanException(OnlineFailure.quota, _short(response.body));
+      case 422:
+        throw OnlineScanException(OnlineFailure.refused, _short(response.body));
+      case 503 || 529:
+        throw OnlineScanException(OnlineFailure.busy, _short(response.body));
+      case 504:
+        throw const OnlineScanException(OnlineFailure.timeout);
+      default:
+        throw OnlineScanException(OnlineFailure.failed,
+            'HTTP ${response.status}: ${_short(response.body)}');
+    }
+    try {
+      return OnlineScan.fromResponse(response.body, spec,
+          model: model, asked: asked);
+    } catch (error) {
+      throw OnlineScanException(OnlineFailure.failed, '$error');
+    }
+  }
 
   Future<OnlineScan> _askGemini(OnlineModel model, OnlineModel asked,
       OnlineSpec spec, Uint8List photo, Duration wait) async {

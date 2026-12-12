@@ -293,6 +293,18 @@ OnlineRecognizer _online() {
   return online;
 }
 
+/// The web build's AI card (docs/WEB_VERCEL.md): no key fields, an invite
+/// code instead, and only the two models the relay asks.
+OnlineRecognizer _onlineWeb() => OnlineRecognizer(
+      relay: true,
+      spec: OnlineSpec.parse(
+          File('assets/models/online_classes.json').readAsStringSync(), [
+        for (final line
+            in File('assets/models/detector_classes.txt').readAsLinesSync())
+          if (line.trim().isNotEmpty) line.trim(),
+      ]),
+    );
+
 /// The scan result of a plate the dish model cannot name.
 Widget _scan({OnlineRecognizer? online}) {
   String read(String name) =>
@@ -347,6 +359,17 @@ final _screens = <String, (double, Widget Function())>{
           waterReminders: WaterReminderController(),
           database: _Database(),
           online: _online(),
+        )
+  ),
+  // The web build: no reminders (browsers cannot fire them when the page is
+  // closed) and an invite code in place of the keys.
+  'settings_web': (
+    2000,
+    () => SettingsScreen(
+          themeController: ThemeController(),
+          localeController: LocaleController(),
+          database: _Database(),
+          online: _onlineWeb(),
         )
   ),
 };

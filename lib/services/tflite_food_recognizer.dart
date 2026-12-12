@@ -8,9 +8,11 @@ import 'package:tflite_flutter/tflite_flutter.dart';
 
 import 'food_model.dart';
 import 'food_recognizer.dart';
+import 'model_paths.dart';
+
+export 'model_paths.dart';
 
 /// Where the trained model ships (docs/MODEL_CONTRACT.md §6).
-const modelFolder = 'assets/models';
 const modelAsset = '$modelFolder/food_v1.tflite';
 
 /// Runs the model on one prepared input; returns every output as float32.

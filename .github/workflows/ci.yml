@@ -58,6 +58,11 @@ jobs:
       - name: Test
         run: flutter test
 
+      # The web build (docs/WEB_VERCEL.md) breaks as soon as a screen imports
+      # the TFLite code, which needs dart:ffi.
+      - name: Web build compiles
+        run: flutter build web --release
+
       # CR-V2: renders the main screens in every theme, at 360 px and with
       # large text. --update-goldens writes the PNGs instead of comparing
       # pixels (fonts render differently per OS), so this fails on layout
@@ -108,3 +113,23 @@ jobs:
 
       - name: Test the key check
         run: python -m unittest tool/test_check_secrets.py
+
+  relay:
+    name: Web relay test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      # api/scan.js and web_relay/ (docs/WEB_VERCEL.md); no key is needed,
+      # the tests answer for Gemini, Claude and Upstash themselves.
+      - name: Install packages
+        run: npm ci
+
+      - name: Test
+        run: npm test

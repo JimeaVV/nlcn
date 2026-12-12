@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../core/cyber_theme.dart';
@@ -11,7 +12,7 @@ import '../models/plate_detection.dart';
 import '../models/scan_plate.dart';
 import '../models/vn_food.dart';
 import '../services/database_service.dart';
-import '../services/food_detector.dart';
+import '../services/food_detector_base.dart';
 import '../services/food_recognizer.dart';
 import '../services/online_recognizer.dart';
 import '../services/photo_collector.dart';
@@ -157,8 +158,10 @@ class _ScanResultScreenState extends State<ScanResultScreen> {
     }
     if (!mounted) return;
     if (failure case final kind?) {
-      ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.scanOnlineFailed(kind.name))));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(_online.relay
+              ? context.l10n.scanOnlineFailedWeb(kind.name)
+              : context.l10n.scanOnlineFailed(kind.name))));
     }
     setState(() {
       _recognition = result;
@@ -364,8 +367,9 @@ class _ScanResultScreenState extends State<ScanResultScreen> {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    Image.file(
-                      File(widget.imagePath),
+                    // On the web the photo is a blob URL in the browser.
+                    (kIsWeb ? Image.network : _fileImage)(
+                      widget.imagePath,
                       fit: BoxFit.cover,
                       errorBuilder: (_, __, ___) => Container(
                         color: CyberColors.surfaceAlt,
@@ -385,7 +389,9 @@ class _ScanResultScreenState extends State<ScanResultScreen> {
               Center(
                 child: Text(
                     _waitingOnline
-                        ? l10n.scanAskingOnline
+                        ? (_online.relay
+                            ? l10n.scanAskingOnlineWeb
+                            : l10n.scanAskingOnline)
                         : l10n.scanRecognizing,
                     textAlign: TextAlign.center,
                     style: TextStyle(
@@ -398,19 +404,24 @@ class _ScanResultScreenState extends State<ScanResultScreen> {
                     onPressed: () {
                       if (!_skipOnline.isCompleted) _skipOnline.complete();
                     },
-                    child: Text(l10n.scanUseOffline),
+                    child: Text(_online.relay
+                        ? l10n.scanSkipAiWeb
+                        : l10n.scanUseOffline),
                   ),
                 ),
             ] else ...[
               _Appear(
                 child: ScanDishCard(
                   recognition: _recognition,
-                  modelAvailable: widget.recognizer.isAvailable,
+                  // On the web the AI is the only recognition there is.
+                  modelAvailable:
+                      widget.recognizer.isAvailable || _online.enabled,
                   data: widget.data,
                   selected: plate?.dish.code,
                   chosenName: plate?.dish.name(language),
                   detectedCount: _detectedCount,
                   online: _fromOnline ? _onlineScan : null,
+                  relay: _online.relay,
                   onlineOthers: _onlineScan?.otherNames ?? const [],
                   onChoose: (code) {
                     Haptics.tap();
@@ -492,3 +503,8 @@ class _Appear extends StatelessWidget {
         ),
       );
 }
+
+/// [Image.file] taking a path, so it can stand in for [Image.network].
+Image _fileImage(String path,
+        {BoxFit? fit, ImageErrorWidgetBuilder? errorBuilder}) =>
+    Image.file(File(path), fit: fit, errorBuilder: errorBuilder);
