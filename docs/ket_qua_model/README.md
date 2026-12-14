@@ -1,8 +1,24 @@
-# Kết quả các lần train model nhận diện món ăn
+# Kết quả các lần train model
 
-Mỗi thư mục con là một lần train thật (không tính các lần chạy thử
-`QUICK_TEST`), tên theo dạng `<contract>_<cách train>_<backbone>`. Trong mỗi
-thư mục có:
+App dùng 3 model, chạy offline trên điện thoại. Nhóm đã train tổng cộng
+**12 lần thật**, không tính các lần chạy thử `QUICK_TEST` và các lần hỏng
+giữa chừng phải chạy lại. Ba file model app đang dùng nằm trong
+`assets/models`.
+
+| Model | Việc của model | Số lần train | Bản app đang dùng | Kết quả của bản đó | Chi tiết |
+|---|---|---|---|---|---|
+| Nhận diện món | Đoán món của cả ảnh (91 món) và thành phần | 6 | EfficientNetB3, contract 1.5 (`food_v1.tflite`, int8, 12,0 MB) | Test top-1 87,1%, top-3 95,0% | Mục ngay dưới |
+| Phát hiện món trên đĩa (YOLO) | Khoanh từng món trên đĩa (21 lớp) | 5 | YOLO11s 512 px, v17 (`detector.tflite`, float16, 19,1 MB) | Test mAP50 0,748; tìm ra 56,2% món trên 459 ảnh cơm phần | [detector](detector) |
+| Phân loại thịt | Nhìn lại từng khung thịt, nói là thịt gì (8 lớp) | 1 | MobileNetV3-Large 224 px (`meat_classifier.tflite`, float16, 6,0 MB) | Test 80,2% trên khung; cùng detector tìm ra 59,5% món | [meat_classifier](meat_classifier) |
+
+Mọi lần train đều chạy trên Colab hoặc Kaggle, bằng GPU T4.
+
+## Model nhận diện món ăn
+
+Mỗi thư mục con dạng `<contract>_<cách train>_<backbone>` (ví dụ
+`1.5_continue_efficientnetb3`) là một lần train thật của model này. Hai thư
+mục `detector` và `meat_classifier` là của hai model kia. Trong mỗi thư mục
+của model nhận diện món có:
 
 - `results.json`: toàn bộ số đo do notebook ghi ra. Mục `dish_accuracy` là
   độ chính xác top-1 của từng món trên tập test.
@@ -12,7 +28,7 @@ thư mục có:
 File model (`.tflite`, `.keras`) và `splits.csv` (ảnh nào thuộc tập nào) quá
 nặng nên không đưa vào git. Bản đầy đủ nằm trên Google Drive, xem cuối trang.
 
-## Bảng so sánh
+### Bảng so sánh
 
 | Lần train | Contract (số món) | Ảnh vào | Train / val / test | Val top-1 | Test top-1 | Test top-3 | F1 thành phần | TFLite float16 | int8 | Thời gian train |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -26,7 +42,7 @@ nặng nên không đưa vào git. Bản đầy đủ nằm trên Google Drive, 
 Số món chưa tính lớp `khac` (món không có trong app). Mọi lần đều train trên
 Colab hoặc Kaggle bằng GPU T4.
 
-## Lần nào so được với lần nào
+### Lần nào so được với lần nào
 
 Chỉ so trực tiếp các lần **cùng contract và cùng cách train**, vì khi đó các
 lần dùng cùng ảnh và cùng cách chia train / val / test (seed 42).
@@ -55,7 +71,7 @@ lần dùng cùng ảnh và cùng cách chia train / val / test (seed 42).
 - **CPU / ảnh** trong `results.json` đo trên máy Colab, mỗi phiên một máy
   khác, nên chỉ để so tương đối. Tốc độ thật phải đo trên điện thoại.
 
-### Muốn so B0, MobileNetV3 với B3 cho công bằng
+#### Muốn so B0, MobileNetV3 với B3 cho công bằng
 
 Train lại B0 và MobileNetV3 bằng **notebook contract 1.4**, giữ nguyên các
 thiết lập sau:
@@ -72,7 +88,7 @@ dòng vào bảng, rồi chạy công cụ chọn model cho nhóm đó:
 python tool/train/compare_results.py docs/ket_qua_model/1.4_full_efficientnetb3 docs/ket_qua_model/1.4_full_efficientnetb0
 ```
 
-## Bản đầy đủ trên Google Drive
+### Bản đầy đủ trên Google Drive
 
 | Lần train | Tài khoản | Thư mục |
 |---|---|---|
