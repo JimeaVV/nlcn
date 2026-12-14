@@ -3671,6 +3671,38 @@ thấy khoá, app mở không crash.
   `79e987e`, `450b4a5`, `52b7323`, `d3370a3`), `MEAT_CARD.md` và các mục
   nhật ký từ 24/10 tới 05/11. Không đổi code app.
 
+### 2026-12-14 · Thêm lần train EfficientNetB1 của người B và gom kết quả lên Drive chung
+- **Vì sao:** người B muốn kết quả train của cả nhóm nằm chung trong thư mục
+  Drive `Ket_qua_cac_mo_hinh` của mình, mỗi lần một thư mục. Khi đối chiếu
+  thì thấy lần EfficientNetB1 (người B train ngày 26/10) chưa có trong
+  `docs/ket_qua_model`, nên bảng ghi thiếu một lần.
+- **Đã làm:**
+  - `docs/ket_qua_model/1.4_full_efficientnetb1`: `results.json`,
+    `MODEL_CARD.md` và hai log train, đọc từ thư mục của người B.
+  - `README.md`:
+    - lên 13 lần train, thêm cột "Ai train": người A 9 lần, người B 4 lần;
+    - thêm dòng B1 vào bảng so sánh;
+    - thêm mục so B1 với B3 1.4. Đây là cặp duy nhất cùng contract, cùng
+      cách train `full` và cùng cách chia ảnh. B3 hơn 3,0 điểm % val top-1
+      (86,7% so với 83,7%), nhưng file int8 nặng hơn (11,9 so với 7,5 MB),
+      chậm khoảng 2,7 lần trên CPU và train lâu khoảng 6 lần.
+  - Drive chung: thêm 9 thư mục cho 9 lần train của người A.
+    - Chép trên Drive 4 lần đã có ở tài khoản `giangthegamer69`
+      (MobileNetV3, B3 1.4, YOLO11n, YOLO11n fine-tune).
+    - Up từ máy các file nhỏ của 5 lần còn lại (YOLO11s, v17, v18, model
+      thịt, B3 1.5).
+    - 10 file trên 7 MB (`.pt`, `.tflite`, `.onnx`) connector không up được,
+      người dùng kéo thả tay.
+    - B3 1.5 thiếu `checkpoint.keras` và `splits.csv`, vì chúng nằm ở một
+      tài khoản Drive khác.
+- **Kiểm tra:**
+  - `compare_results.py` chạy trên B3 1.4 và B1 cho đúng bảng trong README,
+    và chọn B3.
+  - `splits.csv` của B1 và B3 1.4 trên Drive nặng đúng bằng nhau
+    (11.635.754 byte).
+  - Đếm lại trên Drive: 17 thư mục, gồm 13 lần train thật và 4 lần
+    `_quick`.
+
 ---
 
 ## 3. Việc còn tồn đọng
