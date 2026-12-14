@@ -3645,6 +3645,32 @@ thấy khoá, app mở không crash.
   và `gh release view latest`. File Word qua bước kiểm tra XML, mở bằng Word
   và xuất PDF (17 trang) để xem lại.
 
+### 2026-12-14 · Tổng hợp kết quả train của detector và model phân loại thịt
+- **Vì sao:** người làm báo cáo không tìm thấy kết quả train detector và
+  model phân loại thịt trên GitHub. `docs/ket_qua_model` chỉ có 6 lần train
+  model nhận diện món. Số liệu của 5 lần train detector và 1 lần train model
+  thịt nằm rải rác trong nhật ký và trong các bản cũ của
+  `DETECTOR_CARD.md`.
+- **Đã làm:**
+  - `docs/ket_qua_model/detector/`: mỗi lần train một thư mục.
+    - Bốn lần đã vào app (YOLO11n 640, fine-tune FoodInsSeg, YOLO11s 512,
+      v17) có `DETECTOR_CARD.md` lấy nguyên từ lịch sử git, đúng như lúc
+      đưa vào app.
+    - Lần v18 không vào app nên chỉ có `README.md` tóm tắt từ nhật ký.
+    - `README.md` chung có bảng so sánh, mAP50 theo từng lớp, và ghi rõ
+      lần nào so được với lần nào. Chỉ số trên 459 ảnh cơm phần mới so
+      được mọi lần: số món tìm ra tăng từ 28% lên 56%.
+  - `docs/ket_qua_model/meat_classifier/`: card của lần train duy nhất và
+    bảng lợi ích khi chạy cùng detector (56,2% lên 59,5% trên 459 ảnh
+    test).
+  - `docs/ket_qua_model/README.md` có bảng tổng đầu trang: 12 lần train,
+    3 model, bản nào app đang dùng.
+  - Link Drive trong card của lần fine-tune được thay bằng mô tả, không
+    giữ link chia sẻ.
+- **Kiểm tra:** mọi số trong bảng đều lấy từ card trong git (commit
+  `79e987e`, `450b4a5`, `52b7323`, `d3370a3`), `MEAT_CARD.md` và các mục
+  nhật ký từ 24/10 tới 05/11. Không đổi code app.
+
 ---
 
 ## 3. Việc còn tồn đọng
