@@ -3672,6 +3672,8 @@ thấy khoá, app mở không crash.
   nhật ký từ 24/10 tới 05/11. Không đổi code app.
 
 ### 2026-12-14 · Thêm lần train EfficientNetB1 của người B và gom kết quả lên Drive chung
+- **Đính chính (16/12):** số lần train và phần so B1 với B3 trong mục này
+  sai; số đúng ở mục ngày 2026-12-16.
 - **Vì sao:** người B muốn kết quả train của cả nhóm nằm chung trong thư mục
   Drive `Ket_qua_cac_mo_hinh` của mình, mỗi lần một thư mục. Khi đối chiếu
   thì thấy lần EfficientNetB1 (người B train ngày 26/10) chưa có trong
@@ -3702,6 +3704,31 @@ thấy khoá, app mở không crash.
     (11.635.754 byte).
   - Đếm lại trên Drive: 17 thư mục, gồm 13 lần train thật và 4 lần
     `_quick`.
+
+### 2026-12-16 · Sửa số lần train từ 13 thành 16, thêm ba lần contract 1.4 của người B
+- **Vì sao:** khi rà báo cáo niên luận thì thấy báo cáo ghi người B train
+  bốn backbone ở contract 1.4, còn `docs/ket_qua_model` chỉ có B1. Mục ngày
+  14/12 đếm sai: ba thư mục `efficientnetb0_finetune`,
+  `efficientnetv2b0_finetune` và `mobilenetv3_finetune` trên Drive bị nhầm là
+  các lần contract 1.3 đã có trong repo, trong khi `results.json` của chúng
+  ghi contract 1.4, cách train `full`.
+- **Đã làm:**
+  - Thêm `1.4_full_efficientnetb0`, `1.4_full_efficientnetv2b0` và
+    `1.4_full_mobilenetv3_nguoiB`, mỗi thư mục bốn file tải nguyên bản từ
+    Drive của người B.
+  - `docs/ket_qua_model/README.md`:
+    - tổng là **16 lần**: người A 9, người B 7. Model nhận diện món có 10
+      lần;
+    - bỏ câu "B1 và B3 là cặp duy nhất so công bằng". Cả năm backbone
+      contract 1.4 đều so được với nhau; B3 đứng đầu, hơn V2-B0 đứng thứ hai
+      2,6 điểm % val top-1;
+    - bỏ câu "B3 train lâu khoảng 6 lần B1": log B1 chỉ còn epoch 20–29, nên
+      106 phút nhiều khả năng chỉ là phiên cuối;
+    - ghi rõ Drive chung có 13 trong 16 lần, thiếu ba lần 1.3 của người B.
+- **Kiểm tra:** `compare_results.py` trên năm thư mục `1.4_full_*` ra đúng
+  các số trong README và trong bảng so backbone của báo cáo, và chọn B3.
+  `splits.csv` của năm lần trên Drive nặng đúng bằng nhau; chưa tự tính lại
+  SHA-256 vì file quá 10 MB, không tải được qua connector.
 
 ---
 
