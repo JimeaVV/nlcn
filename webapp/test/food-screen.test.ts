@@ -7,7 +7,7 @@ vi.hoisted(() => {
 })
 
 import { Database, MemoryStorage } from '../src/data/database'
-import { addFoods, deleteFoods, foodsOn, saveMealPlan, scaleFood, undeleteFoods } from '../src/data/diary'
+import { addFoods, deleteFoods, foodsOn, replaceFoods, saveMealPlan, scaleFood, undeleteFoods } from '../src/data/diary'
 import { groupFoods } from '../src/data/meals'
 import { dayKey } from '../src/engine/days'
 import { calculateNutritionTargets } from '../src/engine/nutritionTargets'
@@ -18,7 +18,7 @@ import { FoodIndex } from '../src/food/foodIndex'
 import { parseFoods } from '../src/food/foods'
 import { readTyped } from '../src/screens/food/Manual'
 import { meetsTargets, planRows, readPlan, readSavedPlan } from '../src/screens/food/plan'
-import { dishParts, dishRows, foodRow, logName, recentDishes } from '../src/screens/food/portions'
+import { dishParts, dishRows, foodRow, logName, recentDishes, resized } from '../src/screens/food/portions'
 import { FoodSearch } from '../src/screens/food/search'
 import { settle } from '../src/screens/food/VariantPicker'
 import { weekOf } from '../src/screens/food/Week'
@@ -200,4 +200,29 @@ test('the target range includes its ends', () => {
   const plan = (calories: number, protein: number) =>
     meetsTargets({ bmr: 0, tdee: 0, meals: [], target: { calories: 2000, protein: 100 }, total: { calories, protein, carbs: 0, fat: 0 } })
   expect([plan(2100, 120), plan(1900, 90), plan(2101, 100), plan(2000, 121), plan(2000, 89)]).toEqual([true, true, false, false, false])
+})
+
+test('a logged dish can be changed and put back', async () => {
+  const database = await Database.open(new MemoryStorage())
+  const log = { logged_date: today, meal: 'lunch', source: 'manual', confidence: null } as const
+  const ids = await addFoods(database, [
+    { ...log, food_name: 'Cơm trắng (Cơm tấm)', grams: 200, calories: 260, protein: 5, carbs: 56, fat: 1 },
+    { ...log, food_name: 'Sườn (Cơm tấm)', grams: 100, calories: 240, protein: 24, carbs: 2, fat: 15 },
+    { ...log, food_name: 'Trà đá', grams: null, calories: 2, protein: 0, carbs: 0, fat: 0 },
+  ])
+  const before = foodsOn(database.rows, today)
+  const [rice, , tea] = before
+
+  // Half the rice, no rib, moved to dinner; the tea is not touched.
+  const old = await replaceFoods(database, ids.slice(0, 2), [{ ...resized(rice!, 100), meal: 'dinner' }])
+  expect(foodsOn(database.rows, today)).toEqual([
+    { ...rice, grams: 100, calories: 130, protein: 2.5, carbs: 28, fat: 0.5, meal: 'dinner' },
+    tea,
+  ])
+  await replaceFoods(database, ids.slice(0, 2), old)
+  expect(foodsOn(database.rows, today)).toEqual(before)
+
+  expect(resized(tea!, 2)).toMatchObject({ grams: null, calories: 4 })
+  await expect(replaceFoods(database, [ids[0]!], [resized(rice!, 6000)])).rejects.toThrow('5000')
+  expect(foodsOn(database.rows, today)).toEqual(before)
 })

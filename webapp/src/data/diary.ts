@@ -179,6 +179,16 @@ export const undeleteFoods = (database: Database, foods: readonly FoodLogRow[]) 
     draft.food_log.sort((a, b) => a.id - b.id)
   })
 
+/** Swaps entries for changed ones and returns the old ones, so the change can be undone the same way. */
+export async function replaceFoods(database: Database, ids: readonly number[], foods: readonly FoodLogRow[]): Promise<FoodLogRow[]> {
+  for (const food of foods) checkFood(food)
+  return database.change(['food_log'], (draft) => {
+    const old = draft.food_log.filter((row) => ids.includes(row.id))
+    draft.food_log = [...draft.food_log.filter((row) => !ids.includes(row.id)), ...foods].sort((a, b) => a.id - b.id)
+    return old
+  })
+}
+
 export const foodsOn = (rows: Readonly<AllRows>, day: DayKey) =>
   rows.food_log.filter((row) => row.logged_date === day).sort((a, b) => a.id - b.id)
 

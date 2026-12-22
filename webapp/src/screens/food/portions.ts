@@ -51,6 +51,19 @@ export const dishRows = (entry: FoodEntry, parts: readonly Part[], language: Lan
       return portion(component, parts.length === 1 ? logName(dish) : `${nameOf(component, language)} (${dish})`, grams)
     })
 
+/** A logged food at another amount. One logged without grams counts in times of what was logged. */
+export function resized(row: FoodLogRow, amount: number): FoodLogRow {
+  const by = amount / (row.grams ?? 1)
+  return {
+    ...row,
+    grams: row.grams === null ? null : amount,
+    calories: row.calories * by,
+    protein: row.protein * by,
+    carbs: row.carbs * by,
+    fat: row.fat * by,
+  }
+}
+
 export interface QuickFood {
   name: string
   foods: FoodValues[]

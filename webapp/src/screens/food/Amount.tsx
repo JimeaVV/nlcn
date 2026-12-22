@@ -236,7 +236,7 @@ function Amount({ entry, day, meal, vn, onLog, onClose }: Props & { vn: VnFoodDa
   )
 }
 
-function PartRow({
+export function PartRow({
   name,
   value,
   per100,

@@ -12,10 +12,11 @@ import { energyShares, sumTotals } from '../../engine/macroSplit'
 import { Slices } from '../../slices'
 import { Button, IconButton } from '../../ui/controls'
 import { MacroBars } from '../../ui/figures'
-import { BackIcon, CopyIcon, DeleteIcon, DownIcon, NextIcon, PlusIcon, StarFilledIcon, StarIcon } from '../../ui/icons'
+import { BackIcon, CopyIcon, DeleteIcon, DownIcon, EditIcon, NextIcon, PlusIcon, StarFilledIcon, StarIcon } from '../../ui/icons'
 import { Explain, notify } from '../../ui/overlays'
 import { AddFoodSheet } from './AddFood'
 import { useDay } from './day'
+import { EditSheet } from './Edit'
 import styles from './diary.module.css'
 import { failed, logFoods } from './log'
 import { names, words } from './text'
@@ -233,6 +234,7 @@ function useFavourite(row: FoodLogRow) {
 function GroupRow({ group }: { group: FoodGroup }) {
   const t = useText(words)
   const [open, setOpen] = useState(false)
+  const [editing, setEditing] = useState(false)
   const total = sumTotals(group.foods.map(({ row }) => row))
   const single = group.foods.length === 1 ? group.foods[0]!.row : null
   const protein = t.protein(grams(total.protein, 1))
@@ -253,7 +255,7 @@ function GroupRow({ group }: { group: FoodGroup }) {
       {open && (
         <div className={styles.detail}>
           {single ? (
-            <SingleDetail row={single} />
+            <SingleDetail row={single} onEdit={() => setEditing(true)} />
           ) : (
             <>
               <ul>
@@ -261,19 +263,26 @@ function GroupRow({ group }: { group: FoodGroup }) {
                   <PartRow key={row.id} row={row} name={name} />
                 ))}
               </ul>
-              <Button onClick={() => remove(group.foods.map(({ row }) => row), t.deleted(group.name), t.undo)}>
-                <DeleteIcon />
-                {t.deleteDish}
-              </Button>
+              <div className={styles.actions}>
+                <Button aria-label={t.editFood(group.name)} onClick={() => setEditing(true)}>
+                  <EditIcon />
+                  {t.edit}
+                </Button>
+                <Button onClick={() => remove(group.foods.map(({ row }) => row), t.deleted(group.name), t.undo)}>
+                  <DeleteIcon />
+                  {t.deleteDish}
+                </Button>
+              </div>
             </>
           )}
         </div>
       )}
+      {editing && <EditSheet group={group} onClose={() => setEditing(false)} />}
     </li>
   )
 }
 
-function SingleDetail({ row }: { row: FoodLogRow }) {
+function SingleDetail({ row, onEdit }: { row: FoodLogRow; onEdit: () => void }) {
   const t = useText(words)
   const { starred, toggle, label } = useFavourite(row)
   return (
@@ -281,7 +290,11 @@ function SingleDetail({ row }: { row: FoodLogRow }) {
       <p className="num">
         {t.carbs} {grams(row.carbs, 1)}, {t.proteinName.toLowerCase()} {grams(row.protein, 1)}, {t.fat.toLowerCase()} {grams(row.fat, 1)}
       </p>
-      <div className={styles.actions}>
+      <div className={`${styles.actions} ${styles.threeActions}`}>
+        <Button aria-label={t.editFood(row.food_name)} onClick={onEdit}>
+          <EditIcon />
+          {t.edit}
+        </Button>
         <Button aria-pressed={starred} aria-label={label} onClick={toggle}>
           {starred ? <StarFilledIcon /> : <StarIcon />}
           {t.favourite}
