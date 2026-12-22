@@ -33,7 +33,7 @@ const fromOpening = (item: object) => {
     ...('originalFileNames' in item ? (item.originalFileNames as string[]) : []),
     ...('moduleIds' in item ? (item.moduleIds as string[]).slice(-1) : []),
   ]
-  return names.some((name) => name.replaceAll('\\', '/').includes('screens/opening/'))
+  return names.some((name) => name.replaceAll('\\', '/').includes('screens/opening/') && !name.endsWith('credits.ts'))
 }
 
 export default defineConfig({

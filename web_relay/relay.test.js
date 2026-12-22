@@ -144,6 +144,15 @@ test('refuses other methods, unknown codes and a relay with no codes', async () 
   );
 });
 
+test('tells a good invite code from a bad one without a scan', async () => {
+  // Settings checks a code with an empty request: nothing is counted or asked.
+  const deps = { env: { ...env, UPSTASH_REDIS_REST_URL: 'https://redis.test', UPSTASH_REDIS_REST_TOKEN: 'x' }, spec, fetch: fakeFetch({}), now: () => new Date() };
+  const check = (code) => handleScan(new Request('https://example.test/api/scan', { method: 'POST', headers: { 'x-invite-code': code } }), deps);
+  assert.equal((await check('khong-co')).status, 401);
+  assert.equal((await check('ban-be')).status, 400);
+  assert.equal(deps.fetch.calls.length, 0);
+});
+
 test('refuses models outside ALLOWED_MODELS and photos that are not JPEG', async () => {
   assert.equal((await handleScan(scan({ model: 'opus' }), deps())).status, 400);
   assert.equal((await handleScan(scan({ model: 'nope' }), deps())).status, 400);

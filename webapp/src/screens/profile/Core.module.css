@@ -1,0 +1,56 @@
+.core {
+  position: relative;
+  transition: opacity 0.2s;
+}
+.dim {
+  opacity: 0.3;
+}
+.core svg {
+  overflow: visible;
+}
+.shadow {
+  fill: var(--on-text);
+  opacity: 0.55;
+}
+:global(:root[data-theme='minimalLight']) .shadow {
+  fill: var(--text);
+  opacity: 0.4;
+}
+.light {
+  fill: none;
+}
+.edge {
+  stroke: var(--bg);
+  stroke-opacity: 0.6;
+}
+.lid {
+  fill: var(--text);
+  opacity: 0.22;
+}
+.frame {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.lead,
+.burn {
+  fill: none;
+  stroke: var(--seam);
+  stroke-width: 1.5;
+}
+.burn {
+  stroke: var(--text);
+  stroke-dasharray: 3 3;
+}
+.label {
+  position: absolute;
+  left: 126px;
+  right: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  line-height: 1;
+  transform: translateY(-50%);
+  font-variant-numeric: tabular-nums;
+}

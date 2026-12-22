@@ -7,6 +7,8 @@ import { App } from './App'
 import { startNavigation } from './app/nav'
 import { applyPreferences } from './app/preferences'
 import { openStore } from './app/store'
+// Chrome offers to install the app once, before Settings is loaded.
+import './screens/settings/install'
 
 applyPreferences()
 
