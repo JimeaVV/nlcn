@@ -3678,7 +3678,7 @@ nhóm nhưng không để lộ khoá.
     app tạm dừng tới nửa đêm giờ Thái Bình Dương như CR-C2.
 - `OnlineRecognizer` có chế độ relay: trên web gửi ảnh tới `/api/scan` kèm
   mã mời, không cần khoá. Cài đặt có ô mã mời thay cho ô khoá; hộp thoại đồng
-  ý nói rõ ảnh đi qua máy chủ của nhóm. Thêm 15 chuỗi vi/en cho bản web.
+  ý nói rõ ảnh đi qua máy chủ của nhóm. Thêm 18 chuỗi vi/en cho bản web.
 - `vercel.json` và `tool/web/vercel_build.sh`: Vercel tải Flutter 3.44.4,
   build web, bỏ 36 MB file `.tflite` khỏi site (còn 46 MB, phần lớn là
   CanvasKit). Manifest PWA đổi tên MacroRunner để "Thêm vào màn hình chính".
@@ -3701,6 +3701,91 @@ nhóm nhưng không để lộ khoá.
   người A đang hết tín dụng trả trước. Chưa thấy được kết quả nhận diện thật
   qua web; Claude chưa gọi thật vì tốn tiền.
 - Chưa deploy lên Vercel: cần người dùng tạo tài khoản và dán khoá.
+
+### 2026-12-14 · Tổng hợp kết quả train của detector và model phân loại thịt
+- **Vì sao:** người làm báo cáo không tìm thấy kết quả train detector và
+  model phân loại thịt trên GitHub. `docs/ket_qua_model` chỉ có 6 lần train
+  model nhận diện món. Số liệu của 5 lần train detector và 1 lần train model
+  thịt nằm rải rác trong nhật ký và trong các bản cũ của
+  `DETECTOR_CARD.md`.
+- **Đã làm:**
+  - `docs/ket_qua_model/detector/`: mỗi lần train một thư mục.
+    - Bốn lần đã vào app (YOLO11n 640, fine-tune FoodInsSeg, YOLO11s 512,
+      v17) có `DETECTOR_CARD.md` lấy nguyên từ lịch sử git, đúng như lúc
+      đưa vào app.
+    - Lần v18 không vào app nên chỉ có `README.md` tóm tắt từ nhật ký.
+    - `README.md` chung có bảng so sánh, mAP50 theo từng lớp, và ghi rõ
+      lần nào so được với lần nào. Chỉ số trên 459 ảnh cơm phần mới so
+      được mọi lần: số món tìm ra tăng từ 28% lên 56%.
+  - `docs/ket_qua_model/meat_classifier/`: card của lần train duy nhất và
+    bảng lợi ích khi chạy cùng detector (56,2% lên 59,5% trên 459 ảnh
+    test).
+  - `docs/ket_qua_model/README.md` có bảng tổng đầu trang: 12 lần train,
+    3 model, bản nào app đang dùng.
+  - Link Drive trong card của lần fine-tune được thay bằng mô tả, không
+    giữ link chia sẻ.
+- **Kiểm tra:** mọi số trong bảng đều lấy từ card trong git (commit
+  `79e987e`, `450b4a5`, `52b7323`, `d3370a3`), `MEAT_CARD.md` và các mục
+  nhật ký từ 24/10 tới 05/11. Không đổi code app.
+
+### 2026-12-14 · Thêm lần train EfficientNetB1 của người B và gom kết quả lên Drive chung
+- **Đính chính (16/12):** số lần train và phần so B1 với B3 trong mục này
+  sai; số đúng ở mục ngày 2026-12-16.
+- **Vì sao:** người B muốn kết quả train của cả nhóm nằm chung trong thư mục
+  Drive `Ket_qua_cac_mo_hinh` của mình, mỗi lần một thư mục. Khi đối chiếu
+  thì thấy lần EfficientNetB1 (người B train ngày 26/10) chưa có trong
+  `docs/ket_qua_model`, nên bảng ghi thiếu một lần.
+- **Đã làm:**
+  - `docs/ket_qua_model/1.4_full_efficientnetb1`: `results.json`,
+    `MODEL_CARD.md` và hai log train, đọc từ thư mục của người B.
+  - `README.md`:
+    - lên 13 lần train, thêm cột "Ai train": người A 9 lần, người B 4 lần;
+    - thêm dòng B1 vào bảng so sánh;
+    - thêm mục so B1 với B3 1.4. Đây là cặp duy nhất cùng contract, cùng
+      cách train `full` và cùng cách chia ảnh. B3 hơn 3,0 điểm % val top-1
+      (86,7% so với 83,7%), nhưng file int8 nặng hơn (11,9 so với 7,5 MB),
+      chậm khoảng 2,7 lần trên CPU và train lâu khoảng 6 lần.
+  - Drive chung: thêm 9 thư mục cho 9 lần train của người A.
+    - Chép trên Drive 4 lần đã có ở tài khoản `giangthegamer69`
+      (MobileNetV3, B3 1.4, YOLO11n, YOLO11n fine-tune).
+    - Up từ máy các file nhỏ của 5 lần còn lại (YOLO11s, v17, v18, model
+      thịt, B3 1.5).
+    - 10 file trên 7 MB (`.pt`, `.tflite`, `.onnx`) connector không up được,
+      người dùng kéo thả tay.
+    - B3 1.5 thiếu `checkpoint.keras` và `splits.csv`, vì chúng nằm ở một
+      tài khoản Drive khác.
+- **Kiểm tra:**
+  - `compare_results.py` chạy trên B3 1.4 và B1 cho đúng bảng trong README,
+    và chọn B3.
+  - `splits.csv` của B1 và B3 1.4 trên Drive nặng đúng bằng nhau
+    (11.635.754 byte).
+  - Đếm lại trên Drive: 17 thư mục, gồm 13 lần train thật và 4 lần
+    `_quick`.
+
+### 2026-12-16 · Sửa số lần train từ 13 thành 16, thêm ba lần contract 1.4 của người B
+- **Vì sao:** khi rà báo cáo niên luận thì thấy báo cáo ghi người B train
+  bốn backbone ở contract 1.4, còn `docs/ket_qua_model` chỉ có B1. Mục ngày
+  14/12 đếm sai: ba thư mục `efficientnetb0_finetune`,
+  `efficientnetv2b0_finetune` và `mobilenetv3_finetune` trên Drive bị nhầm là
+  các lần contract 1.3 đã có trong repo, trong khi `results.json` của chúng
+  ghi contract 1.4, cách train `full`.
+- **Đã làm:**
+  - Thêm `1.4_full_efficientnetb0`, `1.4_full_efficientnetv2b0` và
+    `1.4_full_mobilenetv3_nguoiB`, mỗi thư mục bốn file tải nguyên bản từ
+    Drive của người B.
+  - `docs/ket_qua_model/README.md`:
+    - tổng là **16 lần**: người A 9, người B 7. Model nhận diện món có 10
+      lần;
+    - bỏ câu "B1 và B3 là cặp duy nhất so công bằng". Cả năm backbone
+      contract 1.4 đều so được với nhau; B3 đứng đầu, hơn V2-B0 đứng thứ hai
+      2,6 điểm % val top-1;
+    - bỏ câu "B3 train lâu khoảng 6 lần B1": log B1 chỉ còn epoch 20–29, nên
+      106 phút nhiều khả năng chỉ là phiên cuối;
+    - ghi rõ Drive chung có 13 trong 16 lần, thiếu ba lần 1.3 của người B.
+- **Kiểm tra:** `compare_results.py` trên năm thư mục `1.4_full_*` ra đúng
+  các số trong README và trong bảng so backbone của báo cáo, và chọn B3.
+  `splits.csv` của năm lần trên Drive nặng đúng bằng nhau; chưa tự tính lại
+  SHA-256 vì file quá 10 MB, không tải được qua connector.
 
 ---
 
