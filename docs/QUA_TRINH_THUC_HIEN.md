@@ -3787,6 +3787,28 @@ nhóm nhưng không để lộ khoá.
   `splits.csv` của năm lần trên Drive nặng đúng bằng nhau; chưa tự tính lại
   SHA-256 vì file quá 10 MB, không tải được qua connector.
 
+### 2026-12-22 · Deploy bản web lên Vercel tại macrorunner.vercel.app
+- **Vì sao:** báo cáo niên luận đã xong, `main` không cần giữ nguyên nữa nên
+  đưa bản web lên cho bạn bè dùng.
+- **Đã làm:**
+  - Gộp `main` (3 PR tài liệu của đợt báo cáo) vào `feature/web-vercel`. Chỉ
+    xung đột ở nhật ký, giữ mục của cả hai bên.
+  - Tạo project Vercel `macrorunner` (gói Hobby), nối repo, đặt nhánh
+    Production là `feature/web-vercel` vì PR chưa merge, tên miền
+    `macrorunner.vercel.app`.
+  - `docs/WEB_VERCEL.md`: ghi thêm hai chỗ Vercel khác với dự tính. Nó nhận
+    nhầm repo là FastAPI vì thư mục `backend/`, và trang Import chỉ deploy
+    được nhánh `main`.
+- **Kiểm tra:**
+  - CI của PR xanh cả 4 mục sau khi gộp.
+  - Build trên Vercel xong sau 2 phút 13 giây, gồm cả bước tải Flutter.
+  - Trang mở được không cần đăng nhập. File `.tflite` và mã nguồn relay
+    không có trên site (404).
+  - Cộng một ly nước rồi tải lại trang: số liệu còn, tức database ghi được
+    vào IndexedDB trên site thật.
+  - `/api/scan` chạy, và từ chối mọi request khi chưa đặt `INVITE_CODES`.
+  - Chưa quét thử ảnh thật: còn chờ người dùng dán khoá và đặt mã mời.
+
 ---
 
 ## 3. Việc còn tồn đọng

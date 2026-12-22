@@ -40,11 +40,16 @@ hình chính".
 1. Vào <https://vercel.com/signup>, chọn **Continue with GitHub**, chọn gói
    **Hobby** (miễn phí, không cần thẻ).
 2. **Add New → Project**, chọn repo `JimeaVV/nlcn`, bấm **Import**.
-   - Framework Preset: **Other**. Các lệnh build đã có trong `vercel.json`,
-     không cần sửa.
-   - Muốn thử trước khi merge: deploy nhánh `feature/web-vercel` (bản
-     Preview). Sau khi merge vào `main`, mỗi lần push lên `main` Vercel tự
-     build lại bản chính.
+   - Vercel tự nhận nhầm repo là FastAPI vì có thư mục `backend/`. Phải sửa
+     **Root Directory** về thư mục gốc và **Application Preset** thành
+     **Other**. Các lệnh build đã có trong `vercel.json`.
+   - Trang Import chỉ deploy được nhánh `main`. Muốn chạy nhánh khác thì ở
+     cuối trang **New Project** chọn **Create an empty project**, vào
+     **Settings → Git** nối repo, vào **Settings → Environments →
+     Production** đổi nhánh, rồi **Deployments → ⋯ → Create Deployment**.
+     Ngày 22/12/2026 project `macrorunner` được tạo theo cách này với nhánh
+     `feature/web-vercel`.
+   - Mỗi lần push lên nhánh Production, Vercel tự build lại bản chính.
 3. Trước khi bấm Deploy, mở **Environment Variables** và thêm:
 
    | Tên | Bắt buộc | Giá trị |
