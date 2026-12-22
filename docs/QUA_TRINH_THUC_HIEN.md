@@ -3645,6 +3645,63 @@ thấy khoá, app mở không crash.
   và `gh release view latest`. File Word qua bước kiểm tra XML, mở bằng Word
   và xuất PDF (17 trang) để xem lại.
 
+### 2026-12-12 · Bản web trên Vercel, quét món bằng AI qua relay có mã mời
+
+**Vì sao:** người dùng muốn bạn bè và người thân dùng app mà không cần cài
+APK, nhất là người dùng iPhone. Host miễn phí trên Vercel, dùng khoá của
+nhóm nhưng không để lộ khoá.
+
+**Đã làm (nhánh `feature/web-vercel`):**
+- App build được cho web. `tflite_flutter` cần `dart:ffi` nên web không có:
+  - tách phần không phụ thuộc TFLite ra `model_paths.dart` và
+    `food_detector_base.dart`;
+  - `on_device_models.dart` chọn bằng conditional import: Android nạp 3
+    model như cũ, web không có model nào;
+  - chỗ nào dùng `File` thì chặn bằng `kIsWeb`; ảnh trên web là blob URL,
+    đọc bằng `XFile` và hiển thị bằng `Image.network`.
+- Database trên web: `sqflite_common_ffi_web`, SQLite WebAssembly lưu trong
+  IndexedDB. Lúc đầu dùng bản chạy trong shared worker thì worker không tải
+  được `sqlite3.wasm` trên trình duyệt thử, nên chuyển sang
+  `databaseFactoryFfiWebNoWebWorker` (chạy ngay trên trang).
+- Trên web bỏ nhắc ăn, nhắc uống nước, widget và thu ảnh để train: trình duyệt
+  không hiện được thông báo đã hẹn khi trang đóng, và web không có file của
+  app.
+- Relay `api/scan.js` (logic ở `web_relay/relay.js`):
+  - kiểm tra mã mời (`INVITE_CODES`, so khớp thời gian hằng);
+  - giới hạn số lần quét mỗi mã mỗi ngày bằng Upstash Redis nếu có;
+  - chỉ cho model trong `ALLOWED_MODELS` (mặc định Gemini Lite 3.5 và Claude
+    Haiku 5.5) và ảnh JPEG tối đa 3 MB;
+  - tự dựng prompt và schema từ `online_classes.json` giống app;
+  - Gemini gọi bằng HTTP như app, Claude gọi bằng SDK chính thức
+    `@anthropic-ai/sdk` 1.14.0 (gửi `anthropic-version: 2026-10-21`);
+  - chỉ trả lớp, tên và số gam; hết lượt trả 429 theo dạng của Google nên
+    app tạm dừng tới nửa đêm giờ Thái Bình Dương như CR-C2.
+- `OnlineRecognizer` có chế độ relay: trên web gửi ảnh tới `/api/scan` kèm
+  mã mời, không cần khoá. Cài đặt có ô mã mời thay cho ô khoá; hộp thoại đồng
+  ý nói rõ ảnh đi qua máy chủ của nhóm. Thêm 18 chuỗi vi/en cho bản web.
+- `vercel.json` và `tool/web/vercel_build.sh`: Vercel tải Flutter 3.44.4,
+  build web, bỏ 36 MB file `.tflite` khỏi site (còn 46 MB, phần lớn là
+  CanvasKit). Manifest PWA đổi tên MacroRunner để "Thêm vào màn hình chính".
+- CI thêm bước `flutter build web` và job `Web relay test` (`npm test`).
+- Hướng dẫn deploy cho người dùng: `docs/WEB_VERCEL.md`.
+
+**Kiểm tra:**
+- `flutter analyze` sạch, `dart format` không đổi gì, `flutter test` qua hết
+  (336, thêm 6 test chế độ relay trong `test/online_relay_test.dart`).
+- `npm test`: 16 test của relay qua, trong đó có test so prompt và schema
+  với `test/fixtures/gemini_request.json`.
+- `check_vn_food.py` OK, `check_secrets.py repo` không thấy khoá.
+- `flutter build web --release` thành công; APK Android vẫn build được.
+- Chạy thử trên máy bằng `web_relay/dev_server.js` và trình duyệt: app mở
+  được, database chạy, Cài đặt lưu được mã mời, chỉ hiện 2 model, hộp thoại
+  đồng ý đúng nội dung bản web, màn Quét chuyển sang chọn ảnh hoặc ghi tay
+  khi không có camera. Mã mời sai bị trả 401.
+- Gửi một ảnh thật qua relay: request tới được Google nhưng Google trả 402
+  "prepayment credits are depleted", tức project Gemini của khoá trên máy
+  người A đang hết tín dụng trả trước. Chưa thấy được kết quả nhận diện thật
+  qua web; Claude chưa gọi thật vì tốn tiền.
+- Chưa deploy lên Vercel: cần người dùng tạo tài khoản và dán khoá.
+
 ### 2026-12-14 · Tổng hợp kết quả train của detector và model phân loại thịt
 - **Vì sao:** người làm báo cáo không tìm thấy kết quả train detector và
   model phân loại thịt trên GitHub. `docs/ket_qua_model` chỉ có 6 lần train
@@ -3729,6 +3786,59 @@ thấy khoá, app mở không crash.
   các số trong README và trong bảng so backbone của báo cáo, và chọn B3.
   `splits.csv` của năm lần trên Drive nặng đúng bằng nhau; chưa tự tính lại
   SHA-256 vì file quá 10 MB, không tải được qua connector.
+
+### 2026-12-22 · Deploy bản web lên Vercel tại macrorunner.vercel.app
+- **Vì sao:** báo cáo niên luận đã xong, `main` không cần giữ nguyên nữa nên
+  đưa bản web lên cho bạn bè dùng.
+- **Đã làm:**
+  - Gộp `main` (3 PR tài liệu của đợt báo cáo) vào `feature/web-vercel`. Chỉ
+    xung đột ở nhật ký, giữ mục của cả hai bên.
+  - Tạo project Vercel `macrorunner` (gói Hobby), nối repo, đặt nhánh
+    Production là `feature/web-vercel` vì PR chưa merge, tên miền
+    `macrorunner.vercel.app`.
+  - `docs/WEB_VERCEL.md`: ghi thêm hai chỗ Vercel khác với dự tính. Nó nhận
+    nhầm repo là FastAPI vì thư mục `backend/`, và trang Import chỉ deploy
+    được nhánh `main`.
+- **Kiểm tra:**
+  - CI của PR xanh cả 4 mục sau khi gộp.
+  - Build trên Vercel xong sau 2 phút 13 giây, gồm cả bước tải Flutter.
+  - Trang mở được không cần đăng nhập. File `.tflite` và mã nguồn relay
+    không có trên site (404).
+  - Cộng một ly nước rồi tải lại trang: số liệu còn, tức database ghi được
+    vào IndexedDB trên site thật.
+  - `/api/scan` chạy, và từ chối mọi request khi chưa đặt `INVITE_CODES`.
+  - Chưa quét thử ảnh thật: còn chờ người dùng dán khoá và đặt mã mời.
+
+### 2026-12-22 · Bản web chỉ dùng Claude Haiku 5.5
+- **Vì sao:** người dùng chọn khoá Claude cho bản web, vì project Gemini của
+  khoá cũ hết tín dụng trả trước (402). Relay không có khoá Gemini mà app
+  vẫn mặc định Gemini Lite thì lần quét nào cũng lỗi.
+- **Đã làm:**
+  - `relayModels` (app) và `defaultAllowedModels` (relay) chỉ còn `haiku`.
+    Ai đã lưu Gemini Lite trong trình duyệt thì tự chuyển sang Haiku.
+  - Hộp thông tin và lời xin đồng ý gửi ảnh của bản web chỉ nói tới Claude
+    của Anthropic, bỏ câu về gói miễn phí của Google.
+  - Cài đặt ẩn mục chọn model khi chỉ có một model.
+  - Sửa lỗi thấy khi vẽ màn Cài đặt: trước khi nạp xong cài đặt, bản web
+    vẫn coi model là Gemini Lite nên hiện "Đã đo: nhận ra 76,5% món" cho
+    Haiku. Model ban đầu giờ lấy từ danh sách được chọn, có test giữ.
+  - Relay vẫn giữ đường gọi Gemini; `docs/WEB_VERCEL.md` ghi cách bật lại.
+  - Bản Android không đổi.
+- **Kiểm tra:** `flutter analyze` sạch, `flutter test` qua 336 test,
+  `npm test` qua 17 test (thêm 1: mặc định từ chối model khác Haiku). Agent
+  rà giao diện không thấy chữ nào còn nhắc Gemini ở bản web. Haiku chưa được
+  đo độ chính xác trên bộ ảnh thử.
+
+### 2026-12-22 · Quét ảnh thật chạy được trên bản web
+- **Vì sao:** hai mục trên còn thiếu bước cuối là một lần quét thật từ đầu
+  đến cuối.
+- **Đã làm:** người dùng đặt `ANTHROPIC_API_KEY` và `INVITE_CODES` (loại
+  Secret, chỉ Production) rồi Redeploy. Xoá project Vercel `nlcn` tạo nhầm:
+  nó build `backend/` theo kiểu FastAPI và lỗi ở mỗi lần push.
+- **Kiểm tra:** mã mời sai bị trả 401. Người dùng nhập mã đúng và quét một
+  ảnh món ăn trên `macrorunner.vercel.app`, có kết quả từ Claude Haiku 5.5.
+- **Còn lại:** chưa nối Upstash nên chưa giới hạn số lần quét mỗi ngày; chưa
+  đo độ chính xác của Haiku.
 
 ---
 

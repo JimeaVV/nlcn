@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci && (test -x .flutter-sdk/bin/flutter || git clone https://github.com/flutter/flutter.git --branch 3.44.4 --depth 1 .flutter-sdk)",
+  "buildCommand": "bash tool/web/vercel_build.sh",
+  "outputDirectory": "build/web",
+  "functions": {
+    "api/scan.js": {
+      "maxDuration": 30,
+      "includeFiles": "assets/models/{online_classes.json,detector_classes.txt}"
+    }
+  },
+  "headers": [
+    {
+      "source": "/(flutter_service_worker.js|index.html|manifest.json)",
+      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+    }
+  ]
+}
