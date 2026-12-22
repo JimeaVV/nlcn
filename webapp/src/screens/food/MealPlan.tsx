@@ -1,0 +1,211 @@
+import { useEffect, useRef, useState } from 'react'
+import { formatNumber, kg } from '../../app/format'
+import { navigate } from '../../app/nav'
+import { useLanguage } from '../../app/preferences'
+import { database, keepStorage, useToday } from '../../app/store'
+import { useText } from '../../app/text'
+import { saveMealPlan } from '../../data/diary'
+import type { NutritionTargets } from '../../engine/nutritionTargets'
+import type { UserProfile } from '../../engine/profile'
+import type { VnMealPlan } from '../../engine/vnMealPlanner'
+import { Button, Note } from '../../ui/controls'
+import { CheckIcon } from '../../ui/icons'
+import { notify } from '../../ui/overlays'
+import { useGoal } from './day'
+import { logFoods } from './log'
+import { planRows, readPlan } from './plan'
+import { NoPlanError, planDay } from './planner'
+import { PlanDay } from './PlanView'
+import styles from './plan.module.css'
+import { names, words } from './text'
+
+type Work =
+  | { state: 'idle' }
+  | { state: 'working' }
+  | { state: 'failed'; unavailable: boolean }
+  | { state: 'ready'; plan: VnMealPlan; targets: NutritionTargets; saved: boolean; logged: boolean }
+/** What was asked for, so that an answer for an older profile is not shown. */
+type Asked = Work & { key: string }
+
+const keyOf = (profile: UserProfile | null) => JSON.stringify(profile)
+
+export function MealPlan() {
+  const t = useText(words)
+  const goal = useGoal()
+  const key = keyOf(goal.profile)
+  const [asked, setAsked] = useState<Asked>({ state: 'idle', key })
+  const stop = useRef<AbortController | null>(null)
+  const stale = asked.key !== key
+  const work: Work = stale ? { state: 'idle' } : asked
+  // The search for the old profile is of no use any more.
+  useEffect(() => {
+    if (!stale) return
+    stop.current?.abort()
+    setAsked((old) => (old.state === 'working' ? { ...old, state: 'idle' } : old))
+  }, [stale])
+  const language = useLanguage()
+
+  if (!goal.profile) {
+    return (
+      <div className={styles.empty}>
+        <h1 className="page-title">{t.needProfile}</h1>
+        <p className="page-lead">{t.needProfileBody}</p>
+        <Button look="main" onClick={() => navigate('profile')}>
+          {t.openProfile}
+        </Button>
+      </div>
+    )
+  }
+  const { profile, targets } = goal
+
+  const generate = async () => {
+    if (!targets) return
+    stop.current?.abort()
+    const control = new AbortController()
+    stop.current = control
+    setAsked({ state: 'working', key })
+    try {
+      const plan = await planDay(
+        {
+          dailyCalories: targets.target_calories,
+          proteinTarget: targets.protein_target,
+          bodyWeightKg: profile.weight,
+          goal: profile.goal,
+          seed: Math.floor(Math.random() * 0x7fffffff),
+          language,
+        },
+        control.signal,
+      )
+      if (!control.signal.aborted) setAsked({ state: 'ready', key, plan, targets, saved: false, logged: false })
+    } catch (error) {
+      if (control.signal.aborted) return
+      console.error(error)
+      setAsked({ state: 'failed', key, unavailable: error instanceof NoPlanError })
+    }
+  }
+  const cancel = () => {
+    stop.current?.abort()
+    setAsked({ state: 'idle', key })
+  }
+  const mark = (done: 'saved' | 'logged') => setAsked((old) => (old.state === 'ready' ? { ...old, [done]: true } : old))
+  const working = work.state === 'working'
+
+  return (
+    <div className={styles.columns}>
+      <div className={styles.aside}>
+        <Targets profile={profile} targets={targets} />
+        {goal.issue && (
+          <Note bad>
+            <Issue issue={goal.issue} />
+          </Note>
+        )}
+        {stale && asked.state !== 'idle' && <Note>{t.dropped}</Note>}
+        {work.state === 'failed' && <Note bad>{work.unavailable ? t.noPlan : t.planFailed}</Note>}
+        {working ? (
+          <div className={styles.working} role="status">
+            <div className="loading">
+              <i />
+            </div>
+            <p>
+              <b>{t.working}</b>
+            </p>
+            <Button onClick={cancel}>{t.cancel}</Button>
+          </div>
+        ) : (
+          <Button look={work.state === 'ready' ? 'quiet' : 'main'} wide disabled={!targets} onClick={generate}>
+            {work.state === 'ready' ? t.again : t.generate}
+          </Button>
+        )}
+        {work.state === 'idle' && <p className="dim">{t.planLead}</p>}
+      </div>
+      <div>{work.state === 'ready' && <Ready key={work.plan.seed} work={work} onDone={mark} />}</div>
+    </div>
+  )
+}
+
+const Issue = ({ issue }: { issue: keyof (typeof names)['vi']['issues'] }) => useText(names).issues[issue]
+
+function Targets({ profile, targets }: { profile: UserProfile; targets: NutritionTargets | null }) {
+  const t = useText(words)
+  const { goals } = useText(names)
+  const source = (from: 'manual' | 'estimated') => (from === 'manual' ? t.manualSource : t.estimatedSource)
+  return (
+    <section className={styles.targets}>
+      <h1>{goals[profile.goal]}</h1>
+      {targets && (
+        <div className={styles.numbers}>
+          <p>
+            <b>{formatNumber(targets.target_calories)}</b> kcal
+          </p>
+          <p>
+            <b>{formatNumber(targets.protein_target, 1)}</b> g {t.ofProtein}
+          </p>
+        </div>
+      )}
+      <p className="dim num">
+        {t.body(kg(profile.weight), formatNumber(profile.height), profile.age)}.
+        {targets && ` ${t.sources(source(targets.calorie_source), source(targets.protein_source))}.`}
+      </p>
+      <Button look="text" onClick={() => navigate('profile')}>
+        {t.editProfile}
+      </Button>
+    </section>
+  )
+}
+
+function Ready({ work, onDone }: { work: Extract<Work, { state: 'ready' }>; onDone: (done: 'saved' | 'logged') => void }) {
+  const t = useText(words)
+  const [view] = useState(() => readPlan({ ...work.targets, data: work.plan }))
+  const [saving, setSaving] = useState(false)
+  const box = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    // On a phone the plan starts below the button that asked for it.
+    if (innerWidth < 900) box.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+  }, [])
+  const save = async () => {
+    setSaving(true)
+    try {
+      await saveMealPlan(database(), work.targets, work.plan)
+      keepStorage()
+      onDone('saved')
+      notify(t.planSaved)
+    } catch (error) {
+      console.error(error)
+      notify(t.planSaveFailed, { bad: true })
+    }
+    setSaving(false)
+  }
+  return (
+    <div ref={box} className={styles.ready}>
+      <h2 className={styles.title}>{t.planTitle}</h2>
+      <PlanDay plan={view} />
+      <div className={styles.actions}>
+        <LogPlan plan={view} logged={work.logged} onLogged={() => onDone('logged')} />
+        <Button busy={saving} disabled={work.saved} onClick={save}>
+          {work.saved && <CheckIcon />}
+          {work.saved ? t.savedOnce : t.save}
+        </Button>
+      </div>
+    </div>
+  )
+}
+
+/** Puts every food of a plan into today's diary, once. */
+export function LogPlan({ plan, logged, onLogged }: { plan: ReturnType<typeof readPlan>; logged: boolean; onLogged: () => void }) {
+  const t = useText(words)
+  const today = useToday()
+  const [busy, setBusy] = useState(false)
+  const rows = planRows(plan)
+  if (!rows) return <p className="dim">{t.noPortions}</p>
+  const log = async () => {
+    setBusy(true)
+    if (await logFoods(today, rows, t.planLogged(rows.length), 'mealPlan')) onLogged()
+    setBusy(false)
+  }
+  return (
+    <Button look="main" busy={busy} disabled={logged} onClick={log}>
+      {logged && <CheckIcon />}
+      {logged ? t.logged : t.log}
+    </Button>
+  )
+}

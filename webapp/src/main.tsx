@@ -1,3 +1,4 @@
+import './app/polyfills'
 import './styles/base.css'
 import './ui/ui.css'
 import { StrictMode } from 'react'

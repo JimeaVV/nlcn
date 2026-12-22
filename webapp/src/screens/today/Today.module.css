@@ -1,0 +1,181 @@
+.page {
+  padding: 2px var(--gutter) calc(var(--bar) + 40px + var(--safe-bottom));
+}
+.head h1 {
+  font-size: 26px;
+  font-weight: 750;
+  font-stretch: 70%;
+}
+.head > p {
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--mute);
+}
+.head > .kept {
+  color: var(--accent);
+}
+
+.summary {
+  position: absolute;
+  inset: 64px 0 auto;
+  line-height: 1.15;
+}
+.unset {
+  /* No target line to stay clear of. */
+  top: 34px;
+}
+.summary > p:first-child {
+  color: var(--mute);
+  font-weight: 500;
+}
+.number {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  margin-bottom: 8px;
+}
+.number strong {
+  font-size: 72px;
+  font-weight: 750;
+  font-stretch: 58%;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+}
+.number .long {
+  font-size: 56px;
+}
+.number span {
+  color: var(--mute);
+  font-stretch: 80%;
+}
+.over strong {
+  color: var(--hot);
+}
+.summary h2 {
+  font-size: 26px;
+  font-weight: 750;
+  font-stretch: 66%;
+  line-height: 1.05;
+}
+.why {
+  margin: 8px 0 12px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.summary > button {
+  margin-top: 12px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+  max-width: 460px;
+}
+.sources {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 8px;
+  margin: 14px 0 22px;
+  max-width: 560px;
+}
+.sources p {
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--mute);
+}
+.shares {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 2px;
+  height: 6px;
+  margin-top: 8px;
+}
+.shares i {
+  flex: 1 1 0;
+}
+
+@media (min-width: 700px) and (max-width: 1099px) {
+  .page {
+    padding-inline: 32px;
+  }
+  .summary {
+    top: 78px;
+    max-width: 340px;
+  }
+  .number strong {
+    font-size: 96px;
+  }
+  .more {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 40px;
+  }
+}
+@media (min-width: 1100px) {
+  .page {
+    display: grid;
+    grid-template-columns: minmax(260px, 330px) minmax(520px, 1fr) minmax(300px, 350px);
+    column-gap: 44px;
+    align-items: start;
+    max-width: 1640px;
+    margin-inline: auto;
+    padding: 14px 40px 48px;
+  }
+  .head {
+    padding-top: 14px;
+  }
+  .head h1 {
+    font-size: 32px;
+  }
+  .head > p {
+    font-size: 17px;
+  }
+  .summary {
+    position: static;
+    margin-top: 40px;
+  }
+  .summary > p:first-child {
+    font-size: 22px;
+  }
+  .number {
+    display: block;
+    margin-bottom: 36px;
+  }
+  .number strong {
+    display: block;
+    margin-left: -5px;
+    font-size: clamp(120px, 11.4vw, 176px);
+    line-height: 0.95;
+  }
+  .number .long {
+    font-size: clamp(96px, 9vw, 140px);
+  }
+  .number span {
+    font-size: 22px;
+  }
+  .summary :global(.macros) {
+    gap: 18px;
+  }
+  .summary :global(.macro) {
+    font-size: 18px;
+  }
+  .summary h2 {
+    font-size: 44px;
+  }
+  .why {
+    margin-block: 16px 20px;
+    font-size: 17px;
+    line-height: 1.45;
+  }
+  .actions {
+    margin-top: 12px;
+  }
+  .more > :first-child {
+    padding-top: 14px;
+    border-top: 0;
+  }
+}

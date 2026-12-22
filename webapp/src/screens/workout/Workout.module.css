@@ -1,0 +1,15 @@
+.page {
+  --foot: calc(var(--bar) + var(--safe-bottom) + 12px);
+}
+.resting {
+  --foot: calc(var(--bar) + var(--safe-bottom) + 84px);
+  padding-bottom: calc(var(--foot) + 32px);
+}
+@media (min-width: 1100px) {
+  .page {
+    --foot: 0px;
+  }
+  .resting {
+    --foot: 84px;
+  }
+}

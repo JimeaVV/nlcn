@@ -1,0 +1,260 @@
+.core {
+  position: relative;
+}
+.well {
+  position: absolute;
+  inset: 0 auto 0 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.canvas,
+.flat {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.canvas {
+  animation: appear 0.3s both;
+}
+
+/* Lead lines */
+.leads {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: color-mix(in oklab, var(--seam), var(--mute) 45%);
+  stroke-width: 1.25;
+  pointer-events: none;
+}
+.leads .none {
+  stroke: var(--seam);
+  stroke-dasharray: 2 4;
+}
+.leads .lit {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.leads .mark {
+  stroke: var(--accent);
+}
+.leads .excess {
+  stroke: var(--hot);
+  stroke-width: 2;
+}
+
+/* Rows */
+.side {
+  position: absolute;
+  inset: 0 0 0 auto;
+}
+.side li {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--row);
+  margin-top: calc(var(--row) / -2);
+  transition: transform 0.36s var(--ease);
+  animation: appear 0.28s both;
+}
+.target {
+  position: absolute;
+  left: 0;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 500;
+  font-stretch: 80%;
+  line-height: 1.2;
+  color: var(--mute);
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  column-gap: 8px;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  line-height: 1.2;
+  border-radius: var(--radius);
+}
+.row b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 18px;
+  font-weight: 600;
+  font-stretch: 78%;
+}
+.row span {
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.row small {
+  grid-column: 1;
+  font-size: 15px;
+  color: var(--mute);
+}
+.add svg {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: center;
+  color: var(--accent);
+}
+.add small {
+  color: var(--accent);
+}
+.part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(66px, auto);
+  align-content: center;
+  column-gap: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.part b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  font-stretch: 74%;
+}
+.part span {
+  text-align: right;
+}
+.part small {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-stretch: 80%;
+  color: var(--mute);
+}
+.chosen b {
+  color: var(--accent);
+}
+.head {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 8px;
+  animation: appear 0.28s both;
+}
+.head h2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 22px;
+  font-weight: 750;
+  font-stretch: 68%;
+  line-height: 1.1;
+}
+.head p {
+  color: var(--mute);
+  font-size: 16px;
+  line-height: 1.3;
+}
+@media (hover: hover) {
+  .row:hover b {
+    color: var(--accent);
+  }
+}
+@media (min-width: 1100px) {
+  .row b,
+  .row span {
+    font-size: 22px;
+  }
+  .row small,
+  .target {
+    font-size: 16px;
+  }
+  .part {
+    grid-template-columns: minmax(0, 1fr) auto 84px;
+    font-size: 18px;
+  }
+  .part small {
+    font-size: 15px;
+  }
+  .head h2 {
+    font-size: 32px;
+  }
+}
+
+/* The stack in CSS: the same parallel view as the 3D one. */
+.flat {
+  --steel: color-mix(in oklab, var(--mute), var(--seam) 45%);
+  --line: var(--accent);
+  animation: appear 0.2s both;
+}
+.over {
+  --line: var(--hot);
+}
+.unset {
+  --line: var(--seam);
+}
+.face {
+  position: absolute;
+  height: 0;
+}
+.face i {
+  position: absolute;
+  inset-inline: 0;
+  /* Dark where it rests on the slice below, a lit edge above. */
+  box-shadow:
+    inset 0 1px rgb(255 255 255 / 0.3),
+    inset 0 -5px 5px -4px rgb(0 0 0 / 0.55);
+  transition:
+    bottom 0.36s var(--ease),
+    height 0.36s var(--ease),
+    filter 0.2s;
+}
+.shade {
+  filter: brightness(0.62) saturate(0.85);
+}
+.lid {
+  position: absolute;
+  transform-origin: 0 0;
+  background-size: 90px;
+  filter: brightness(1.08);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25);
+}
+.dim {
+  filter: brightness(0.65);
+}
+.base {
+  position: absolute;
+  transform-origin: 0 0;
+  background: color-mix(in oklab, var(--seam), black 45%);
+  box-shadow: inset 0 0 0 2px var(--steel);
+}
+.frame {
+  position: absolute;
+  transform-origin: 0 0;
+  border: 0 solid var(--line);
+}
+.back {
+  border-width: 4px 4px 0 0;
+}
+.front {
+  border-width: 0 0 4px 4px;
+}
+.post {
+  position: absolute;
+  width: 3px;
+  margin-left: -1.5px;
+  background: linear-gradient(90deg, var(--steel), color-mix(in oklab, var(--steel), black 45%));
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

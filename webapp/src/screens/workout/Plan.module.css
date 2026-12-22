@@ -1,0 +1,153 @@
+.setup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  max-width: 560px;
+}
+.setup :global(.field-note) {
+  margin-top: 8px;
+}
+.setup > button:last-child:not(:only-of-type) {
+  justify-self: center;
+}
+.time {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: start;
+  gap: 8px;
+}
+.time > :first-child {
+  grid-template-columns: minmax(0, 1fr);
+}
+.time > button {
+  height: 50px;
+  /* Beside the box of the field, under its label. */
+  margin-top: 26px;
+}
+
+.running {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 14px;
+}
+.track {
+  display: flex;
+  gap: 3px;
+  height: 10px;
+  margin: 12px 0 8px;
+}
+.track i {
+  flex: 1 1 0;
+  background: var(--lift);
+}
+.track .past {
+  background: var(--accent);
+}
+.track .now {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.state {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.remark {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--mute);
+}
+.tools {
+  display: flex;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.running > ol > li {
+  border-top: 1px solid var(--seam);
+  scroll-margin-top: 8px;
+}
+.running > ol > li:last-child {
+  border-bottom: 1px solid var(--seam);
+}
+.exercise {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  width: 100%;
+  min-height: 68px;
+  padding: 8px 0;
+  text-align: left;
+  line-height: 1.25;
+}
+.exercise b {
+  font-size: 18px;
+  font-weight: 600;
+  font-stretch: 78%;
+}
+.exercise small {
+  grid-column: 2;
+  font-size: 15px;
+  color: var(--mute);
+}
+.index {
+  grid-row: 1 / 3;
+  font-size: 26px;
+  font-weight: 750;
+  font-stretch: 60%;
+  color: var(--mute);
+}
+.index svg {
+  color: var(--accent);
+}
+.aim {
+  grid-area: 1 / 3 / 3 / 4;
+  padding-left: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.open .exercise b {
+  font-size: 26px;
+  font-weight: 750;
+  font-stretch: 66%;
+  line-height: 1.1;
+}
+.open .index {
+  align-self: start;
+  color: var(--text);
+}
+.body {
+  padding-bottom: 24px;
+}
+.nextLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+}
+
+@media (min-width: 1100px) {
+  .running {
+    grid-template-columns: 340px minmax(0, 1fr);
+    column-gap: 64px;
+    align-items: start;
+  }
+  .running > ol {
+    grid-column: 2;
+    grid-row: 1 / 9;
+  }
+  .running > header {
+    position: sticky;
+    top: 24px;
+  }
+  .body {
+    max-width: 560px;
+    margin-left: 34px;
+  }
+}

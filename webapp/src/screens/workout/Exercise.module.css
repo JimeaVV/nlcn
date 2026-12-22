@@ -1,0 +1,130 @@
+.exercise {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 8px;
+}
+.load {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+.load button {
+  width: 64px;
+  height: 64px;
+}
+.load label {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  cursor: text;
+}
+.load input {
+  min-width: 0;
+  max-width: 100%;
+  height: 64px;
+  field-sizing: content;
+  text-align: right;
+  font-size: 60px;
+  font-weight: 750;
+  font-stretch: 58%;
+  letter-spacing: -0.01em;
+  outline: 0;
+  font-variant-numeric: tabular-nums;
+}
+.load input::placeholder {
+  color: var(--mute);
+  opacity: 1;
+}
+.load label:focus-within,
+.sets label:focus-within {
+  box-shadow: inset 0 -3px var(--accent);
+}
+.load label > span:last-child {
+  font-size: 22px;
+  font-stretch: 76%;
+  color: var(--mute);
+}
+.bad input {
+  color: var(--hot);
+}
+.bad {
+  box-shadow: inset 0 -3px var(--hot);
+}
+
+.doing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.sets li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56px 84px 56px;
+  align-items: center;
+  height: 58px;
+  border-top: 1px solid var(--seam);
+}
+.exercise .sets li:last-child {
+  border-bottom: 1px solid var(--seam);
+}
+.sets li > button {
+  width: 100%;
+  height: 100%;
+}
+.sets .tick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-stretch: 80%;
+  text-align: left;
+  color: var(--mute);
+}
+.sets .current .tick {
+  color: var(--text);
+  box-shadow: inset 3px 0 var(--accent);
+  padding-left: 12px;
+}
+.sets .done .tick {
+  color: var(--accent);
+}
+.sets label {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 5px;
+  height: 100%;
+  cursor: text;
+  color: var(--mute);
+}
+.sets input {
+  width: 38px;
+  height: 100%;
+  text-align: right;
+  font-size: 30px;
+  font-weight: 700;
+  font-stretch: 64%;
+  color: var(--text);
+  outline: 0;
+  font-variant-numeric: tabular-nums;
+}
+.go {
+  /* In reach of the thumb while the sets are on screen, never over the load. */
+  position: sticky;
+  z-index: 2;
+  bottom: var(--foot);
+  padding: 8px 0;
+}
+.go button {
+  min-height: 60px;
+  font-size: 20px;
+}
+.rest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}

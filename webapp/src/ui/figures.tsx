@@ -27,7 +27,7 @@ export function MacroBars({ eaten, targets }: { eaten: MacroTargets; targets: Ma
       {(['carbs', 'protein', 'fat'] as const).map((key) => {
         const target = targets?.[key]
         const share = target ? Math.min(1, eaten[key] / target) : 0
-        const value = formatNumber(eaten[key], eaten[key] < 100 ? 1 : 0)
+        const value = formatNumber(eaten[key], eaten[key] > 0 && eaten[key] < 100 ? 1 : 0)
         return (
           <div key={key} className="macro">
             <span>{t[key]}</span>
@@ -95,10 +95,10 @@ export function TrendChart({
         {points.length <= 30 &&
           points.map((point, i) => i < last && <i key={i} style={{ left: `${x(i)}%`, top: `${y(point.value)}%` }} />)}
         <i className="last" style={{ left: '100%', top: `${y(values[last]!)}%` }} />
-        <b className="first num" style={{ left: 0, top: `${y(values[0]!)}%` }}>
+        <b className={`first num ${values[1]! > values[0]! ? 'below' : ''}`} style={{ left: 0, top: `${y(values[0]!)}%` }}>
           {format(values[0]!)}
         </b>
-        <b className="last num" style={{ left: '100%', top: `${y(values[last]!)}%` }}>
+        <b className={`last num ${values[last - 1]! > values[last]! ? 'below' : ''}`} style={{ left: '100%', top: `${y(values[last]!)}%` }}>
           {format(values[last]!)}
         </b>
       </div>

@@ -1,0 +1,142 @@
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+  line-height: 1.3;
+}
+.go {
+  margin-top: 14px;
+}
+.aside {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--mute);
+}
+
+.water {
+  display: grid;
+  gap: 10px;
+}
+.water h2 {
+  margin: 0;
+}
+.amount {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.amount p {
+  flex: 1;
+  white-space: nowrap;
+  line-height: 1;
+}
+.amount span {
+  margin-left: 4px;
+}
+.amount button {
+  padding-inline: 14px;
+}
+.amount :global(.icon-btn) {
+  padding: 0;
+}
+.glasses {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.glasses button {
+  position: relative;
+  flex: 1;
+  height: 44px;
+  overflow: hidden;
+  background: var(--lift);
+}
+.glasses button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(color-mix(in oklab, var(--water), white 60%) 0 2px, var(--water) 2px, color-mix(in oklab, var(--water), black 28%));
+  transform: translateY(calc((1 - var(--full)) * 101%));
+  transition: transform 0.35s var(--ease);
+}
+.glasses b {
+  margin-left: 8px;
+  font-size: 18px;
+}
+
+.next {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.week {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin: 6px 0 18px;
+}
+.week li {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  font-size: 15px;
+  line-height: 1.2;
+  color: var(--mute);
+}
+.week [aria-current] {
+  font-weight: 700;
+  color: var(--text);
+}
+.column {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  width: 100%;
+  height: 112px;
+  border-bottom: 1px solid var(--seam);
+}
+.column span {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 1px;
+  width: 100%;
+  max-width: 40px;
+  overflow: hidden;
+}
+.column .over {
+  border-top: 3px solid var(--hot);
+}
+.target {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0;
+  top: calc((1 - var(--target)) * 112px);
+  height: 1px;
+  background: var(--accent);
+}
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 20px;
+}
+.facts dt {
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--mute);
+}
+.facts dd {
+  font-size: 24px;
+  font-weight: 700;
+  font-stretch: 70%;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.facts dd + dd {
+  font-size: 15px;
+  font-weight: 400;
+  font-stretch: 84%;
+  color: var(--mute);
+}

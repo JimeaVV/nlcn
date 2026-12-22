@@ -1249,42 +1249,42 @@ Tick when the web version does it. "Source" is where the behaviour starts.
 | SH-10 | Search without diacritics | `lib/core/text_search.dart:18` | ☐ |
 | SH-11 | Installable PWA | `web/manifest.json:1` | ☐ |
 | SH-12 | Font licence reachable | `lib/main.dart:25` | ☐ |
-| TD-1 | Calorie gauge, emblem, over target | `lib/widgets/intake_summary.dart:51` | ☐ |
-| TD-2 | Macro chips and bars | `lib/widgets/intake_summary.dart:345` | ☐ |
-| TD-3 | Logging streak badge | `lib/widgets/intake_summary.dart:491` | ☐ |
-| TD-4 | Water card and glasses | `lib/screens/today_screen.dart:347` | ☐ |
-| TD-5 | Week card | `lib/screens/today_screen.dart:407` | ☐ |
-| TD-6 | Weight card | `lib/screens/today_screen.dart:460` | ☐ |
-| TD-7 | Training card | `lib/screens/today_screen.dart:507` | ☐ |
-| TD-8 | No-profile prompt, load failure, pull to refresh | `lib/screens/today_screen.dart:200` | ☐ |
-| DI-1 | Day selector, no future | `lib/screens/diary_screen.dart:107` | ☐ |
-| DI-2 | Summary with targets | `lib/screens/diary_screen.dart:347` | ☐ |
-| DI-3 | Four meals, totals, empty state | `lib/screens/diary_screen.dart:391` | ☐ |
-| DI-4 | Group rows by dish | `lib/screens/diary_screen.dart:522` | ☐ |
-| DI-5 | Delete with 5 s undo | `lib/screens/diary_screen.dart:169` | ☐ |
-| DI-6 | Favourite star | `lib/screens/diary_screen.dart:196` | ☐ |
-| DI-7 | Copy to today / repeat yesterday | `lib/screens/diary_screen.dart:225` | ☐ |
-| DI-8 | Add sheet: search the data | `lib/widgets/food_log_sheet.dart:268` | ☐ |
-| DI-9 | Add sheet: custom food | `lib/widgets/food_log_sheet.dart:336` | ☐ |
-| DI-10 | Add sheet: favourites and recent, one tap | `lib/widgets/food_log_sheet.dart:217` | ☐ |
-| DI-11 | Default meal by the hour | `lib/widgets/food_log_sheet.dart:37` | ☐ |
-| DI-12 | Variant picker, last pick remembered | `lib/widgets/variant_picker_sheet.dart:37` | ☐ |
-| MP-1 | Profile card with targets | `lib/screens/meal_screen.dart:243` | ☐ |
-| MP-2 | Generate plan, new seed each time | `lib/screens/meal_screen.dart:118` | ☐ |
-| MP-3 | Plan dropped when the profile changes | `lib/screens/meal_screen.dart:99` | ☐ |
-| MP-4 | Result with comparison to targets | `lib/widgets/meal_result.dart:9` | ☐ |
-| MP-5 | Save plan once | `lib/screens/meal_screen.dart:153` | ☐ |
-| MP-6 | Log plan to the diary once | `lib/screens/meal_screen.dart:172` | ☐ |
-| MP-7 | Saved plans: list, open, delete, corrupted | `lib/screens/history_screen.dart:76` | ☐ |
-| WO-1 | Setup form and generation | `lib/screens/workout_screen.dart:63` | ☐ |
-| WO-2 | Result, level fallback, time left | `lib/widgets/workout_result.dart:11` | ☐ |
-| WO-3 | Save workout once | `lib/screens/workout_screen.dart:101` | ☐ |
-| WO-4 | Log exercise, prefilled from last session | `lib/widgets/exercise_log_dialog.dart:24` | ☐ |
-| WO-5 | Next session dialog, two-session rule | `lib/screens/workout_screen.dart:147` | ☐ |
-| WO-6 | Rest timer | `lib/widgets/rest_timer.dart:11` | ☐ |
-| WO-7 | Saved workouts: list, open, delete, corrupted | `lib/screens/history_screen.dart:108` | ☐ |
-| WO-8 | Exercise progress chart | `lib/widgets/exercise_progress.dart:47` | ☐ |
-| WO-9 | Exercise logs: list, explanation, delete | `lib/screens/history_screen.dart:290` | ☐ |
+| TD-1 | Calorie gauge, emblem, over target | `lib/widgets/intake_summary.dart:51` | ☑ |
+| TD-2 | Macro chips and bars | `lib/widgets/intake_summary.dart:345` | ☑ |
+| TD-3 | Logging streak badge | `lib/widgets/intake_summary.dart:491` | ☑ |
+| TD-4 | Water card and glasses | `lib/screens/today_screen.dart:347` | ☑ |
+| TD-5 | Week card | `lib/screens/today_screen.dart:407` | ☑ |
+| TD-6 | Weight card | `lib/screens/today_screen.dart:460` | ☑ |
+| TD-7 | Training card | `lib/screens/today_screen.dart:507` | ☑ |
+| TD-8 | No-profile prompt, load failure, pull to refresh (web: data is in memory, so no load failure and no refresh) | `lib/screens/today_screen.dart:200` | ☑ |
+| DI-1 | Day selector, no future | `lib/screens/diary_screen.dart:107` | ☑ |
+| DI-2 | Summary with targets | `lib/screens/diary_screen.dart:347` | ☑ |
+| DI-3 | Four meals, totals, empty state | `lib/screens/diary_screen.dart:391` | ☑ |
+| DI-4 | Group rows by dish | `lib/screens/diary_screen.dart:522` | ☑ |
+| DI-5 | Delete with 5 s undo | `lib/screens/diary_screen.dart:169` | ☑ |
+| DI-6 | Favourite star | `lib/screens/diary_screen.dart:196` | ☑ |
+| DI-7 | Copy to today / repeat yesterday | `lib/screens/diary_screen.dart:225` | ☑ |
+| DI-8 | Add sheet: search the data | `lib/widgets/food_log_sheet.dart:268` | ☑ |
+| DI-9 | Add sheet: custom food | `lib/widgets/food_log_sheet.dart:336` | ☑ |
+| DI-10 | Add sheet: favourites and recent, one tap | `lib/widgets/food_log_sheet.dart:217` | ☑ |
+| DI-11 | Default meal by the hour | `lib/widgets/food_log_sheet.dart:37` | ☑ |
+| DI-12 | Variant picker, last pick remembered | `lib/widgets/variant_picker_sheet.dart:37` | ☑ |
+| MP-1 | Profile card with targets | `lib/screens/meal_screen.dart:243` | ☑ |
+| MP-2 | Generate plan, new seed each time | `lib/screens/meal_screen.dart:118` | ☑ |
+| MP-3 | Plan dropped when the profile changes | `lib/screens/meal_screen.dart:99` | ☑ |
+| MP-4 | Result with comparison to targets | `lib/widgets/meal_result.dart:9` | ☑ |
+| MP-5 | Save plan once | `lib/screens/meal_screen.dart:153` | ☑ |
+| MP-6 | Log plan to the diary once | `lib/screens/meal_screen.dart:172` | ☑ |
+| MP-7 | Saved plans: list, open, delete, corrupted | `lib/screens/history_screen.dart:76` | ☑ |
+| WO-1 | Setup form and generation | `lib/screens/workout_screen.dart:63` | ☑ |
+| WO-2 | Result, level fallback, time left | `lib/widgets/workout_result.dart:11` | ☑ |
+| WO-3 | Save workout once | `lib/screens/workout_screen.dart:101` | ☑ |
+| WO-4 | Log exercise, prefilled from last session | `lib/widgets/exercise_log_dialog.dart:24` | ☑ |
+| WO-5 | Next session dialog, two-session rule | `lib/screens/workout_screen.dart:147` | ☑ |
+| WO-6 | Rest timer | `lib/widgets/rest_timer.dart:11` | ☑ |
+| WO-7 | Saved workouts: list, open, delete, corrupted | `lib/screens/history_screen.dart:108` | ☑ |
+| WO-8 | Exercise progress chart | `lib/widgets/exercise_progress.dart:47` | ☑ |
+| WO-9 | Exercise logs: list, explanation, delete | `lib/screens/history_screen.dart:290` | ☑ |
 | PR-1 | Live targets from the typed values | `lib/screens/profile_screen.dart:354` | ☐ |
 | PR-2 | Form, limits, save | `lib/screens/profile_screen.dart:154` | ☐ |
 | PR-3 | Manual calories and protein | `lib/screens/profile_screen.dart:323` | ☐ |

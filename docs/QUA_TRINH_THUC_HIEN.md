@@ -3927,6 +3927,30 @@ nhóm nhưng không để lộ khoá.
   Chưa thử trên điện thoại thật. Các màn mới là khung trống; Vercel và CI chưa
   chuyển sang bản mới.
 
+### 2026-12-22 · App web mới: màn Hôm nay, Tập luyện và Ăn uống
+
+- **Vì sao:** đây là các màn dùng hằng ngày, cần xong trước để thử trên điện
+  thoại.
+- **Đã làm:**
+  - Hôm nay: khối lát cắt 3D dựng từ nhật ký thật, mỗi thành phần một lát, dày
+    theo kcal, khung phía trên là mục tiêu. Máy không có WebGL thì dùng bản
+    CSS. Kèm nước, 7 ngày qua, cân nặng, buổi tập.
+  - Tập luyện: tạo buổi, ghi từng hiệp, thanh đòn vẽ đúng bánh tạ cần lắp, đồng
+    hồ nghỉ tính theo giờ thật nên rời màn hay tải lại trang vẫn đúng.
+  - Ăn uống: nhật ký theo ngày, tìm món có dấu hoặc không dấu trong 3.171 mục,
+    nhập theo ly, chén hoặc gam, tự nhập, thực đơn ghép trong web worker.
+  - Phần chung: thêm hình riêng cho đồ uống (cacao từng mang hình hạt cơm), bù
+    `Map.groupBy` cho Safari 16.4 đến 17.3, bảng trượt tự nhấc lên khi bàn phím
+    iPhone mở.
+- **Khác bản cũ có chủ ý:** 160 món tiếng Anh cũ được thay bằng danh sách mới;
+  chưa có vuốt ngang để đổi tab; Hôm nay không có kéo để tải lại vì dữ liệu tự
+  cập nhật.
+- **Kiểm tra:** `tsc` sạch, 129 test đạt. Xem ảnh chụp trong Chrome ở 360, 390
+  và 1440 px (không phải mọi màn ở mọi bộ màu), không tràn ngang, không lỗi.
+  Tìm món khi giảm CPU 4 lần: gõ đến khi hiện chữ trung vị 21 ms (đo bản build),
+  riêng phần tìm trung vị 14 đến 21 ms. Chưa thử trên điện thoại thật, Safari,
+  Firefox và trình đọc màn hình.
+
 ---
 
 ## 3. Việc còn tồn đọng

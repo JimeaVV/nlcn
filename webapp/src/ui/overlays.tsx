@@ -4,6 +4,7 @@ import { useOverlay } from '../app/nav'
 import { defineText, textNow, useText } from '../app/text'
 import { Button, IconButton } from './controls'
 import { CloseIcon, InfoIcon } from './icons'
+import { useKeyboardRoom } from './useKeyboardRoom'
 
 const words = defineText({
   vi: { close: 'Đóng', cancel: 'Huỷ', ok: 'Đã hiểu', failed: 'Không làm được. Thử lại nhé.', explain: (about: string) => `Giải thích: ${about}` },
@@ -67,6 +68,7 @@ export function Sheet({
   const drag = useRef<{ y: number; time: number } | null>(null)
   useOverlay(onClose)
   useModal(box)
+  useKeyboardRoom(box)
 
   const move = (event: PointerEvent) => {
     if (drag.current) box.current!.style.translate = `0 ${Math.max(0, event.clientY - drag.current.y)}px`

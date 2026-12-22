@@ -81,6 +81,7 @@
   /* Fields: 16 px or more, so iPhones do not zoom in. */
   .field {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 6px;
     align-content: start;
   }
@@ -349,6 +350,10 @@
     border-radius: var(--radius);
     animation: rise-little 0.25s var(--ease) both;
   }
+  /* Never over the button of an open sheet. */
+  body:has(.sheet-foot) .toast {
+    bottom: calc(96px + var(--safe-bottom));
+  }
   .toast.bad {
     background: var(--hot);
     color: var(--on-hot);
@@ -576,10 +581,17 @@
   .chart-plot b.last {
     transform: translate(calc(-100% + 8px), calc(-100% - 10px));
   }
+  /* The line rises from here: the number goes under its point. */
+  .chart-plot b.first.below {
+    transform: translate(-8px, 8px);
+  }
+  .chart-plot b.last.below {
+    transform: translate(calc(-100% + 8px), 8px);
+  }
   .chart-ends {
     display: flex;
     justify-content: space-between;
-    margin-top: 10px;
+    margin-top: 20px;
     font-size: 14px;
     color: var(--mute);
   }
