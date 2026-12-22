@@ -3829,6 +3829,17 @@ nhóm nhưng không để lộ khoá.
   rà giao diện không thấy chữ nào còn nhắc Gemini ở bản web. Haiku chưa được
   đo độ chính xác trên bộ ảnh thử.
 
+### 2026-12-22 · Quét ảnh thật chạy được trên bản web
+- **Vì sao:** hai mục trên còn thiếu bước cuối là một lần quét thật từ đầu
+  đến cuối.
+- **Đã làm:** người dùng đặt `ANTHROPIC_API_KEY` và `INVITE_CODES` (loại
+  Secret, chỉ Production) rồi Redeploy. Xoá project Vercel `nlcn` tạo nhầm:
+  nó build `backend/` theo kiểu FastAPI và lỗi ở mỗi lần push.
+- **Kiểm tra:** mã mời sai bị trả 401. Người dùng nhập mã đúng và quét một
+  ảnh món ăn trên `macrorunner.vercel.app`, có kết quả từ Claude Haiku 5.5.
+- **Còn lại:** chưa nối Upstash nên chưa giới hạn số lần quét mỗi ngày; chưa
+  đo độ chính xác của Haiku.
+
 ---
 
 ## 3. Việc còn tồn đọng
