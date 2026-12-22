@@ -29,7 +29,9 @@ export default function Workout() {
       className={`page ${styles.page} ${resting ? styles.resting : ''}`}
       onTouchStart={(event) => {
         const first = event.touches[0]
-        const own = (event.target as Element).closest('input, select, .choice')
+        const at = event.target as Element
+        // Sheets sit elsewhere on the page but report their touches here too.
+        const own = !event.currentTarget.contains(at) || at.closest('input, select, .choice')
         touch.current = first && event.touches.length === 1 && !own ? { x: first.clientX, y: first.clientY } : null
       }}
       onTouchEnd={onTouchEnd}

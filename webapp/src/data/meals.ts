@@ -31,7 +31,8 @@ export function groupFoods(rows: readonly FoodLogRow[]): FoodGroup[] {
     for (const row of rows) {
       if (row.meal !== meal) continue
       const [, part, dish = null] = /^(.+) \((.+)\)$/s.exec(row.food_name) ?? []
-      if (open && dish !== null && open.dish === dish) {
+      // The first component again is a second helping, not a bigger dish.
+      if (open && dish !== null && open.dish === dish && open.foods[0]!.name !== part) {
         open.foods.push({ row, name: part! })
         open.calories += row.calories
       } else {

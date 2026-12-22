@@ -1,7 +1,7 @@
 import type { SqlJsStatic } from 'sql.js'
 import { readBackup } from './backup'
 import type { Database } from './database'
-import { type AllRows, backupApp, schemaVersion, tableNames } from './schema'
+import { type AllRows, backupApp, schemaVersion, tableNames, tables } from './schema'
 
 // Brings over the data of the Flutter web build that used to live at the same
 // address. It kept a SQLite file in IndexedDB in 4096-byte blocks
@@ -9,8 +9,6 @@ import { type AllRows, backupApp, schemaVersion, tableNames } from './schema'
 
 const blockSize = 4096
 const doneKey = 'macrorunner.flutter_import'
-
-export class InterruptedWriteError extends Error {}
 
 const request = <T>(source: IDBRequest<T>) =>
   new Promise<T>((resolve, reject) => {
@@ -36,9 +34,8 @@ export async function readFlutterFile(): Promise<Uint8Array | null> {
     const id = await request(names.getKey('/optifit.db'))
     if (id === undefined) return null
     const { length } = (await request(files.get(id))) as { length: number }
-    const journal = (await request(names.get('/optifit.db-journal'))) as { length: number } | undefined
-    // The last write was cut off half way, so the file cannot be trusted.
-    if (journal && journal.length > 0) throw new InterruptedWriteError()
+    // A journal left behind means the last write was cut off. Nothing will ever
+    // finish it now, so the integrity check below decides on the file as it is.
     const range = IDBKeyRange.bound([id, 0], [id, Number.MAX_SAFE_INTEGER])
     const store = transaction.objectStore('blocks')
     const [keys, blocks] = await Promise.all([
@@ -78,26 +75,65 @@ export function readFlutterRows(SQL: SqlJsStatic, file: Uint8Array): AllRows {
   }
 }
 
+/**
+ * Adds old rows to a database already in use, after an earlier try failed.
+ * What the person wrote since then wins: the profile, and any day or name
+ * that is on both sides.
+ */
+export function mergeRows(draft: AllRows, old: AllRows): void {
+  for (const name of tableNames) {
+    const rows = draft[name] as unknown as Record<string, unknown>[]
+    const added = old[name] as unknown as Record<string, unknown>[]
+    const { key, unique } = tables[name]
+    if (name === 'user_profile') {
+      if (rows.length === 0) rows.push(...added)
+      continue
+    }
+    const by = unique ?? (key === 'id' ? null : key)
+    const taken = new Set(by ? rows.map((row) => row[by]) : [])
+    // Into an empty table the old ids stay, so that saved plans keep theirs.
+    let id = rows.reduce((max, row) => Math.max(max, Number(row['id'])), 0)
+    const renumber = key === 'id' && rows.length > 0
+    for (const row of added) {
+      if (by && taken.has(row[by])) continue
+      rows.push(renumber ? { ...row, id: ++id } : row)
+    }
+  }
+}
+
 export type ImportResult = 'nothing' | 'imported' | 'failed'
+
+/** The new database holds what the person wants: nothing old is added to it any more. */
+export function endFlutterImport(options: { andDelete?: boolean } = {}): void {
+  try {
+    localStorage.setItem(doneKey, 'ended')
+    if (options.andDelete) indexedDB.deleteDatabase('sqflite_databases')
+  } catch (error) {
+    console.error(error)
+  }
+}
 
 /**
  * Runs once, on the first visit. Never replaces data already in the new
- * database. After a failure it tries again on the next visit.
+ * database. After a failure it tries again on the next visit, and then adds
+ * the old rows to what was written meanwhile.
  */
-export async function importFlutterData(database: Database, loadSql: () => Promise<SqlJsStatic>): Promise<ImportResult> {
+export const importFlutterData = (database: Database, loadSql: () => Promise<SqlJsStatic>): Promise<ImportResult> =>
+  // Two tabs opened together must not both add the rows.
+  globalThis.navigator?.locks
+    ? navigator.locks.request('macrorunner.import', () => importOnce(database, loadSql))
+    : importOnce(database, loadSql)
+
+async function importOnce(database: Database, loadSql: () => Promise<SqlJsStatic>): Promise<ImportResult> {
   try {
     if (localStorage.getItem(doneKey)) return 'nothing'
-    const isEmpty = () => tableNames.every((name) => database.rows[name].length === 0)
-    const file = isEmpty() ? await readFlutterFile() : null
+    const file = await readFlutterFile()
     let result: ImportResult = 'nothing'
     if (file && file.length > 0) {
       const rows = readFlutterRows(await loadSql(), file)
       if (tableNames.some((name) => rows[name].length > 0)) {
-        result = await database.change(tableNames, (draft) => {
-          if (tableNames.some((name) => draft[name].length > 0)) return 'nothing' as const
-          Object.assign(draft, rows)
-          return 'imported' as const
-        })
+        await database.change(tableNames, (draft) => mergeRows(draft, rows))
+        result = 'imported'
       }
     }
     localStorage.setItem(doneKey, result)

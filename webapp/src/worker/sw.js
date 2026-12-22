@@ -45,7 +45,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url)
   if (request.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/')) return
   if (request.mode === 'navigate') event.respondWith(page(request))
-  else event.respondWith(file(request, url))
+  else event.respondWith(file(event, url))
 })
 
 /** The newest page when the network answers quickly, else the stored one. */
@@ -61,13 +61,15 @@ async function page(request) {
   }
 }
 
-async function file(request, url) {
+async function file(event, url) {
+  const { request } = event
   const stored = await caches.match(request, anyway)
   if (stored) return stored
   const response = await fetch(request)
   if (response.ok && url.pathname.startsWith('/assets/')) {
-    const cache = await caches.open(CACHE)
-    await cache.put(request, response.clone())
+    // A full disk must not fail a file that has arrived.
+    const copy = response.clone()
+    event.waitUntil(caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => {}))
   }
   return response
 }

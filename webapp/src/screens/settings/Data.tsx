@@ -3,6 +3,7 @@ import { formatDay, formatNumber, formatTimestamp } from '../../app/format'
 import { database, useRows, useToday } from '../../app/store'
 import { textNow, useText } from '../../app/text'
 import { backupFileName, backupText, createBackup, restoreRows } from '../../data/backup'
+import { endFlutterImport } from '../../data/flutterImport'
 import { clearHistory } from '../../data/diary'
 import { type AllRows, emptyRows, type TableName } from '../../data/schema'
 import { type DayKey, dayKey, isDayKey } from '../../engine/days'
@@ -202,12 +203,8 @@ function BackupFirst({ save }: { save: () => Promise<string | null> }) {
 async function deleteAll() {
   await restoreRows(database(), emptyRows())
   clearDraft()
-  try {
-    // The Flutter build's copy, once it has been brought over (flutterImport.ts).
-    if (localStorage.getItem('macrorunner.flutter_import')) indexedDB.deleteDatabase('sqflite_databases')
-  } catch (error) {
-    console.error(error)
-  }
+  // The copy of the Flutter build too, or it would come back.
+  endFlutterImport({ andDelete: true })
   notify(textNow(words).allCleared)
 }
 
@@ -232,6 +229,7 @@ function Restore({
   const lost = shownTables.filter((name) => skipped[name])
   const restore = async () => {
     await restoreRows(database(), file)
+    endFlutterImport()
     clearDraft()
     notify(textNow(words).restored)
   }

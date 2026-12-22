@@ -95,7 +95,7 @@ export function PlateStage({ photo, start, onAskAi, pickNow, onRetake, onLogged 
     const message = more.length > 0 ? t.loggedMore(first!, more.length, inMeal[meal]) : t.logged(first!, inMeal[meal])
     const done = await logFoods(dayKey(new Date()), rows.map((food) => ({ meal, food })), message, 'camera').catch((error: unknown) => {
       failed(error)
-      return false
+      return null
     })
     if (done) onLogged()
     else setBusy(false)

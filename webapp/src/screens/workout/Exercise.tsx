@@ -12,7 +12,7 @@ import { Barbell } from './Barbell'
 import { nameIn, names } from './names'
 import { barKind, bars } from './plates'
 import { startRest, stopRest } from './rest'
-import { type Draft, lastLog, previousOf, readLoad, readReps, type Session, session, startDraft, stepLoad, stepReps } from './session'
+import { type Draft, lastLog, previousOf, readLoad, readReps, type Session, session, draftOf, startDraft, stepLoad, stepReps } from './session'
 import { words } from './text'
 import styles from './Exercise.module.css'
 
@@ -37,7 +37,7 @@ export function Exercise({
   const [fresh] = useState(Date.now)
   const kind = barKind(exercise.equipment)
   const bar = bars.use()
-  const draft = current.drafts[exercise.name] ?? startDraft(last, exercise.equipment, fresh)
+  const draft = draftOf(current, exercise.name, Date.now()) ?? startDraft(last, exercise.equipment, fresh)
   const load = readLoad(draft.load)
   const reps = draft.reps.map(readReps)
   const badLoad = checked && load === null

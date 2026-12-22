@@ -1200,8 +1200,8 @@ build the object of 2.3 from them and run the normal restore.
   nothing; those users need backup → restore. Installed iOS home-screen apps
   can have storage separate from Safari.
 - **Journal.** If `/optifit.db-journal` exists with length > 0, the last
-  transaction was cut off. Plain sql.js ignores it; to be exact, put both files
-  into a VFS under those names so SQLite rolls back. An empty one is harmless.
+  transaction was cut off. Nothing will finish it any more, so the app reads
+  the file as it is and lets `pragma integrity_check` decide.
 - **Old tab still open.** The Flutter app keeps the whole file in memory and
   writes changed blocks asynchronously (`databaseFactoryFfiWebNoWebWorker`, no
   worker). A stale tab can still write after the import. Import once, record

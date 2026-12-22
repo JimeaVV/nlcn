@@ -1,11 +1,11 @@
 import { type CSSProperties, useMemo } from 'react'
 import { loadRecommendations, useLoaded } from '../../app/foodData'
-import { formatMeasurement, formatNumber, formatShortDay, formatSigned, grams, kcal, kg, withUnit } from '../../app/format'
+import { formatNumber, formatShortDay, formatSigned, grams, kcal, kg, withUnit } from '../../app/format'
 import { navigate } from '../../app/nav'
 import { useLanguage } from '../../app/preferences'
 import { database } from '../../app/store'
 import { textNow, useText } from '../../app/text'
-import { addWater, dailyTotals, foodsOn, waterOn, weighIns } from '../../data/diary'
+import { addWater, setWater, dailyTotals, foodsOn, waterOn, weighIns } from '../../data/diary'
 import { dayOrder } from '../../data/meals'
 import type { AllRows, FoodLogRow } from '../../data/schema'
 import { summarizeWeek, waterGlassMl, waterMaxMl, waterTargetMl, weeklyWeightChange } from '../../engine/dailyHabits'
@@ -34,12 +34,11 @@ export function Water({ rows, today }: Props) {
   const ml = waterOn(rows, today)
   const full = Math.floor(ml / waterGlassMl)
   const goal = waterTargetMl / waterGlassMl
-  const add = (delta: number) => {
-    addWater(database(), today, delta).catch((error: unknown) => {
-      console.error(error)
-      notify(textNow(words).failed, { bad: true })
-    })
+  const failed = (error: unknown) => {
+    console.error(error)
+    notify(textNow(words).failed, { bad: true })
   }
+  const add = (delta: number) => void addWater(database(), today, delta).catch(failed)
   return (
     <section className={`band ${styles.water}`}>
       <h2 className="band-title">
@@ -70,7 +69,7 @@ export function Water({ rows, today }: Props) {
             aria-pressed={i < full}
             style={{ '--full': Math.min(1, Math.max(0, ml / waterGlassMl - i)) } as CSSProperties}
             // The last full glass empties again; any other one is filled up to.
-            onClick={() => add((i + 1 === full ? i : i + 1) * waterGlassMl - ml)}
+            onClick={() => void setWater(database(), today, (i + 1 === full ? i : i + 1) * waterGlassMl).catch(failed)}
           />
         ))}
         {full > goal && <b className="num">+{full - goal}</b>}
@@ -102,7 +101,7 @@ export function Training({ rows, today }: Props) {
         <div className={styles.next}>
           {kind && last.suggested_weight > 0 && <Barbell load={last.suggested_weight} kind={kind} />}
           <p className={styles.line}>
-            {last.suggested_weight > 0 && <strong className="big">{withUnit(formatMeasurement(last.suggested_weight), 'kg')}</strong>}
+            {last.suggested_weight > 0 && <strong className="big">{kg(last.suggested_weight)}</strong>}
             <span>{t.reps(last.suggested_reps)}</span>
           </p>
           <p>

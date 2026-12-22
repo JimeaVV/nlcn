@@ -39,3 +39,20 @@ export const canvasDpr = () => Math.min(devicePixelRatio, isLight() ? 1.75 : 2)
 export function lazyWithPreload<Props extends object>(load: () => Promise<{ default: ComponentType<Props> }>) {
   return Object.assign(lazy(load), { preload: () => void load().catch(() => {}) })
 }
+
+// Small notes for this browser. One that refuses storage simply has none.
+
+export function readMark(name: string): string | null {
+  try {
+    return localStorage.getItem(`macrorunner.${name}`)
+  } catch {
+    return null
+  }
+}
+export function writeMark(name: string, value: string): void {
+  try {
+    localStorage.setItem(`macrorunner.${name}`, value)
+  } catch {
+    // Asked again next time.
+  }
+}

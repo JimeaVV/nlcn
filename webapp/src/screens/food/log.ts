@@ -12,8 +12,8 @@ export interface ToLog {
   food: FoodValues
 }
 
-/** Writes foods to a day and offers to take them back. False when nothing was written. */
-export async function logFoods(day: DayKey, foods: readonly ToLog[], message: string, source: FoodLogSource = 'manual'): Promise<boolean> {
+/** Writes foods to a day and offers to take them back. The new ids, or null when nothing was written. */
+export async function logFoods(day: DayKey, foods: readonly ToLog[], message: string, source: FoodLogSource = 'manual'): Promise<number[] | null> {
   try {
     const ids = await addFoods(
       database(),
@@ -22,10 +22,10 @@ export async function logFoods(day: DayKey, foods: readonly ToLog[], message: st
     keepStorage()
     const undo = () => void deleteFoods(database(), ids).catch(failed)
     notify(message, { action: { label: textNow(words).undo, run: undo } })
-    return true
+    return ids
   } catch (error) {
     failed(error)
-    return false
+    return null
   }
 }
 

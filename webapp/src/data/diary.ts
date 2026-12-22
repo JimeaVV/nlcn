@@ -239,11 +239,16 @@ export const waterOn = (rows: Readonly<AllRows>, day: DayKey) =>
   rows.water_log.find((row) => row.logged_date === day)?.ml ?? 0
 
 /** Adds millilitres (negative to remove) to what is stored, so quick taps add up. */
-export const addWater = (database: Database, day: DayKey, delta: number): Promise<number> =>
+export const addWater = (database: Database, day: DayKey, delta: number) => writeWater(database, day, (ml) => ml + Math.round(delta))
+
+/** Fills up to an amount, however often it is tapped. */
+export const setWater = (database: Database, day: DayKey, ml: number) => writeWater(database, day, () => ml)
+
+const writeWater = (database: Database, day: DayKey, change: (ml: number) => number): Promise<number> =>
   database.change(['water_log'], (draft) => {
     const updated_at = timestamp()
     const row = draft.water_log.find((entry) => entry.logged_date === day)
-    const ml = Math.min(waterMaxMl, Math.max(0, (row?.ml ?? 0) + Math.round(delta)))
+    const ml = Math.min(waterMaxMl, Math.max(0, change(row?.ml ?? 0)))
     if (row) Object.assign(row, { ml, updated_at })
     else draft.water_log.push({ logged_date: day, ml, updated_at })
     return ml

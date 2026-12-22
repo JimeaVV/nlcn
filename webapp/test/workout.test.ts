@@ -14,6 +14,7 @@ import {
   progressOf,
   readLoad,
   readReps,
+  draftOf,
   readSession,
   startDraft,
   stepLoad,
@@ -129,6 +130,10 @@ describe('sessions and logs', () => {
     const stored = { split: 'Push', level: 'Beginner', routine, savedId: 3, drafts: { a: draft, b: { load: 4 } } }
     expect(readSession(stored, 3600_000)?.drafts).toEqual({ a: draft })
     expect(readSession(stored, 13 * 3600_000)?.drafts).toEqual({})
+    // Also when the app was only asleep, not reloaded.
+    const awake = readSession(stored, 3600_000)!
+    expect(draftOf(awake, 'a', 3600_000)).toEqual(draft)
+    expect(draftOf(awake, 'a', 13 * 3600_000)).toBeUndefined()
     expect(readSession({ ...stored, split: 'Arms' }, 0)).toBeNull()
   })
   test('progress starts with the last trained exercise that has two logs', () => {

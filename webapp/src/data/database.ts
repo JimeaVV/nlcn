@@ -41,28 +41,53 @@ const finished = (transaction: IDBTransaction) =>
   })
 
 export class BrowserStorage implements Storage {
-  readonly #open: Promise<IDBDatabase>
+  #open: Promise<IDBDatabase> | null = null
 
-  constructor(name = 'macrorunner') {
-    const open = indexedDB.open(name, 1)
+  constructor(private readonly name = 'macrorunner') {}
+
+  #connect(): Promise<IDBDatabase> {
+    if (this.#open) return this.#open
+    const open = indexedDB.open(this.name, 1)
     open.onupgradeneeded = () => {
       for (const table of tableNames) open.result.createObjectStore(table, { keyPath: tables[table].key })
     }
-    this.#open = request(open).then((db) => {
+    const lost = () => {
+      if (this.#open === connected) this.#open = null
+    }
+    const connected = request(open).then((db) => {
       // Another tab with a newer version must not wait for this one.
-      db.onversionchange = () => db.close()
+      db.onversionchange = () => {
+        db.close()
+        lost()
+      }
+      // Phones cut the connection of a page they put to sleep.
+      db.onclose = lost
       return db
     })
+    connected.catch(lost)
+    this.#open = connected
+    return connected
+  }
+
+  async #transaction(names: readonly TableName[], mode: IDBTransactionMode, options?: IDBTransactionOptions) {
+    try {
+      return (await this.#connect()).transaction(names, mode, options)
+    } catch (error) {
+      // The connection went away without a word: once more with a new one.
+      if (!(error instanceof DOMException) || error.name !== 'InvalidStateError') throw error
+      this.#open = null
+      return (await this.#connect()).transaction(names, mode, options)
+    }
   }
 
   async load() {
-    const transaction = (await this.#open).transaction(tableNames)
+    const transaction = await this.#transaction(tableNames, 'readonly')
     const lists = await Promise.all(tableNames.map((name) => request(transaction.objectStore(name).getAll())))
     return Object.fromEntries(tableNames.map((name, i) => [name, lists[i]])) as unknown as AllRows
   }
 
   async run<Name extends TableName, T>(names: readonly Name[], change: (draft: Draft<Name>) => T) {
-    const transaction = (await this.#open).transaction(names, 'readwrite', { durability: 'strict' })
+    const transaction = await this.#transaction(names, 'readwrite', { durability: 'strict' })
     const done = finished(transaction)
     try {
       const before = await Promise.all(names.map((name) => request<object[]>(transaction.objectStore(name).getAll())))

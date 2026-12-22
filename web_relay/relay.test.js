@@ -308,6 +308,19 @@ test('stops a code at DAILY_LIMIT scans a day, in Google\'s per-day shape', asyn
   assert.ok([...counts.keys()].every((key) => !key.includes('ban-be')));
 });
 
+test('counts with the names Vercel gives the store, and 0 stops all scans', async () => {
+  const fetchImpl = fakeFetch({
+    [geminiEndpoint]: geminiOk,
+    'https://redis.example.test': () => new Response(JSON.stringify([{ result: 1 }, { result: 1 }])),
+  });
+  const store = { KV_REST_API_URL: 'https://redis.example.test', KV_REST_API_TOKEN: 't' };
+  const ask = (more) => handleScan(scan(), deps({ fetch: fetchImpl, env: { ...env, ...store, ...more } }));
+  assert.equal((await ask({})).status, 200);
+  assert.equal(fetchImpl.calls.filter(({ url }) => url.includes('redis')).length, 1);
+  assert.equal((await ask({ DAILY_LIMIT: '0' })).status, 429);
+  assert.equal(fetchImpl.calls.filter(({ url }) => url.startsWith(geminiEndpoint)).length, 1);
+});
+
 test('scans on when the counter is down', async () => {
   const fetchImpl = fakeFetch({
     [geminiEndpoint]: geminiOk,

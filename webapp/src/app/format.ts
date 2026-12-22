@@ -38,7 +38,11 @@ export const formatSigned = (value: number, decimals = 0, language = currentLang
 export const withUnit = (number: string, unit: string) => number + nbsp + unit
 export const kcal = (value: number) => withUnit(formatNumber(value), 'kcal')
 export const grams = (value: number, decimals = 0) => withUnit(formatNumber(value, decimals), 'g')
-export const kg = (value: number) => withUnit(formatMeasurement(value), 'kg')
+/** Loads go in steps of 1.25 kg, so 63.75 keeps both decimals. */
+export const kg = (value: number) => {
+  const hundredths = Math.round(value * 100)
+  return withUnit(formatNumber(value, hundredths % 100 === 0 ? 0 : hundredths % 10 === 0 ? 1 : 2), 'kg')
+}
 
 const two = (value: number) => String(value).padStart(2, '0')
 /** dd/mm/yyyy in both languages. */
@@ -53,9 +57,14 @@ export function formatWeekday(day: DayKey, language = currentLanguage()): string
   return name.charAt(0).toUpperCase() + name.slice(1)
 }
 
-/** "1,5" and "1.5" are both 1.5; null for anything that is not a number. */
+/**
+ * "1,5" and "1.5" are both 1.5, but "1.200" and "1,200" are 1200: the app
+ * prints thousands that way and no field needs three decimals. Null for
+ * anything that is not a number.
+ */
 export function parseDecimal(text: string): number | null {
-  const plain = text.trim().replaceAll(',', '.')
+  const typed = text.trim()
+  const plain = /^[1-9]\d{0,2}([.,])\d{3}(\1\d{3})*$/.test(typed) ? typed.replace(/[.,]/g, '') : typed.replaceAll(',', '.')
   return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(plain) ? Number(plain) : null
 }
 

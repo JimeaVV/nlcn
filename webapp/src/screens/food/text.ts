@@ -361,6 +361,7 @@ export const words = defineText({
 /** Portion names of the food list, which are Vietnamese. */
 const servingsEn: Record<string, string> = {
   phần: 'serving',
+  'lòng trắng': 'egg white',
   chén: 'cup',
   cái: 'piece',
   lát: 'slice',

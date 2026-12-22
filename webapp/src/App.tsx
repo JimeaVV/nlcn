@@ -1,5 +1,5 @@
 import { Activity, Component, type ReactNode, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { lazyWithPreload } from './app/device'
+import { lazyWithPreload, readMark, writeMark } from './app/device'
 import { navigate, type Page, usePage } from './app/nav'
 import { useLanguage } from './app/preferences'
 import type { Opened } from './app/store'
@@ -96,7 +96,7 @@ export function App({ opened }: { opened: Opened }) {
           <Suspense fallback={null}>
             <Opening
               onEnter={() => {
-                localStorage.setItem('macrorunner.opened', '1')
+                writeMark('opened', '1')
                 navigate('today', { replace: true })
               }}
             />
@@ -224,6 +224,11 @@ class Broken extends Component<{ children: ReactNode }, { failed: boolean }> {
   }
   override componentDidCatch(error: unknown) {
     console.error(error)
+    // A tab left open over a new version asks for a file that is gone.
+    if (!/module|preload/i.test(String(error)) || !navigator.onLine) return
+    if (Date.now() - Number(readMark('reloaded') ?? 0) < 60_000) return
+    writeMark('reloaded', String(Date.now()))
+    if (readMark('reloaded')) location.reload()
   }
   override render() {
     return this.state.failed ? <BrokenScreen /> : this.props.children

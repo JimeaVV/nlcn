@@ -30,6 +30,8 @@ export function AiSheet({ sending, refused, onReady, onByHand, onClose }: Props)
     if (needsCode) {
       if (code.trim() === '') return setError(t.codeError)
       if (!setPreference('online_invite_code', code.trim())) return setError(t.codeNotKept)
+      // The limit was that of the old code.
+      setPreference('online_quota_until_haiku', 0)
     }
     setPreference('online_consent', consentVersion)
     setPreference('online_recognition', true)

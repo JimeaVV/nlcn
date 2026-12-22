@@ -89,7 +89,6 @@ function SavedRow({ row, plan, onOpen, onDelete }: { row: MealPlanRow; plan: Pla
 
 function SavedSheet({ plan, onClose }: { plan: PlanView | null; onClose: () => void }) {
   const t = useText(words)
-  const [logged, setLogged] = useState(false)
   return (
     <Sheet
       title={t.savedPlan}
@@ -97,7 +96,7 @@ function SavedSheet({ plan, onClose }: { plan: PlanView | null; onClose: () => v
       foot={
         plan && (
           <div className={styles.foot}>
-            <LogPlan plan={plan} logged={logged} onLogged={() => setLogged(true)} />
+            <LogPlan plan={plan} />
           </div>
         )
       }

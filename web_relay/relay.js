@@ -263,7 +263,9 @@ function isJpeg(bytes) {
 
 /// One scan. [deps]:
 /// - env: ALLOWED_MODELS, INVITE_CODES, DAILY_LIMIT, GEMINI_API_KEY,
-///   ANTHROPIC_API_KEY, UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN;
+///   ANTHROPIC_API_KEY, UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN
+///   (or KV_REST_API_URL, KV_REST_API_TOKEN, as Vercel's Upstash store
+///   names them);
 /// - spec: from [loadSpec];
 /// - fetch: for Gemini and Upstash;
 /// - Anthropic: the SDK's client class (its error classes are used too);
@@ -304,17 +306,19 @@ export async function handleScan(request, deps) {
   if (!isJpeg(bytes)) return fail(400, 'The photo is not a JPEG.');
 
   // Counted before the model is asked: a failed scan still used the model.
-  if (env.UPSTASH_REDIS_REST_URL && env.UPSTASH_REDIS_REST_TOKEN) {
-    const limit = Number.parseInt(env.DAILY_LIMIT ?? '', 10) || defaultDailyLimit;
+  const redisUrl = env.UPSTASH_REDIS_REST_URL || env.KV_REST_API_URL;
+  const redisToken = env.UPSTASH_REDIS_REST_TOKEN || env.KV_REST_API_TOKEN;
+  if (!redisUrl || !redisToken) {
+    console.warn('No daily limit: the Upstash store is not connected (docs/WEB_VERCEL.md).');
+  } else {
+    const set = Number.parseInt(env.DAILY_LIMIT ?? '', 10);
+    // 0 stops all scans.
+    const limit = Number.isNaN(set) ? defaultDailyLimit : set;
     const code = request.headers.get('x-invite-code').trim();
     const key = `scan:${createHash('sha256').update(code).digest('hex').slice(0, 16)}:` +
       pacificDate(deps.now());
     try {
-      const count = await upstashCounter(
-        env.UPSTASH_REDIS_REST_URL,
-        env.UPSTASH_REDIS_REST_TOKEN,
-        deps.fetch,
-      )(key);
+      const count = await upstashCounter(redisUrl, redisToken, deps.fetch)(key);
       if (count > limit) return dailyLimitReached();
     } catch (error) {
       // The counter being down should not stop the meal from being scanned.

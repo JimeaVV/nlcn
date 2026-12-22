@@ -56,6 +56,11 @@ export function parseRoutine(text: string): WorkoutRoutine | null {
 
 /** Yesterday's half-done sets are not today's. */
 const draftLife = 12 * 3600_000
+/** The app may wake up days later with the old sets still in memory. */
+export const draftOf = (session: Session, name: string, now: number): Draft | undefined => {
+  const draft = session.drafts[name]
+  return draft && now - draft.at <= draftLife ? draft : undefined
+}
 
 export function readSession(stored: unknown, now: number): Session | null {
   if (!isRecord(stored)) return null

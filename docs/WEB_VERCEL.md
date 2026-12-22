@@ -71,7 +71,7 @@ hình chính".
    |---|---|---|
    | `INVITE_CODES` | Có | Các mã mời, cách nhau bằng dấu phẩy, ví dụ `nha-minh,ban-be-lop`. Mỗi nhóm người một mã để dễ khoá riêng. |
    | `ANTHROPIC_API_KEY` | Có | Khoá lấy từ Claude Console. |
-   | `DAILY_LIMIT` | Không | Số lần quét mỗi mã mỗi ngày, mặc định 30. Chỉ có tác dụng khi có Upstash (bước 5). |
+   | `DAILY_LIMIT` | Không | Số lần quét mỗi mã mỗi ngày, mặc định 30, đặt 0 để ngừng quét. Chỉ có tác dụng khi có Upstash (bước 5). |
    | `ALLOWED_MODELS` | Không | Mặc định `haiku`. |
 
    Chỉ dán khoá vào trang của Vercel, không gửi vào chat và không đưa vào
@@ -79,7 +79,8 @@ hình chính".
 4. Bấm **Deploy**. Build không còn phải tải Flutter. Xong sẽ có link dạng `https://<tên-project>.vercel.app`.
 5. (Nên làm) Giới hạn số lần quét mỗi ngày: trong project chọn **Storage →
    Create Database → Upstash for Redis** (gói Free), nối với project. Vercel
-   tự thêm `UPSTASH_REDIS_REST_URL` và `UPSTASH_REDIS_REST_TOKEN`. Bấm
+   tự thêm `KV_REST_API_URL` và `KV_REST_API_TOKEN` (hoặc hai biến
+   `UPSTASH_REDIS_REST_...`; server nhận cả hai kiểu). Bấm
    **Redeploy**. Không có bước này thì mã mời vẫn được kiểm tra nhưng không
    giới hạn số lần quét.
 6. (Nên làm) Vào Claude Console → **Billing → Limits**, đặt giới hạn
@@ -111,6 +112,8 @@ Variables**, rồi **Redeploy**.
 - **Muốn quay về bản cũ:** trên Vercel mở **Deployments**, chọn bản trước đó
   → **Instant Rollback**. Dữ liệu người dùng ghi trong bản mới không hiện ở
   bản cũ.
+- **Log của hàm có `No daily limit`:** chưa nối Upstash (bước 5), mã mời
+  đang quét được không giới hạn.
 - Log của hàm: project trên Vercel → **Logs**. Log không bao giờ in khoá.
 
 ## 5. Thử trên máy tính

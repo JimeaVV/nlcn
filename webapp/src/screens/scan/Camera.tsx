@@ -1,4 +1,4 @@
-import { type PointerEvent, type ReactNode, useRef, useState } from 'react'
+import { type PointerEvent, type ReactNode, useEffect, useRef, useState } from 'react'
 import { leave } from '../../app/nav'
 import { useText } from '../../app/text'
 import { Button, IconButton, Loading } from '../../ui/controls'
@@ -28,11 +28,21 @@ export function CameraStage({ on, line, onPhoto, onByHand }: Props) {
   const live = camera.state === 'live'
   const trouble = camera.state === 'live' || camera.state === 'starting' ? null : camera.state
 
+  const here = useRef(false)
+  useEffect(() => {
+    here.current = true
+    return () => void (here.current = false)
+  }, [])
+
   const take = async (photo: () => Promise<Photo>, problem: string) => {
     setBusy(true)
     try {
-      onPhoto(await photo())
+      const taken = await photo()
+      // Left while a big photo was being read: it must not be sent.
+      if (here.current) onPhoto(taken)
+      else URL.revokeObjectURL(taken.url)
     } catch (error) {
+      if (!here.current) return
       console.warn(error)
       notify(problem, { bad: true })
       void video.current?.play().catch(() => {})

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { formatNumber, kg } from '../../app/format'
 import { navigate } from '../../app/nav'
 import { useLanguage } from '../../app/preferences'
-import { database, keepStorage, useToday } from '../../app/store'
+import { database, keepStorage, useRows, useToday } from '../../app/store'
 import { useText } from '../../app/text'
 import { saveMealPlan } from '../../data/diary'
 import type { NutritionTargets } from '../../engine/nutritionTargets'
@@ -23,7 +23,7 @@ type Work =
   | { state: 'idle' }
   | { state: 'working' }
   | { state: 'failed'; unavailable: boolean }
-  | { state: 'ready'; plan: VnMealPlan; targets: NutritionTargets; saved: boolean; logged: boolean }
+  | { state: 'ready'; plan: VnMealPlan; targets: NutritionTargets }
 /** What was asked for, so that an answer for an older profile is not shown. */
 type Asked = Work & { key: string }
 
@@ -76,7 +76,7 @@ export function MealPlan() {
         },
         control.signal,
       )
-      if (!control.signal.aborted) setAsked({ state: 'ready', key, plan, targets, saved: false, logged: false })
+      if (!control.signal.aborted) setAsked({ state: 'ready', key, plan, targets })
     } catch (error) {
       if (control.signal.aborted) return
       console.error(error)
@@ -87,7 +87,6 @@ export function MealPlan() {
     stop.current?.abort()
     setAsked({ state: 'idle', key })
   }
-  const mark = (done: 'saved' | 'logged') => setAsked((old) => (old.state === 'ready' ? { ...old, [done]: true } : old))
   const working = work.state === 'working'
 
   return (
@@ -118,7 +117,7 @@ export function MealPlan() {
         )}
         {work.state === 'idle' && <p className="dim">{t.planLead}</p>}
       </div>
-      <div>{work.state === 'ready' && <Ready key={work.plan.seed} work={work} onDone={mark} />}</div>
+      <div>{work.state === 'ready' && <Ready key={work.plan.seed} work={work} />}</div>
     </div>
   )
 }
@@ -153,10 +152,13 @@ function Targets({ profile, targets }: { profile: UserProfile; targets: Nutritio
   )
 }
 
-function Ready({ work, onDone }: { work: Extract<Work, { state: 'ready' }>; onDone: (done: 'saved' | 'logged') => void }) {
+function Ready({ work }: { work: Extract<Work, { state: 'ready' }> }) {
   const t = useText(words)
   const [view] = useState(() => readPlan({ ...work.targets, data: work.plan }))
   const [saving, setSaving] = useState(false)
+  const [savedId, setSavedId] = useState<number | null>(null)
+  // Deleted from the saved plans, it can be saved again.
+  const saved = useRows().meal_plan_history.some((row) => row.id === savedId)
   const box = useRef<HTMLDivElement>(null)
   useEffect(() => {
     // On a phone the plan starts below the button that asked for it.
@@ -165,9 +167,8 @@ function Ready({ work, onDone }: { work: Extract<Work, { state: 'ready' }>; onDo
   const save = async () => {
     setSaving(true)
     try {
-      await saveMealPlan(database(), work.targets, work.plan)
+      setSavedId(await saveMealPlan(database(), work.targets, work.plan))
       keepStorage()
-      onDone('saved')
       notify(t.planSaved)
     } catch (error) {
       console.error(error)
@@ -180,26 +181,28 @@ function Ready({ work, onDone }: { work: Extract<Work, { state: 'ready' }>; onDo
       <h2 className={styles.title}>{t.planTitle}</h2>
       <PlanDay plan={view} />
       <div className={styles.actions}>
-        <LogPlan plan={view} logged={work.logged} onLogged={() => onDone('logged')} />
-        <Button busy={saving} disabled={work.saved} onClick={save}>
-          {work.saved && <CheckIcon />}
-          {work.saved ? t.savedOnce : t.save}
+        <LogPlan plan={view} />
+        <Button busy={saving} disabled={saved} onClick={save}>
+          {saved && <CheckIcon />}
+          {saved ? t.savedOnce : t.save}
         </Button>
       </div>
     </div>
   )
 }
 
-/** Puts every food of a plan into today's diary, once. */
-export function LogPlan({ plan, logged, onLogged }: { plan: ReturnType<typeof readPlan>; logged: boolean; onLogged: () => void }) {
+/** Puts every food of a plan into today's diary, once a day unless it is taken back. */
+export function LogPlan({ plan }: { plan: ReturnType<typeof readPlan> }) {
   const t = useText(words)
   const today = useToday()
   const [busy, setBusy] = useState(false)
+  const [ids, setIds] = useState<readonly number[]>([])
+  const logged = useRows().food_log.some((row) => row.logged_date === today && ids.includes(row.id))
   const rows = planRows(plan)
   if (!rows) return <p className="dim">{t.noPortions}</p>
   const log = async () => {
     setBusy(true)
-    if (await logFoods(today, rows, t.planLogged(rows.length), 'mealPlan')) onLogged()
+    setIds((await logFoods(today, rows, t.planLogged(rows.length), 'mealPlan')) ?? [])
     setBusy(false)
   }
   return (

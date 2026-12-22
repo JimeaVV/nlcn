@@ -20,6 +20,7 @@ import {
   saveProfile,
   saveWeight,
   saveWorkoutLog,
+  setWater,
   undeleteFoods,
   waterOn,
   weighIns,
@@ -70,6 +71,16 @@ beforeEach(() => {
   })
 })
 
+test('a lost connection is opened again', async () => {
+  const open = vi.spyOn(indexedDB, 'open')
+  const db = await Database.open(storages.IndexedDB())
+  const connection = open.mock.results.at(-1)!.value.result as IDBDatabase
+  connection.close()
+  await addWater(db, today, 250)
+  expect(waterOn(db.rows, today)).toBe(250)
+  open.mockRestore()
+})
+
 test('timestamps are local, without a zone', () => {
   expect(timestamp(new Date(2026, 11, 22, 1, 2, 3, 45))).toBe('2026-12-22T01:02:03.045')
 })
@@ -112,6 +123,8 @@ describe.each(Object.entries(storages))('data in %s', (_, storage) => {
     await Promise.all([addWater(db, today, 250), addWater(db, today, 250)])
     expect(waterOn(db.rows, today)).toBe(500)
     expect(await addWater(db, today, -900)).toBe(0)
+    await Promise.all([setWater(db, today, 1000), setWater(db, today, 1000)])
+    expect(waterOn(db.rows, today)).toBe(1000)
   })
 
   test('a starred food keeps its newest portion', async () => {
@@ -246,20 +259,35 @@ describe('data of the Flutter web build', async () => {
     expect(await importFlutterData(db, load)).toBe('nothing')
   })
 
-  test('never replaces newer data', async () => {
+  test('joins what was written after a failed try, which wins', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
     await storeOld(oldFile())
     const db = await Database.open(storages.IndexedDB())
+    expect(await importFlutterData(db, () => Promise.reject(new Error('offline')))).toBe('failed')
     await addWater(db, today, 250)
+    await addWater(db, '2026-12-20', 500)
+    const [id] = await addFoods(db, [food('Táo')])
+    expect(await importFlutterData(db, load)).toBe('imported')
+    expect(waterOn(db.rows, today)).toBe(250)
+    expect(waterOn(db.rows, '2026-12-20')).toBe(500)
+    expect(getProfile(db.rows)).toMatchObject({ weight: 68.4 })
+    expect(db.rows.food_log).toHaveLength(201)
+    expect(new Set(db.rows.food_log.map((row) => row.id)).size).toBe(201)
+    expect(db.rows.food_log.find((row) => row.id === id)).toMatchObject({ food_name: 'Táo' })
     expect(await importFlutterData(db, load)).toBe('nothing')
-    expect(db.rows.food_log).toEqual([])
+    expect(db.rows.food_log).toHaveLength(201)
   })
 
-  test('is left alone when its last write was cut off', async () => {
+  test('is read after a cut-off write if the file is sound, not when it is damaged', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => {})
     await storeOld(oldFile(), 512)
     const db = await Database.open(storages.IndexedDB())
-    expect(await importFlutterData(db, load)).toBe('failed')
-    expect(db.rows.food_log).toEqual([])
+    expect(await importFlutterData(db, load)).toBe('imported')
+    localStorage.setItem('macrorunner.flutter_import', '')
+    await storeOld(oldFile().fill(7, 8192, 12288), 512)
+    const other = await Database.open(storages.IndexedDB())
+    expect(await importFlutterData(other, load)).toBe('failed')
+    expect(other.rows.food_log).toEqual([])
   })
 
   test('is not created where there was none', async () => {
