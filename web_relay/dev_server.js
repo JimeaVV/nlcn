@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 import Anthropic from '@anthropic-ai/sdk';
 
+import { foodIndexFrom } from './food_files.js';
 import { handleScan, loadSpec } from './relay.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -19,6 +20,7 @@ const spec = loadSpec(
   readFileSync(join(root, 'assets/models/online_classes.json'), 'utf8'),
   readFileSync(join(root, 'assets/models/detector_classes.txt'), 'utf8'),
 );
+const foods = foodIndexFrom(new URL('../', import.meta.url));
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript',
@@ -46,6 +48,7 @@ createServer(async (req, res) => {
     const response = await handleScan(request, {
       env: process.env,
       spec,
+      foods,
       fetch,
       Anthropic,
       now: () => new Date(),

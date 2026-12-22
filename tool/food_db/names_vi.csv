@@ -1,0 +1,2773 @@
+fdc_id,name_vi,name_en,aliases_vi,aliases_en
+167536,Khô bò,Beef jerky,bò khô;thịt bò khô,dried beef
+167541,Trái cây dẻo cuộn,Fruit leather roll,trái cây cuộn dẻo;bánh tráng trái cây,fruit leather;fruit roll
+167542,Thanh granola,Crunchy granola bar,thanh yến mạch granola;thanh granola giòn,granola bar
+167543,Thanh granola hạnh nhân,Almond granola bar,thanh yến mạch hạnh nhân,crunchy almond granola bar
+167552,Bắp rang caramel,Caramel popcorn,bỏng ngô caramel;bắp nổ caramel,caramel corn
+167557,Bánh gạo lứt mè,Sesame brown rice cakes,bánh gạo lứt vừng,sesame rice cakes
+167568,Sô-cô-la nguyên chất không đường,Unsweetened baking chocolate,socola 100% cacao,100% cocoa chocolate
+167571,Sô-cô-la trắng,White chocolate,socola trắng;chocolate trắng,white chocolate bar
+167573,Kem vani loại béo,Premium vanilla ice cream,kem vanilla béo,rich vanilla ice cream
+167574,Bánh flan,Flan,kem flan;bánh caramen;caramen;kem caramen,crème caramel;caramel custard
+167577,Kem sherbet cam,Orange sherbet,sherbet cam,
+167587,Sô-cô-la sữa,Milk chocolate,socola sữa;chocolate sữa,milk chocolate bar
+167706,Mứt trái cây ít đường,Reduced-sugar jam,mứt ít đường,low-sugar jam
+167723,Rượu sake,Sake,sake;rượu gạo Nhật Bản,Japanese rice wine
+167734,Thanh ngũ cốc nhân trái cây,Fruit-filled cereal bar,thanh ngũ cốc ăn sáng nhân trái cây,fruit breakfast bar
+167742,Sò điệp hấp,Steamed scallops,cồi sò điệp hấp,
+167744,Ốc sên sống,Raw snails,thịt ốc sên,escargot
+167750,Trái xương rồng,Prickly pear,quả xương rồng;quả lê gai,cactus fruit;cactus pear
+167754,Bưởi,Pomelo,trái bưởi;quả bưởi;bưởi da xanh;bưởi năm roi,pummelo
+167758,Đại hoàng,Raw rhubarb,rhubarb;cây đại hoàng,rhubarb stalks
+167759,Sa-pô-chê,Sapodilla,hồng xiêm;sapoche;trái sa-pô;lồng mứt,sapota;chikoo
+167774,Nước ép bưởi,Pink grapefruit juice,nước ép bưởi chùm;nước ép bưởi hồng,grapefruit juice
+167777,Lê đỏ,Red Anjou pear,lê đỏ Mỹ,red pear
+167781,Trái cây tẩm đường,Candied fruit,mứt trái cây khô;hoa quả tẩm đường,crystallized fruit;glacé fruit
+167787,Nước ép lựu,Pomegranate juice,nước lựu,
+167791,Dưa leo sừng,Horned melon,dưa chuột sừng;dưa sừng;kiwano,kiwano
+167792,Nước cam dứa,Orange pineapple juice,nước cam thơm;nước ép cam khóm,
+167807,Nước ép cherry,Tart cherry juice,nước ép anh đào,sour cherry juice
+167811,Mỡ heo sống,Raw pork backfat,mỡ lợn sống,fatback
+167812,Thịt ba chỉ sống,Raw pork belly,thịt ba rọi sống,
+167951,Thanh gạo giòn sô-cô-la,Chocolate chip crisped rice bar,bánh gạo giòn sô-cô-la dạng thanh,chocolate rice crispy bar
+167952,Thanh granola sô-cô-la,Chocolate chip granola bar,thanh granola socola,
+167953,Siro trái cây,Fruit syrup,xi-rô trái cây;si-rô hoa quả,
+167958,Snack gạo hỗn hợp kiểu Nhật,Japanese rice cracker mix,bánh gạo mix kiểu Nhật,Asian rice snack mix
+167959,Bắp rang không bơ,Air-popped popcorn,bỏng ngô không bơ;bắp nổ không dầu,plain popcorn
+167960,Bắp rang phô mai,Cheese popcorn,bỏng ngô phô mai;bắp nổ phô mai,cheddar popcorn
+167961,Da heo chiên giòn,Pork rinds,da heo chiên phồng;bì lợn chiên giòn;da lợn chiên giòn,pork skins;chicharrones;pork scratchings
+167962,Snack khoai tây vị BBQ,Barbecue potato chips,bim bim khoai tây vị BBQ;khoai tây lát vị thịt nướng,BBQ chips;barbecue crisps
+167963,Snack khoai tây vị kem chua hành,Sour cream and onion potato chips,bim bim khoai tây vị kem hành;khoai tây lát vị kem hành,sour cream and onion crisps
+167972,Kẹo bơ đường,Butterscotch candy,kẹo butterscotch,butterscotch
+167974,Kẹo caramel,Caramel candy,kẹo caramen;kẹo mềm caramel,caramels;soft caramels
+167976,Sô-cô-la bán ngọt,Semisweet chocolate,socola bán ngọt;socola chip,semisweet chocolate chips
+167981,Kem tươi vani,French vanilla soft serve,kem tươi vanilla,vanilla soft serve
+167987,Kẹo fudge sô-cô-la,Chocolate fudge,kẹo mềm socola fudge,fudge
+167989,Kẹo dẻo bọc đường,Gumdrops,kẹo dẻo lăn đường,gum drops
+167990,Kẹo cứng,Hard candy,kẹo ngậm,boiled sweets
+167991,Kẹo hạt đậu,Jelly beans,kẹo dẻo hạt đậu;kẹo jelly bean,jellybeans
+167995,Kẹo marshmallow,Marshmallows,kẹo xốp;kẹo bông xốp,
+167996,Kẹo halva,Halva,halva;kẹo mè Trung Đông,halvah;sesame halva
+168000,Bơ hạt phỉ sô-cô-la,Chocolate hazelnut spread,sốt sô-cô-la hạt phỉ;socola hạt phỉ phết bánh mì,hazelnut cocoa spread
+168001,Đậu phộng bọc sô-cô-la,Chocolate-covered peanuts,lạc bọc socola;đậu phộng phủ socola,chocolate peanuts
+168088,Siro lựu,Grenadine,si-rô lựu;siro grenadine,grenadine syrup
+168105,Kem sữa chua,Frozen yogurt,sữa chua đông lạnh;kem yogurt,froyo;frozen yoghurt
+168107,Bánh gạo,Rice crackers,bánh gạo giòn,rice cracker
+168113,Kem que vị cam,Orange juice bar,kem cây vị cam,orange ice pop
+168117,Nước ép nam việt quất không đường,Unsweetened cranberry juice,nước ép cranberry không đường,pure cranberry juice
+168129,Sứa muối khô,Dried salted jellyfish,,
+168136,Kem sô-cô-la loại béo,Premium chocolate ice cream,kem socola béo,rich chocolate ice cream
+168147,Bột mì căn,Vital wheat gluten,bột gluten lúa mì,wheat gluten
+168148,Đùi ếch sống,Raw frog legs,thịt ếch sống,
+168149,Cá thu muối,Salted mackerel,cá thu mặn,
+168150,Trái trâm,Java plum,quả trâm;trâm mốc;vối rừng,jambolan;jamun
+168151,Táo tàu tươi,Fresh jujube,táo đỏ tươi,fresh Chinese dates
+168152,Táo đỏ khô,Dried jujube,táo tàu khô;táo tàu;hồng táo,red dates;Chinese dates
+168163,Mộc qua,Quince,quả mộc qua,
+168164,Nho khô vàng,Golden raisins,nho khô vàng không hạt,sultanas
+168170,Bụp giấm,Roselle,atiso đỏ;hoa atiso đỏ;hoa bụp giấm,red sorrel
+168171,Mận (quả roi),Rose apple,quả roi;trái mận miền Nam;mận hồng đào;mận An Phước,water apple;wax apple
+168175,Mãng cầu ta,Sugar apple,na;mãng cầu;quả na;na dai,sweetsop
+168176,Ổi dứa,Feijoa,quả feijoa;ổi feijoa,pineapple guava
+168191,Chà là Medjool,Medjool dates,chà là tươi Medjool,
+168199,,Fried green plantain,,tostones;patacones
+168200,Chuối tá quạ chiên,Fried ripe plantain,chuối táo quạ chiên,maduros;fried sweet plantain
+168202,Táo vàng,Golden Delicious apple,táo tây vàng,yellow apple
+168216,Chuối tá quạ luộc,Boiled green plantain,chuối táo quạ luộc,boiled plantain
+168287,Thịt mỡ heo muối,Raw salt pork,,
+168372,Thịt heo xay sống,Raw ground pork,thịt lợn xay sống;thịt heo băm sống,raw minced pork
+168384,Mầm cỏ linh lăng,Alfalfa sprouts,giá alfalfa,
+168385,Rau dền sống,Raw amaranth leaves,,Chinese spinach
+168391,Đọt khổ qua,Raw bitter melon leaves,lá mướp đắng;ngọn mướp đắng,
+168393,Mướp đắng sống,Raw bitter melon,khổ qua sống,bitter gourd
+168409,Dưa chuột,Cucumber,dưa leo,
+168412,Rau diếp xoăn,Raw endive,xà lách xoăn endive,curly endive
+168414,Mướp sống,Raw luffa,trái mướp;quả mướp,loofah;towel gourd
+168416,Rau chùm ngây,Raw moringa leaves,lá chùm ngây;lá moringa,drumstick leaves
+168419,Rau đay sống,Raw jute leaves,,jute mallow;molokhia
+168422,Nấm mồng gà,Raw chanterelle mushrooms,nấm chanterelle,
+168423,Nấm bụng dê,Raw morel mushrooms,nấm morel,
+168429,Xà lách mỡ,Butterhead lettuce,xà lách búp mỡ,Boston lettuce;Bibb lettuce
+168431,Xà lách lá đỏ,Red leaf lettuce,xà lách tím,
+168435,Nấm hương xào,Stir-fried shiitake mushrooms,nấm đông cô xào,
+168436,Nấm hương khô,Dried shiitake mushrooms,nấm đông cô khô,
+168446,Bột khoai tây,Potato flour,,
+168448,Bí đỏ sống,Raw pumpkin,bí ngô sống;bí rợ sống,
+168451,Củ cải trắng sống,Raw daikon,,white radish;mooli
+168453,Củ cải khô,Dried daikon,củ cải trắng khô,dried radish
+168457,Tảo bẹ tươi,Raw kelp,rong biển kombu,kombu
+168472,,Raw acorn squash,,
+168484,Khoai lang luộc,Boiled sweet potato,khoai lang luộc bỏ vỏ,
+168491,Cải cúc,Raw chrysanthemum greens,tần ô;rau cúc,crown daisy;tong ho
+168550,Ớt chuông đỏ xào,Sauteed red bell pepper,,
+168555,Khoai tây nghiền sữa và bơ,Mashed potatoes with milk and butter,,
+168558,Dưa chuột muối thì là,Dill pickles,dưa leo muối thì là,kosher dill pickles
+168561,,Sweet pickle relish,,
+168565,Bí ngòi baby,Raw baby zucchini,,
+168566,,Tomatillos,,
+168568,Cà rốt baby,Baby carrots,cà rốt mini,
+168570,Ớt khô,Dried hot chili peppers,ớt phơi khô,sun-dried chilies
+168571,Xương rồng nopal,Raw nopales,,cactus paddles
+168572,Cải thảo luộc,Cooked napa cabbage,,boiled Chinese cabbage
+168573,Sả tươi,Fresh lemongrass,củ sả;cây sả,
+168575,Lá nho tươi,Fresh grape leaves,,
+168580,Nấm bào ngư,Raw oyster mushrooms,nấm sò,
+168581,Mộc nhĩ khô,Dried wood ear mushroom,nấm mèo khô,cloud ear fungus;black fungus
+168583,Củ wasabi tươi,Fresh wasabi root,,
+168592,Hạnh nhân rang mật ong,Honey roasted almonds,,
+168602,Hạnh nhân rang muối nhạt,Lightly salted roasted almonds,,
+168749,Bia nhẹ,Light beer,bia ít calo;bia light,lite beer
+168754,Sô-cô-la sữa hạnh nhân,Milk chocolate with almonds,socola sữa hạnh nhân,almond milk chocolate
+168755,Sô-cô-la gạo giòn,Milk chocolate with crisped rice,socola gạo giòn,crispy rice chocolate
+168758,Sốt dâu,Strawberry topping,sốt dâu tây;xốt dâu,strawberry sauce
+168777,Mousse sô-cô-la,Chocolate mousse,mousse socola,
+168782,Pudding gạo,Rice pudding,pudding gạo sữa,
+168791,Kẹo praline,Praline,praline hạt,pecan pralines
+168795,Kem phủ sô-cô-la,Chocolate frosting,frosting socola,chocolate icing
+168810,Kem dâu,Strawberry ice cream,kem dâu tây,
+168812,Đá bào trái cây kiểu Ý,Italian ice,,water ice
+168813,Kem đá que,Ice pop,kem cây đá;kem que đá,popsicle;ice lolly
+168819,Mứt cam,Orange marmalade,mứt vỏ cam,marmalade
+168835,Sốt sô-cô-la,Chocolate fudge syrup,xốt socola;sốt socola,hot fudge sauce;chocolate sauce
+168837,Siro bắp,Corn syrup,siro ngô;xi-rô bắp;xi-rô ngô,light corn syrup
+168847,Kem đá dứa dừa,Pineapple coconut ice,kem đá thơm dừa,pineapple coconut ice pop
+168850,Que thịt bò xông khói,Beef sticks,xúc xích bò khô dạng que,smoked beef stick;meat stick
+168853,Snack khoai tây dạng ống,Stacked potato crisps,khoai tây lát đóng ống,stackable potato chips
+168854,Khoai tây que giòn,Potato sticks,snack khoai tây que,shoestring potatoes
+168856,Que mè giòn,Sesame sticks,bánh que mè;que vừng giòn,sesame seed sticks
+168874,Hạt diêm mạch khô,Dry quinoa,quinoa khô;hạt quinoa sống,uncooked quinoa
+168898,Bột gạo lứt,Brown rice flour,,
+168900,Mì Ý bắp không gluten,Cooked gluten-free corn pasta,pasta không gluten,gluten-free pasta
+168901,Mì trứng tươi kiểu Ý,Homemade egg pasta,pasta trứng tươi,fresh egg pasta
+168906,Mì soba khô,Dry soba noodles,mì kiều mạch khô,dry buckwheat noodles
+168907,Mì soba,Cooked soba noodles,mì kiều mạch;mì soba luộc;mì soba lạnh,soba;buckwheat noodles
+168909,Mì somen,Cooked somen noodles,mì somen luộc,somen
+168944,Bột mì nguyên cám,Whole wheat flour,bột mì lứt,wholemeal flour
+169059,Sô-cô-la nhân caramel và hạt,Chocolate caramel nut candy,kẹo sô-cô-la caramel hạt,
+169060,Kẹo nougat hạnh nhân,Almond nougat,kẹo nu-ga hạnh nhân,nougat with almonds
+169087,Vải khô,Dried lychee,vải sấy khô,dried litchi;lychee nuts
+169089,Nhãn,Longan,trái nhãn;quả nhãn;nhãn lồng;nhãn xuồng,dragon eye fruit
+169100,Nước cam đóng hộp,Chilled orange juice,nước cam ép đóng hộp;nước cam hộp,carton orange juice
+169109,Nước cốt chanh dây,Pure passion fruit juice,nước cốt chanh leo;nước ép chanh dây nguyên chất,unsweetened passion fruit juice
+169190,Thịt heo nạc xay sống,Raw lean ground pork,thịt lợn nạc xay sống,lean pork mince
+169210,Măng tươi,Raw bamboo shoots,măng sống,
+169222,Đậu đũa sống,Raw yardlong beans,,Chinese long beans;snake beans
+169225,Dưa chuột gọt vỏ,Peeled cucumber,dưa leo gọt vỏ,
+169231,Gừng tươi,Fresh ginger,củ gừng,ginger root
+169232,Bầu sống,Raw bottle gourd,trái bầu;quả bầu,calabash
+169237,Mộc nhĩ tươi,Fresh wood ear mushroom,nấm mèo tươi,jelly ear
+169242,Nấm hương tươi,Raw shiitake mushrooms,nấm đông cô tươi,fresh shiitake
+169243,Nấm portobello nướng,Grilled portobello mushrooms,,
+169246,Tỏi tây,Raw leeks,boa rô;hành baro,
+169247,Xà lách romaine,Romaine lettuce,xà lách La Mã,cos lettuce
+169248,Xà lách iceberg,Iceberg lettuce,xà lách Mỹ;xà lách búp,crisphead lettuce
+169249,Xà lách lá xanh,Green leaf lettuce,,
+169251,Nấm mỡ,Raw white mushrooms,nấm mỡ trắng;nấm nút trắng,button mushrooms;champignons
+169253,Nấm mỡ xào,Stir-fried white mushrooms,,
+169255,Nấm portobello,Raw portobello mushrooms,,portabella
+169269,Salad khoai tây,Potato salad,,
+169270,Bông bí,Raw pumpkin flowers,hoa bí,squash blossoms
+169272,Rau bí,Raw pumpkin leaves,đọt bí;ngọn bí,pumpkin greens
+169274,Rau sam,Raw purslane,,
+169276,Củ cải đỏ,Radishes,củ cải đỏ tròn,red radishes
+169282,Đậu nành non sống,Raw green soybeans,đậu nành Nhật sống,raw edamame
+169284,Giá đậu nành,Raw soybean sprouts,giá đậu tương,
+169295,Bí đỏ hồ lô sống,Raw butternut squash,bí hồ lô sống,
+169298,Bí sợi mì sống,Raw spaghetti squash,,
+169301,Rau muống sống,Raw water spinach,,morning glory;kangkung;ong choy
+169303,Rau lang sống,Raw sweet potato leaves,đọt lang;rau khoai lang,
+169308,Khoai môn sống,Raw taro,khoai sọ sống,taro root
+169330,Bông cải xanh sống,Raw broccoli florets,súp lơ xanh sống,
+169335,Bắp cải sống,Raw cabbage,cải bắp sống;bắp sú sống,white cabbage;green cabbage
+169378,Dưa chuột ngâm chua ngọt,Sweet pickles,dưa leo ngâm chua ngọt,bread and butter pickles
+169379,Dưa chuột muối chua,Sour pickles,dưa leo muối chua,sour pickled cucumbers
+169382,Nấm kim châm,Raw enoki mushrooms,nấm kim,enokitake
+169383,Ớt chuông vàng,Raw yellow bell pepper,ớt Đà Lạt vàng,
+169384,Cà chua khô ngâm dầu,Sun-dried tomatoes in oil,cà chua sấy ngâm dầu,
+169395,Ớt serrano,Raw serrano peppers,,
+169400,Mồng tơi luộc,Cooked Malabar spinach,rau mồng tơi luộc;mùng tơi luộc,
+169403,Nấm maitake,Raw maitake mushrooms,nấm khiêu vũ,hen of the woods
+169407,Hạt dưa,Watermelon seeds,hột dưa,watermelon seed kernels
+169412,Mè trắng bóc vỏ,Hulled sesame seeds,vừng trắng bóc vỏ,
+169414,Hạt lanh,Flaxseed,,linseed
+169576,Nho khô bọc sô-cô-la,Chocolate-covered raisins,nho khô phủ socola,chocolate raisins
+169578,Siro ăn pancake,Pancake syrup,si-rô pancake,table syrup
+169580,Sô-cô-la truffle,Chocolate truffles,socola truffle,truffles candy
+169585,Thanh kẹo đậu phộng,Peanut bar,thanh kẹo lạc,peanut candy bar
+169586,Kẹo đậu phộng,Peanut brittle,kẹo lạc;kẹo gương đậu phộng,
+169588,Kẹo mè,Sesame candy,kẹo vừng;kẹo mè giòn,sesame brittle;sesame snaps
+169595,Custard trứng nướng,Baked egg custard,trứng sữa nướng custard,egg custard
+169601,Táo nướng crumble,Apple crisp,bánh crumble táo,apple crumble
+169608,Pudding vani,Vanilla pudding,bánh pudding vani,vanilla pudding cup
+169619,Kem phủ phô mai,Cream cheese frosting,frosting phô mai kem,cream cheese icing
+169620,Kem phủ vani,Vanilla frosting,frosting vani,vanilla icing
+169631,Kem vani không thêm đường,No-sugar-added vanilla ice cream,kem vani ăn kiêng,sugar-free vanilla ice cream
+169632,Kem que trái cây,Frozen fruit bar,kem cây trái cây;kem que hoa quả,fruit and juice bar
+169634,Hạt cà phê bọc sô-cô-la đen,Dark chocolate-covered coffee beans,hạt cà phê phủ socola,chocolate espresso beans
+169641,Mứt trái cây,Jam,mứt phết bánh mì;mứt hoa quả,fruit preserves;preserves
+169642,Mứt đông,Fruit jelly spread,mứt jelly;mứt trái cây dạng thạch,jelly preserve
+169660,Mạch nha,Malt syrup,kẹo mạch nha;mật mạch nha,barley malt syrup
+169661,Siro phong,Maple syrup,siro lá phong;si-rô cây phong;mật phong,
+169664,Kem marshmallow,Marshmallow cream,sốt marshmallow,marshmallow fluff
+169670,Kẹo taffy,Taffy,kẹo dẻo taffy,
+169671,Kẹo toffee,Toffee,kẹo bơ cứng,English toffee
+169677,Snack khoai tây,Potato chips,khoai tây lát chiên giòn;bim bim khoai tây;khoai tây chiên lát,potato crisps;salted potato chips
+169680,Bánh gạo lứt ngũ cốc,Multigrain brown rice cakes,bánh gạo lứt đa ngũ cốc,multigrain rice cakes
+169681,Thanh granola bơ đậu phộng,Peanut butter granola bar,thanh granola bơ lạc,
+169682,Snack khoai tây vị phô mai,Cheese potato chips,bim bim khoai tây phô mai;khoai tây lát vị phô mai,cheese crisps
+169697,Bột ngô thô,Yellow cornmeal,bột bắp thô,polenta flour
+169698,Bột bắp,Cornstarch,tinh bột bắp;tinh bột ngô,corn flour (UK)
+169699,Hạt couscous khô,Dry couscous,,uncooked couscous
+169702,Hạt kê khô,Raw millet,kê khô,
+169712,Cơm trắng (nhà hàng Hoa),"Steamed white rice, Chinese restaurant",cơm trắng nhà hàng Trung Hoa,Chinese takeout rice
+169717,Trân châu khô,Dry tapioca pearls,hạt trân châu khô;bột báng khô,uncooked boba
+169722,Cám lúa mì,Wheat bran,,
+169726,Gạo hoang dã,Raw wild rice,wild rice sống,
+169728,Mì Ý tươi luộc,Cooked fresh pasta,pasta tươi luộc,fresh pasta
+169730,Mì Ý tươi rau bina,Cooked fresh spinach pasta,pasta tươi cải bó xôi,
+169742,Bún gạo khô,Dry rice noodles,bún khô;phở khô;bánh phở khô,"rice vermicelli, dry"
+169878,Siro không đường,Sugar-free syrup,si-rô không đường,
+169882,Kẹo cao su không đường,Sugar-free chewing gum,sing-gum không đường,sugarless gum
+169890,Bắp cải muối kiểu Nhật,Japanese-style pickled cabbage,,tsukemono cabbage
+169891,Dưa cải muối,Salted mustard greens,dưa cải chua;cải muối chua,pickled mustard greens
+169900,Kem sundae,Ice cream sundae,kem ly sundae,sundae
+169902,Chim cút chín,Cooked quail,thịt chim cút,
+169903,Thịt chim trĩ chín,Cooked pheasant,,
+169907,Nhãn khô,Dried longan,long nhãn;nhãn nhục;nhãn sấy khô,
+169908,Nhót tây,Loquat,tỳ bà;quả tỳ bà,Japanese medlar
+169913,Dâu tằm,Mulberries,dâu ta;trái dâu tằm;quả dâu tằm,mulberry
+169942,Hồng khô,Dried persimmon,hồng treo gió;hồng sấy dẻo;mứt hồng,dried kaki;hoshigaki
+169957,Giá đỗ,Raw mung bean sprouts,giá sống;giá đậu xanh,bean sprouts
+169974,Củ ngưu bàng sống,Raw burdock root,gobo,gobo
+169985,Khoai mì sống,Raw cassava,sắn sống;củ mì sống,raw yuca;raw manioc
+169991,Cải cầu vồng,Raw Swiss chard,cải Thụy Sĩ,chard
+169997,Rau mùi,Fresh cilantro,ngò rí;ngò;mùi ta,coriander leaves
+169998,Ngô ngọt sống,Raw sweet corn,bắp ngọt sống;bắp Mỹ sống,raw corn on the cob
+170004,Hành tây xào,Sauteed onions,,fried onions
+170005,Hành lá,Scallions,hành hoa;hành xanh,green onions;spring onions
+170010,Đậu Hà Lan ăn cả vỏ,Raw snow peas,đậu hòa lan trái,sugar snap peas;mangetout
+170024,Ớt chuông xanh xào,Sauteed green bell pepper,,
+170026,Khoai tây sống,Raw potatoes,,
+170030,Khoai tây Russet nướng cả vỏ,Baked russet potato,,
+170036,Khoai tây bào chiên (hash brown),Hash browns,hash brown,
+170038,Khoai tây lát nướng kem sữa,Scalloped potatoes,,
+170066,Củ năng,Raw water chestnuts,mã thầy;củ mã thầy,
+170069,Bí đao sống,Raw winter melon,bí xanh sống,wax gourd;ash gourd
+170071,Khoai mỡ sống,Raw yam,,
+170073,Củ đậu,Raw jicama,sắn nước,yam bean
+170088,Khoai lang ngào đường,Candied sweet potatoes,,candied yams
+170090,Rau câu khô (agar),Dried agar,thạch agar khô,agar-agar
+170092,Bánh khoai tây chiên,Potato pancakes,,latkes
+170095,Rau mầm củ cải,Radish sprouts,,kaiware
+170096,Cà chua vàng,Yellow tomatoes,,
+170106,Ớt đỏ tươi,Raw red chili peppers,ớt hiểm đỏ;ớt sừng đỏ,fresh red chilies
+170148,Hạt gai dầu tách vỏ,Hulled hemp seeds,,hemp hearts
+170149,Hạt sen khô,Dried lotus seeds,,
+170150,Mè (vừng),Sesame seeds,hạt mè;hạt vừng,whole sesame seeds
+170151,Mè rang,Toasted sesame seeds,vừng rang,roasted sesame seeds
+170160,,Almond paste,,marzipan paste
+170162,Hạt điều sống,Raw cashews,điều nhân sống,
+170166,Hạt dẻ Trung Quốc luộc,Boiled Chinese chestnuts,,steamed Chinese chestnuts
+170168,Hạt dẻ luộc,Boiled chestnuts,hạt dẻ hấp,steamed chestnuts
+170169,Cùi dừa tươi,Fresh coconut meat,cơm dừa tươi,raw coconut
+170170,Dừa sấy không đường,Unsweetened dried coconut,dừa nạo sấy,desiccated coconut
+170172,Nước cốt dừa,Coconut milk,,
+170174,Nước dừa,Coconut water,nước dừa tươi,fresh coconut water
+170182,Hạt hồ đào,Pecans,hồ đào pecan;hạt pecan,pecan nuts
+170187,Hạt óc chó,Walnuts,óc chó,English walnuts
+170189,Sốt mè tahini,Tahini,bơ mè;bơ vừng;xốt tahini,sesame paste
+170190,Hạt dẻ nướng,Roasted chestnuts,hạt dẻ rang,
+170271,Sô-cô-la đen 45-59% cacao,Dark chocolate (45-59% cocoa),socola đen 50%,50% dark chocolate
+170272,Sô-cô-la đen 60-69% cacao,Dark chocolate (60-69% cocoa),socola đen 60%;socola đen 65%,60% dark chocolate
+170273,Sô-cô-la đen 70-85% cacao,Dark chocolate (70-85% cocoa),socola đen 70%;socola đen 85%;sô-cô-la đắng,70% dark chocolate;85% dark chocolate
+170281,Kẹo me,Tamarind candy,,
+170282,Thanh kẹo dừa,Coconut candy bar,,coconut bar
+170284,Lúa mạch khô,Raw pearl barley,hạt lúa mạch khô;đại mạch khô,uncooked barley
+170285,Lúa mạch nấu chín,Cooked pearl barley,hạt lúa mạch nấu chín,cooked barley
+170392,Kim chi cải thảo,Kimchi,kimchi,napa cabbage kimchi
+170400,Củ cần tây,Raw celeriac,,celery root
+170402,Su su sống,Raw chayote,trái su su;quả su su,
+170404,,Belgian endive,,witloof chicory
+170417,Củ cải vàng (parsnip),Raw parsnip,,
+170442,Khoai tây đút lò phô mai,Potatoes au gratin,khoai tây nướng phô mai lát,potato gratin
+170456,Cà chua xanh,Green tomatoes,,unripe tomatoes
+170474,Rau mồng tơi sống,Raw Malabar spinach,mùng tơi sống,basella
+170476,Đậu rồng sống,Raw winged beans,,
+170483,Quả chùm ngây,Raw moringa pods,trái chùm ngây,drumstick pods
+170493,Khoai tây nghiền sữa,Mashed potatoes with milk,,
+170495,Tảo xoắn khô,Dried spirulina,bột tảo xoắn;tảo spirulina,spirulina powder
+170496,Rong biển wakame,Raw wakame,,wakame seaweed
+170497,Ớt xanh tươi,Raw green chili peppers,ớt sừng xanh,fresh green chilies
+170499,Hành tím,Shallots,hành khô;hành ta củ,
+170554,Hạt chia,Chia seeds,,
+170556,Hạt bí,Pumpkin seeds,hạt bí ngô;hạt bí đỏ,pepitas
+170562,Hạt hướng dương,Sunflower seeds,hạt quỳ,sunflower kernels
+170567,Hạnh nhân,Almonds,hạt hạnh nhân,
+170568,Hạnh nhân bóc vỏ,Blanched almonds,,skinless almonds
+170569,Quả hạch Brazil,Brazil nuts,hạt Brazil,
+170579,Dừa sấy rang,Toasted dried coconut,,toasted desiccated coconut
+170580,Nước cốt dừa đặc,Coconut cream,,
+170581,Hạt phỉ,Hazelnuts,hạt hazelnut,filberts
+170584,Bạch quả tươi,Raw ginkgo nuts,hạt bạch quả,
+170591,Hạt thông,Pine nuts,,
+170593,Óc chó tẩm đường,Glazed walnuts,hạt óc chó ngào đường,candied walnuts
+170645,Mứt mơ,Apricot jam,mứt mơ phết bánh mì,apricot preserves
+170656,Hạnh nhân bọc đường,Sugar-coated almonds,kẹo hạnh nhân bọc đường,Jordan almonds
+170674,Đường thô,Turbinado sugar,đường mía thô;đường vàng thô,raw cane sugar
+170685,Hạt kiều mạch khô,Dry roasted buckwheat,kiều mạch rang,dry kasha
+170686,Kiều mạch nấu chín,Cooked buckwheat,hạt kiều mạch nấu chín;tam giác mạch nấu chín,kasha
+170845,Phô mai mozzarella,Mozzarella cheese,mozzarella,
+170851,Phô mai ricotta,Ricotta cheese,ricotta,
+170859,Kem whipping,Heavy whipping cream,kem tươi whipping;whipping cream,heavy cream
+170860,Kem tươi dạng xịt,Canned whipped cream,kem xịt;whipping cream dạng xịt,aerosol whipped cream
+170882,Sữa cừu,Sheep milk,,sheep's milk;ewe's milk
+170883,Sữa lắc sô-cô-la,Chocolate milkshake,milkshake sô-cô-la;sữa lắc socola,chocolate shake
+170884,Sữa lắc vani,Vanilla milkshake,milkshake vani,vanilla shake
+170892,Sữa nước cho người tiểu đường,Diabetic nutrition shake,sữa dinh dưỡng cho người tiểu đường,diabetes nutrition drink
+170898,Phô mai cotija,Cotija cheese,,queso cotija
+170899,Phô mai cheddar lát,Sliced sharp cheddar cheese,cheddar lát,cheddar slices
+170919,Bạch đậu khấu,Cardamom,,cardamom powder
+170922,Hạt ngò rí,Coriander seeds,hạt mùi,
+170923,Hạt thì là Ai Cập,Cumin seeds,cumin,
+170926,Bột gừng,Ground ginger,,ginger powder
+170931,Tiêu đen xay,Ground black pepper,hạt tiêu đen,black pepper
+170932,Ớt bột cayenne,Cayenne pepper,bột ớt cayenne,ground red pepper
+170933,Tiêu trắng xay,Ground white pepper,tiêu sọ;hạt tiêu trắng,white pepper
+170934,Nhụy hoa nghệ tây,Saffron,saffron,
+171052,Thịt gà sống (bỏ da),"Raw chicken meat, no skin",,
+171060,Gan gà sống,Raw chicken liver,,
+171079,Thịt bồ câu sống (bỏ da),"Raw squab meat, no skin",,raw pigeon meat
+171116,Thịt gà xay sống,Raw ground chicken,thịt gà băm sống,raw minced chicken
+171244,Phô mai mozzarella ít béo,Low-moisture part-skim mozzarella,mozzarella ít béo,part-skim mozzarella
+171249,Phô mai Romano,Romano cheese,phô mai Pecorino Romano,Pecorino Romano
+171254,Phô mai phết bánh mì,Cheese spread,phô mai phết,American cheese spread
+171255,,Half-and-half,,half and half cream
+171257,Kem chua,Sour cream,sour cream,soured cream
+171277,Cacao nóng nhà làm,Homemade hot cocoa,,hot cocoa
+171279,Sữa mẹ,Breast milk,,human milk
+171280,Sữa trâu,Buffalo milk,,water buffalo milk
+171284,Sữa chua không đường,Plain whole milk yogurt,sữa chua trắng không đường;da ua không đường,plain yogurt;natural yoghurt
+171293,Kem tươi sô-cô-la,Light chocolate soft serve,kem tươi socola,chocolate soft serve
+171305,Kem que phủ sô-cô-la và hạt,Ice cream bar with chocolate and nuts,kem cây phủ socola hạt,chocolate nut ice cream bar
+171317,Lá húng quế khô,Dried basil,,
+171320,Bột quế,Ground cinnamon,,cinnamon powder
+171324,Hạt cỏ cà ri,Fenugreek seeds,hạt methi,methi seeds
+171328,Lá oregano khô,Dried oregano,kinh giới Ý khô,
+171329,Bột ớt paprika,Paprika,,ground sweet pepper
+171330,Hạt anh túc,Poppy seeds,hạt poppy,
+171456,Mề gà sống,Raw chicken gizzards,,
+171458,Tim gà sống,Raw chicken hearts,,
+171480,Thịt gà tây sống (bỏ da),"Raw turkey meat, no skin",,
+171505,Thịt gà tây xay sống,Raw ground turkey,,raw minced turkey
+171620,Xúc xích Đức bratwurst,Pork bratwurst,xúc xích bratwurst;xúc xích nướng Đức,brat
+171623,Xúc xích phô mai,Cheese sausage,,cheesefurter;cheese smokie
+171624,Xúc xích gà,Chicken frankfurter,,chicken hot dog sausage
+171628,,Ham and cheese loaf,,
+171686,Sơ ri,Acerola,xơ ri;trái sơ ri;sơ ri Gò Công,acerola cherry;Barbados cherry;West Indian cherry
+171687,Nước ép sơ ri,Acerola juice,nước sơ ri,acerola cherry juice
+171689,Táo gọt vỏ,Peeled apple,táo bỏ vỏ,apple without skin
+171714,Sa kê sống,Raw breadfruit,xa kê sống;trái sa kê,breadfruit
+171725,Quả nê,Custard apple,bình bát lê;trái nê,bullock's heart
+171727,Quả cơm cháy,Elderberries,,elderberry
+171871,Nước ngọt xá xị,Root beer,xá xị;sá xị;nước ngọt sarsi,sarsaparilla soda
+171903,Nước nam việt quất,Cranberry juice cocktail,nước cranberry;nước nam việt quất có đường,cranberry drink
+171908,Rượu vang hồng,Rosé wine,vang hồng,rose wine
+171941,Nước gạo quế horchata,Horchata,horchata,
+171946,Trà atiso đỏ,Hibiscus tea,trà hoa dâm bụt;trà hibiscus;trà bụp giấm,roselle tea
+171952,Cá chép sống,Raw carp,,
+171955,Cá tuyết Đại Tây Dương sống,Raw Atlantic cod,cá tuyết sống,raw cod
+171959,Cá nục heo sống,Raw mahi-mahi,cá dũa sống,dorado
+171962,Cá mú sống,Raw grouper,cá song sống,
+171968,Cua Dungeness sống,Raw Dungeness crab,,
+171969,Cua tuyết sống,Raw snow crab,,queen crab
+171983,Ốc bulot sống,Raw whelks,ốc whelk,
+171992,Cá nục heo nướng,Baked mahi-mahi,cá dũa nướng,cooked mahi-mahi
+171995,Cá măng sữa nướng,Baked milkfish,,cooked milkfish
+172012,Xúc xích bologna bò,Beef bologna,,
+172180,Phô mai cottage trái cây,Cottage cheese with fruit,cottage cheese trái cây,fruit cottage cheese
+172187,Trứng bác,Scrambled eggs,trứng khuấy;trứng chiên khuấy,scrambled egg
+172188,Bột trứng,Whole egg powder,bột trứng nguyên quả,dried whole egg
+172200,Sốt phô mai,Cheese sauce,xốt phô mai,
+172204,Bột lòng trắng trứng,Egg white powder,,dried egg white
+172223,Phô mai queso fresco,Queso fresco,phô mai tươi Mexico,Mexican fresh cheese
+172225,Sữa buttermilk,Buttermilk,buttermilk,cultured buttermilk
+172227,Kem kẹp bánh quy,Ice cream cookie sandwich,bánh quy kẹp kem,cookie ice cream sandwich
+172228,Kem ốc quế phủ sô-cô-la và hạt,Chocolate-covered ice cream cone with nuts,kem ốc quế sô-cô-la hạt,sundae cone;nutty ice cream cone
+172231,Bột nghệ,Ground turmeric,,turmeric powder
+172233,Thì là,Fresh dill,rau thì là,dill weed
+172234,Mù tạt vàng kiểu Mỹ,Yellow mustard,mù tạc vàng,prepared yellow mustard
+172237,Giấm trắng,Distilled white vinegar,,white vinegar
+172240,Giấm rượu vang đỏ,Red wine vinegar,giấm vang đỏ,
+172241,Giấm balsamic,Balsamic vinegar,,
+172410,Thịt vịt sống (bỏ da),"Raw duck meat, no skin",,
+172413,Thịt ngỗng sống (bỏ da),"Raw goose meat, no skin",,
+172415,Gan ngỗng sống,Raw goose liver,,
+172419,Thịt chim cút sống (bỏ da),"Raw quail meat, no skin",,
+172420,Đậu lăng (hạt khô),Dry lentils,đậu lăng sống,raw lentils
+172423,,Dry lupini beans,,lupin beans
+172434,Đậu phộng sống,Raw peanuts,lạc sống;lạc nhân sống,raw groundnuts
+172436,Đậu triều (hạt khô),Dry pigeon peas,đậu săng khô,toor dal;red gram
+172441,Đậu nành rang,Dry-roasted soybeans,đậu tương rang,soy nuts
+172444,Bột đậu nành ít béo,Low-fat soy flour,,
+172452,Bã đậu nành,Okara (soybean pulp),xác đậu nành;okara,soy pulp
+172454,Hummus nhà làm,Homemade hummus,,
+172455,Falafel,Falafel,viên đậu gà chiên,fried chickpea balls
+172471,Bơ đậu phộng omega-3,Creamy peanut butter with omega-3,bơ lạc omega-3,
+172926,,Olive loaf,,
+172927,Pastrami gà tây,Turkey pastrami,gà tây xông khói pastrami,
+172935,Salami bò,Beef salami,xúc xích salami bò,
+172938,Salami khô,Hard salami,,dry salami
+172941,Ức gà tây nguội lát,Sliced turkey breast,,deli turkey breast
+172952,Xúc xích Ý ngọt,Sweet Italian sausage,,
+172963,Ức gà nguội lát,Sliced oven-roasted chicken breast,,deli chicken breast
+172964,Xúc xích heo,Pork frankfurter,xúc xích lợn,pork hot dog sausage
+172967,Pa tê nấm truffle,Truffle pate,pate nấm truffle,
+173030,Lý gai,Gooseberries,quả lý gai,gooseberry
+173032,Kỷ tử,Dried goji berries,câu kỷ tử;kỷ tử khô,goji berries;wolfberries
+173043,Tầm bóp Nam Mỹ,Cape gooseberries,thù lù Nam Mỹ,goldenberries;physalis;groundcherries
+173141,Bắp rang bơ lò vi sóng,Microwave butter popcorn,bỏng ngô bơ lò vi sóng;bắp nổ bơ lò vi sóng,microwave popcorn
+173147,Bánh pita giòn,Pita chips,pita chips;bánh pita sấy giòn,
+173149,Thanh yến mạch sô-cô-la giàu chất xơ,High-fiber oat and chocolate bar,thanh ngũ cốc giàu chất xơ,fiber bar
+173150,Bánh bagel sấy giòn,Bagel chips,bagel chips,
+173152,Khoai mì chiên giòn,Cassava chips,sắn lát chiên giòn;snack khoai mì;khoai mì lát sấy giòn,yuca chips
+173156,Pretzel phủ sô-cô-la,Chocolate-covered pretzels,bánh pretzel sô-cô-la,chocolate pretzels
+173168,Rượu mùi bạc hà,Crème de menthe,,mint liqueur
+173176,Rượu vang ngọt,Sweet dessert wine,rượu vang tráng miệng;vang ngọt,port wine
+173178,Nước cam ít đường,Light orange juice,nước cam ít calo,
+173185,Rượu vang,Wine,vang nho,table wine
+173190,Rượu vang đỏ,Red wine,vang đỏ,
+173199,Soda kem,Cream soda,nước ngọt cream soda,
+173203,Nước ngọt có ga vị nho,Grape soda,nước ngọt nho,grape soft drink
+173205,Nước ngọt có ga vị chanh,Lemon-lime soda,nước ngọt chanh,lemonade soda
+173209,,Pepper-type soda,,
+173226,Sữa lắc vani,Vanilla milkshake,milkshake vani,vanilla shake
+173410,Bơ mặn,Salted butter,,
+173412,Bơ khan,Anhydrous butter oil,bơ ghee,ghee;clarified butter
+173424,Trứng luộc,Hard-boiled egg,trứng gà luộc;hột gà luộc,boiled egg
+173431,Phô mai Parmesan bào,Shredded parmesan cheese,phô mai Parmesan bào sợi,grated parmesan
+173435,Phô mai dê,Soft goat cheese,phô mai sữa dê,goat cheese;chèvre
+173453,Kem béo pha cà phê có vị,Flavored coffee creamer,,flavoured creamer
+173466,Kem que phủ sô-cô-la,Chocolate-covered ice cream bar,kem cây phủ sô-cô-la;kem que socola,choc ice
+173468,Muối ăn,Table salt,muối tinh,
+173469,Giấm táo,Apple cider vinegar,,cider vinegar
+173470,Cỏ xạ hương tươi,Fresh thyme,,
+173471,Chiết xuất vani,Vanilla extract,tinh chất vani,vanilla essence
+173473,Hương thảo tươi,Fresh rosemary,lá hương thảo,
+173474,Bạc hà Âu tươi,Fresh peppermint,,
+173475,Húng lủi,Fresh spearmint,,
+173647,Nước lọc,Water,nước đun sôi;nước máy;nước trắng,tap water;drinking water
+173673,Cá thu sống,Raw Spanish mackerel,cá thu tươi,
+173675,Cá măng sữa sống,Raw milkfish,,
+173676,,Raw monkfish,,
+173682,Cá chim vây vàng sống,Raw pompano,,
+173688,Cá hồi Chinook sống,Raw Chinook salmon,cá hồi vua sống,king salmon
+173691,Cá hồi đỏ sống,Raw sockeye salmon,cá hồi sockeye,red salmon
+173697,Cá mập sống,Raw shark,,
+173698,Cá hồng sống,Raw snapper,,red snapper
+173701,Cá tầm sống,Raw sturgeon,,
+173702,Surimi,Surimi,chả cá surimi,fish paste
+173703,Cá kiếm sống,Raw swordfish,,
+173704,Cá kiếm nướng,Baked swordfish,,swordfish steak
+173710,Cá bơn turbot sống,Raw turbot,,
+173725,Cá minh thái Alaska sống,Raw Alaska pollock,cá pollock Alaska,
+173726,Cá minh thái Alaska chín,Cooked Alaska pollock,,
+173727,Đậu đỏ (hạt khô),Dry adzuki beans,đỗ đỏ khô,red beans;azuki beans
+173730,Yokan,Yokan,thạch đậu đỏ Nhật,red bean jelly
+173731,Đậu trắng nướng nhà làm,Homemade baked beans,,
+173734,Đậu đen (hạt khô),Dry black beans,đỗ đen khô,raw black beans
+173745,Đậu trắng hạt nhỏ (hạt khô),Dry navy beans,,raw navy beans
+173756,Đậu gà (hạt khô),Dry chickpeas,đậu gà sống,dry garbanzo beans
+173758,Đậu mắt đen (hạt khô),Dry black-eyed peas,đậu trắng mắt đen,dry cowpeas
+173867,,Knockwurst,,knackwurst
+173877,Xúc xích kielbasa nướng,Grilled kielbasa,,
+173953,,Cherimoya,,
+173954,Cherry chua,Sour cherries,anh đào chua,tart cherries
+173963,Lý chua đen,Blackcurrants,quả lý chua đen,black currants
+173964,Lý chua đỏ,Red currants,quả lý chua đỏ,redcurrants
+174118,Sữa tươi pha siro sô-cô-la,Milk with chocolate syrup,,
+174120,Trà ô long,Oolong tea,trà oolong;trà olong;trà ô long nóng;trà ô long không đường,brewed oolong tea
+174141,Nước chanh có cồn,Hard lemonade,,alcoholic lemonade
+174144,Trà đen đóng chai không đường,Unsweetened bottled black tea,hồng trà đóng chai không đường,ready-to-drink black tea
+174182,Cá cơm sống,Raw anchovies,cá cơm tươi,
+174185,Cá chép nướng,Baked carp,,
+174190,Cá tuyết muối khô,Dried salted cod,,salt cod;bacalao
+174192,Cá đù sống,Raw croaker,cá lù đù sống,
+174193,Cá chình sống,Raw eel,,
+174196,Cá bơn sống,Raw flounder or sole,,raw flatfish
+174197,Cá bơn nướng lò,Baked flounder or sole,,baked flatfish
+174200,Cá bơn halibut sống,Raw halibut,,
+174204,,Raw blue crab,,
+174208,Tôm hùm Bắc Mỹ sống,Raw American lobster,tôm hùm Alaska;tôm hùm Canada,Maine lobster;Canadian lobster
+174211,Tôm hùm gai sống,Raw spiny lobster,,rock lobster
+174212,Bào ngư sống,Raw abalone,bào ngư tươi,
+174214,Nghêu sống,Raw clams,ngao sống,
+174215,Mực nang sống,Raw cuttlefish,mực mai sống,
+174216,Vẹm sống,Raw mussels,,blue mussels
+174218,Bạch tuộc sống,Raw octopus,bạch tuộc tươi,
+174219,Hàu sống,Raw oysters,hàu tươi;hàu sữa sống,Pacific oysters
+174220,Sò điệp sống,Raw scallops,cồi sò điệp sống,
+174223,Mực sống,Raw squid,mực ống sống;mực tươi,raw calamari
+174240,Cá tuyết đen nướng,Baked sablefish,cá than nướng,cooked black cod
+174252,Đậu ngự (hạt khô),Dry lima beans,,dry butter beans
+174256,Đậu xanh (hạt khô),Dry mung beans,đỗ xanh khô;đậu xanh nguyên vỏ,raw mung beans;green gram
+174259,,Dry urad beans,,black gram;urad dal
+174269,,Meatless sausage,,vegetarian sausage;veggie sausage
+174270,Đậu nành (hạt khô),Dry soybeans,đậu tương khô,raw soybeans;soya beans
+174272,Tempeh,Tempeh,tương nén Indonesia,tempe
+174273,Bột đậu nành,Full-fat soy flour,,soybean flour
+174278,Nước tương tamari,Tamari,,tamari soy sauce
+174280,Chao,Fermented tofu,đậu phụ nhự;đậu hũ ngâm,fermented bean curd;preserved tofu;furu
+174284,Đậu lăng đỏ (hạt khô),Dry red lentils,đậu lăng cam,pink lentils;masoor dal
+174288,Bột đậu gà,Chickpea flour,,besan;gram flour;garbanzo flour
+174290,,Extra-firm tofu,,
+174291,Đậu phụ cứng,Hard tofu,đậu hũ cứng,
+174467,Gan vịt sống,Raw duck liver,,
+174489,Thịt đà điểu sống,Raw ostrich,,
+174490,Thịt đà điểu chín,Cooked ostrich,bít tết đà điểu,ostrich steak
+174570,Thịt bò nướng thái lát,Sliced deli roast beef,roast beef lát,
+174577,Xúc xích Ba Lan,Polish sausage,,
+174578,Xúc xích heo tươi áp chảo,Pan-fried pork sausage,xúc xích ăn sáng áp chảo,breakfast sausage
+174584,Xúc xích heo xông khói,Smoked pork sausage,xúc xích lợn xông khói;xúc xích hun khói,smoked pork link
+174593,Pepperoni gà tây,Turkey pepperoni,,
+174595,Xúc xích bê bratwurst,Veal bratwurst,,
+174603,Salami Ý,Italian salami,xúc xích salami Ý,Genoa salami
+174611,Giăm bông mật ong,Honey ham,jambon mật ong,honey smoked ham
+174613,Ức gà tây quay thái lát,Sliced rotisserie turkey breast,,
+174617,Xúc xích gà tây tươi,Raw turkey sausage,,
+174687,Mít,Jackfruit,mít chín;trái mít;quả mít;múi mít,ripe jackfruit
+174815,Rượu mạnh 40 độ,"Spirits, 40% alcohol",rượu trắng 40 độ;rượu mạnh,hard liquor;liquor
+174821,Nước tăng lực,Energy drink,tăng lực;nước tăng lực có ga,
+174828,Nước ngọt vị chanh có caffeine,Citrus soda with caffeine,nước ngọt cam chanh có caffeine,
+174837,Rượu vang trắng,White wine,vang trắng,
+174846,Nước ngọt gừng,Ginger ale,ginger ale;soda gừng,
+174851,Nước ngọt cola không caffeine,Caffeine-free cola,,decaf cola
+174852,Nước ngọt cola,Cola,cola;nước ngọt có ga cola;nước cola,cola soft drink
+174854,Nước ngọt có ga vị cam,Orange soda,nước ngọt cam;soda cam đóng lon,orange soft drink
+175102,Sữa lắc dâu,Strawberry milkshake,milkshake dâu;sữa lắc dâu tây,strawberry shake
+175116,Cá trích sống,Raw herring,cá trích tươi,Atlantic herring
+175118,Cá trích ngâm giấm,Pickled herring,,
+175119,Cá thu Đại Tây Dương sống,Raw Atlantic mackerel,cá saba Na Uy;cá saba sống,Norwegian mackerel
+175123,Cá đối sống,Raw mullet,,striped mullet
+175132,Trứng cá sống,Raw fish roe,,
+175134,Cá tuyết đen sống,Raw sablefish,cá than sống,black cod
+175138,Cá hồi hồng sống,Raw pink salmon,,
+175142,Cá vược biển sống,Raw sea bass,cá vược sống,
+175149,Cá tầm xông khói,Smoked sturgeon,cá tầm hun khói,
+175153,Cá hồi vân sống,Raw trout,,
+175160,Salad cá ngừ,Tuna salad,cá ngừ trộn mayonnaise,tuna mayonnaise
+175163,Cá cam sống,Raw yellowtail,hamachi;cá cam Nhật,hamachi
+175164,Cua hoàng đế sống,Raw king crab,cua vua Alaska,Alaskan king crab
+175176,Cá rô phi sống,Raw tilapia,,
+175179,Tôm sống,Raw shrimp,tôm tươi,raw prawns
+175180,Tôm chín (luộc hoặc hấp),Cooked shrimp,tôm luộc;tôm hấp,cooked prawns;boiled shrimp
+175189,,Dry cranberry beans,,borlotti beans;roman beans
+175202,Đậu trắng (hạt khô),Dry white beans,,raw white beans
+175205,Đậu răng ngựa (hạt khô),Dry fava beans,đậu tằm khô,dry broad beans
+175210,Đậu ván (hạt khô),Dry hyacinth beans,đậu ván trắng,lablab beans
+2705384,Sữa tươi,Milk,sữa bò;sữa tươi tiệt trùng;ly sữa tươi,cow's milk
+2705385,Sữa tươi không đường nguyên kem,Whole milk,sữa tươi nguyên kem;sữa tươi không đường;sữa nguyên kem,full-fat milk;full cream milk
+2705387,Sữa tươi ít béo,Low-fat milk,sữa tươi tách béo một phần;sữa ít béo,1% milk;semi-skimmed milk
+2705393,Sữa buttermilk,Buttermilk,buttermilk,
+2705394,Sữa chua uống kefir,Kefir,kefir;sữa kefir;nấm sữa,
+2705395,Sữa dê,Goat milk,sữa dê tươi,goat's milk
+2705396,Sữa bột tách béo (đã pha),Skim milk from powder,sữa bột không béo pha sẵn,reconstituted nonfat dry milk
+2705397,Sữa bột nguyên kem (đã pha),Whole milk from powder,sữa bột pha nước;sữa bột,reconstituted whole milk
+2705399,Sữa cô đặc không đường,Evaporated milk,sữa đặc không đường;sữa bốc hơi,
+2705402,Sữa đặc có đường,Sweetened condensed milk,sữa đặc,condensed milk
+2705403,Sữa hạt,Plant-based milk,sữa thực vật,non-dairy milk;nut milk
+2705404,Sữa đậu nành,Soy milk,sữa đậu nành có đường;nước đậu nành;sữa đậu,sweetened soy milk
+2705405,Sữa đậu nành không đường,Unsweetened soy milk,,
+2705406,Sữa đậu nành sô-cô-la,Chocolate soy milk,sữa đậu nành cacao;sữa đậu nành socola,
+2705407,Sữa hạnh nhân có đường,Sweetened almond milk,,
+2705408,Sữa hạnh nhân sô-cô-la,Chocolate almond milk,sữa hạnh nhân cacao;sữa hạnh nhân socola,
+2705410,Sữa hạnh nhân,Almond milk,sữa hạt hạnh nhân,
+2705411,Sữa gạo,Rice milk,nước gạo;sữa gạo rang,rice drink
+2705412,Sữa yến mạch,Oat milk,sữa hạt yến mạch,oat drink
+2705413,Sữa dừa uống,Coconut milk beverage,sữa dừa,coconut milk drink
+2705414,Sữa chua,Yogurt,da ua;ya-ua;yogurt;sữa chua có đường,yoghurt
+2705419,Sữa chua ít béo không đường,Low-fat plain yogurt,,
+2705420,Sữa chua tách béo không đường,Nonfat plain yogurt,sữa chua không béo không đường,fat-free plain yogurt
+2705422,Sữa chua Hy Lạp không đường,Plain Greek yogurt,sữa chua Hy Lạp;yogurt Hy Lạp,whole milk Greek yogurt
+2705423,Sữa chua Hy Lạp ít béo không đường,Low-fat plain Greek yogurt,sữa chua Hy Lạp ít béo,2% Greek yogurt
+2705424,Sữa chua Hy Lạp tách béo không đường,Nonfat plain Greek yogurt,sữa chua Hy Lạp không béo;sữa chua Hy Lạp 0% béo,fat-free Greek yogurt;0% Greek yogurt
+2705426,Sữa chua trái cây,Fruit yogurt,sữa chua hoa quả;sữa chua vị trái cây,yogurt with fruit
+2705427,Sữa chua trái cây ít béo,Low-fat fruit yogurt,,
+2705428,Sữa chua trái cây tách béo,Nonfat fruit yogurt,,fat-free fruit yogurt
+2705430,Sữa chua Hy Lạp trái cây,Fruit Greek yogurt,sữa chua Hy Lạp vị trái cây,Greek yogurt with fruit
+2705432,Sữa chua Hy Lạp trái cây tách béo,Nonfat fruit Greek yogurt,,fat-free fruit Greek yogurt
+2705434,Sữa chua có vị,Flavored yogurt,sữa chua vị vani,vanilla yogurt
+2705438,Sữa chua Hy Lạp có vị,Flavored Greek yogurt,sữa chua Hy Lạp vị vani,vanilla Greek yogurt
+2705441,Sữa chua Hy Lạp yến mạch,Greek yogurt with oats,,
+2705442,Sữa chua uống,Drinkable yogurt,yogurt uống,yogurt drink;drinking yoghurt
+2705448,Sốt tzatziki,Tzatziki,sốt sữa chua dưa chuột,cucumber yogurt dip
+2705450,Sữa chua parfait trái cây,Fruit and yogurt parfait,parfait sữa chua,yogurt parfait
+2705451,Kem sữa chua,Frozen yogurt,sữa chua đông lạnh;kem yogurt,froyo
+2705453,Kem sữa chua sô-cô-la,Chocolate frozen yogurt,,
+2705461,Kem sữa chua ốc quế,Frozen yogurt cone,sữa chua đông lạnh ốc quế,
+2705466,Sữa sô-cô-la,Chocolate milk,sữa socola;sữa ca cao;sữa tươi sô-cô-la;sữa hương sô-cô-la;sữa cacao hộp;sữa cacao,chocolate-flavored milk
+2705467,Sữa sô-cô-la nguyên kem,Whole chocolate milk,sữa socola nguyên kem,
+2705471,Sữa sô-cô-la ít đường,Reduced-sugar chocolate milk,sữa socola ít đường,
+2705472,Cacao nóng,Hot chocolate,ca cao nóng;sô-cô-la nóng;socola nóng;chocolate nóng;cacao sữa nóng,hot cocoa;cocoa
+2705473,Cacao sữa nóng,Hot chocolate with whole milk,ca cao sữa nóng;sô-cô-la sữa nóng;socola sữa nóng;cacao nóng pha sữa tươi,hot chocolate with milk;hot cocoa with milk
+2705475,Cacao nóng pha sữa thực vật,Hot chocolate with plant milk,ca cao nóng sữa hạt;sô-cô-la nóng sữa yến mạch,vegan hot chocolate
+2705476,Cacao nóng phủ kem tươi,Hot chocolate with whipped cream,ca cao nóng kem tươi;sô-cô-la nóng phủ kem;socola nóng kem tươi,hot cocoa with whipped cream
+2705483,Cacao nóng pha nước (bột hòa tan),Instant hot chocolate made with water,cacao hòa tan pha nước;ca cao hòa tan;sô-cô-la nóng hòa tan,instant cocoa
+2705488,Cacao nóng ít đường pha nước,Reduced-sugar instant hot chocolate with water,cacao hòa tan ít đường,sugar-free hot cocoa
+2705491,Cacao sữa nóng ít đường,Reduced-sugar hot chocolate with milk,ca cao sữa nóng ít đường;sô-cô-la sữa nóng ít đường,
+2705495,Sữa dâu,Strawberry milk,sữa tươi hương dâu;sữa hương dâu,
+2705496,Sữa dâu nguyên kem,Whole strawberry milk,,
+2705501,Sữa lúa mạch,Malted milk,sữa mạch nha,
+2705502,Sữa trứng đánh eggnog,Eggnog,eggnog không cồn,non-alcoholic eggnog
+2705503,Sữa lắc sô-cô-la tự làm,Homemade chocolate milkshake,,
+2705504,Sữa lắc tự làm,Homemade milkshake,,
+2705508,Sữa lắc sô-cô-la,Chocolate milkshake,milkshake sô-cô-la;sữa lắc socola,chocolate shake
+2705509,Sữa lắc,Milkshake,milkshake;sữa lắc trái cây,shake
+2705512,Sinh tố sữa trái cây,Batido,sinh tố trái cây xay sữa,licuado;Latin fruit milkshake
+2705513,Sinh tố trái cây,Fruit smoothie,sinh tố hoa quả,
+2705515,Sinh tố trái cây thêm protein,Fruit smoothie with added protein,sinh tố protein;sinh tố trái cây whey,protein fruit smoothie
+2705517,Thức uống sữa cacao ít béo,Chocolate milk drink,sữa cacao uống liền,chocolate dairy drink
+2705594,Kem sữa pha cà phê,Half and half,,single cream
+2705597,Kem sữa béo,Heavy cream,whipping cream;kem béo,whipping cream;double cream
+2705598,Kem tươi đánh bông,Whipped cream,kem whipping đánh bông,
+2705600,Kem béo pha cà phê dạng lỏng,Liquid coffee creamer,sữa béo thực vật pha cà phê,non-dairy creamer
+2705601,Kem béo pha cà phê có hương vị,Flavored coffee creamer,,vanilla creamer
+2705606,Bột kem béo,Powdered coffee creamer,bột sữa béo;bột béo pha trà sữa,creamer powder
+2705611,Kem topping thực vật,Whipped topping,kem béo thực vật đánh bông,non-dairy whipped cream
+2705614,Kem chua,Sour cream,sour cream,
+2705621,,Onion dip,,French onion dip
+2705623,Sốt ranch chấm,Ranch dip,,
+2705625,,Spinach dip,,
+2705629,Kem,Ice cream,kem lạnh;cà rem;kem hộp,
+2705630,Kem vani,Vanilla ice cream,kem vani viên;kem vanilla,
+2705631,Kem vani trộn topping,Vanilla ice cream with mix-ins,kem cookies and cream;kem vani bánh quy,cookies and cream ice cream
+2705632,Kem sô-cô-la,Chocolate ice cream,kem socola;kem cacao,
+2705633,Kem sô-cô-la trộn topping,Chocolate ice cream with mix-ins,kem sô-cô-la hạt,rocky road ice cream
+2705634,Kem tươi vani,Vanilla soft serve,kem tươi ly;kem tươi vị vani,soft serve ice cream
+2705635,Kem tươi sô-cô-la,Chocolate soft serve,kem tươi socola,
+2705636,Kem gelato vani,Vanilla gelato,gelato vani,
+2705637,Kem gelato sô-cô-la,Chocolate gelato,gelato socola,
+2705638,Kem que vani,Vanilla ice cream bar,kem cây vani,
+2705639,Kem que vani phủ sô-cô-la,Chocolate-coated vanilla ice cream bar,kem que phủ socola;kem cây phủ sô-cô-la,choc ice
+2705640,Thanh kem phủ sô-cô-la và hạt,Ice cream candy bar,,
+2705641,Kem que sô-cô-la,Chocolate ice cream bar,kem cây socola,
+2705642,Kem kẹp bánh vani,Ice cream sandwich,bánh kẹp kem;kem sandwich,
+2705643,Kem kẹp bánh sô-cô-la,Chocolate ice cream sandwich,,
+2705644,Kem kẹp bánh cookie,Ice cream cookie sandwich,kem kẹp bánh quy sô-cô-la chip,
+2705645,Kem ốc quế viên vani,Scooped vanilla ice cream cone,kem viên vani ốc quế,vanilla ice cream cone
+2705647,Kem ốc quế,Ice cream cone,kem cây ốc quế,ice cream cornet
+2705648,Kem ốc quế viên sô-cô-la,Scooped chocolate ice cream cone,kem viên socola ốc quế,chocolate ice cream cone
+2705650,Kem tươi ốc quế vani,Vanilla soft serve cone,kem tươi ốc quế;kem ốc quế gà rán,soft serve cone
+2705651,Kem tươi ốc quế sô-cô-la,Chocolate soft serve cone,kem tươi ốc quế socola,
+2705654,Kem ốc quế đóng gói vani,Packaged vanilla ice cream cone,kem ốc quế giấy;kem ốc quế siêu thị,drumstick ice cream
+2705655,Kem ốc quế đóng gói sô-cô-la,Packaged chocolate ice cream cone,,
+2705656,Soda thả kem,Ice cream soda,nước ngọt thả kem,ice cream float;root beer float
+2705657,Soda thả kem sô-cô-la,Chocolate ice cream soda,,chocolate float
+2705658,Kem ly sundae,Ice cream sundae,kem sundae;kem ly,sundae
+2705659,Kem sundae trái cây,Fruit sundae,kem sundae dâu;kem ly sốt dâu,strawberry sundae
+2705660,Kem chuối banana split,Banana split,banana split,
+2705661,Kem sundae sô-cô-la,Hot fudge sundae,kem sundae socola;kem ly sốt sô-cô-la,chocolate sundae
+2705662,Kem sundae caramel,Caramel sundae,kem ly sốt caramel,
+2705663,Kem chiên,Fried ice cream,kem chiên giòn;kem tẩm bột chiên,
+2705664,Kem ít béo,Light ice cream,,low-fat ice cream
+2705667,"Kem tươi trộn bánh quy, kẹo",Soft serve blended with cookies or candy,kem lốc xoáy;kem tươi xay bánh quy,
+2705673,Kem que cam nhân sữa,Creamsicle,,orange cream bar
+2705674,Kem que sô-cô-la sữa,Fudgesicle,kem que cacao,fudge pop
+2705677,Kem sherbet,Sherbet,sherbet trái cây,fruit sherbet
+2705679,Pudding sô-cô-la,Chocolate pudding,pudding socola,
+2705680,Pudding bánh mì,Bread pudding,bánh mì nướng pudding,
+2705681,Pudding vani,Vanilla pudding,pudding;pudding trứng sữa,pudding
+2705682,Kem trứng sữa,Custard,sốt custard;kem custard,egg custard
+2705683,Bánh flan,Flan,caramen;kem flan;kem caramel;bánh caramen;flan;crème caramel;caramel custard;Vietnamese crème caramel,crème caramel
+2705684,Kem cháy crème brûlée,Crème brûlée,creme brulee;kem cháy,creme brulee
+2705685,Pudding gạo sữa,Rice pudding,pudding gạo,
+2705686,Pudding bột gạo sữa Ấn Độ,Firni,firni,phirni
+2705695,Pudding sô-cô-la không đường,Sugar-free chocolate pudding,,
+2705696,Pudding bột báng,Tapioca pudding,pudding trân châu,
+2705697,Pudding chuối,Banana pudding,,
+2705698,Bánh mousse,Mousse,mousse;mousse sô-cô-la,chocolate mousse
+2705699,Sữa đặc thắng caramel,Dulce de leche,dulce de leche,milk caramel
+2705700,Bánh sữa barfi Ấn Độ,Barfi,burfi,burfi
+2705701,Bánh trifle,Trifle,,English trifle
+2705702,Bánh tiramisu,Tiramisu,tiramisu,
+2705703,Sốt trắng béchamel,White sauce,sốt béchamel;sốt bechamel,bechamel;white gravy
+2705704,Phô mai,Cheese,pho mát;phô mai miếng,
+2705705,Phô mai xanh,Blue cheese,phô mai Roquefort,roquefort;gorgonzola
+2705707,Phô mai Camembert,Camembert cheese,,camembert
+2705708,Phô mai Brie,Brie cheese,,brie
+2705709,Phô mai cheddar,Cheddar cheese,cheddar,cheddar
+2705710,Phô mai cheddar ít béo,Reduced-fat cheddar,,light cheddar
+2705712,Phô mai Colby,Colby cheese,,
+2705714,Phô mai feta,Feta cheese,phô mai Hy Lạp,feta
+2705716,Phô mai dê,Goat cheese,,chèvre
+2705717,Phô mai Gouda,Gouda cheese,phô mai Edam;phô mai Hà Lan,edam;gouda
+2705718,Phô mai Gruyère,Gruyère cheese,,gruyere
+2705720,Phô mai Monterey Jack,Monterey Jack cheese,,monterey jack
+2705722,Phô mai mozzarella,Mozzarella cheese,mozzarella;phô mai pizza;phô mai kéo sợi,mozzarella
+2705728,Phô mai Parmesan bột,Grated Parmesan,phô mai bột rắc mì Ý,parmesan powder
+2705730,Phô mai Parmesan,Parmesan cheese,parmesan,parmesan
+2705733,Phô mai Provolone,Provolone cheese,,provolone
+2705735,Phô mai Thụy Sĩ,Swiss cheese,phô mai Emmental;phô mai lỗ,emmental
+2705740,Phô mai paneer Ấn Độ,Paneer,paneer,Indian cottage cheese
+2705741,Phô mai Mexico bào,Mexican cheese blend,phô mai bào sợi trộn,shredded Mexican cheese
+2705745,Phô mai tươi Mexico,Queso fresco,queso fresco,
+2705747,Phô mai cottage,Cottage cheese,cottage cheese,
+2705750,Phô mai ricotta,Ricotta cheese,ricotta,ricotta
+2705751,Phô mai cottage trái cây,Cottage cheese with fruit,,
+2705760,Phô mai kem,Cream cheese,cream cheese;kem phô mai,
+2705761,Phô mai kem có hương vị,Flavored cream cheese,,strawberry cream cheese
+2705764,Phô mai lát,American cheese,phô mai lát burger;phô mai lát sandwich,cheese slices;processed cheese slices
+2705765,Phô mai lát ít béo,Reduced-fat American cheese,,light cheese slices
+2705774,Phô mai phết,Cheese spread,phô mai tam giác;phô mai kem tam giác,spreadable cheese wedge
+2705781,Phô mai viên phủ hạt,Cheese ball,,party cheese ball
+2705782,,Artichoke dip,,
+2705783,,Spinach and artichoke dip,,
+2705784,,Seafood dip,,
+2705786,Sốt chấm phô mai,Cheese dip,sốt phô mai chấm,queso dip
+2705791,Lẩu phô mai,Cheese fondue,fondue phô mai,
+2705792,Soufflé phô mai,Cheese souffle,bánh soufflé phô mai,
+2705793,,Welsh rarebit,,
+2705794,Sandwich phô mai,Cheese sandwich,bánh mì sandwich phô mai,
+2705801,Sandwich phô mai nướng,Grilled cheese sandwich,bánh mì sandwich phô mai nướng,cheese toastie;grilled cheese
+2705808,Sốt phô mai,Cheese sauce,xốt phô mai,
+2705809,Sốt Alfredo,Alfredo sauce,sốt kem Alfredo,
+2705817,Phô mai que,Mozzarella sticks,phô mai que chiên;phô mai chiên;mozzarella sticks;Fried cheese sticks,fried cheese sticks
+2705818,Salad Caprese,Caprese salad,salad cà chua phô mai mozzarella,tomato mozzarella salad
+2705822,Thịt bò,Beef,thịt bò chín,cooked beef
+2705824,Bít tết bò,Beef steak,bò bít tết;steak bò,
+2705825,Bít tết nạc vai bò,Chuck steak,steak chuck,
+2705827,Bít tết flank,Flank steak,steak flank,
+2705829,Bít tết ribeye,Ribeye steak,steak ribeye;bít tết thăn lưng,rib eye;Scotch fillet
+2705831,Bít tết mông bò,Round steak,steak round,
+2705833,Bít tết sirloin,Sirloin steak,steak sirloin,
+2705836,Bít tết thăn ngoại bò,Strip steak,steak striploin;bít tết New York,New York strip;striploin steak
+2705839,Bít tết T-bone,T-bone steak,steak T-bone,
+2705841,Bít tết thăn nội bò,Beef tenderloin steak,bít tết phi lê bò;filet mignon,filet mignon;fillet steak
+2705842,Bít tết bò tẩm bột chiên,Country fried steak,,chicken fried steak
+2705843,Đuôi bò,Oxtail,đuôi bò hầm,braised oxtail
+2705845,Sườn bò,Beef short ribs,dẻ sườn bò,
+2705847,Thịt bò nướng lò,Roast beef,bò đút lò,
+2705848,Thịt bò om,Beef pot roast,,braised beef
+2705849,Thịt bò hầm,Stewed beef,bò hầm,beef stew meat
+2705850,Thịt bò muối (corned beef),Corned beef,bò muối corned beef,salt beef
+2705851,Ức bò,Beef brisket,,
+2705853,Thịt bò xay sống,Raw ground beef,thịt bò băm sống,raw minced beef
+2705854,Thịt bò xay,Ground beef,thịt bò băm;bò xay chín,minced beef;beef mince
+2705855,Nhân burger bò,Beef burger patty,chả bò burger,hamburger patty
+2705856,Thịt bò xông khói,Beef bacon,ba chỉ bò xông khói,
+2705860,Khô bò,Beef jerky,bò khô;thịt bò khô,
+2705862,Thịt heo,Pork,thịt lợn;thịt heo chín,cooked pork
+2705863,Thịt heo xay,Ground pork,thịt lợn xay;thịt heo băm;thịt lợn băm,minced pork
+2705864,Thịt heo xé kiểu Mexico (carnitas),Pork carnitas,carnitas,carnitas
+2705865,Khô heo,Pork jerky,thịt heo khô;thịt lợn khô,
+2705867,Cốt lết heo,Pork chop,sườn cốt lết;cốt lết lợn,
+2705868,Cốt lết heo (bỏ mỡ),"Pork chop, lean only",cốt lết heo nạc,
+2705870,Cốt lết heo tẩm bột chiên,Breaded pork chop,cốt lết heo chiên xù,pork cutlet
+2705872,Sườn cốt lết nhồi,Stuffed pork chop,cốt lết heo nhồi,
+2705877,Thăn heo,Pork tenderloin,thịt thăn lợn;thăn nội heo;phi lê heo,pork fillet
+2705878,Giăm bông,Ham,jambon;dăm bông,
+2705879,Giăm bông Ý (prosciutto),Prosciutto,đùi heo muối Ý;prosciutto,Parma ham
+2705882,Thịt heo nướng lò,Roast pork,thịt lợn nướng lò,pork roast
+2705884,Thịt thăn heo xông khói Canada,Canadian bacon,,back bacon
+2705889,Thịt xông khói,Bacon,ba chỉ xông khói;ba rọi xông khói;thịt heo xông khói,smoked bacon;streaky bacon
+2705894,Sườn heo,Pork ribs,sườn lợn;sườn non,spare ribs
+2705895,Tóp mỡ,Pork cracklings,tép mỡ,
+2705896,Tai heo,Pork ears,tai lợn,pig's ears
+2705898,Móng giò heo,Pig's feet,giò heo móng;móng giò lợn,pig's trotters;pork feet
+2705899,Móng giò heo ngâm giấm,Pickled pig's feet,móng giò lợn ngâm giấm,
+2705900,Khuỷu giò heo,Ham hocks,bắp giò heo;chân giò lợn,pork knuckle
+2705901,Thịt ba chỉ,Pork belly,thịt ba rọi;ba chỉ heo;ba rọi heo,cooked pork belly
+2705902,Da heo chiên phồng,Pork rinds,bì lợn chiên;snack da heo,chicharrones;pork scratchings
+2705906,Sườn cừu,Lamb chop,cốt lết cừu,
+2705907,Thịt cừu xay,Ground lamb,thịt cừu băm,minced lamb
+2705908,Thịt dê,Goat meat,,cooked goat
+2705909,Sườn bê,Veal chop,cốt lết bê,
+2705910,Thịt bê xay,Ground veal,thịt bê băm,minced veal
+2705912,Thịt thỏ,Rabbit,,cooked rabbit
+2705920,Thịt bò rừng bison,Bison,,buffalo meat
+2705927,Thịt heo rừng,Wild boar,thịt lợn rừng,wild pig
+2705928,Thịt đà điểu,Ostrich meat,đà điểu,
+2705930,Thịt gà (cả da),"Chicken, with skin",thịt gà chín cả da,cooked chicken with skin
+2705931,Thịt gà (bỏ da),"Chicken, no skin",thịt gà chín bỏ da,cooked skinless chicken
+2705963,Ức gà quay (cả da),"Rotisserie chicken breast, with skin",,
+2705964,Ức gà quay (bỏ da),"Rotisserie chicken breast, no skin",,
+2705965,Ức gà hầm (cả da),"Stewed chicken breast, with skin",ức gà luộc cả da,boiled chicken breast with skin
+2705966,Ức gà hầm (bỏ da),"Stewed chicken breast, no skin",ức gà luộc;ức gà luộc bỏ da,boiled chicken breast;poached chicken breast
+2705969,Ức gà nướng sốt (cả da),"Grilled chicken breast with sauce, with skin",,barbecue chicken breast with skin
+2705970,Ức gà nướng sốt (bỏ da),"Grilled chicken breast with sauce, no skin",,barbecue skinless chicken breast
+2705971,Ức gà áp chảo (cả da),"Pan-fried chicken breast, with skin",,sauteed chicken breast with skin
+2705972,Ức gà áp chảo (bỏ da),"Pan-fried chicken breast, no skin",ức gà áp chảo,sauteed skinless chicken breast
+2705978,Ức gà rán,Fried chicken breast,ức gà chiên giòn,crispy fried chicken breast
+2705980,Ức gà tẩm bột nướng,Baked breaded chicken breast,,oven-fried chicken breast
+2706009,Đùi tỏi gà quay (bỏ da),"Rotisserie chicken drumstick, no skin",,
+2706012,Đùi tỏi gà nướng sốt (cả da),"Grilled chicken drumstick with sauce, with skin",,barbecue chicken drumstick with skin
+2706013,Đùi tỏi gà nướng sốt (bỏ da),"Grilled chicken drumstick with sauce, no skin",,barbecue skinless chicken drumstick
+2706014,Đùi tỏi gà hầm (cả da),"Stewed chicken drumstick, with skin",đùi gà luộc cả da,boiled chicken drumstick with skin
+2706015,Đùi tỏi gà hầm (bỏ da),"Stewed chicken drumstick, no skin",đùi gà luộc bỏ da,boiled skinless chicken drumstick
+2706016,Đùi tỏi gà áp chảo (cả da),"Pan-fried chicken drumstick, with skin",,sauteed chicken drumstick with skin
+2706017,Đùi tỏi gà áp chảo (bỏ da),"Pan-fried chicken drumstick, no skin",,sauteed skinless chicken drumstick
+2706023,Đùi tỏi gà rán,Fried chicken drumstick,đùi gà rán;đùi gà chiên giòn,crispy fried chicken drumstick
+2706025,Đùi tỏi gà tẩm bột nướng,Baked breaded chicken drumstick,,oven-fried chicken drumstick
+2706037,Má đùi gà hầm (cả da),"Stewed chicken thigh, with skin",má đùi gà luộc cả da,boiled chicken thigh with skin
+2706038,Má đùi gà hầm (bỏ da),"Stewed chicken thigh, no skin",má đùi gà luộc bỏ da,boiled skinless chicken thigh
+2706041,Má đùi gà nướng sốt (cả da),"Grilled chicken thigh with sauce, with skin",,barbecue chicken thigh with skin
+2706042,Má đùi gà nướng sốt (bỏ da),"Grilled chicken thigh with sauce, no skin",,barbecue skinless chicken thigh
+2706043,Má đùi gà áp chảo (cả da),"Pan-fried chicken thigh, with skin",,sauteed chicken thigh with skin
+2706044,Má đùi gà áp chảo (bỏ da),"Pan-fried chicken thigh, no skin",,sauteed skinless chicken thigh
+2706050,Má đùi gà rán,Fried chicken thigh,má đùi gà chiên giòn,crispy fried chicken thigh
+2706054,Má đùi gà tẩm bột nướng,Baked breaded chicken thigh,,oven-fried chicken thigh
+2706057,Cánh gà nướng,Roasted chicken wing,cánh gà nướng lò,baked chicken wing;broiled chicken wing
+2706061,Cánh gà hầm,Stewed chicken wing,cánh gà luộc,boiled chicken wing
+2706063,Cánh gà nướng sốt,Grilled chicken wing with sauce,cánh gà nướng BBQ,barbecue chicken wing
+2706064,Cánh gà áp chảo,Pan-fried chicken wing,,sauteed chicken wing
+2706067,Cánh gà rán,Fried chicken wing,cánh gà chiên bột;cánh gà chiên giòn,crispy fried chicken wing
+2706069,Cánh gà tẩm bột nướng,Baked breaded chicken wing,,
+2706070,Cánh gà sốt cay,Hot wings,cánh gà Buffalo,Buffalo wings
+2706071,Cánh gà chiên sốt,Fried chicken wings with sauce,,
+2706079,Cánh gà không xương sốt cay,Boneless hot wings,,boneless Buffalo wings
+2706082,Cổ gà,Chicken neck,,
+2706083,Phao câu gà,Chicken tail,,parson's nose
+2706084,Da gà,Chicken skin,,
+2706085,Chân gà,Chicken feet,cẳng gà,chicken paws
+2706086,Thịt gà đóng hộp,Canned chicken,gà hộp,
+2706087,Thịt gà cuộn nướng,Roasted chicken roll,gà cuộn,
+2706088,Chả gà tẩm bột chiên,Breaded chicken patty,chả gà chiên xù,chicken burger patty
+2706089,Phi lê gà tẩm bột chiên,Breaded chicken fillet,phi lê gà chiên xù,crispy chicken fillet
+2706090,Phi lê gà nướng,Grilled chicken fillet,,
+2706091,Thịt gà xay,Ground chicken,gà xay chín,minced chicken
+2706093,Gà viên chiên,Chicken nuggets,nugget gà;gà nugget,
+2706098,Gà que chiên xù,Chicken tenders,thịt gà chiên que;gà tender,chicken strips;chicken fingers
+2706105,Ức gà tây (bỏ da),"Turkey breast, no skin",,skinless turkey breast
+2706106,Ức gà tây (cả da),Turkey breast with skin,,white meat turkey with skin
+2706113,Gà tây quay (bỏ da),"Roast turkey, no skin",gà tây nướng bỏ da,
+2706114,Gà tây quay (cả da),Roast turkey with skin,gà tây nướng cả da,
+2706116,Gà tây chiên bột,Fried turkey,gà tây tẩm bột chiên,battered fried turkey
+2706119,Gà tây hun khói,Smoked turkey,gà tây xông khói,
+2706122,Đùi gà tây,Turkey drumstick,đùi tỏi gà tây,turkey leg
+2706125,Đùi trên gà tây,Turkey thigh,má đùi gà tây,
+2706129,Cánh gà tây,Turkey wing,,
+2706133,Thịt gà tây xay,Ground turkey,gà tây xay,turkey mince
+2706134,Gà tây viên chiên,Turkey nuggets,nugget gà tây,
+2706135,Thịt gà tây xông khói,Turkey bacon,ba chỉ gà tây xông khói,
+2706137,Thịt vịt (cả da),Duck with skin,,cooked duck with skin
+2706138,Thịt vịt (bỏ da),"Duck, no skin",,skinless duck
+2706141,Vịt quay Bắc Kinh,Peking duck,,Beijing duck
+2706142,Ngỗng quay,Roast goose,ngỗng nướng,
+2706148,Chim bồ câu chiên,Fried dove,bồ câu chiên,
+2706149,Chim cút,Cooked quail,thịt chim cút,
+2706150,Chim trĩ,Cooked pheasant,thịt chim trĩ,
+2706153,Gan bò,Beef liver,,cooked beef liver
+2706154,Gan gà,Chicken liver,gan gà chín,cooked chicken liver
+2706155,Pa tê gan,Liver pate,pate gan;ba tê gan,liver paste
+2706156,"Tim heo, bò",Heart,tim lợn;tim bò,beef heart;pork heart
+2706157,"Cật heo, bò",Kidney,bầu dục;cật lợn;cật bò,pork kidney;beef kidney
+2706158,,Sweetbreads,,
+2706159,"Óc heo, bò",Brains,óc lợn;óc bò,pork brain;beef brain
+2706160,"Lưỡi heo, bò",Tongue,lưỡi lợn;lưỡi bò,beef tongue;pork tongue
+2706162,Dạ dày bò,Tripe,bao tử bò,beef tripe
+2706163,Lòng heo,Chitterlings,lòng lợn;ruột heo,pork intestines;chitlins
+2706164,Dạ dày heo,Hog maws,bao tử heo;dạ dày lợn,pork stomach
+2706165,Mề gà,Gizzards,dạ dày gà;mề gà chín,chicken gizzards
+2706166,Xúc xích,Hot dog sausage,,frankfurter;wiener
+2706167,Xúc xích bò,Beef hot dog sausage,,beef frankfurter
+2706170,Xúc xích gà tây,Turkey hot dog sausage,,turkey frankfurter
+2706171,Xúc xích bò,Beef sausage,,
+2706172,Xúc xích bò phô mai,Beef sausage with cheese,,beef cheese sausage
+2706173,Dồi huyết kiểu Âu,Blood sausage,xúc xích huyết,black pudding;boudin noir;morcilla
+2706174,Xúc xích Đức bratwurst,Bratwurst,xúc xích nướng kiểu Đức,German bratwurst;brat sausage
+2706176,Xúc xích bologna,Bologna,,baloney
+2706179,Xúc xích chorizo,Chorizo sausage,xúc xích cay Tây Ban Nha,chorizo
+2706180,,Head cheese,,brawn
+2706182,Mortadella,Mortadella,xúc xích mortadella,
+2706183,Pastrami bò,Pastrami,thịt bò xông khói pastrami,beef pastrami
+2706185,Xúc xích pepperoni,Pepperoni,pepperoni,
+2706188,Xúc xích Ba Lan,Polish sausage,xúc xích kielbasa,kielbasa
+2706189,Xúc xích Ý,Italian sausage,,salsiccia
+2706190,Xúc xích,Sausage,,
+2706191,Xúc xích heo,Pork sausage,xúc xích lợn,
+2706194,Xúc xích heo bò,Pork and beef sausage,xúc xích lợn bò,
+2706195,Xúc xích salami,Salami,salami,
+2706200,Xúc xích gà,Chicken sausage,xúc xích gà tây,turkey sausage
+2706203,Xúc xích đóng hộp,Canned Vienna sausage,xúc xích Vienna,Vienna sausages
+2706205,Thịt nguội,Cold cuts,thịt nguội lát,luncheon meat;deli meat
+2706206,Giăm bông lát,Sliced deli ham,jambon lát;dăm bông lát,sandwich ham
+2706208,Thịt gà nguội lát,Sliced deli chicken,,chicken cold cuts
+2706211,Thịt hộp Spam,Spam,thịt heo hộp,canned luncheon meat
+2706213,Xúc xích gan,Liverwurst,,liver sausage
+2706215,Gà tây nguội lát,Sliced deli turkey,thịt gà tây nguội lát,turkey cold cuts
+2706217,Giăm bông gà tây,Turkey ham,jambon gà tây,
+2706218,Thịt bò nguội lát,Sliced deli beef,,
+2706221,Salad gà trộn mayonnaise,Chicken salad,gà trộn mayonnaise,chicken salad spread
+2706222,,Ham salad,,ham salad spread
+2706229,Cá đóng hộp,Canned fish,cá hộp,tinned fish
+2706230,Cá xông khói,Smoked fish,cá hun khói,
+2706231,Cá que chiên xù,Fish sticks,cá tẩm bột chiên dạng que,fish fingers
+2706232,Cá cơm,Anchovies,,anchovy
+2706233,Cá chép,Carp,cá chép chín,cooked carp
+2706234,Cá da trơn tẩm bột chiên,Breaded fried catfish,cá nheo chiên,fried catfish
+2706236,Cá da trơn nướng,Grilled catfish,cá da trơn;cá nheo,catfish;cooked catfish
+2706239,Cá da trơn hấp,Steamed catfish,,
+2706240,Cá tuyết tẩm bột chiên,Breaded fried cod,,
+2706242,Cá tuyết nướng,Grilled cod,cá tuyết;cá tuyết chín,cod;baked cod;cooked cod
+2706245,Cá tuyết hấp,Steamed cod,,
+2706246,Cá đù,Croaker,cá lù đù,cooked croaker
+2706247,Cá chình,Eel,lươn Nhật,cooked eel
+2706248,Cá bơn,Flounder,cá bơn chín,cooked flounder
+2706250,Cá bơn nướng,Grilled flounder,,
+2706252,Cá bơn chiên,Fried flounder,cá bơn rán,
+2706253,Cá bơn hấp,Steamed flounder,,
+2706256,,Grilled haddock,,
+2706259,,Steamed haddock,,
+2706260,Cá bơn halibut,Halibut,,cooked halibut
+2706261,Cá trích,Herring,cá trích chín,cooked herring
+2706265,Cá thu nướng,Grilled mackerel,,
+2706267,Cá thu chiên,Fried mackerel,cá thu rán,
+2706268,Cá thu đóng hộp,Canned mackerel,cá thu hộp,tinned mackerel
+2706269,Cá đối,Mullet,cá đối chín,cooked mullet
+2706272,,Grilled perch,,
+2706276,,Pike,,cooked pike
+2706279,Cá chim vây vàng nướng,Grilled pompano,,
+2706281,Cá chim vây vàng chiên,Fried pompano,cá chim vây vàng rán,
+2706282,Cá chim vây vàng hấp,Steamed pompano,,
+2706283,Cá hồng,Snapper,cá hồng chín,cooked snapper
+2706284,Cá hồi sống,Raw salmon,sashimi cá hồi;cá hồi tươi,salmon sashimi
+2706287,Cá hồi nướng,Grilled salmon,,
+2706289,Cá hồi chiên,Fried salmon,cá hồi rán,
+2706290,Cá hồi hấp,Steamed salmon,,
+2706291,Cá hồi đóng hộp,Canned salmon,cá hồi hộp,tinned salmon
+2706292,Cá hồi xông khói,Smoked salmon,cá hồi hun khói,lox
+2706293,Cá mòi đóng hộp,Canned sardines,cá mòi hộp,tinned sardines
+2706294,Cá vược,Bass,cá vược chín,cooked bass
+2706296,Cá vược nướng,Grilled bass,,
+2706298,Cá vược chiên,Fried bass,cá vược rán,
+2706299,Cá vược hấp,Steamed bass,,
+2706300,Cá mập,Shark,,cooked shark
+2706301,Cá kiếm,Swordfish,cá kiếm chín,cooked swordfish
+2706304,Cá hồi vân nướng,Grilled trout,,
+2706307,Cá hồi vân hấp,Steamed trout,,
+2706308,Cá ngừ sống,Raw tuna,sashimi cá ngừ,tuna sashimi
+2706310,Cá ngừ chín,Cooked tuna,,tuna steak
+2706311,Cá ngừ đóng hộp,Canned tuna,cá ngừ hộp,tinned tuna
+2706314,,Grilled whiting,,
+2706318,Cá rô phi,Tilapia,cá rô phi chín,cooked tilapia
+2706320,Cá rô phi nướng,Grilled tilapia,,
+2706322,Cá rô phi chiên,Fried tilapia,cá rô phi rán,
+2706323,Cá rô phi hấp,Steamed tilapia,,
+2706324,Cá thịt trắng,White fish,,cooked white fish
+2706327,Cá thịt trắng chiên,Fried white fish,,
+2706328,Cá thịt trắng hấp,Steamed white fish,,
+2706329,Cá thịt trắng nướng,Grilled white fish,,
+2706330,Đùi ếch chiên bột,Breaded fried frog legs,,
+2706331,Bạch tuộc chiên,Fried octopus,,
+2706332,Trứng cá muối,Caviar,trứng cá tầm;caviar,
+2706333,Mực xào dầu,Squid cooked in oil,,cooked calamari
+2706337,Bào ngư,Abalone,,
+2706341,Nghêu chiên bột,Fried clams,ngao chiên bột,
+2706342,Nghêu hấp,Steamed clams,ngao hấp;nghêu luộc;ngao luộc,boiled clams
+2706343,Nghêu đóng hộp,Canned clams,ngao đóng hộp,
+2706344,Cua,Crab,thịt cua,crab meat
+2706346,Cua lột,Soft-shell crab,,
+2706348,Tôm hùm đất,Cooked crayfish,tôm hùm đất luộc,boiled crawfish
+2706349,Tôm hùm,Lobster,,
+2706350,Vẹm,Mussels,chem chép,
+2706351,Hàu sống,Raw oysters,hào sống,oysters on the half shell
+2706352,Hàu nướng,Baked oysters,hào nướng,broiled oysters
+2706353,Hàu hấp,Steamed oysters,hào hấp,
+2706354,Hàu chiên,Fried oysters,hàu chiên giòn;hàu chiên xù,
+2706357,Sò điệp nướng,Grilled scallops,,
+2706358,Sò điệp hấp,Steamed scallops,,boiled scallops
+2706359,Sò điệp chiên,Fried scallops,,
+2706362,Tôm nướng,Grilled shrimp,,grilled prawns
+2706363,Tôm luộc,Boiled shrimp,tôm hấp,steamed shrimp;boiled prawns
+2706364,Tôm chiên bột,Fried shrimp,tôm tẩm bột chiên;tôm chiên xù;tempura tôm;tôm tempura,breaded shrimp;fried prawns;shrimp tempura
+2706366,Tôm khô,Dried shrimp,,dried prawns
+2706368,Ốc sên kiểu Pháp,Escargot,ốc sên bơ tỏi,French snails
+2706370,Thịt bò sốt cà chua,Beef in tomato sauce,bò sốt cà chua,
+2706371,Bò hầm rượu vang kiểu Pháp,Beef bourguignon,,beef burgundy
+2706372,Bò hầm kiểu Mexico,Carne guisada,carne guisada,Mexican beef stew
+2706375,Chili thịt và đậu,Chili con carne,chili con carne,chili with meat and beans
+2706377,Chili thịt (không đậu),"Chili with meat, no beans",,
+2706379,Thịt bò sốt nâu,Beef with gravy,thịt bò sốt gravy,
+2706380,Bít tết bò băm sốt nâu,Salisbury steak with gravy,Salisbury steak,
+2706381,Thịt bò sốt kem,Beef in cream sauce,bò sốt kem,beef in white sauce
+2706382,Bò Stroganoff,Beef Stroganoff,thịt bò sốt kem nấm kiểu Nga,
+2706384,Thịt viên Thụy Điển sốt kem,Swedish meatballs in cream sauce,thịt viên Thụy Điển,Swedish meatballs
+2706385,Thịt bò sốt nấm,Beef with mushroom sauce,bò sốt nấm,
+2706386,Thịt bò sốt nước tương,Beef in soy sauce,thịt bò sốt xì dầu,
+2706387,Bò sốt teriyaki,Beef teriyaki,bít tết sốt teriyaki,steak teriyaki
+2706388,Cà ri bò,Beef curry,,
+2706389,Cơm cà ri bò,Beef curry with rice,,
+2706390,Thịt bò sốt BBQ,Barbecue beef,bò sốt BBQ,BBQ beef
+2706391,Thịt bò nướng BBQ (không sốt),"Barbecued beef, no sauce",,smoked barbecue beef
+2706392,Thịt bò xào chua ngọt,Sweet and sour beef,bò sốt chua ngọt,
+2706393,Thịt bò băm hầm kiểu Mexico,Mexican-style ground beef,picadillo bò,beef picadillo
+2706394,Bò tartare,Steak tartare,bít tết tartare,beef tartare
+2706398,Thịt heo sốt nâu,Pork with gravy,thịt lợn sốt nâu,
+2706399,Thịt heo sốt BBQ,Barbecue pork,thịt lợn sốt BBQ,BBQ pork
+2706400,Thịt heo nướng BBQ (không sốt),"Barbecued pork, no sauce",,smoked barbecue pork
+2706401,Thịt heo xào chua ngọt,Sweet and sour pork,thịt heo chua ngọt;thịt lợn xào chua ngọt,
+2706403,Thịt heo sốt nấm,Pork with mushroom sauce,thịt lợn sốt nấm,
+2706404,Thịt heo sốt cà chua,Pork in tomato sauce,thịt lợn sốt cà chua,
+2706405,Xúc xích sốt cà chua,Sausage in tomato sauce,,
+2706408,Thịt heo sốt nước tương,Pork in soy sauce,thịt lợn sốt xì dầu,
+2706413,Thịt cừu sốt nâu,Lamb with gravy,,mutton with gravy
+2706415,Thịt bê áp chảo kiểu Ý,Veal scaloppine,,veal scallopini
+2706416,Thịt bê sốt rượu Marsala,Veal Marsala,bê sốt Marsala,
+2706417,Thịt bê tẩm bột đút lò phô mai,Veal parmigiana,,veal parmesan
+2706418,Bê cordon bleu,Veal cordon bleu,thịt bê cuộn giăm bông phô mai chiên,
+2706421,Gà hầm cà chua kiểu Ý,Chicken cacciatore,gà cacciatore,hunter's chicken
+2706422,Sốt mì Ý thịt gà,Pasta sauce with chicken or turkey,,spaghetti sauce with poultry
+2706424,Gà hầm sốt cà chua kiểu Mexico,Mexican-style stewed chicken,,pollo guisado
+2706425,Chili gà và đậu,Chicken chili with beans,,
+2706427,Chili trắng thịt gà,White chicken chili,,white chili
+2706428,Gà sốt nâu,Chicken with gravy,gà sốt gravy,
+2706429,Gà fricassee kiểu Pháp,Chicken fricassee,gà nấu sốt trắng kiểu Pháp,
+2706430,Gà tây sốt nâu,Turkey with gravy,gà tây sốt gravy,
+2706431,Gà sốt kem,Chicken in cream sauce,,creamy chicken
+2706432,Gà sốt nấm,Chicken in mushroom sauce,,
+2706433,Gà sốt teriyaki,Chicken teriyaki,gà teriyaki,
+2706434,Gà sốt BBQ,Barbecue chicken,gà nướng sốt BBQ,BBQ chicken
+2706435,Gà sốt chua ngọt,Sweet and sour chicken,gà xào chua ngọt,
+2706437,Cà ri gà,Chicken curry,,
+2706438,Cơm cà ri gà,Chicken curry with rice,,
+2706439,Gà sốt mole Mexico,Chicken mole,gà sốt mole,chicken with mole sauce
+2706441,Gà cordon bleu,Chicken cordon bleu,gà cuộn giăm bông phô mai chiên,
+2706442,Gà tẩm bột đút lò phô mai,Chicken parmigiana,gà parmigiana,chicken parmesan;chicken parm
+2706443,Gà sốt cam,Orange chicken,,
+2706444,Gà chiên sốt mè,Sesame chicken,gà sốt mè;gà sốt vừng,
+2706445,Gà Kiev,Chicken Kiev,ức gà cuộn bơ chiên xù,
+2706447,Cá sốt kem,Fish in cream sauce,,fish in white sauce
+2706449,Cocktail tôm,Shrimp cocktail,tôm cocktail,prawn cocktail
+2706451,,Seafood thermidor,,lobster thermidor
+2706453,Sốt mì Ý hải sản,Pasta sauce with seafood,,seafood spaghetti sauce
+2706455,,Shrimp with lobster sauce,,
+2706456,Tôm xào chua ngọt,Sweet and sour shrimp,tôm sốt chua ngọt,
+2706457,Nước mắm,Fish sauce,,nuoc mam
+2706458,Tôm sốt bơ tỏi kiểu Ý,Shrimp scampi,tôm scampi,garlic butter shrimp;prawn scampi
+2706459,Cá sốt cà chua,Fish in tomato sauce,cá sốt cà,
+2706460,Cà ri cá,Fish curry,,
+2706461,Cơm cà ri cá,Fish curry with rice,,
+2706462,Tôm sốt teriyaki,Shrimp teriyaki,,
+2706463,Ceviche,Ceviche,hải sản tái chanh kiểu Peru,cebiche
+2706466,Cá hầm kiểu Âu,Fish stew,,
+2706470,Sốt thịt bằm mì Ý,Pasta sauce with meat,sốt bolognese;xốt bò bằm mì Ý,bolognese sauce;meat sauce
+2706477,Bò muối xào khoai tây,Corned beef hash,,
+2706486,Mì sốt bò Stroganoff,Beef Stroganoff with noodles,,
+2706490,Cơm biryani thịt,Biryani with meat,biryani thịt,lamb biryani;beef biryani
+2706497,Cơm bò sốt nước tương,Beef and rice in soy sauce,,
+2706499,Bánh thịt bò xay nướng,Beef meatloaf,meatloaf bò,meat loaf
+2706501,Bò Wellington,Beef Wellington,thăn bò nướng vỏ bánh ngàn lớp,
+2706508,Croquette giăm bông,Ham croquette,giăm bông viên chiên xù,
+2706519,Thịt heo hầm rau củ,Pork stew,thịt lợn hầm rau củ,
+2706534,Mì Ý gà sốt kem đút lò,Chicken tetrazzini,,turkey tetrazzini
+2706538,Cơm biryani gà,Chicken biryani,biryani gà,
+2706540,Cơm gà sốt nấm,Chicken and rice with mushroom sauce,,
+2706541,Cơm gà sốt cà chua,Chicken and rice with tomato sauce,,
+2706542,Cơm gà sốt nước tương,Chicken and rice in soy sauce,,
+2706543,,Chicken and dumplings,,
+2706545,Croquette gà,Chicken croquette,gà viên chiên xù,chicken patty
+2706549,Bánh cua chiên,Crab cake,chả cua kiểu Mỹ,
+2706550,Chả cá kiểu Âu,Fish cake,bánh cá chiên kiểu Âu,fish patty
+2706552,Chả cá hồi,Salmon cake,bánh cá hồi chiên,salmon patty
+2706560,Chả cá ngừ kiểu Âu,Tuna patty,,tuna cake
+2706565,,Shrimp cake,,shrimp patty
+2706566,Tôm nhồi cua,Crab-stuffed shrimp,,
+2706567,Bánh mì tôm chiên,Shrimp toast,bánh mì chiên tôm,prawn toast
+2706568,Thanh cua,Imitation crab,que cua;surimi vị cua,crab sticks;surimi sticks;kani
+2706570,Mì đút lò cá ngừ sốt kem,Tuna noodle casserole,,tuna casserole with noodles
+2706592,Bò hầm rau củ kiểu Âu,Beef stew,thịt bò hầm rau củ kiểu Âu,
+2706594,Bánh thịt băm phủ khoai tây nghiền,Shepherd's pie,shepherd's pie,cottage pie
+2706607,Mì xào bò kiểu Hoa (chow mein),Beef chow mein,chow mein bò,
+2706620,Bắp cải cuộn thịt bò và cơm kiểu Âu,Stuffed cabbage rolls with beef and rice,,cabbage rolls
+2706621,Lá nho cuốn thịt bò và cơm,Stuffed grape leaves with beef and rice,dolma thịt bò,beef dolma;beef dolmades
+2706630,Bánh nướng nhân bò hầm,Beef pot pie,bánh pie bò,beef pie
+2706648,Mì xào thịt heo kiểu Hoa (chow mein),Pork chow mein,chow mein heo;mì xào thịt lợn kiểu Hoa,
+2706655,Cơm thịt heo chua ngọt,Sweet and sour pork with rice,cơm thịt lợn chua ngọt,
+2706659,Lá nho cuốn thịt cừu và cơm,Stuffed grape leaves with lamb and rice,dolma thịt cừu,lamb dolma;lamb dolmades
+2706660,Thịt cừu hầm rau củ,Lamb stew,cừu hầm rau củ,mutton stew
+2706678,Gà hầm rau củ,Chicken stew,,
+2706687,Mì xào gà kiểu Hoa (chow mein),Chicken chow mein,chow mein gà,
+2706703,Bánh nướng nhân gà,Chicken pot pie,bánh pie gà,chicken pie
+2706711,Paella hải sản,Seafood paella,cơm hải sản Tây Ban Nha,
+2706712,Mì xào tôm kiểu Hoa (chow mein),Shrimp chow mein,chow mein tôm,
+2706713,Cơm tôm sốt Creole,Shrimp creole with rice,,
+2706717,Súp hải sản bouillabaisse,Bouillabaisse,bouillabaisse,French fish soup
+2706723,Paella,Paella,cơm paella;cơm chảo Tây Ban Nha,
+2706724,Mì xào thập cẩm kiểu Hoa (chow mein),Mixed meat chow mein,chow mein thập cẩm,house special chow mein
+2706726,Gumbo ăn với cơm,Gumbo with rice,,
+2706727,Cơm jambalaya,Jambalaya,jambalaya,
+2706730,Bò xiên nướng rau củ,Beef kebab with vegetables,thịt bò xiên que rau củ,beef shish kebab;beef skewers with vegetables
+2706733,Bò cuộn sốt cà chua,Stuffed beef rolls in tomato sauce,thịt bò cuộn sốt cà chua,beef braciole
+2706738,Bò xào bông cải xanh,Beef and broccoli,thịt bò xào bông cải xanh;bò xào súp lơ xanh,
+2706740,Bò xào Tứ Xuyên,Szechuan beef,bò Tứ Xuyên,Sichuan beef
+2706741,Bò xào kiểu Hồ Nam,Hunan beef,bò Hồ Nam,
+2706742,Bò xào rau củ kiểu chop suey,Beef chop suey,chop suey bò,
+2706743,Bò xào Cung Bảo,Kung Pao beef,bò Cung Bảo;bò Kung Pao,
+2706747,Bò xào ớt chuông,Pepper steak,thịt bò xào ớt chuông,beef and bell pepper stir-fry
+2706749,Salad thịt bò sốt mayonnaise,Beef salad with mayonnaise,,
+2706751,Bò xào rau củ,Beef and vegetable stir-fry,thịt bò xào rau củ,
+2706757,Xúc xích với dưa bắp cải Đức,Sausage and sauerkraut,xúc xích sauerkraut,frankfurters and sauerkraut
+2706759,Rau cải hầm thịt heo,Greens with ham or pork,rau cải hầm thịt lợn,
+2706762,Thịt heo xào cải xoong,Pork stir-fried with watercress,thịt lợn xào cải xoong,
+2706763,Thịt heo xào Cung Bảo,Kung Pao pork,thịt heo Cung Bảo;thịt lợn xào Cung Bảo,
+2706764,Thịt heo xào trứng mộc nhĩ,Moo shu pork,thịt lợn xào trứng mộc nhĩ,mu shu pork
+2706765,Thịt heo xào hành tây,Pork stir-fried with onions,thịt lợn xào hành tây,
+2706771,Thịt heo xào rau củ kiểu chop suey,Pork chop suey,chop suey heo;thịt lợn xào rau củ kiểu chop suey,
+2706776,Xúc xích xào ớt chuông,Sausage and peppers,,
+2706779,Thịt heo xiên nướng rau củ,Pork kebab with vegetables,thịt lợn xiên que rau củ,pork shish kebab;pork skewers with vegetables
+2706780,Thịt cừu xiên nướng rau củ,Lamb kebab with vegetables,cừu xiên que rau củ,lamb shish kebab;lamb skewers with vegetables
+2706783,Gà xiên nướng rau củ,Chicken kebab with vegetables,thịt gà xiên que rau củ,chicken shish kebab;chicken skewers with vegetables
+2706789,Gà đút lò bông cải xanh,Chicken divan,gà nướng bông cải xanh sốt kem,chicken broccoli casserole
+2706794,Gà Tả Tông Đường,General Tso's chicken,gà General Tso;gà tướng quân Tả,
+2706795,Gà xào nấm rau củ kiểu Hoa,Moo goo gai pan,,chicken with mushrooms and vegetables
+2706796,Gà xào Cung Bảo,Kung Pao chicken,gà Cung Bảo;gà Kung Pao,
+2706797,Gà xào hạnh nhân,Almond chicken,,
+2706798,Gà xào rau củ kiểu chop suey,Chicken chop suey,chop suey gà,
+2706799,Salad gà sốt mayonnaise,Chicken salad with mayonnaise,salad gà mayonnaise,chicken mayo salad
+2706800,Salad gà trái cây và hạt,Chicken salad with fruit and nuts,salad gà hoa quả và hạt,
+2706801,Salad gà trứng,Chicken salad with egg,,
+2706810,Salad gà rau củ (không sốt),"Chicken garden salad, no dressing",,
+2706812,Salad gà thịt xông khói phô mai (không sốt),"Chicken salad with bacon and cheese, no dressing",,
+2706814,Salad gà phô mai rau củ (không sốt),"Chicken garden salad with cheese, no dressing",,
+2706815,Salad gà rán phô mai (không sốt),"Crispy chicken salad with cheese, no dressing",salad gà giòn phô mai không sốt,
+2706816,Salad gà trái cây kiểu Á (không sốt),"Asian chicken salad, no dressing",,
+2706818,Salad Caesar gà (không sốt),"Chicken Caesar salad, no dressing",,
+2706819,Salad Caesar gà rán (không sốt),"Crispy chicken Caesar salad, no dressing",salad Caesar gà giòn không sốt,"fried chicken Caesar salad, no dressing"
+2706824,Salad cua sốt mayonnaise,Crab salad with mayonnaise,salad cua mayonnaise,
+2706825,Salad tôm hùm sốt mayonnaise,Lobster salad with mayonnaise,salad tôm hùm mayonnaise,
+2706826,Salad cá hồi sốt mayonnaise,Salmon salad with mayonnaise,salad cá hồi mayonnaise,
+2706827,Tôm xào rau củ kiểu chop suey,Shrimp chop suey,chop suey tôm,
+2706828,Salad cá ngừ sốt mayonnaise,Tuna salad with mayonnaise,salad cá ngừ mayonnaise;cá ngừ trộn mayonnaise,tuna mayo
+2706837,Salad tôm sốt mayonnaise,Shrimp salad with mayonnaise,salad tôm mayonnaise,
+2706838,Salad hải sản sốt mayonnaise,Seafood salad with mayonnaise,salad hải sản mayonnaise,
+2706840,Salad cá ngừ trứng,Tuna salad with egg,,
+2706841,Salad tôm trứng rau củ (không sốt),"Shrimp and egg garden salad, no dressing",,
+2706843,Salad thanh cua,Imitation crab salad,,crab stick salad
+2706844,Tempura cá và rau củ,Fish and vegetable tempura,tempura thập cẩm,mixed tempura
+2706846,Salad hải sản rau củ (không sốt),"Seafood garden salad, no dressing",,
+2706849,Hàu nướng Rockefeller,Oysters Rockefeller,,
+2706855,Tôm xiên nướng rau củ,Shrimp kebab with vegetables,tôm xiên que rau củ,shrimp skewers with vegetables
+2706857,Tôm xào Cung Bảo,Kung Pao shrimp,tôm Cung Bảo;tôm Kung Pao,
+2706867,Cá xiên nướng rau củ,Fish kebab with vegetables,cá xiên que rau củ,fish skewers with vegetables
+2706874,Khai vị nguội kiểu Ý,Antipasto,antipasto,antipasti platter
+2706875,,Chopped chicken liver,,chopped liver
+2706876,Gan bò xào hành tây,Beef liver and onions,,liver and onions
+2706880,Sandwich,Sandwich,bánh mì sandwich kẹp,
+2706881,Bánh cuộn wrap,Sandwich wrap,,
+2706883,Burger bò băm sốt cà,Sloppy joe,Sloppy Joe,sloppy joe sandwich
+2706885,Burger thịt bò sốt BBQ,Barbecue beef sandwich,,BBQ beef sandwich
+2706888,Burger bò phô mai,Cheeseburger,cheeseburger;hamburger phô mai,beef burger with cheese
+2706890,Burger bò phô mai Burger King,Burger King cheeseburger,cheeseburger Burger King,
+2706892,Burger bò phô mai McDonald's,McDonald's cheeseburger,cheeseburger McDonald's,
+2706894,Burger bò phô mai mini,Cheeseburger slider,cheeseburger mini,mini cheeseburger
+2706899,Burger Whopper phô mai (Burger King),Burger King Whopper with cheese,Whopper phô mai,Whopper with cheese
+2706900,Burger Quarter Pounder phô mai (McDonald's),McDonald's Quarter Pounder with cheese,Quarter Pounder phô mai,Quarter Pounder with cheese
+2706907,Burger bò phô mai 2 lớp,Double cheeseburger,cheeseburger 2 lớp;burger bò phô mai đôi,
+2706913,Burger bò phô mai 2 lớp Burger King,Burger King double cheeseburger,double cheeseburger Burger King,
+2706914,Burger bò phô mai 2 lớp McDonald's,McDonald's double cheeseburger,double cheeseburger McDonald's,
+2706915,Burger McDouble (McDonald's),McDonald's McDouble,McDouble,McDouble
+2706916,Burger Big Mac (McDonald's),McDonald's Big Mac,Big Mac,Big Mac
+2706920,Burger bò,Hamburger,hamburger;hamburger bò,beef burger
+2706922,Burger bò Burger King,Burger King hamburger,hamburger Burger King,
+2706923,Burger Whopper Jr (Burger King),Burger King Whopper Jr,Whopper Junior,Whopper Junior
+2706924,Burger bò McDonald's,McDonald's hamburger,hamburger McDonald's,
+2706926,Burger bò mini,Beef slider,hamburger mini,mini hamburger;hamburger slider
+2706931,Burger Whopper (Burger King),Burger King Whopper,Whopper,Whopper
+2706938,Burger bò 2 lớp,Double hamburger,hamburger 2 lớp;burger bò đôi,double beef burger
+2706945,Sandwich thịt viên,Meatball sub,,meatball sandwich
+2706947,Burger bò sốt chili,Chili burger,,chiliburger
+2706948,Sandwich bò muối,Corned beef sandwich,sandwich corned beef,salt beef sandwich
+2706952,Sandwich Reuben,Reuben sandwich,,corned beef and sauerkraut sandwich
+2706953,Sandwich bò nướng,Roast beef sandwich,sandwich roast beef,
+2706954,Sandwich bò nướng phô mai,Roast beef and cheese sandwich,,
+2706957,,French dip sandwich,,beef dip sandwich
+2706958,Sandwich bít tết,Steak sandwich,sandwich bò bít tết,
+2706960,Sandwich bò phô mai Philly,Philly cheesesteak,cheesesteak,cheese steak sandwich
+2706962,Bánh mì gyro Hy Lạp,Gyro,gyro Hy Lạp,gyros;gyro sandwich
+2706964,Sandwich giăm bông,Ham sandwich,sandwich jambon;sandwich dăm bông,
+2706965,Sandwich giăm bông phô mai,Ham and cheese sandwich,sandwich jambon phô mai,
+2706968,Sandwich sub giăm bông,Ham sub sandwich,bánh mì dài giăm bông,ham submarine sandwich
+2706970,Bánh cuộn giăm bông,Ham wrap,wrap giăm bông;wrap jambon,
+2706973,Sandwich Cuba,Cuban sandwich,,Cubano
+2706974,,Barbecue rib sandwich,,BBQ rib sandwich
+2706975,Burger thịt heo sốt BBQ,Barbecue pork sandwich,burger heo xé sốt BBQ;burger thịt lợn sốt BBQ,pulled pork sandwich;BBQ pork sandwich
+2706977,Sandwich thịt heo,Pork sandwich,sandwich thịt lợn,
+2706979,Sandwich BLT,BLT sandwich,sandwich thịt xông khói xà lách cà chua,"bacon, lettuce and tomato sandwich"
+2706981,Sandwich gà tây,Turkey sandwich,bánh mì sandwich gà tây,
+2706982,Sandwich gà tây phô mai,Turkey and cheese sandwich,,
+2706985,Sandwich sub gà tây,Turkey sub sandwich,bánh mì dài gà tây,turkey submarine sandwich
+2706987,Bánh cuộn gà tây,Turkey wrap,wrap gà tây,
+2706988,Sandwich sub gà,Chicken sub sandwich,bánh mì dài gà,chicken submarine sandwich
+2706990,Sandwich salad gà,Chicken salad sandwich,sandwich gà mayonnaise,chicken mayo sandwich
+2706992,Bánh cuộn salad gà,Chicken salad wrap,wrap salad gà,
+2706993,Sandwich club,Club sandwich,club sandwich;sandwich 3 tầng,clubhouse sandwich
+2706998,Burger thịt gà sốt BBQ,Barbecue chicken sandwich,,BBQ chicken sandwich
+2707000,Burger gà,Chicken burger,,chicken fillet sandwich
+2707008,Burger gà giòn,Fried chicken burger,burger gà rán;burger gà chiên,crispy chicken sandwich;fried chicken sandwich
+2707009,Burger gà giòn phô mai,Fried chicken burger with cheese,burger gà rán phô mai,crispy chicken sandwich with cheese
+2707012,Burger gà nướng,Grilled chicken burger,,grilled chicken sandwich
+2707013,Burger gà nướng phô mai,Grilled chicken burger with cheese,,grilled chicken sandwich with cheese
+2707016,Bánh cuộn gà rán,Fried chicken wrap,wrap gà rán;wrap gà giòn,crispy chicken wrap
+2707017,Bánh cuộn gà nướng,Grilled chicken wrap,wrap gà nướng,
+2707018,Burger gà xay,Ground chicken burger,burger gà tây xay,turkey burger
+2707021,Burger cá phô mai,Fish burger with cheese,burger cá chiên phô mai,fried fish sandwich with cheese
+2707022,,Crab cake sandwich,,crab cake burger
+2707023,Burger cá hồi,Salmon burger,,salmon cake sandwich
+2707024,Sandwich hải sản chiên,Fried seafood sandwich,,
+2707026,Burger cá,Fish burger,,fish sandwich
+2707031,Burger cá nướng,Grilled fish burger,,grilled fish sandwich
+2707032,Bánh cuộn cá,Fish wrap,wrap cá,
+2707033,Sandwich cá mòi,Sardine sandwich,,
+2707034,Sandwich cá ngừ,Tuna sandwich,bánh mì sandwich cá ngừ;sandwich cá ngừ mayonnaise,tuna salad sandwich;tuna mayo sandwich
+2707035,Sandwich cá ngừ phô mai,Tuna and cheese sandwich,,
+2707038,Bánh cuộn cá ngừ,Tuna wrap,wrap cá ngừ,tuna salad wrap
+2707039,Sandwich salad hải sản,Seafood salad sandwich,,
+2707040,,Bologna sandwich,,baloney sandwich
+2707044,Xúc xích tẩm bột chiên,Corn dog,corn dog;xúc xích bọc bột chiên;hotdog que,corndog
+2707045,Bánh mì cuộn xúc xích,Pigs in a blanket,xúc xích cuộn bột nướng,
+2707046,Sandwich salami,Salami sandwich,,
+2707050,Sandwich thịt nguội kiểu Ý,Italian sandwich,,Italian cold cut sandwich
+2707052,Sandwich sub kiểu Ý,Italian sub sandwich,,Italian hoagie;Italian submarine sandwich
+2707053,Sandwich xúc xích Ý,Italian sausage sandwich,,
+2707055,Sandwich thịt hộp,Spam sandwich,sandwich Spam,luncheon meat sandwich
+2707056,Hot dog,Hot dog,bánh mì kẹp xúc xích,hotdog
+2707068,Hot dog gà tây,Turkey hot dog,,
+2707076,Hot dog chay,Vegetarian hot dog,,veggie dog
+2707078,Hot dog sốt chili,Chili dog,,chili hot dog
+2707082,Sandwich thịt nguội,Mixed cold cut sandwich,,mixed deli meat sandwich
+2707086,Sandwich sub thịt nguội,Cold cut sub sandwich,bánh mì dài thịt nguội,cold cut submarine sandwich
+2707089,Sandwich gà tây giăm bông,Turkey and ham sandwich,sandwich gà tây jambon,
+2707123,Súp thịt viên,Meatball soup,,albondigas soup
+2707128,Súp bò rau củ Mexico,Caldo de res,caldo de res,Mexican beef soup
+2707129,Súp pozole Mexico,Pozole,pozole,posole
+2707130,Súp thịt viên rau củ kiểu Ý,Italian wedding soup,,
+2707131,Súp thịt heo,Pork soup,súp thịt lợn,
+2707132,Nước dùng,Broth,nước lèo;nước hầm xương,stock;clear soup;bouillon
+2707134,Súp gà,Chicken soup,,
+2707135,Súp gà rau củ Mexico,Caldo de pollo,caldo de pollo,Mexican chicken soup
+2707136,Súp chua cay kiểu Hoa,Hot and sour soup,súp chua cay Tứ Xuyên,
+2707137,Súp kem gà,Cream of chicken soup,súp gà nấu kem,creamy chicken soup
+2707138,Súp nghêu cà chua,Manhattan clam chowder,súp ngao cà chua,
+2707139,Súp nghêu kem,New England clam chowder,súp ngao kem;súp kem nghêu,clam chowder;white clam chowder
+2707140,Súp bisque,Bisque,súp kem hải sản bisque,shellfish bisque
+2707142,Súp gumbo tôm,Shrimp gumbo,gumbo tôm,
+2707143,Súp cá,Fish soup,,
+2707144,Nước sốt thịt gà,Chicken gravy,,poultry gravy;turkey gravy
+2707145,Nước sốt thịt bò,Beef gravy,,brown gravy
+2707150,Dầu hào,Oyster sauce,sốt hàu,
+2707151,,Mole sauce,,mole
+2707152,Trứng gà sống,Raw egg,trứng sống,raw whole egg
+2707154,Trứng luộc,Boiled egg,trứng gà luộc;trứng chần,hard-boiled egg;poached egg
+2707158,Trứng ốp la,Fried egg,trứng ốp;trứng gà ốp la,sunny side up egg
+2707167,Trứng gà ngâm giấm,Pickled egg,,
+2707168,Lòng trắng trứng sống,Raw egg white,,
+2707170,Lòng trắng trứng luộc,Cooked egg white,lòng trắng trứng chín,boiled egg white
+2707172,Lòng đỏ trứng sống,Raw egg yolk,,
+2707175,Lòng đỏ trứng chiên,Egg yolk cooked with fat,,fried egg yolk
+2707176,Trứng vịt,Duck egg,trứng vịt chín;hột vịt;trứng vịt luộc,cooked duck egg
+2707177,Trứng ngỗng,Goose egg,trứng ngỗng chín,cooked goose egg
+2707178,Trứng cút đóng hộp,Canned quail eggs,,
+2707180,Trứng Benedict,Eggs Benedict,trứng chần sốt hollandaise,egg Benedict
+2707181,Trứng nhồi mayonnaise,Deviled eggs,trứng deviled,stuffed eggs
+2707182,Salad trứng,Egg salad,trứng trộn mayonnaise,egg mayonnaise
+2707191,Huevos rancheros,Huevos rancheros,,Mexican ranch-style eggs
+2707193,Trứng phù dung,Egg foo young,,egg fu yung
+2707194,Trứng phù dung gà,Chicken egg foo young,,
+2707195,Trứng phù dung thịt heo,Pork egg foo young,trứng phù dung thịt lợn,
+2707196,Trứng phù dung tôm,Shrimp egg foo young,,
+2707197,Trứng phù dung thịt bò,Beef egg foo young,,
+2707205,Trứng chiên không dầu mỡ,"Omelet or scrambled egg, no added fat",trứng tráng không dầu,
+2707208,Trứng chiên phô mai,Cheese omelet,trứng tráng phô mai,cheese omelette
+2707215,Trứng chiên thịt,Omelet with meat,trứng tráng thịt;trứng rán thịt,meat omelette
+2707223,Trứng chiên thịt và phô mai,Omelet with cheese and meat,trứng tráng thịt phô mai,ham and cheese omelette
+2707229,Trứng chiên cà chua,Omelet with tomatoes,trứng tráng cà chua;trứng bác cà chua,tomato omelette;scrambled eggs with tomatoes
+2707232,Trứng chiên rau xanh,Omelet with leafy greens,trứng tráng rau,spinach omelette
+2707241,Trứng chiên phô mai và cà chua,Omelet with cheese and tomatoes,,
+2707244,Trứng chiên phô mai và rau xanh,Omelet with cheese and leafy greens,,
+2707253,Trứng chiên thịt và cà chua,Omelet with meat and tomatoes,,
+2707256,Trứng chiên thịt và rau xanh,Omelet with meat and leafy greens,,
+2707277,Trứng chiên khoai tây hành tây,Omelet with potatoes and onions,trứng tráng khoai tây,Spanish omelette
+2707280,Sandwich salad trứng,Egg salad sandwich,sandwich trứng mayonnaise,egg mayo sandwich
+2707282,Súp trứng kiểu Hoa,Egg drop soup,canh trứng kiểu Hoa,egg flower soup
+2707285,Lòng trắng trứng chiên,Egg white omelet,trứng chiên lòng trắng,scrambled egg whites
+2707290,Lòng trắng trứng chiên phô mai,Egg white omelet with cheese,,
+2707292,Lòng trắng trứng chiên rau củ,Egg white omelet with vegetables,,
+2707297,Bánh trứng đường,Meringues,bánh meringue;meringue,
+2707307,Sandwich trứng,Egg sandwich,bánh mì sandwich trứng,fried egg sandwich
+2707308,Sandwich trứng phô mai,Egg and cheese sandwich,bánh mì sandwich trứng phô mai,
+2707309,Sandwich trứng thịt,Egg sandwich with meat,bánh mì sandwich trứng thịt,
+2707310,Sandwich trứng thịt phô mai,"Egg, meat and cheese sandwich",bánh mì sandwich trứng thịt phô mai,
+2707315,English muffin kẹp trứng,Egg English muffin sandwich,,egg muffin sandwich
+2707316,English muffin kẹp trứng xúc xích,Egg and sausage English muffin,,sausage and egg muffin
+2707317,English muffin kẹp trứng thịt xông khói,Egg and bacon English muffin,,bacon and egg muffin
+2707318,English muffin kẹp trứng giăm bông,Egg and ham English muffin,,ham and egg muffin
+2707319,Croissant kẹp trứng,Egg croissant sandwich,bánh sừng bò kẹp trứng,
+2707320,Croissant kẹp trứng xúc xích,Egg and sausage croissant,bánh sừng bò kẹp trứng xúc xích,sausage and egg croissant
+2707321,Croissant kẹp trứng thịt xông khói,Egg and bacon croissant,bánh sừng bò kẹp trứng thịt xông khói,bacon and egg croissant
+2707322,Croissant kẹp trứng giăm bông,Egg and ham croissant,bánh sừng bò kẹp trứng giăm bông,ham and egg croissant
+2707323,,Egg biscuit sandwich,,
+2707324,,Egg and sausage biscuit,,sausage and egg biscuit
+2707328,Bagel kẹp trứng,Egg bagel sandwich,,bagel with egg
+2707330,Bagel kẹp trứng thịt xông khói,Egg and bacon bagel,,bacon and egg bagel
+2707333,,Pancake breakfast sandwich with egg and meat,,griddle cake breakfast sandwich
+2707334,Sandwich lòng trắng trứng,Egg white sandwich,,
+2707339,,Sausage biscuit,,sausage biscuit sandwich
+2707341,English muffin kẹp xúc xích,Sausage English muffin sandwich,,sausage muffin
+2707343,Burrito trứng,Egg burrito,,breakfast burrito
+2707344,Burrito trứng xúc xích,Egg and sausage burrito,,sausage breakfast burrito
+2707345,Burrito trứng thịt xông khói,Egg and bacon burrito,,bacon breakfast burrito
+2707353,Đậu tây trắng,White beans,đậu thận trắng,cannellini beans;navy beans
+2707361,Đậu đen luộc,Boiled black beans,đậu đen nấu chín;đỗ đen luộc,black beans
+2707366,Đậu đen hầm thịt,Black beans with meat,đỗ đen hầm thịt,
+2707367,Đậu răng ngựa,Fava beans,đậu tằm,broad beans
+2707368,Đậu ngự,Lima beans,đậu ngự luộc,butter beans
+2707373,Đậu cúc luộc,Boiled pinto beans,đậu pinto;đậu cúc,pinto beans
+2707381,Đậu đỏ tây luộc,Boiled kidney beans,đậu thận đỏ;đậu tây đỏ luộc,kidney beans;red kidney beans
+2707386,Đậu đỏ hầm thịt,Kidney beans with meat,đậu đỏ tây hầm thịt,
+2707388,Đậu nành luộc,Boiled soybeans,đậu tương luộc;đỗ tương luộc,cooked soybeans
+2707389,Đậu xanh nấu chín,Cooked mung beans,đậu xanh hầm;đậu xanh luộc;đỗ xanh nấu chín,mung beans
+2707390,Đậu hầm sốt cà,Baked beans,đậu sốt cà chua;đậu hộp sốt cà,beans in tomato sauce
+2707395,Salad đậu đen,Black bean salad,,
+2707396,Đậu nghiền kiểu Mexico,Refried beans,đậu nghiền chiên Mexico,frijoles refritos
+2707400,,Refried bean dip,,bean dip
+2707401,,Layer dip,,seven-layer dip
+2707402,Hummus,Hummus,sốt đậu gà;đậu gà nghiền,plain hummus
+2707404,Sốt tương đậu đen,Black bean sauce,xốt tương đậu đen,
+2707405,Đậu hầm xúc xích,Beans and franks,,franks and beans
+2707406,Đậu hầm thịt heo,Pork and beans,đậu hầm thịt lợn,
+2707408,Falafel,Falafel,viên đậu gà chiên;chả đậu gà,chickpea fritters
+2707411,Đậu hầm chili chay,Vegetarian chili,chili chay,veggie chili;bean chili
+2707412,Đậu trắng mắt đen,Black-eyed peas,đậu trắng;đậu mắt đen,cowpeas
+2707414,Đậu gà,Chickpeas,đậu gà luộc;đậu gà nấu chín,garbanzo beans;cooked chickpeas
+2707420,Đậu Hà Lan khô nấu chín,Cooked split peas,đậu Hà Lan tách đôi nấu chín,split peas
+2707422,Đậu Hà Lan vị wasabi,Wasabi peas,đậu Hà Lan mù tạt;đậu Hà Lan sấy wasabi,
+2707423,Đậu lăng,Lentils,đậu lăng luộc;đậu lăng nấu chín,cooked lentils
+2707427,Đậu lăng hầm kiểu Ấn,Dal,dal Ấn Độ;dal,dhal;daal
+2707429,Bánh papadum,Papadum,bánh papad;bánh đậu giòn Ấn Độ,papad;poppadom
+2707430,Sambar,Sambar,canh đậu lăng rau củ Ấn Độ,lentil vegetable stew
+2707431,Cà ri đậu lăng,Lentil curry,,
+2707432,Cơm cà ri đậu lăng,Lentil curry with rice,,dal with rice
+2707433,Đậu nành rang,Roasted soybeans,đậu tương rang;đậu nành sấy,soy nuts
+2707434,Snack đậu nành,Soy chips,bim bim đậu nành,soy crisps
+2707435,Đậu phụ,Tofu,đậu hũ;tàu hũ;đậu khuôn,bean curd;soybean curd
+2707436,Đậu nành Nhật luộc,Edamame,edamame;đậu nành lông luộc;đậu nành non luộc,boiled green soybeans
+2707438,Sốt miso,Miso sauce,,
+2707439,Tương miso,Miso,miso,miso paste;soybean paste
+2707440,Natto,Natto,đậu nành lên men Nhật,fermented soybeans
+2707441,Tương đen,Hoisin sauce,sốt hoisin;tương ăn phở,
+2707442,Nước tương,Soy sauce,xì dầu;tàu vị yểu,shoyu;soya sauce
+2707444,Sữa chua đậu nành,Soy yogurt,yaourt đậu nành,
+2707445,Sốt teriyaki,Teriyaki sauce,xốt teriyaki,
+2707447,Sốt Worcestershire,Worcestershire sauce,sốt Lea & Perrins;xốt Worcestershire,
+2707448,Đậu phụ chiên,Deep-fried tofu,đậu hũ chiên;đậu phụ rán;tàu hũ chiên,fried bean curd
+2707449,Đậu phụ tẩm bột chiên,Breaded fried tofu,đậu hũ chiên xù;đậu hũ tẩm bột chiên,
+2707450,,Cooked soy vermicelli,,
+2707451,Đạm đậu nành khô,Dry textured vegetable protein,thịt chay khô;đạm thực vật khô,TVP;soy chunks
+2707452,Kem không sữa,Non-dairy frozen dessert,kem thuần chay,vegan ice cream
+2707453,Súp đậu,Bean soup,,
+2707455,Súp miso,Miso soup,canh miso,miso tofu soup
+2707457,Súp đậu nấu thịt,Bean soup with meat,,bean and bacon soup;bean and ham soup
+2707458,Súp đậu Hà Lan nấu thịt,Split pea soup with meat,,split pea and ham soup
+2707459,Súp đậu Hà Lan,Split pea soup,,pea soup
+2707462,Súp đậu lăng,Lentil soup,,
+2707463,Súp đậu lăng nấu thịt,Lentil soup with meat,,
+2707464,Súp cà ri Ấn Độ,Mulligatawny soup,súp mulligatawny,
+2707465,,Meatless bacon,,vegetarian bacon
+2707466,,Meatless bacon bits,,imitation bacon bits
+2707468,Gà chay,Meatless chicken,thịt gà chay,vegetarian chicken;mock chicken
+2707469,Gà chay chiên xù,Breaded meatless chicken,gà chay tẩm bột chiên,vegetarian chicken nuggets
+2707470,Xúc xích chay,Vegetarian hot dog,,veggie dog;meatless frankfurter
+2707471,Thịt nguội chay,Meatless lunch slices,chả lụa chay lát,vegetarian deli slices
+2707472,Thịt viên chay,Meatless meatballs,bò viên chay,vegetarian meatballs
+2707473,Nhân burger chay,Veggie burger patty,chả burger chay,vegetarian patty
+2707475,Bánh pot pie rau củ,Vegetable pot pie,bánh nướng nhân rau củ,meatless pot pie
+2707478,,Vegetarian fillet,,meatless fillet
+2707481,Burger chay,Veggie burger,hamburger chay,vegetarian burger
+2707482,Burger chay phô mai,Veggie burger with cheese,hamburger chay phô mai,veggie cheeseburger
+2707483,Bánh mì kẹp falafel,Falafel sandwich,bánh mì pita falafel,falafel pita
+2707485,Hạnh nhân,Almonds,hạt hạnh nhân,
+2707486,Hạnh nhân sống,Raw almonds,hạnh nhân chưa rang,unroasted almonds
+2707487,Hạnh nhân rang muối,Salted almonds,,roasted salted almonds
+2707490,Hạnh nhân tẩm vị,Flavored almonds,hạnh nhân tẩm gia vị,seasoned almonds
+2707491,Hạnh nhân mật ong,Honey roasted almonds,hạnh nhân tẩm mật ong,
+2707492,Hạt Brazil,Brazil nuts,quả hạch Brazil,
+2707493,Hạt điều,Cashews,đào lộn hột;nhân hạt điều,cashew nuts
+2707494,Hạt điều sống,Raw cashews,hạt điều chưa rang,unroasted cashews
+2707495,Hạt điều rang muối,Salted cashews,,roasted salted cashews
+2707498,Hạt điều mật ong,Honey roasted cashews,hạt điều tẩm mật ong,
+2707499,Hạt dẻ,Chestnuts,hạt dẻ rang;hạt dẻ nướng,roasted chestnuts
+2707500,Cơm dừa,Fresh coconut meat,cùi dừa;dừa nạo tươi,coconut flesh
+2707501,Dừa nạo sấy,Packaged shredded coconut,dừa sấy;dừa khô nạo sợi,sweetened shredded coconut
+2707502,Hạt phỉ,Hazelnuts,hạt hazelnut,filberts
+2707503,Hạt mắc ca,Macadamia nuts,hạt macadamia;mắc ca,macadamias
+2707504,Hạt dinh dưỡng tổng hợp,Mixed nuts,hạt tổng hợp;hạt hỗn hợp;mix hạt,
+2707506,Hạt tổng hợp rang muối,Salted mixed nuts,hạt hỗn hợp rang muối,
+2707512,Đậu phộng,Peanuts,lạc;đậu phụng;hạt lạc,groundnuts
+2707513,Đậu phộng luộc,Boiled peanuts,lạc luộc;đậu phụng luộc,
+2707514,Đậu phộng sống,Raw peanuts,lạc sống;lạc nhân sống,unroasted peanuts
+2707515,Đậu phộng rang muối,Salted roasted peanuts,lạc rang muối;đậu phụng rang muối,salted peanuts
+2707516,Đậu phộng rang,Unsalted roasted peanuts,lạc rang;đậu phụng rang,roasted peanuts
+2707520,Đậu phộng mật ong,Honey roasted peanuts,lạc tẩm mật ong,
+2707521,Hồ đào,Pecans,hạt hồ đào;hạt pecan;hồ đào Mỹ,pecan nuts
+2707525,Hồ đào mật ong,Honey roasted pecans,hạt hồ đào tẩm mật ong,
+2707526,Hạt thông,Pine nuts,,
+2707527,Hạt dẻ cười,Pistachios,hạt hồ trăn;hạt pistachio,pistachio nuts
+2707528,Hạt dẻ cười rang muối,Salted pistachios,,roasted salted pistachios
+2707531,Hạt óc chó,Walnuts,óc chó;quả óc chó,
+2707532,Óc chó mật ong,Honey roasted walnuts,hạt óc chó tẩm mật ong,
+2707533,Bơ hạnh nhân,Almond butter,,
+2707535,Bột hạnh nhân nhão,Almond paste,,
+2707536,Bơ hạt điều,Cashew butter,,
+2707537,Bơ đậu phộng,Peanut butter,bơ lạc,
+2707540,Bơ đậu phộng ít đường,Low-sugar peanut butter,bơ lạc ít đường,
+2707541,Bơ đậu phộng ít béo,Reduced-fat peanut butter,bơ lạc ít béo,
+2707544,Bơ đậu phộng sô-cô-la,Peanut butter chocolate spread,bơ lạc socola,chocolate peanut butter
+2707545,Bơ đậu nành,Soy nut butter,,
+2707546,Sốt đậu phộng,Peanut sauce,sốt lạc;tương đậu phộng,satay sauce
+2707547,Súp đậu phộng,Peanut soup,súp lạc,groundnut soup
+2707549,Bánh mì phết bơ đậu phộng,Peanut butter sandwich,bánh mì bơ đậu phộng;bánh mì bơ lạc,
+2707554,Bánh mì bơ đậu phộng và mứt,Peanut butter and jelly sandwich,bánh mì bơ lạc và mứt,PB&J;peanut butter and jam sandwich
+2707562,Bánh mì phết bơ hạnh nhân,Almond butter sandwich,bánh mì bơ hạnh nhân,
+2707566,Bánh mì sandwich phết Nutella,Nutella sandwich,bánh mì Nutella,
+2707568,Nước cốt dừa,Coconut milk for cooking,cốt dừa;nước cốt dừa lon,canned coconut milk
+2707569,Sữa chua dừa,Coconut yogurt,yaourt dừa,coconut milk yogurt
+2707570,Sữa chua hạnh nhân,Almond milk yogurt,,
+2707571,Kem dừa đặc có đường,Sweetened cream of coconut,cốt dừa đặc có đường,cream of coconut
+2707572,Nước dừa tươi,Coconut water,nước dừa;nước dừa xiêm;dừa tươi,fresh coconut water
+2707573,Nước dừa có đường,Sweetened coconut water,nước dừa đóng hộp;nước dừa đóng lon,
+2707574,Hạt trộn trái cây sấy,Trail mix,hạt mix trái cây sấy,trail mix with dried fruit
+2707577,Hạt trộn sô-cô-la,Trail mix with chocolate,hạt mix socola,chocolate trail mix
+2707579,Hạt bí,Pumpkin seeds,hạt bí đỏ;hạt bí ngô;hột bí,pepitas
+2707580,Hạt bí rang muối,Salted pumpkin seeds,hột bí rang muối,
+2707583,Hạt hướng dương rang muối,Salted sunflower seeds,,
+2707584,Hạt hướng dương tẩm vị,Flavored sunflower seeds,hướng dương vị dừa,seasoned sunflower seeds
+2707585,Hạt hướng dương,Sunflower seeds,hột hướng dương,
+2707586,Hạt mè,Sesame seeds,hạt vừng;mè trắng;vừng trắng,
+2707587,Sốt mè tahini,Tahini,tahini;bơ mè;sốt vừng,sesame paste
+2707588,Hạt lanh,Flaxseeds,,flax seeds;linseed
+2707590,Hạt chia,Chia seeds,,
+2707598,Bánh mì trắng,White bread,bánh mì gối;bánh mì sandwich lát,sliced white bread
+2707610,Bánh mì Pháp,French bread,bánh mì baguette,baguette
+2707612,Bánh mì focaccia,Focaccia,,
+2707613,Bánh naan,Naan,bánh mì naan Ấn Độ,naan bread
+2707614,Bánh mì Ý,Italian bread,,
+2707616,Bánh mì pita,Pita bread,bánh pita,
+2707618,Bánh mì phô mai,Cheese bread,,
+2707620,Bánh mì quế,Cinnamon bread,,
+2707624,Bánh mì challah,Challah,,egg bread
+2707627,Bánh mì bơ tỏi,Garlic bread,"bánh mì bơ tỏi phô mai;Garlic bread, Vietnamese bakery style",
+2707631,Bánh mì bơ tỏi phô mai,Cheesy garlic bread,,garlic bread with cheese
+2707633,Bánh mì hành,Onion bread,,
+2707642,Bánh mì khoai tây,Potato bread,,
+2707644,Bánh mì nho khô,Raisin bread,,
+2707646,Bánh mì men chua,Sourdough bread,bánh mì sourdough,sourdough
+2707648,Bánh mì khoai lang,Sweet potato bread,,
+2707652,Bruschetta,Bruschetta,bánh mì nướng cà chua kiểu Ý,
+2707653,,Fried bread dough,,fried dough
+2707654,Bánh mì tròn mềm,Soft white roll,,dinner roll
+2707655,Bánh mì tròn vỏ giòn,Crusty white roll,,hard roll
+2707656,Vỏ bánh hot dog,Hot dog bun,bánh mì hot dog không nhân,hot dog roll
+2707657,Vỏ bánh burger,Hamburger bun,bánh mì hamburger không nhân,burger bun
+2707659,Bánh mì trứng tròn,Egg bread roll,,
+2707660,Bánh mì tròn phô mai,Cheese roll,,cheese bread roll
+2707661,Bánh mì Pháp cỡ nhỏ,French roll,bánh mì baguette nhỏ,small baguette
+2707662,Bánh mì tròn bơ tỏi,Garlic roll,,garlic bread roll
+2707663,Bánh mì sub (không nhân),Submarine roll,,sub roll;hoagie roll
+2707666,Bánh mì ngọt,Sweet roll,bánh mì ngọt mềm;bánh mì sữa;bánh mì mềm;bánh mì dừa;bánh mì nhân kem;sweet milk bun;Sweet bun,sweet bun
+2707667,Bánh cuộn quế,Cinnamon roll,bánh mì cuộn quế;bánh mì quế,cinnamon bun
+2707668,Bánh cuộn quế phủ kem đường,Frosted cinnamon roll,cinnamon roll phủ kem,iced cinnamon bun
+2707669,Bánh mì ngọt Mexico,Pan dulce,bánh concha,concha;Mexican sweet bread
+2707678,Bánh sừng bò,Croissant,bánh croissant;bánh sừng trâu;croissant bơ,butter croissant
+2707679,Bánh sừng bò phô mai,Cheese croissant,croissant phô mai,
+2707680,Bánh sừng bò sô-cô-la,Chocolate croissant,croissant socola;bánh pain au chocolat,pain au chocolat
+2707681,Bánh sừng bò nhân trái cây,Fruit croissant,croissant trái cây,
+2707682,Bánh mì hoa cúc,Brioche,bánh mì brioche;bánh mì bơ trứng;brioche;Brioche loaf,
+2707684,Bánh bagel,Bagel,bánh mì vòng,plain bagel
+2707685,Bagel nho khô,Raisin bagel,,cinnamon raisin bagel
+2707687,,Bread stuffing,,turkey stuffing
+2707690,Bánh mì que giòn kiểu Ý,Crunchy breadsticks,grissini,grissini
+2707693,Bánh mì que mềm kiểu Ý,Soft breadsticks,breadstick mềm,
+2707696,Bánh mì que phô mai kiểu Ý,Cheese-stuffed breadsticks,,cheesy breadsticks
+2707697,Bánh mì nướng giòn hạt lựu,Croutons,crouton;bánh mì giòn ăn salad,
+2707698,Bánh English muffin,English muffin,bánh muffin kiểu Anh,
+2707699,English muffin nho khô,Raisin English muffin,,
+2707704,Bánh panettone,Panettone,bánh mì Giáng sinh Ý,Italian Christmas bread
+2707709,Bánh mì nguyên cám,Whole wheat bread,bánh mì lúa mì nguyên cám,wholemeal bread
+2707713,Bánh roti Ấn Độ,Roti,bánh chapati,chapati
+2707714,Bánh puri Ấn Độ,Puri,puri,poori
+2707715,Bánh paratha Ấn Độ,Paratha,paratha,
+2707718,Bánh mì lúa mì nảy mầm,Sprouted wheat bread,,sprouted grain bread
+2707728,Bánh mì Pháp nguyên cám,Whole wheat French bread,bánh mì baguette nguyên cám,whole wheat baguette
+2707730,Bánh mì pita nguyên cám,Whole wheat pita bread,,wholemeal pita
+2707733,Bagel nguyên cám,Whole wheat bagel,,wholemeal bagel
+2707741,English muffin nguyên cám,Whole wheat English muffin,,wholemeal English muffin
+2707749,Bánh mì tròn nguyên cám,Whole wheat roll,,wholemeal roll
+2707751,Vỏ bánh burger nguyên cám,Whole wheat hamburger bun,,wholemeal burger bun
+2707755,Bánh mì lúa mạch đen,Rye bread,,
+2707760,Bánh mì đen Đức,Pumpernickel bread,bánh mì pumpernickel,pumpernickel
+2707764,Bánh mì đen,Black bread,,
+2707768,Bánh mì yến mạch,Oatmeal bread,,oat bread
+2707777,Bánh mì ngũ cốc,Multigrain bread,,mixed grain bread
+2707782,Bánh mì tròn ngũ cốc,Multigrain roll,,multigrain bread roll
+2707785,Bagel ngũ cốc,Multigrain bagel,,
+2707794,Bánh mì bột gạo,Rice bread,,rice flour bread
+2707796,Bánh injera Ethiopia,Injera,injera,Ethiopian flatbread
+2707803,Bánh biscuit (tiệm gà rán),Fast food biscuit,,American biscuit;buttermilk biscuit
+2707808,Bánh scone,Scone,,
+2707809,Bánh scone trái cây,Fruit scone,,
+2707811,Bánh mì bắp,Cornbread,bánh mì ngô;cornbread,
+2707819,,Hush puppies,,cornmeal fritters
+2707823,Bánh tortilla bắp,Corn tortilla,bánh tortilla ngô,
+2707824,Bánh tortilla bột mì,Flour tortilla,vỏ bánh tortilla,
+2707825,Bánh tortilla nguyên cám,Whole wheat tortilla,,wholemeal wrap
+2707826,Vỏ bánh taco giòn,Hard corn taco shell,vỏ taco,
+2707829,Bánh muffin,Muffin,bánh nướng xốp,
+2707830,Bánh muffin trái cây,Fruit muffin,muffin việt quất,blueberry muffin
+2707832,Bánh muffin sô-cô-la chip,Chocolate chip muffin,,
+2707833,Bánh muffin sô-cô-la,Chocolate muffin,muffin socola,
+2707834,Bánh muffin nguyên cám,Whole wheat muffin,,
+2707839,Bánh muffin yến mạch,Oatmeal muffin,,
+2707845,Bánh muffin cà rốt,Carrot muffin,,
+2707848,Bánh mì ngọt hạt dinh dưỡng,Nut bread,,
+2707849,Bánh mì bí đỏ,Pumpkin bread,bánh mì bí ngô,
+2707850,Bánh mì ngọt trái cây,Fruit bread,,fruit quick bread
+2707852,,Irish soda bread,,soda bread
+2707853,Bánh cupcake,Cupcake,cupcake;bánh kem ly,
+2707854,Bánh bông lan lòng trắng trứng,Angel food cake,bánh thiên thần,
+2707856,Bánh bông lan chuối,Banana cake,bánh kem chuối,
+2707857,Bánh kem rừng đen,Black Forest cake,bánh Black Forest;bánh rừng đen,
+2707858,,Boston cream pie,,Boston cream cake
+2707859,Bánh cà rốt,Carrot cake,bánh kem cà rốt;bánh bông lan cà rốt,
+2707860,Bánh bông lan dừa,Coconut cake,bánh kem dừa,
+2707861,Bánh phô mai,Cheesecake,bánh cheesecake;cheesecake,
+2707862,Bánh phô mai trái cây,Fruit cheesecake,cheesecake trái cây;cheesecake dâu,strawberry cheesecake
+2707863,Bánh phô mai sô-cô-la,Chocolate cheesecake,cheesecake socola,
+2707864,Bánh sô-cô-la phủ kem trắng,Chocolate cake with white icing,bánh socola phủ kem vani,
+2707866,Bánh kem sô-cô-la,Chocolate cake,bánh kem socola;bánh gato sô-cô-la,chocolate cake with chocolate icing
+2707868,Bánh bông lan sô-cô-la,Chocolate cake without icing,bánh bông lan socola;bánh bông lan cacao,plain chocolate cake
+2707869,,German chocolate cake,,
+2707871,Bánh sô-cô-la không bột,Flourless chocolate cake,bánh socola không bột mì,
+2707872,Bánh kem tươi,Cream cake,bánh gato;bánh sinh nhật;bánh ga tô,whipped cream cake;birthday cake
+2707873,Bánh sô-cô-la gói nhân kem,Chocolate snack cake,bánh bông lan socola gói,
+2707874,Bánh bông lan gói nhân kem,Cream-filled snack cake,bánh bông lan kem gói,packaged sponge cake
+2707875,Bánh trái cây khô,Fruitcake,bánh fruitcake,Christmas cake
+2707876,Bánh gừng,Gingerbread cake,bánh bông lan gừng,gingerbread
+2707877,Bánh kem lạnh,Ice cream cake,bánh gato kem lạnh,
+2707878,Bánh bông lan cuộn,Swiss roll,bánh bông lan cuộn mứt;bánh cuộn kem,jelly roll;cake roll
+2707879,Bánh bông lan chanh,Lemon cake,bánh kem chanh,
+2707880,Bánh bông lan vân cẩm thạch,Marble cake,bánh bông lan cẩm thạch,
+2707882,Bánh pound cake,Pound cake,bánh bông lan bơ,butter cake
+2707884,Bánh red velvet,Red velvet cake,bánh nhung đỏ;red velvet,
+2707885,Bánh bông lan gia vị quế,Spice cake,,
+2707886,Bánh bông lan,Sponge cake,bánh gato không kem;bông lan;bánh bông lan nướng;chiffon cake;bánh bông lan cuộn;sponge cake;Vietnamese sponge cake,
+2707887,Bánh bông lan dâu,Strawberry cake,cupcake dâu,
+2707888,Bánh torte,Torte,bánh kem nhiều lớp,layer cake
+2707889,Bánh tres leches,Tres leches cake,bánh bông lan ba loại sữa;bánh ba sữa,three milks cake
+2707890,Bánh dứa úp ngược,Pineapple upside-down cake,bánh thơm úp ngược;bánh khóm úp ngược,
+2707891,Bánh kem vani,Vanilla cake with white icing,bánh kem bơ vani,vanilla frosted cake
+2707893,Bánh vani phủ kem sô-cô-la,Vanilla cake with chocolate icing,bánh vani phủ kem socola,
+2707895,Bánh bông lan vani,Vanilla cake without icing,bông lan vani,plain white cake
+2707896,Bánh kem dâu tây,Strawberry shortcake,bánh kem dâu,
+2707898,Bột bánh quy sống,Raw cookie dough,bột cookie sống,cookie dough
+2707899,Bánh quy,Cookie,bánh cookie;bánh bích quy;bánh quy ngọt,biscuit
+2707900,Bánh quy hạnh nhân,Almond cookie,bánh hạnh nhân giòn,
+2707902,Bánh biscotti,Biscotti,biscotti,cantuccini
+2707904,Bánh brownie,Brownie,brownie;bánh brownie sô-cô-la,chocolate brownie
+2707905,Bánh brownie phủ kem,Frosted brownie,brownie phủ sô-cô-la,iced brownie
+2707909,Bánh quy sô-cô-la chip,Chocolate chip cookie,bánh cookie sô-cô-la chip;bánh quy socola chip,choc chip cookie
+2707915,Bánh quy sô-cô-la,Chocolate cookie,bánh quy socola;bánh quy cacao,
+2707917,Bánh chocopie,Chocolate marshmallow pie,bánh choco pie;bánh sô-cô-la nhân marshmallow,choco pie;moon pie
+2707919,Bánh xốp phủ sô-cô-la,Chocolate-covered sugar wafer,bánh kem xốp phủ socola,chocolate wafer
+2707920,Bánh quy sô-cô-la kẹp kem,Chocolate sandwich cookie,bánh quy socola nhân kem,cream-filled chocolate cookie
+2707925,,S'mores,,
+2707927,Bánh quy dừa,Coconut cookie,,
+2707929,Bánh quy nhân quả sung,Fig bar,,fig roll
+2707930,Bánh quy may mắn,Fortune cookie,bánh may mắn,
+2707931,Vỏ ốc quế,Ice cream cone shell,bánh ốc quế không kem,wafer cone;empty ice cream cone
+2707932,Bánh quy gừng,Gingersnaps,bánh quy gừng giòn,ginger biscuit;ginger cookie
+2707934,Bánh sampa,Ladyfingers,bánh ngón tay;bánh quy lady finger,savoiardi;sponge fingers
+2707935,Bánh chanh cắt miếng,Lemon bar,,lemon square
+2707936,Bánh macaroon dừa,Coconut macaroon,,macaroon
+2707938,Bánh gạo giòn marshmallow,Crisped rice marshmallow treat,bánh marshmallow gạo giòn,rice cereal treat
+2707945,Bánh quy yến mạch,Oatmeal cookie,,oat cookie
+2707946,Bánh quy yến mạch nho khô,Oatmeal raisin cookie,,
+2707952,Bánh quy bơ đậu phộng,Peanut butter cookie,bánh quy bơ lạc,
+2707964,Bánh quy bơ shortbread,Shortbread,,shortbread cookie
+2707967,Bánh que phủ sô-cô-la,Pocky,bánh Pocky;bánh que socola,chocolate-coated biscuit sticks
+2707968,Bánh quy hình thú,Animal crackers,bánh quy thú,animal cookies
+2707970,Bánh quy bơ,Butter cookie,bánh quy bơ Đan Mạch,sugar cookie
+2707971,Bánh quy Marie,Marie biscuit,bánh Marie,
+2707975,Bánh quy kẹp kem vani,Vanilla sandwich cookie,bánh quy nhân kem vani,
+2707979,Bánh quy phủ đường màu,Iced sugar cookie,bánh quy trang trí icing,frosted sugar cookie
+2707994,Bánh tart,Tart,bánh tart trái cây,fruit tart
+2707995,Bánh táo nướng,Apple pie,bánh pie táo,
+2707996,Bánh táo (tiệm đồ ăn nhanh),Fast food apple pie,bánh táo gà rán,
+2707998,Bánh pie việt quất,Blueberry pie,bánh pie blueberry,
+2707999,Bánh pie anh đào,Cherry pie,bánh pie cherry,
+2708000,Bánh pie chanh,Lemon pie,,
+2708001,Bánh pie chanh xanh,Key lime pie,bánh pie key lime,lime pie
+2708002,Bánh pie đào,Peach pie,,
+2708003,Bánh pie dâu tây,Strawberry pie,,
+2708004,Bánh pie kem chuối,Banana cream pie,,
+2708005,Bánh pie kem sô-cô-la,Chocolate cream pie,bánh pie socola,chocolate pie
+2708006,Bánh pie kem dừa,Coconut cream pie,,
+2708007,Bánh pie trứng sữa,Custard pie,,
+2708008,Pizza ngọt,Dessert pizza,pizza tráng miệng,sweet pizza
+2708011,Bánh pie bí đỏ,Pumpkin pie,bánh pie bí ngô,
+2708012,Bánh pie khoai lang,Sweet potato pie,,
+2708014,Bánh tart chanh phủ kem trứng,Lemon meringue pie,bánh chanh meringue,
+2708015,Bánh pie hồ đào,Pecan pie,bánh pie hạt pecan,
+2708019,,Apple cobbler,,
+2708023,Táo nướng phủ vụn bánh,Apple crumble,,apple crisp
+2708025,Bánh rán nhân trái cây,Fruit fritter,,apple fritter
+2708030,Bánh su kem,Cream puff,bánh su;bánh choux kem;su kem;choux cream,profiterole;choux bun
+2708031,Bánh éclair,Éclair,bánh su kem dài phủ sô-cô-la;bánh su kem phủ sô-cô-la,eclair;iced cream puff
+2708035,,Sopaipilla with honey,,
+2708036,Bánh crepe sô-cô-la,Chocolate crepe,crepe socola,
+2708037,Bánh crepe trái cây,Fruit crepe,crepe trái cây,
+2708039,Bánh cuộn táo,Apple strudel,bánh strudel táo,
+2708044,Bánh baklava,Baklava,,
+2708045,Bánh basbousa,Basbousa,,semolina cake
+2708046,Bánh xếp nhân trái cây,Fruit turnover,bánh xếp nhân táo,apple turnover
+2708047,Bánh ngàn lớp nhân trái cây,Fruit-filled pastry,,
+2708048,"Bánh trung thu nhân đậu, hạt sen",Mooncake with bean or lotus paste,bánh trung thu hạt sen;bánh trung thu đậu xanh;bánh nướng trung thu,lotus seed mooncake;red bean mooncake
+2708049,Bánh trung thu nhân đậu trứng muối,Mooncake with salted egg yolk,bánh trung thu trứng muối,salted egg mooncake
+2708052,Bánh cannoli,Cannoli,cannoli,
+2708053,Bánh ngàn lớp,Puff pastry,vỏ bánh ngàn lớp;bột ngàn lớp,
+2708054,Bánh ngàn lớp nhân kem,Cream-filled puff pastry,bánh mille-feuille;bánh Napoleon,mille-feuille;Napoleon
+2708055,Bánh su phô mai,Cheese puffs (pastry),bánh gougère,gougères
+2708059,Bánh Đan Mạch,Danish pastry,bánh danish,danish
+2708060,Bánh Đan Mạch nhân trái cây,Fruit Danish,danish trái cây,
+2708061,Bánh Đan Mạch nhân phô mai,Cheese Danish,danish phô mai,
+2708062,Bánh donut,Doughnut,bánh vòng;bánh rán vòng;bánh đô-nắt,donut
+2708064,Bánh donut sô-cô-la,Chocolate doughnut,,
+2708066,Bánh donut phủ đường,Iced cake doughnut,donut phủ kem đường,frosted doughnut
+2708067,Bánh donut phủ sô-cô-la,Chocolate-iced doughnut,donut phủ socola;donut socola,chocolate frosted doughnut;chocolate glazed doughnut
+2708069,Bánh donut viên,Doughnut holes,donut viên,donut holes
+2708070,Bánh churros,Churros,churros;bánh quẩy Tây Ban Nha,
+2708071,Bánh beignet,Beignet,,French doughnut
+2708072,Bánh donut men nở,Yeast doughnut,donut đường,glazed doughnut
+2708074,Bánh donut nhân mứt,Jelly doughnut,donut nhân mứt,jam doughnut
+2708075,Bánh donut nhân kem trứng,Custard-filled doughnut,donut nhân kem,cream-filled doughnut
+2708077,Bánh nướng nhân mứt,Toaster pastry,,breakfast tart;pop tart
+2708079,,Crumb coffee cake,,coffee cake
+2708083,Thanh ngũ cốc nhân trái cây Nutri-Grain,Nutri-Grain cereal bar,,
+2708092,Thanh granola phủ sữa chua,Yogurt-coated granola bar,thanh ngũ cốc phủ sữa chua,
+2708094,Thanh yến mạch giòn Nature Valley,Nature Valley crunchy granola bar,,
+2708100,Thanh yến mạch,Oatmeal snack bar,thanh bánh yến mạch,oat bar
+2708101,Thanh granola,Granola bar,thanh ngũ cốc granola,cereal bar;muesli bar
+2708105,Thanh granola trái cây và hạt,Fruit and nut granola bar,thanh hạt dinh dưỡng,
+2708107,Thanh granola phủ sô-cô-la,Chocolate-coated granola bar,thanh ngũ cốc phủ socola,
+2708113,Thanh gạo giòn,Crisped rice cereal bar,thanh ngũ cốc gạo giòn,
+2708114,Thanh ngũ cốc ăn sáng,Breakfast bar,,
+2708120,Thanh năng lượng PowerBar,PowerBar,thanh năng lượng,energy bar
+2708122,Thanh protein sô-cô-la,Protein bar,protein bar;thanh đạm,chocolate protein bar
+2708132,Bánh quy mặn,Crackers,bánh cracker;bánh quy lạt,savory biscuits
+2708133,Bánh quy graham,Graham crackers,,digestive-style crackers
+2708140,Bánh quy ăn sáng,Breakfast biscuit,,
+2708147,Bánh quy bơ mặn,Butter crackers,bánh cracker bơ,
+2708150,Bánh quy phô mai,Cheese crackers,bánh cracker phô mai,
+2708156,Bánh crispbread,Crispbread,bánh lúa mạch đen giòn,rye crispbread
+2708159,Bánh quy sữa,Milk crackers,,milk biscuit
+2708161,Snack gạo,Rice chips,bim bim gạo,rice crisps
+2708162,Bánh gạo phồng,Puffed rice cake,bánh gạo lứt phồng,rice cake
+2708163,Bánh gạo giòn,Rice crackers,bánh gạo Nhật;bánh gạo nướng;senbei,senbei
+2708166,Bánh tráng,Rice paper,bánh đa nem;bánh tráng cuốn;bánh tráng khô,spring roll wrapper
+2708167,Bánh quy mặn,Saltine crackers,bánh cracker mặn,saltines;soda crackers
+2708169,Bánh quy mặn ngũ cốc,Multigrain saltine crackers,bánh cracker ngũ cốc,multigrain saltines
+2708170,Bánh quy ngũ cốc nguyên hạt,Multigrain crackers,bánh cracker ngũ cốc,
+2708171,Bánh quy mặn kẹp nhân,Sandwich crackers,bánh quy kẹp nhân,
+2708173,Bánh quy mặn kẹp bơ đậu phộng,Peanut butter sandwich crackers,bánh quy kẹp bơ lạc,
+2708176,Bánh quy mặn kẹp phô mai,Cheese sandwich crackers,bánh quy nhân phô mai,
+2708179,Vỏ hoành thánh chiên giòn,Fried wonton strips,da hoành thánh chiên;vằn thắn chiên giòn,crispy wonton
+2708184,Bánh quy lúa mì,Wheat crackers,,
+2708195,Bắp chiên giòn,Corn nuts,ngô chiên giòn;bắp rang giòn;ngô rang giòn,toasted corn
+2708196,Snack bắp,Corn chips,snack ngô;bim bim ngô,plain corn chips
+2708200,Snack bắp vị phô mai,Cheese puffs,snack ngô phô mai;bim bim phô mai,cheese curls;cheese corn snacks
+2708202,Bánh tortilla chiên giòn,Tortilla chips,bánh bắp chiên giòn;snack tortilla,corn tortilla chips
+2708203,Snack Cheetos phô mai,Cheetos,Cheetos;bim bim Cheetos,Cheetos cheese snacks
+2708206,Snack Doritos vị phô mai,Nacho cheese tortilla chips,Doritos phô mai,Doritos Nacho Cheese
+2708207,Snack Doritos vị ranch,Cool ranch tortilla chips,Doritos vị ranch,Doritos Cool Ranch
+2708213,Snack trộn thập cẩm,Snack mix,bim bim trộn,party mix
+2708215,Bánh pita giòn,Pita chips,pita chiên giòn,
+2708216,Bắp rang,Popcorn,bỏng ngô;ngô rang;popcorn,
+2708217,Bắp rang bơ rạp phim,Movie theater popcorn with butter,bỏng ngô rạp phim;bắp rạp chiếu phim,cinema popcorn
+2708219,Bắp rang không dầu,Air-popped popcorn,bỏng ngô không bơ,plain popcorn
+2708222,Bắp rang bơ,Buttered popcorn,bỏng ngô bơ,butter popcorn
+2708223,Bắp rang lò vi sóng,Microwave popcorn,bỏng ngô lò vi sóng,
+2708236,Bắp rang phô mai,Cheese popcorn,bỏng ngô phô mai,
+2708238,Bắp rang ngọt mặn,Kettle corn,bỏng ngô ngọt mặn,sweet and salty popcorn
+2708239,Bắp rang caramel,Caramel popcorn,bỏng ngô caramel;bắp rang bơ caramel,caramel corn
+2708240,Bắp rang caramel đậu phộng,Caramel popcorn with nuts,bỏng ngô caramel lạc,
+2708241,Bắp rang sô-cô-la,Chocolate popcorn,bỏng ngô socola,
+2708245,Snack vị hành tây,Onion-flavored rings,bim bim hành tây;snack hành,onion ring snacks
+2708246,Bánh phồng tôm,Shrimp chips,phồng tôm;bánh phồng tôm chiên,prawn crackers;shrimp crackers
+2708247,Bánh pretzel,Pretzel,pretzel,
+2708249,Bánh pretzel giòn,Hard pretzels,pretzel giòn;bánh xoắn giòn,crunchy pretzels
+2708260,Bánh pretzel phủ sô-cô-la,Chocolate-covered pretzels,pretzel socola,
+2708266,Bánh pretzel nhân bơ đậu phộng,Peanut butter-filled pretzels,pretzel nhân bơ lạc,
+2708267,Bánh pretzel mềm,Soft pretzel,bánh mì xoắn Đức,Bavarian pretzel
+2708273,Bánh pretzel mềm đường quế,Cinnamon sugar soft pretzel,pretzel quế,
+2708276,Bánh pretzel mềm phô mai,Cheese soft pretzel,pretzel phủ phô mai,
+2708290,Snack ngũ cốc,Multigrain chips,bim bim ngũ cốc,SunChips
+2708294,Bánh pancake,Pancakes,bánh kếp;bánh rán chảo,hotcakes;flapjacks
+2708306,Bánh pancake trái cây,Fruit pancakes,bánh kếp trái cây;pancake chuối,blueberry pancakes
+2708308,Bánh pancake sô-cô-la,Chocolate pancakes,pancake socola,chocolate chip pancakes
+2708312,Bánh waffle,Waffle,bánh tổ ong;bánh quế nướng khuôn,
+2708326,Bánh waffle trái cây,Fruit waffle,waffle dâu;waffle việt quất,blueberry waffle
+2708327,Bánh waffle sô-cô-la,Chocolate waffle,waffle socola,chocolate chip waffle
+2708335,Bánh mì nướng kiểu Pháp,French toast,french toast;bánh mì chiên trứng sữa;bánh mì tẩm trứng sữa,eggy bread
+2708338,Bánh mì que chiên trứng sữa,French toast sticks,french toast que,
+2708341,Bánh crepe,Crepe,bánh crêpe;crepe,
+2708343,,Chinese pancake,,mandarin pancake
+2708345,Bánh bột nếp,Glutinous rice cake,bánh gạo nếp,sticky rice cake
+2708346,Bánh idli Ấn Độ,Idli,idli,steamed rice cakes
+2708347,Bánh dosa Ấn Độ,Dosa,dosa,
+2708348,Bánh bột nếp nhân đậu,Glutinous rice cake with beans,bánh gạo nếp nhân đậu,sticky rice cake with bean filling
+2708349,,Funnel cake with powdered sugar,,
+2708351,Mì Ý rau củ luộc,Cooked vegetable pasta,nui rau củ luộc,spinach pasta;tricolor pasta
+2708352,Mì trứng luộc,Cooked egg noodles,mì sợi luộc,boiled noodles
+2708354,Mì chiên giòn,Crispy chow mein noodles,sợi mì chiên giòn,fried noodles
+2708355,Miến luộc,Cooked glass noodles,miến;bún tàu;miến đậu xanh,cellophane noodles;mung bean noodles
+2708356,Bún,Cooked rice noodles,bún tươi;sợi bún,rice vermicelli
+2708357,Mì Ý luộc,Cooked pasta,nui luộc;spaghetti luộc;mì pasta luộc,plain pasta;boiled spaghetti
+2708360,Cháo ngũ cốc,Hot cereal,ngũ cốc nấu nóng,cooked cereal
+2708361,Lúa mạch nấu chín,Cooked barley,đại mạch nấu chín,pearl barley
+2708362,Kiều mạch nấu chín,Cooked buckwheat,hạt kiều mạch nấu chín,buckwheat groats;kasha
+2708363,Cháo bắp kiểu Mỹ,Grits,cháo ngô kiểu Mỹ;grits,corn grits
+2708374,Bột bắp nấu đặc,Polenta,polenta;bột ngô nấu đặc,cornmeal mush
+2708377,Hạt kê nấu chín,Cooked millet,cơm kê,millet
+2708380,Cháo yến mạch,Oatmeal,yến mạch nấu chín,oat porridge
+2708381,Cháo yến mạch nấu nước,Oatmeal made with water,yến mạch nấu với nước,plain oatmeal
+2708383,Cháo yến mạch nấu sữa,Oatmeal made with milk,yến mạch nấu sữa tươi,milk oatmeal
+2708385,Cháo yến mạch nấu sữa hạt,Oatmeal made with plant milk,yến mạch nấu sữa thực vật,oatmeal with non-dairy milk
+2708387,Yến mạch ăn liền pha nước,Instant oatmeal made with water,,
+2708389,Yến mạch ăn liền pha sữa,Instant oatmeal made with milk,,
+2708393,Yến mạch ăn liền vị siro phong,Maple instant oatmeal,,maple oatmeal
+2708395,Yến mạch ăn liền vị trái cây,Fruit-flavored instant oatmeal,,
+2708398,Cháo yến mạch ngũ cốc,Multigrain oatmeal,,multigrain hot cereal
+2708400,Diêm mạch nấu chín,Cooked quinoa,hạt quinoa nấu chín;cơm quinoa,quinoa
+2708408,Cơm trắng,White rice,cơm tẻ;cơm gạo trắng,steamed rice;cooked white rice
+2708414,Cơm gạo lứt,Brown rice,cơm lứt,cooked brown rice
+2708415,Cháo bột gạo,Cream of rice,bột gạo nấu,rice porridge cereal
+2708416,Cơm nấu sữa,Rice cooked with milk,,milk rice
+2708417,Xôi mật ong,Sweet rice with honey,cơm nếp mật ong,honey sticky rice
+2708421,Cơm nghệ,Yellow rice,cơm vàng,turmeric rice
+2708422,Cơm nếp,Cooked glutinous rice,,
+2708424,Cơm gạo hoang,Cooked wild rice,gạo hoang dã nấu chín,wild rice
+2708433,Cháo bột lúa mì,Cream of wheat,cháo semolina,farina;semolina porridge
+2708438,Lúa mì bulgur nấu chín,Cooked bulgur,bulgur,bulgur wheat
+2708441,Couscous,Couscous,hạt couscous nấu chín,cooked couscous
+2708445,Ngũ cốc ăn sáng,Breakfast cereal,ngũ cốc ăn liền;ngũ cốc ăn với sữa,cold cereal
+2708448,Ngũ cốc vòng yến mạch,Plain O's cereal,,oat ring cereal
+2708449,Ngũ cốc viên sô-cô-la,Chocolate puff cereal,ngũ cốc cacao;ngũ cốc socola,cocoa puffs cereal
+2708450,Ngũ cốc quế,Cinnamon toast cereal,ngũ cốc vị quế,
+2708451,Ngũ cốc gạo giòn sô-cô-la,Chocolate crisped rice cereal,ngũ cốc gạo cacao,cocoa rice cereal
+2708453,Ngũ cốc bắp nướng,Corn flakes,corn flakes;ngũ cốc bắp;ngũ cốc ngô,cornflakes
+2708454,Ngũ cốc bắp phồng,Corn puff cereal,ngũ cốc ngô phồng,
+2708455,Ngũ cốc gạo giòn,Crisped rice cereal,gạo phồng ăn sáng,rice crispies
+2708456,Ngũ cốc cám lúa mì,Bran flakes,,bran cereal
+2708459,Ngũ cốc vòng trái cây,Fruit ring cereal,ngũ cốc vòng nhiều màu,fruit loops
+2708461,Ngũ cốc granola,Granola,granola;ngũ cốc nướng giòn,toasted muesli
+2708462,Ngũ cốc cụm yến mạch,Oat cluster cereal,ngũ cốc yến mạch nướng cụm,
+2708464,Ngũ cốc vòng mật ong hạnh nhân,Honey nut O's cereal,ngũ cốc vòng mật ong,honey nut oat rings
+2708465,Ngũ cốc nguyên hạt hỗn hợp,Multigrain cereal,,
+2708467,Ngũ cốc yến mạch marshmallow,Frosted oat cereal with marshmallows,,
+2708469,Ngũ cốc cám lúa mì có vị,Flavored bran flakes,,
+2708474,Ngũ cốc bắp phủ đường,Frosted corn flakes,corn flakes phủ đường,sugar-coated corn flakes
+2708477,Mầm lúa mì,Wheat germ,,
+2708479,Ngũ cốc lúa mì sợi,Shredded wheat,,
+2708485,Ngũ cốc bơ đậu phộng,Peanut butter cereal,ngũ cốc bơ lạc,
+2708486,Ngũ cốc mật ong,Honey cereal,,
+2708487,Ngũ cốc ít đường,Reduced-sugar cereal,,low-sugar cereal
+2708488,Cám lúa mì,Wheat bran,,
+2708489,Yến mạch khô,Raw oats,yến mạch cán dẹt,rolled oats;dry oatmeal
+2708505,Chilaquiles,Chilaquiles,,
+2708508,Salad taco thịt,Taco salad with meat,,beef taco salad;tostada salad with meat
+2708509,Salad taco gà,Chicken taco salad,,tostada salad with chicken
+2708514,Taco,Taco,bánh taco,
+2708515,Taco bò (bánh bắp),"Beef taco, corn tortilla",taco bò bánh ngô,hard-shell beef taco
+2708517,Taco heo (bánh bắp),"Pork taco, corn tortilla",taco thịt lợn bánh ngô,
+2708519,Taco gà (bánh bắp),"Chicken taco, corn tortilla",taco gà bánh ngô,
+2708521,Taco đậu phô mai,Bean and cheese taco,,
+2708522,Taco bò (bánh bột mì),"Beef taco, flour tortilla",taco bò vỏ mềm,soft beef taco
+2708526,Taco gà (bánh bột mì),"Chicken taco, flour tortilla",taco gà vỏ mềm,soft chicken taco
+2708529,Taco cá,Fish taco,,
+2708534,Burrito,Burrito,bánh burrito,
+2708535,Burrito bò phô mai,Beef and cheese burrito,,
+2708538,Burrito bò cơm đậu,"Beef burrito with rice, beans and cheese",,
+2708539,Burrito heo phô mai,Pork and cheese burrito,burrito thịt lợn phô mai,
+2708542,Burrito heo cơm đậu,"Pork burrito with rice, beans and cheese",burrito thịt lợn cơm đậu,
+2708543,Burrito gà phô mai,Chicken and cheese burrito,,
+2708546,Burrito gà cơm đậu,"Chicken burrito with rice, beans and cheese",,
+2708548,Burrito đậu phô mai,Bean and cheese burrito,,
+2708549,Burrito cơm đậu phô mai,"Bean, rice and cheese burrito",,
+2708555,Burrito bowl,Burrito bowl,cơm tô burrito,
+2708559,Burrito bowl thịt cơm đậu,Beef or pork burrito bowl with rice and beans,burrito bowl bò cơm đậu,
+2708563,Burrito bowl gà cơm đậu,Chicken burrito bowl with rice and beans,,
+2708564,Burrito bowl đậu,Bean burrito bowl,burrito bowl chay,vegetarian burrito bowl
+2708565,Enchilada,Enchilada,,enchiladas
+2708566,Enchilada bò,Beef enchilada,,
+2708567,Enchilada heo,Pork enchilada,enchilada thịt lợn,
+2708568,Enchilada gà,Chicken enchilada,,
+2708569,Enchilada chay,Meatless enchilada,enchilada phô mai,cheese enchilada
+2708570,Tamale,Tamale,,tamales
+2708576,Nachos,Nachos,nachos phô mai,nachos with cheese
+2708578,Nachos thịt,Nachos with meat,nachos thịt bò,beef nachos
+2708579,Nachos thịt và đậu,Nachos with meat and beans,nachos thịt bò đậu,beef and bean nachos
+2708580,Nachos gà,Chicken nachos,,
+2708582,Nachos đậu,Nachos with beans,,bean nachos
+2708585,Gordita thịt,Gordita with meat,,
+2708587,Chimichanga thịt,Chimichanga with meat,burrito chiên nhân thịt,fried meat burrito
+2708589,Chimichanga gà,Chicken chimichanga,burrito chiên nhân gà,fried chicken burrito
+2708590,Quesadilla,Quesadilla,quesadilla phô mai,cheese quesadilla
+2708592,Quesadilla thịt,Beef or pork quesadilla,quesadilla bò,meat quesadilla
+2708593,Quesadilla gà,Chicken quesadilla,,
+2708594,Quesadilla rau củ,Vegetable quesadilla,quesadilla chay,
+2708600,Taquito thịt,Beef or pork taquito,taquito bò,meat flauta
+2708601,Taquito gà,Chicken taquito,,chicken flauta
+2708603,Fajita,Fajita,,fajitas
+2708604,Fajita gà,Chicken fajita,,
+2708605,Fajita thịt,Beef or pork fajita,fajita bò,steak fajita
+2708606,Fajita tôm,Shrimp fajita,,prawn fajita
+2708607,Fajita rau củ,Vegetable fajita,fajita chay,
+2708608,Pupusa phô mai,Cheese pupusa,,
+2708609,Pupusa đậu,Pupusa with beans,,bean pupusa
+2708610,Pupusa thịt,Pupusa with meat,,
+2708615,Pizza phô mai (đế mỏng),"Cheese pizza, thin crust",,
+2708622,Pizza thêm phô mai (đế mỏng),"Extra cheese pizza, thin crust",pizza nhiều phô mai đế mỏng,
+2708629,Pizza rau củ phô mai (đế mỏng),"Veggie pizza, thin crust",pizza chay đế mỏng,"vegetarian pizza, thin crust"
+2708639,Pizza pepperoni (đế mỏng),"Pepperoni pizza, thin crust",pizza xúc xích pepperoni đế mỏng,
+2708650,Pizza thịt (đế mỏng),"Pizza with meat, thin crust",,
+2708657,Pizza nhiều thịt (đế mỏng),"Meat lovers pizza, thin crust",,"extra meat pizza, thin crust"
+2708663,Pizza thịt và rau củ (đế mỏng),"Pizza with meat and vegetables, thin crust",pizza thập cẩm đế mỏng,"supreme pizza, thin crust;combination pizza, thin crust"
+2708669,Pizza Hawaii (đế mỏng),"Hawaiian pizza, thin crust",pizza thịt và dứa đế mỏng;pizza giăm bông dứa đế mỏng,"ham and pineapple pizza, thin crust"
+2708674,Pizza không phô mai (đế mỏng),"Pizza without cheese, thin crust",,
+2708676,Pizza trắng phô mai (đế mỏng),"White cheese pizza, thin crust",pizza phô mai không sốt cà đế mỏng,pizza bianca
+2708678,Pizza trắng rau củ (đế mỏng),"White pizza with vegetables, thin crust",,
+2708680,Pizza trắng thịt phô mai (đế mỏng),"White pizza with meat, thin crust",,
+2708684,Calzone phô mai,Cheese calzone,pizza gấp nhân phô mai,
+2708685,Calzone thịt phô mai,Calzone with meat and cheese,pizza gấp nhân thịt phô mai,
+2708700,Chả giò chay kiểu Hoa,Vegetable egg roll,nem rán chay kiểu Hoa,meatless egg roll
+2708701,Chả giò tôm kiểu Hoa,Shrimp egg roll,nem rán tôm kiểu Hoa,
+2708702,Chả giò thịt kiểu Hoa,Pork or beef egg roll,nem rán thịt kiểu Hoa,meat egg roll
+2708703,Chả giò gà kiểu Hoa,Chicken egg roll,nem rán gà kiểu Hoa,
+2708705,Hoành thánh chiên,Fried wontons or dumplings,vằn thắn chiên;sủi cảo chiên;gyoza chiên,pot stickers;fried gyoza
+2708706,Hoành thánh chay chiên,Fried vegetable dumplings,sủi cảo chay chiên;vằn thắn chay chiên,vegetable pot stickers
+2708707,Hoành thánh chiên nhân cua phô mai,Crab rangoon,hoành thánh cua phô mai,crab and cream cheese wontons
+2708708,Sủi cảo hấp,Steamed dumplings,hoành thánh hấp;há cảo hấp,steamed wontons
+2708709,Bánh empanada,Empanada,empanada,
+2708710,Bánh empanada không thịt,Meatless empanada,,vegetable empanada
+2708711,Bánh empanada bò,Beef empanada,,
+2708713,Bánh empanada gà,Chicken empanada,,
+2708719,Bánh crepe mặn nhân thịt,Crepe with meat,crepe nhân thịt,savory meat crepe
+2708720,Bánh pierogi,Pierogi,sủi cảo Ba Lan,Polish dumplings
+2708721,Gnocchi phô mai,Cheese gnocchi,,ricotta gnocchi
+2708722,Gnocchi khoai tây,Potato gnocchi,,
+2708723,,Knish,,
+2708724,Bánh bao nhân thịt,Steamed bun with meat filling,bánh bao thịt,baozi;meat bao bun
+2708725,Bánh bao nhân chay,"Steamed bun, no meat",,vegetarian bao bun
+2708727,,Egg and cheese pastry,,
+2708728,,Meat-filled pastry,,meat pasty
+2708729,,Spanakopita,,Greek spinach pie
+2708730,Bánh samosa,Samosa,samosa,
+2708731,Quiche thịt,Quiche with meat,bánh quiche thịt,quiche Lorraine
+2708732,Quiche cải bó xôi,Spinach quiche,quiche rau bina,
+2708733,Quiche phô mai,Cheese quiche,bánh quiche phô mai,
+2708734,,Hot pocket sandwich,,filled turnover
+2708735,,Meatless hot pocket,,
+2708737,,Ham hot pocket,,
+2708739,,Pizza pocket,,pizza roll
+2708744,,Biscuits and gravy,,biscuit with sausage gravy
+2708750,Lasagna thịt,Lasagna with meat,lasagna bò bằm,beef lasagna;meat lasagne
+2708755,Lasagna thịt rau bina,Lasagna with meat and spinach,lasagna thịt cải bó xôi,
+2708756,Lasagna gà,Chicken lasagna,,
+2708758,Lasagna phô mai (không thịt),"Lasagna, no meat",lasagna không thịt,cheese lasagna
+2708759,Lasagna rau củ,Vegetable lasagna,lasagna chay,vegetarian lasagna
+2708763,Ravioli nhân thịt,Meat ravioli,,
+2708764,Ravioli nhân thịt sốt cà chua,Meat ravioli in tomato sauce,,
+2708766,Ravioli nhân thịt sốt kem,Meat ravioli in cream sauce,,
+2708767,Ravioli nhân phô mai,Cheese ravioli,,
+2708768,Ravioli nhân phô mai sốt cà chua,Cheese ravioli in tomato sauce,,
+2708771,Ravioli nhân phô mai sốt kem,Cheese ravioli in cream sauce,,
+2708772,Ravioli nhân phô mai rau bina,Spinach and cheese ravioli,ravioli nhân phô mai cải bó xôi,spinach and ricotta ravioli
+2708776,,Cheese manicotti in tomato sauce,,
+2708780,,Cheese-stuffed pasta shells in tomato sauce,,stuffed shells
+2708785,Tortellini nhân thịt sốt cà chua,Meat tortellini in tomato sauce,,
+2708787,Tortellini nhân phô mai sốt cà chua,Cheese tortellini in tomato sauce,,
+2708790,Tortellini nhân thịt,Meat tortellini,,
+2708791,Tortellini nhân phô mai sốt kem,Cheese tortellini in cream sauce,,
+2708792,Tortellini nhân phô mai,Cheese tortellini,,
+2708794,Tortellini nhân rau bina,Spinach tortellini,tortellini nhân cải bó xôi,
+2708795,Cannelloni nhân phô mai rau bina,Spinach and cheese cannelloni,cannelloni nhân phô mai cải bó xôi,spinach and ricotta cannelloni
+2708796,Hủ tiếu xào thịt rau củ,Chow fun with meat and vegetables,phở xào kiểu Quảng Đông,wide rice noodles with meat and vegetables
+2708797,Hủ tiếu xào chay,Chow fun with vegetables,phở xào chay,vegetable chow fun
+2708799,Mì xào chay (lo mein),Vegetable lo mein,lo mein chay,
+2708800,Mì xào tôm (lo mein),Shrimp lo mein,lo mein tôm,
+2708801,Mì xào thịt heo (lo mein),Pork lo mein,lo mein heo;mì xào thịt lợn,
+2708802,Mì xào bò (lo mein),Beef lo mein,lo mein bò,
+2708803,Mì xào gà (lo mein),Chicken lo mein,lo mein gà,
+2708804,Pad Thái,Pad Thai,phở xào Thái;hủ tiếu xào Thái,Thai stir-fried rice noodles
+2708805,Pad Thái chay,Vegetarian pad Thai,phở xào Thái chay,
+2708806,Pad Thái gà,Chicken pad Thai,phở xào Thái gà,
+2708807,Pad Thái hải sản,Seafood pad Thai,phở xào Thái hải sản,shrimp pad Thai
+2708808,Pad Thái thịt,Pad Thai with meat,phở xào Thái thịt,
+2708811,Nui phô mai,Macaroni and cheese,mì ống phô mai;mac and cheese,mac and cheese
+2708815,Nui phô mai ăn liền,Instant mac and cheese,mì ống phô mai ăn liền,microwave mac and cheese
+2708817,Nui phô mai cá ngừ,Mac and cheese with tuna,mì ống phô mai cá ngừ,
+2708818,Nui phô mai thịt,Mac and cheese with meat,mì ống phô mai thịt,
+2708820,Nui phô mai cà chua,Mac and cheese with tomato,mì ống phô mai cà chua,
+2708821,Nui phô mai xúc xích,Mac and cheese with hot dogs,mì ống phô mai xúc xích,
+2708823,Nui phô mai gà,Mac and cheese with chicken,mì ống phô mai gà,
+2708825,Mì Ý sốt thịt bằm phô mai,Pasta with meat sauce and cheese,spaghetti thịt bằm phô mai,
+2708826,Mì Ý sốt cà chua phô mai,Pasta with tomato sauce and cheese,spaghetti sốt cà chua phô mai,
+2708827,Mì Ý rau củ (không sốt),"Pasta with vegetables, no sauce",,
+2708828,Mì Ý,Pasta with sauce,pasta,
+2708830,Mì Ý sốt cà chua,Pasta with tomato sauce,spaghetti sốt cà chua,pasta marinara
+2708833,Mì Ý sốt cà chua rau củ,Pasta with tomato sauce and vegetables,spaghetti sốt cà chua rau củ,
+2708837,Mì Ý sốt thịt bằm,Pasta with meat sauce,mì Ý sốt bò bằm;spaghetti bolognese;mì Ý bolognese,spaghetti bolognese;pasta bolognese
+2708843,Mì Ý gà sốt cà chua,Pasta with tomato sauce and chicken,spaghetti gà sốt cà chua,
+2708849,Mì Ý hải sản sốt cà chua,Pasta with tomato sauce and seafood,spaghetti hải sản sốt cà chua,seafood marinara pasta
+2708855,Mì Ý sốt kem,Pasta with cream sauce,spaghetti sốt kem;spaghetti carbonara;mì ý carbonara;carbonara;creamy bacon pasta;Spaghetti carbonara,creamy pasta;pasta alfredo
+2708858,Mì Ý sốt kem rau củ,Pasta with cream sauce and vegetables,spaghetti sốt kem rau củ,creamy vegetable pasta
+2708861,Mì Ý sốt kem thịt,Pasta with cream sauce and meat,spaghetti sốt kem thịt,creamy pasta with meat
+2708867,Mì Ý gà sốt kem,Pasta with cream sauce and chicken,spaghetti gà sốt kem,chicken alfredo;creamy chicken pasta
+2708873,Mì Ý hải sản sốt kem,Pasta with cream sauce and seafood,spaghetti hải sản sốt kem,creamy seafood pasta
+2708932,Salad nui sốt mayonnaise,Macaroni salad with mayonnaise,salad mì ống sốt mayonnaise,macaroni salad
+2708941,Salad nui trứng,Pasta salad with egg,salad mì ống trứng,macaroni salad with egg
+2708942,Salad nui cá ngừ,Tuna pasta salad,salad mì ống cá ngừ,tuna macaroni salad
+2708944,Salad nui tôm,Shrimp pasta salad,salad mì ống tôm,shrimp macaroni salad
+2708946,Salad nui gà,Chicken pasta salad,salad mì ống gà,chicken macaroni salad
+2708947,Salad nui phô mai,Pasta salad with cheese,salad mì ống phô mai,
+2708948,Salad nui thịt,Pasta salad with meat,salad mì ống thịt,
+2708950,Cơm trộn Hàn Quốc,Bibimbap,bibimbap;cơm trộn;bibimbap bò;korean mixed rice bowl,Korean mixed rice
+2708951,Cơm chiên chay,Vegetable fried rice,cơm rang chay,vegetarian fried rice
+2708952,Cơm chiên,Fried rice,cơm rang,
+2708953,Cơm chiên thịt gà,Chicken fried rice,cơm rang thịt gà,
+2708954,Cơm chiên thịt heo,Pork fried rice,cơm rang thịt lợn,
+2708955,Cơm chiên bò,Beef fried rice,cơm rang bò,
+2708956,Cơm chiên tôm,Shrimp fried rice,cơm rang tôm,prawn fried rice
+2708957,Bánh gạo cay Hàn Quốc,Tteokbokki,tteokbokki;tokbokki;bánh gạo cay;bánh gạo hàn quốc;tteokbokki phô mai;spicy rice cakes;korean rice cakes;Tokbokki,spicy Korean rice cakes
+2708958,Cơm adobo Philippines,Filipino adobo with rice,,
+2708959,Sushi,Sushi,,
+2708960,Sushi cuộn bơ,Avocado sushi roll,maki bơ,avocado maki
+2708961,Sushi cuộn California,California roll,cơm cuộn California,
+2708962,Sushi cuộn lươn,Eel sushi roll,maki lươn,unagi roll
+2708963,Sushi cuộn cá hồi,Salmon sushi roll,maki cá hồi,salmon maki
+2708964,Sushi cuộn tôm,Shrimp sushi roll,maki tôm,prawn sushi roll
+2708965,Sushi cuộn cá ngừ,Tuna sushi roll,maki cá ngừ,tuna maki
+2708966,Sushi cuộn rau củ,Vegetable sushi roll,sushi cuộn chay,vegetable maki
+2708967,Sushi cua,Crab nigiri sushi,nigiri cua,
+2708968,Sushi lươn,Eel nigiri sushi,nigiri lươn,unagi nigiri
+2708969,Sushi cá hồi,Salmon nigiri sushi,nigiri cá hồi,sake nigiri
+2708970,Sushi tôm,Shrimp nigiri sushi,nigiri tôm,ebi nigiri
+2708971,Sushi cá ngừ,Tuna nigiri sushi,nigiri cá ngừ,maguro nigiri
+2708972,Sushi trứng,Egg nigiri sushi,nigiri trứng,tamago nigiri
+2708981,Cháo thịt,Congee with meat,cháo thịt bằm,meat rice porridge
+2708982,Cháo thịt rau củ,Congee with meat and vegetables,cháo thịt bằm rau củ,
+2708983,Cháo rau củ,Congee with vegetables,cháo rau,vegetable rice porridge
+2708984,Cháo trứng,Congee with egg,,egg rice porridge
+2708985,Cơm biryani rau củ,Vegetable biryani,biryani rau củ;biryani chay,
+2708990,Cơm trắng với đậu,Beans and white rice,cơm đậu,rice and beans
+2708992,Cơm đậu với thịt,Beans and rice with meat,cơm đậu thịt,
+2708993,Cơm đậu đỏ,Kidney beans and white rice,cơm trắng với đậu đỏ,red beans and rice
+2708994,Cơm đậu đen,Black beans and white rice,cơm trắng với đậu đen,black beans and rice
+2708997,Cơm trắng trộn bắp,White rice with corn,cơm trắng trộn ngô,
+2709000,Cơm trắng trộn đậu Hà Lan,White rice with peas,,
+2709006,Cơm trắng trộn đậu Hà Lan cà rốt,White rice with peas and carrots,,
+2709009,Cơm trắng sốt cà chua,White rice with tomato sauce,cơm sốt cà chua,tomato rice
+2709012,Cơm trắng trộn rau xanh,White rice with leafy greens,,
+2709027,Cơm trắng trộn rau củ,White rice with vegetables,,
+2709031,Cơm trắng đậu lăng,White rice with lentils,,
+2709032,Cơm nước cốt dừa,Coconut rice,cơm nấu nước cốt dừa,rice cooked in coconut milk
+2709035,Cơm gạo lứt đậu đen,Black beans and brown rice,cơm lứt đậu đen,
+2709064,Lá nho cuốn cơm,Stuffed grape leaves with rice,dolma chay,vegetarian dolma;dolmades
+2709069,Cơm gạo lứt trộn rau củ,Brown rice with vegetables,,
+2709071,Cơm viên chiên,Rice croquette,,
+2709072,Ớt chuông nhồi thịt,Stuffed pepper with meat,,
+2709073,Ớt chuông nhồi cơm và thịt,Stuffed pepper with rice and meat,,
+2709074,Ớt chuông nhồi cơm,Stuffed pepper with rice,,
+2709075,Cà chua nhồi cơm và thịt,Stuffed tomato with rice and meat,,
+2709076,Cà chua nhồi cơm,Stuffed tomato with rice,,
+2709077,Cơm pilaf,Rice pilaf,,pilau rice
+2709085,Cơm đỏ kiểu Mexico,Mexican rice,cơm Mexico,Spanish rice
+2709088,Cơm đỏ Mexico thịt bò,Mexican rice with ground beef,,Spanish rice with ground beef
+2709093,Cơm trắng sốt phô mai,White rice with cheese sauce,cơm sốt phô mai,cheesy rice
+2709096,Cơm trắng chan sốt nâu,White rice with gravy,cơm trắng sốt gravy,
+2709099,Cơm trắng trộn nước tương,White rice with soy sauce,cơm trắng xì dầu,
+2709118,Cơm trắng trộn rau củ sốt nước tương,White rice with vegetables in soy sauce,,
+2709128,Upma Ấn Độ,Upma,,semolina upma
+2709129,Bánh dosa nhân khoai tây,Masala dosa,dosa có nhân,filled dosa
+2709130,Vada,Vada,bánh đậu lăng chiên Ấn Độ,medu vada;Indian lentil fritter
+2709131,Salad tabbouleh,Tabbouleh,,tabouli
+2709132,Sandwich rau củ,Vegetable sandwich on white bread,sandwich chay,veggie sandwich
+2709133,Sandwich rau củ phô mai,Vegetable and cheese sandwich,,
+2709134,Sandwich rau củ bánh mì nguyên cám,Vegetable sandwich on wheat bread,,
+2709136,Wrap rau củ,Vegetable wrap,bánh wrap rau củ,veggie wrap
+2709137,Bánh mì phết mứt,Jam sandwich,bánh mì sandwich mứt,jelly sandwich
+2709147,Súp lúa mạch,Barley soup,,
+2709149,Súp mì gà,Chicken noodle soup,súp gà nấu mì,
+2709151,,Matzo ball soup,,
+2709152,Mì gói nấu nước,Instant noodle soup,mì ăn liền nấu nước;mì tôm nấu nước,instant ramen soup
+2709154,Mì ramen bò,Beef ramen,ramen bò,
+2709155,Mì ramen gà,Chicken ramen,ramen gà,
+2709156,Mì ramen cá,Fish ramen,ramen cá,
+2709157,Mì ramen chay,Vegetarian ramen,ramen chay,
+2709158,Mì ramen thịt trứng,Ramen with meat and egg,ramen thịt trứng,
+2709159,Mì ramen chay trứng,Vegetarian ramen with egg,ramen chay trứng,
+2709161,Súp mì sợi Mexico,Sopa de fideo,sopa de fideo,Mexican noodle soup
+2709162,Súp tortilla Mexico,Tortilla soup,,Mexican tortilla soup
+2709164,Quýt clementine,Clementine,quýt Úc không hạt,
+2709165,Bưởi chùm,Grapefruit,bưởi chùm đỏ;bưởi đỏ Mỹ,
+2709167,Tắc,Kumquat,quất;trái tắc;quả quất;trái hạnh,cumquat
+2709168,Chanh vàng,Lemon,chanh tây;chanh Mỹ,
+2709170,Chanh,Lime,chanh xanh;chanh ta;trái chanh;quả chanh,
+2709171,Cam,Orange,trái cam;quả cam;cam sành;cam vàng,raw orange
+2709174,Cam đóng hộp trong siro,Canned oranges in syrup,quýt hộp nước đường;cam hộp,canned mandarin oranges
+2709175,Quýt,Tangerine,trái quýt;quả quýt;quýt đường,mandarin orange
+2709176,Nước ép bưởi chùm,Grapefruit juice,nước ép bưởi hồng,fresh grapefruit juice
+2709181,Nước cốt chanh vàng,Fresh lemon juice,nước cốt chanh tây,
+2709182,Nước cốt chanh vàng đóng chai,Bottled lemon juice,,
+2709184,Nước cốt chanh,Fresh lime juice,nước cốt chanh xanh,
+2709185,Nước cốt chanh đóng chai,Bottled lime juice,,
+2709186,Nước ép cam,Orange juice,,OJ
+2709187,Nước cam vắt,Freshly squeezed orange juice,cam vắt;nước cam tươi,fresh orange juice
+2709188,Nước cam đóng hộp,Packaged orange juice,nước cam đóng chai;nước cam hộp giấy,carton orange juice
+2709193,Nước ép quýt,Tangerine juice,nước quýt,mandarin juice
+2709195,Trái cây sấy,Dried mixed fruit,hoa quả sấy;trái cây sấy dẻo,dried fruit
+2709196,Táo sấy,Dried apple,táo sấy dẻo;táo tây sấy,dried apple rings
+2709197,Mơ sấy,Dried apricots,mơ khô;mơ tây sấy,
+2709198,Việt quất sấy,Dried blueberries,việt quất khô,
+2709199,Cherry sấy,Dried cherries,anh đào sấy;cherry khô,
+2709200,Chuối sấy giòn,Banana chips,chuối sấy;chuối lát sấy,dried banana chips
+2709202,Nam việt quất sấy,Dried cranberries,nam việt quất khô,
+2709203,Chà là,Dates,quả chà là;trái chà là;chà là khô,date fruit
+2709204,Sung Mỹ khô,Dried figs,quả sung khô;sung sấy khô,
+2709205,Xoài sấy dẻo,Dried mango,xoài sấy,
+2709206,Đu đủ sấy,Dried papaya,đu đủ sấy dẻo,
+2709207,Đào sấy,Dried peaches,đào sấy dẻo;đào khô,
+2709208,Lê sấy,Dried pears,lê sấy dẻo;lê khô,
+2709210,Thơm sấy,Dried pineapple,dứa sấy;khóm sấy;dứa sấy dẻo,
+2709211,Mận khô,Prunes,mận sấy khô;mận tây khô,dried plums
+2709212,Nho khô,Raisins,nho sấy khô,
+2709213,Trái cây tươi,Fresh fruit,hoa quả tươi,raw fruit
+2709214,Trái cây ngâm chua,Pickled fruit,trái cây ngâm chua ngọt,
+2709215,Táo,Apple,táo tây;trái táo;quả táo;trái bom,raw apple
+2709216,Sốt táo,Applesauce,xốt táo;táo nghiền,apple sauce
+2709217,Sốt táo không đường,Unsweetened applesauce,táo nghiền không đường,
+2709220,Táo nướng,Baked apple,táo đút lò,
+2709221,Mơ,Apricot,quả mơ;trái mơ;mơ tây,fresh apricots
+2709223,Trái bơ,Avocado,quả bơ;bơ sáp;bơ booth,raw avocado
+2709224,Chuối,Banana,trái chuối;quả chuối;chuối già;chuối tiêu,raw banana
+2709225,Chuối nướng,Baked banana,,
+2709226,Dưa lưới,Cantaloupe,dưa lưới ruột cam;dưa vàng,muskmelon;rockmelon
+2709228,Khế,Starfruit,trái khế;quả khế,star fruit;carambola
+2709229,Cherry ngâm siro,Maraschino cherries,cherry ngâm đường,cocktail cherries
+2709231,Cherry,Cherries,quả anh đào;trái cherry;anh đào,sweet cherries
+2709234,Thanh long,Dragon fruit,trái thanh long;quả thanh long,pitaya
+2709235,Sung Mỹ,Fresh figs,quả sung Mỹ;trái sung Mỹ;sung ngọt,figs
+2709237,Nho,Grapes,trái nho;quả nho;nho tươi,fresh grapes
+2709238,Ổi,Guava,trái ổi;quả ổi;ổi xá lị,
+2709239,Kiwi,Kiwi,trái kiwi;quả kiwi;kiwi xanh,kiwifruit
+2709240,Vải,Lychee,trái vải;quả vải;vải thiều,litchi
+2709241,Dưa lê,Honeydew melon,dưa mật;dưa lưới ruột xanh,honeydew
+2709242,Xoài,Mango,xoài chín;trái xoài;quả xoài;xoài cát,fresh mango
+2709245,Xuân đào,Nectarine,quả xuân đào;trái xuân đào,nectarines
+2709246,Đu đủ,Papaya,đu đủ chín;trái đu đủ;quả đu đủ,pawpaw
+2709248,Chanh dây,Passion fruit,chanh leo;mác mác;trái chanh dây,
+2709249,Đào,Peach,trái đào;quả đào;đào tươi,fresh peach
+2709251,Đào ngâm đóng hộp,Canned peaches in syrup,đào ngâm siro;đào hộp,canned peaches
+2709254,Lê,Pear,trái lê;quả lê,raw pear
+2709255,Lê châu Á,Asian pear,lê Hàn Quốc;lê nâu;lê Nashi,nashi pear;Korean pear
+2709257,Lê đóng hộp trong siro,Canned pears in syrup,lê ngâm đóng hộp,canned pears
+2709259,Hồng,Persimmon,trái hồng;quả hồng;hồng giòn,kaki;fuyu persimmon
+2709260,Thơm,Pineapple,dứa;khóm;trái thơm;quả dứa,fresh pineapple
+2709262,Thơm đóng hộp trong siro,Canned pineapple in syrup,dứa đóng hộp;thơm hộp;dứa ngâm nước đường,canned pineapple
+2709265,Mận bắc,Plum,mận Hà Nội;mận hậu;mận Mỹ,plums
+2709267,Lựu,Pomegranate,trái lựu;quả lựu;hạt lựu,pomegranate seeds
+2709269,Me,Tamarind,me chín;trái me;quả me,
+2709270,Dưa hấu,Watermelon,trái dưa hấu;quả dưa hấu,
+2709272,Quả mọng đông lạnh,Frozen mixed berries,trái mọng đông lạnh,frozen berries
+2709273,Mâm xôi đen,Blackberries,phúc bồn tử đen,fresh blackberries
+2709275,Việt quất,Blueberries,quả việt quất;trái việt quất;blueberry,fresh blueberries
+2709277,Việt quất đông lạnh,Frozen blueberries,,
+2709279,Nam việt quất,Cranberries,quả nam việt quất;mạn việt quất,fresh cranberries
+2709280,Sốt nam việt quất,Cranberry sauce,xốt nam việt quất,
+2709281,Phúc bồn tử,Raspberries,mâm xôi đỏ;quả mâm xôi,fresh raspberries
+2709283,Dâu tây,Strawberries,trái dâu tây,
+2709284,Dâu tây đóng hộp,Canned strawberries,,
+2709286,,Ambrosia salad,,ambrosia
+2709288,Salad trái cây,Fruit salad,trái cây thập cẩm;hoa quả thập cẩm;đĩa trái cây,fresh fruit salad
+2709290,Trái cây hỗn hợp đóng hộp,Canned fruit cocktail in syrup,cocktail trái cây hộp;trái cây hộp,canned fruit cocktail
+2709292,Trái cây đông lạnh,Frozen mixed fruit,hoa quả đông lạnh,frozen fruit
+2709293,Salad táo,Apple salad with dressing,salad táo sốt mayonnaise,Waldorf salad
+2709294,Táo bọc đường,Candied apple,táo phủ kẹo đường,candy apple;toffee apple
+2709295,Trái cây phủ sô-cô-la,Chocolate-covered fruit,trái cây nhúng socola,chocolate-dipped fruit
+2709296,Salad trái cây sốt mayonnaise,Fruit salad with mayonnaise,trái cây trộn mayonnaise,creamy fruit salad
+2709303,Salad trái cây kem tươi,Fruit salad with whipped cream,trái cây trộn kem tươi,
+2709307,Guacamole,Guacamole,sốt bơ guacamole;bơ dầm kiểu Mexico,avocado dip
+2709308,Guacamole cà chua,Guacamole with tomatoes,,
+2709309,Sốt chutney,Chutney,,
+2709312,Kem que nước ép trái cây,Frozen fruit juice bar,kem trái cây tươi,fruit bar
+2709314,Kem trái cây sorbet,Sorbet,sorbet,fruit sorbet
+2709315,Nước ép trái cây,Fruit juice,nước ép hoa quả,
+2709316,Nước ép trái cây hỗn hợp,Mixed fruit juice,nước ép mix;nước ép thập cẩm,fruit juice blend
+2709319,Nước táo ép đục (cider không cồn),Apple cider (non-alcoholic),,sweet cider;cloudy apple juice
+2709320,Nước ép táo,Apple juice,nước táo ép;nước táo,
+2709323,Nước ép việt quất,Blueberry juice,nước việt quất,
+2709324,Nước ép nam việt quất không đường,Unsweetened cranberry juice,,pure cranberry juice
+2709325,Nước ép nho,Grape juice,nước nho,
+2709327,Nước ép đu đủ,Papaya juice,,
+2709328,Nước cốt chanh dây,Passion fruit juice,nước cốt chanh leo;nước ép chanh dây không đường,pure passion fruit juice
+2709329,Nước ép dứa,Pineapple juice,nước ép thơm;nước ép khóm;nước thơm,
+2709330,Nước ép lựu,Pomegranate juice,nước lựu,
+2709331,Nước ép mận khô,Prune juice,,
+2709332,Nước ép dâu tây,Strawberry juice,nước ép dâu,
+2709333,Nước ép dưa hấu,Watermelon juice,nước dưa hấu,
+2709334,Sinh tố trái cây không sữa,Dairy-free fruit smoothie,sinh tố hoa quả không sữa,fruit smoothie without dairy
+2709339,Sinh tố trái cây đóng chai,Bottled fruit smoothie,sinh tố đóng chai,
+2709340,Nước trái cây đóng hộp có đường,Fruit nectar,,
+2709341,Nước ép mơ,Apricot nectar,nước mơ tây,apricot juice
+2709342,Nước ép chuối,Banana nectar,,banana juice
+2709343,Nước ép dưa lưới,Cantaloupe nectar,nước ép dưa vàng,melon juice
+2709344,Nước ép ổi,Guava nectar,nước ổi,guava juice
+2709345,Nước ép xoài,Mango nectar,nước xoài,mango juice
+2709346,Nước ép đào,Peach nectar,nước đào,peach juice
+2709348,Nước chanh dây,Passion fruit drink,nước chanh leo;nước ép chanh dây có đường,passion fruit nectar;passion fruit juice drink
+2709349,Nước ép lê,Pear nectar,nước lê,pear juice
+2709350,Nước mãng cầu xiêm,Soursop nectar,nước mãng cầu gai;nước ép mãng cầu,soursop juice;guanabana juice
+2709351,Giấm ăn,Vinegar,dấm ăn,
+2709382,Khoai tây,Potatoes,củ khoai tây,
+2709383,Khoai tây nướng,Baked potato,khoai tây nướng nguyên củ,jacket potato
+2709421,Snack khoai tây,Potato chips,khoai tây chiên lát;khoai tây lát;bim bim khoai tây,crisps
+2709423,Snack khoai tây vị BBQ,Barbecue potato chips,snack khoai tây vị thịt nướng,BBQ chips
+2709424,Snack khoai tây vị kem hành,Sour cream and onion potato chips,snack khoai tây kem chua hành,
+2709425,Snack khoai tây vị phô mai,Cheese potato chips,bim bim khoai tây phô mai,
+2709426,Snack khoai tây có vị,Flavored potato chips,snack khoai tây tảo biển,flavoured crisps
+2709427,Snack khoai tây lượn sóng,Ruffled potato chips,khoai tây lát gợn sóng,ridged potato chips;crinkle crisps
+2709432,Khoai tây lát đóng ống,Stacked potato crisps,snack khoai tây ống;khoai tây lát hộp tròn,canister potato chips
+2709434,Snack khoai tây nướng,Baked potato chips,khoai tây lát nướng,
+2709436,Snack khoai tây ít béo,Reduced-fat potato chips,,
+2709444,Snack khoai tây que,Potato sticks,khoai tây que giòn,shoestring potatoes
+2709447,Rau củ sấy,Vegetable chips,rau củ sấy giòn;snack rau củ,veggie chips;vegetable crisps
+2709450,Khoai tây đút lò sốt kem,Scalloped potatoes,khoai tây nướng sốt kem;gratin khoai tây,potatoes au gratin;potato gratin
+2709451,Khoai tây đút lò sốt kem với thịt,Scalloped potatoes with meat,,
+2709458,Khoai tây chiên,Homemade french fries,khoai tây rán;khoai tây chiên nhà làm,french fries;homemade chips
+2709459,Khoai tây cọng nướng,Oven-baked fries,khoai tây nướng lò dạng que,baked fries;oven chips
+2709461,Khoai tây chiên (thức ăn nhanh),Fast food french fries,khoai tây chiên fast food,fast food fries
+2709462,Khoai tây chiên nhà hàng,Restaurant french fries,,restaurant fries
+2709469,Khoai tây chiên phủ phô mai,Cheese fries,khoai tây chiên sốt phô mai,fries with cheese
+2709470,Khoai tây chiên sốt thịt phô mai,Chili cheese fries,,
+2709474,Khoai tây áp chảo,Home fries,khoai tây xào áp chảo,pan-fried potatoes
+2709476,Khoai tây xào rau củ,Home fries with vegetables,khoai tây áp chảo rau củ,
+2709478,Bánh hash brown (thức ăn nhanh),Fast food hash brown,hash brown,hash brown patty
+2709483,Khoai tây bào chiên,Hash browns,khoai tây hash brown;khoai tây sợi áp chảo,homemade hash browns
+2709484,Khoai tây bào chiên phô mai,Hash browns with cheese,hash brown phô mai,cheesy hash browns
+2709490,Khoai tây nướng phô mai thịt xông khói,Loaded potato skins,,potato skins with cheese and bacon
+2709494,Khoai tây nghiền sốt nâu (thức ăn nhanh),Fast food mashed potatoes with gravy,khoai tây nghiền tiệm gà rán,
+2709497,Khoai tây nghiền phô mai,Mashed potatoes with cheese,,cheesy mashed potatoes
+2709498,Khoai tây nghiền sốt nâu,Mashed potatoes with gravy,khoai tây nghiền sốt gravy,
+2709499,Khoai tây nghiền,Mashed potatoes,khoai tây nghiền bơ sữa,mashed potato
+2709510,Chả khoai tây chiên,Potato patty,khoai tây nghiền chiên,fried potato patty
+2709511,Khoai tây viên chiên,Tater tots,khoai tây viên,potato tots;potato puffs
+2709525,Khoai tây nướng bơ,Baked potato with butter,,
+2709526,Khoai tây nướng kem chua,Baked potato with sour cream,,
+2709527,Khoai tây nướng phô mai,Baked potato with cheese,,cheesy baked potato
+2709528,Khoai tây nướng nhân thịt,Baked potato with meat,,
+2709529,Khoai tây nướng sốt chili,Baked potato with chili,,
+2709530,Khoai tây nướng rau củ,Baked potato with vegetables,,
+2709531,Salad khoai tây trứng,Potato salad with egg,,egg potato salad
+2709541,Salad khoai tây kiểu Đức,German potato salad,,
+2709542,Salad khoai tây,Potato salad,khoai tây trộn mayonnaise,
+2709552,Bánh khoai tây chiên,Potato pancake,bánh khoai tây bào,latke;latkes
+2709554,Khoai tây hầm,Stewed potatoes,,
+2709555,Khoai tây hầm cà chua,Stewed potatoes with tomatoes,,
+2709556,Súp khoai tây,Potato soup,súp kem khoai tây;Creamy potato soup,cream of potato soup
+2709557,Súp khoai tây thịt,Potato soup with meat,súp khoai tây với thịt,
+2709560,Chuối tá quạ sống,Raw plantain,chuối táo quạ,plantain
+2709563,Chuối xanh chiên giòn,Plantain chips,snack chuối xanh;chuối xanh sấy giòn,plantain crisps
+2709564,Khoai mì luộc,Cooked cassava,sắn luộc;củ mì luộc,cooked yuca
+2709565,Khoai mì chiên,Yuca fries,sắn chiên;khoai mì chiên que,cassava fries
+2709567,Khoai môn luộc,Cooked taro,khoai sọ luộc;khoai môn hấp,boiled taro
+2709568,Fufu,Fufu,,foufou
+2709569,Khoai môn sấy,Taro chips,khoai môn chiên giòn;snack khoai môn;khoai môn sấy giòn,taro crisps
+2709571,Lá củ dền xào,Cooked beet greens,,
+2709573,Cải rapini xào,Cooked broccoli rabe,,rapini;broccoli raab
+2709574,Cải cầu vồng sống,Raw Swiss chard,cải cầu vồng,chard
+2709575,Cải cầu vồng xào,Cooked Swiss chard,,cooked chard
+2709582,,Cooked collard greens,,collards
+2709588,Rau bồ công anh,Raw dandelion greens,lá bồ công anh,dandelion leaves
+2709590,Xà lách romaine,Romaine lettuce,rau diếp romaine;xà lách lô mai,cos lettuce
+2709591,Salad Caesar (không sốt),Caesar salad without dressing,,
+2709593,Rau xanh luộc,Boiled greens,rau luộc,steamed greens
+2709596,Rau xanh xào,Sautéed greens,rau xào,greens cooked with oil
+2709599,Cải xoăn sống,Raw kale,cải kale;cải xoăn kale,kale
+2709603,Cải xoăn xào,Sautéed kale,cải kale xào,cooked kale
+2709606,Cải bẹ xanh sống,Raw mustard greens,cải bẹ xanh;cải xanh;cải cay,mustard greens
+2709610,Cải bẹ xanh xào,Cooked mustard greens,cải xanh xào;cải cay xào,
+2709613,Xà lách tím radicchio,Radicchio,radicchio,red chicory
+2709614,Cải bó xôi sống,Raw spinach,rau bina sống;rau chân vịt sống,
+2709618,Cải bó xôi xào,Spinach cooked with oil,rau bina xào;rau chân vịt xào,sauteed spinach
+2709628,Cải bó xôi sốt kem,Creamed spinach,rau bina sốt kem,
+2709629,,Spinach souffle,,
+2709631,Palak paneer,Palak paneer,cà ri phô mai cải bó xôi,saag paneer
+2709632,,Chana saag,,chickpeas with spinach
+2709633,Lá khoai môn nấu chín,Cooked taro leaves,lá môn nấu chín,
+2709639,Cải xoong sống,Raw watercress,cải xoong;xà lách xoong;xà lách xon,watercress
+2709640,Cải xoong xào,Cooked watercress,xà lách xoong xào,
+2709641,Rau đay nấu chín,Cooked jute leaves,,
+2709642,Rau lang xào,Cooked sweet potato leaves,rau khoai lang xào,
+2709643,Bông cải xanh sống,Raw broccoli,súp lơ xanh sống,
+2709650,Bông cải xanh xào,Broccoli cooked with oil,súp lơ xanh xào,sautéed broccoli;stir-fried broccoli
+2709656,Bông cải xanh chiên bột,Fried broccoli,súp lơ xanh chiên bột,battered broccoli
+2709658,Cải làn xào,Cooked Chinese broccoli,cải rổ xào;cải làn xào tỏi,gai lan;kai lan;Chinese kale
+2709659,Súp bông cải xanh phô mai,Broccoli cheese soup,súp súp lơ xanh phô mai,broccoli cheddar soup
+2709660,Cà rốt sống,Raw carrot,cà rốt tươi,carrot sticks
+2709661,Salad cà rốt,Carrot salad,salad cà rốt bào,shredded carrot salad
+2709667,Cà rốt xào,Carrots cooked with oil,,sautéed carrots
+2709677,Cà rốt áo bơ đường,Glazed carrots,cà rốt áo đường,honey glazed carrots
+2709682,Nước ép củ dền,Beet juice,nước củ dền,beetroot juice
+2709683,Nước ép cà rốt,Carrot juice,nước cà rốt,
+2709684,Đậu Hà Lan cà rốt luộc,Boiled peas and carrots,,peas and carrots
+2709688,Đậu Hà Lan cà rốt xào,Peas and carrots cooked with oil,,
+2709692,Bí đỏ xào,Cooked pumpkin,bí ngô xào;bí rợ xào,
+2709694,Bí đỏ luộc,Boiled winter squash,bí ngô luộc;bí rợ luộc;bí hồ lô luộc,boiled butternut squash
+2709697,Khoai lang,Sweet potato,khoai lang nấu chín;củ khoai lang,cooked sweet potato
+2709699,Khoai lang nướng,Baked sweet potato,khoai lang nướng lò;khoai nướng;baked sweet potato;Roasted sweet potato,roasted sweet potato
+2709704,Khoai lang ngào đường,Candied sweet potatoes,khoai lang ngào,candied yams
+2709708,Khoai lang nghiền,Mashed sweet potatoes,,sweet potato casserole
+2709710,Khoai lang sấy,Sweet potato chips,khoai lang sấy giòn;snack khoai lang;khoai lang lát chiên giòn,sweet potato crisps
+2709712,Khoai lang chiên,Sweet potato fries,khoai lang rán;khoai lang chiên que;bánh khoai lang chiên;khoai lang kén;khoai lang lắc;Fried sweet potato,homemade sweet potato fries
+2709713,Khoai lang chiên nhà hàng,Restaurant sweet potato fries,khoai lang chiên (thức ăn nhanh),fast food sweet potato fries
+2709715,Khoai lang viên chiên,Sweet potato tots,khoai lang viên,
+2709718,Súp bí đỏ,Pumpkin soup,súp kem bí đỏ;súp bí ngô;creamy pumpkin soup;pumpkin soup;Cream of pumpkin soup,cream of pumpkin soup
+2709719,Cà chua,Tomatoes,cà chua tươi;cà chua sống,raw tomatoes
+2709721,Cà chua nấu chín,Cooked tomatoes,,
+2709725,Cà chua xanh chiên,Fried green tomatoes,cà chua xanh chiên bột,
+2709726,Cà chua xanh muối chua,Pickled green tomatoes,cà chua xanh ngâm chua,
+2709727,Cà chua khô,Sun-dried tomatoes,cà chua sấy khô,dried tomatoes
+2709728,Nước ép cà chua,Tomato juice,nước cà chua,
+2709733,Tương cà,Ketchup,sốt cà chua ketchup;tương cà chua,catsup;tomato ketchup
+2709735,Tương ớt,Chili sauce,tương ớt cà chua;tương ớt chinsu;tương ớt chin su;tương ớt cholimex,tomato chili sauce;chilli sauce;bottled chili sauce
+2709736,Sốt salsa,Salsa,salsa cà chua;xốt salsa,tomato salsa
+2709737,Salsa tươi (pico de gallo),Pico de gallo,pico de gallo,fresh tomato salsa
+2709740,Sốt taco,Taco sauce,,
+2709741,,Red enchilada sauce,,
+2709742,,Green enchilada sauce,,
+2709743,Sốt salsa xanh,Salsa verde,salsa xanh,green salsa
+2709744,Tương ớt sriracha,Sriracha chili sauce,sốt cay Thái;tương ớt Thái,sriracha;sriracha sauce;hot Thai sauce
+2709745,Sốt cà chua mì Ý,Tomato pasta sauce,sốt mì Ý;xốt spaghetti,spaghetti sauce;marinara sauce
+2709746,Sốt mì Ý rau củ,Pasta sauce with vegetables,,vegetable spaghetti sauce
+2709749,Sốt vodka cà chua kem,Vodka sauce,sốt kem cà chua vodka,creamy vodka tomato sauce
+2709750,Sốt BBQ,Barbecue sauce,sốt thịt nướng;xốt BBQ,BBQ sauce
+2709751,Sốt Buffalo,Buffalo sauce,xốt Buffalo,
+2709752,Sốt bít tết,Steak sauce,sốt bò bít tết;xốt steak,
+2709753,,Cocktail sauce,,seafood cocktail sauce
+2709756,Salad cà chua dưa leo,Tomato and cucumber salad,salad cà chua dưa chuột,
+2709757,Súp cà chua,Tomato soup,,
+2709758,Súp kem cà chua,Cream of tomato soup,,creamy tomato soup
+2709761,Sandwich cà chua,Tomato sandwich on white bread,,
+2709765,Mầm cỏ linh lăng,Alfalfa sprouts,rau mầm alfalfa,
+2709766,Atiso,Artichoke,a-ti-sô;bông atiso;hoa atiso,globe artichoke
+2709767,Măng tây sống,Raw asparagus,,
+2709768,Giá sống,Raw bean sprouts,giá đỗ sống;giá đậu xanh;giá đỗ,mung bean sprouts
+2709769,Đậu que sống,Raw green beans,đậu cô ve sống;đậu ve sống,raw string beans
+2709770,Củ dền sống,Raw beet,củ dền;củ dền đỏ,beetroot
+2709772,Cải Brussels sống,Raw Brussels sprouts,bắp cải tí hon sống,
+2709773,Bắp cải sống,Raw cabbage,bắp cải trắng;cải bắp sống,green cabbage
+2709774,Cải thảo sống,Raw Chinese cabbage,cải thảo,napa cabbage
+2709775,Bắp cải tím sống,Raw red cabbage,bắp cải tím,purple cabbage
+2709777,Bông cải trắng sống,Raw cauliflower,súp lơ trắng sống;hoa lơ sống,
+2709778,Cần tây sống,Raw celery,cần tây;cần tây cọng,celery sticks
+2709779,Củ thì là,Raw fennel bulb,củ hồi;thì là tây,fennel
+2709780,Húng quế,Fresh basil,lá basil;rau quế,basil leaves
+2709781,Hẹ tây,Fresh chives,,
+2709782,Ngò rí,Fresh cilantro,rau mùi;mùi ta;rau ngò,coriander leaves
+2709783,Bắp sống,Raw corn,ngô sống;bắp ngọt sống;ngô ngọt tươi,raw sweetcorn
+2709784,Dưa leo,Cucumber,dưa chuột;trái dưa leo;quả dưa chuột,raw cucumber
+2709786,Tỏi tươi,Raw garlic,tỏi sống;củ tỏi,fresh garlic
+2709787,Củ sắn nước,Jicama,củ đậu,yam bean
+2709788,Su hào sống,Raw kohlrabi,su hào,kohlrabi
+2709789,Xà lách,Lettuce,rau xà lách;rau diếp,raw lettuce
+2709790,Xà lách mỡ,Butter lettuce,xà lách búp mỡ,Boston lettuce;Bibb lettuce
+2709791,Rau rocket,Arugula,rau arugula;xà lách rocket;cải lông,rocket
+2709792,Xà lách hỗn hợp,Mixed salad greens,rau salad hỗn hợp,spring mix;mesclun
+2709793,Nấm mỡ sống,Raw mushrooms,nấm tươi;nấm mỡ,button mushrooms
+2709794,Hành lá,Green onion,hành hoa;hành xanh,scallion;spring onion
+2709795,Hành tây sống,Raw onion,hành tây,onion
+2709796,Ngò tây,Fresh parsley,mùi tây;rau mùi tây,
+2709797,Đậu Hà Lan tươi,Raw green peas,đậu Hà Lan hạt tươi,garden peas
+2709798,Ớt tươi,Raw hot peppers,ớt cay;trái ớt,fresh chilies
+2709800,Ớt chuông xanh,Raw green bell pepper,ớt chuông xanh sống;ớt Đà Lạt xanh,green capsicum;sweet green pepper
+2709801,Ớt chuông đỏ,Raw red bell pepper,ớt chuông đỏ sống;ớt Đà Lạt đỏ,red capsicum;sweet red pepper
+2709803,Củ cải đỏ,Radish,củ cải đỏ nhỏ,raw radish;red radish
+2709805,Rong biển tươi,Raw seaweed,tảo biển tươi,
+2709806,Đậu Hà Lan quả sống,Raw snow peas,đậu Hà Lan vỏ sống,mangetout
+2709807,Bí ngòi vàng,Raw yellow squash,bí ngồi vàng,yellow summer squash
+2709808,Bí ngòi xanh,Raw zucchini,bí ngồi xanh;bí ngòi sống,zucchini;courgette
+2709809,Củ cải turnip,Raw turnip,,turnip
+2709810,Nước ép rau củ,Mixed vegetable juice,nước ép rau củ hỗn hợp,vegetable juice
+2709811,Nước ép cần tây,Celery juice,nước cần tây,
+2709812,Salad bông cải xanh thịt xông khói,Broccoli bacon salad,salad súp lơ thịt xông khói,loaded broccoli salad
+2709815,Salad bắp cải trộn mayonnaise,Coleslaw,coleslaw;salad bắp cải,slaw
+2709816,Bắp cải trộn dầu giấm,Cabbage salad,bắp cải trộn giấm,
+2709818,Dưa leo trộn giấm kiểu Nhật,Cucumber namasu,namasu dưa leo;dưa chuột trộn giấm kiểu Nhật,Japanese cucumber salad
+2709819,Salad dưa leo sốt kem chua,Cucumber salad with sour cream,salad dưa chuột kem chua,creamy cucumber salad
+2709821,Dưa leo trộn giấm,Cucumber salad with vinegar,dưa chuột trộn giấm;dưa chuột bóp giấm,vinegar cucumber salad
+2709822,Salad rau trộn (không sốt),Garden salad without dressing,salad rau củ không sốt,tossed salad without dressing
+2709824,Salad rau trái bơ (không sốt),"Garden salad with avocado, no dressing",salad bơ không sốt,
+2709825,Salad rau phô mai (không sốt),"Garden salad with cheese, no dressing",,
+2709826,Salad rau trứng (không sốt),"Garden salad with egg, no dressing",,
+2709827,Salad rau trứng phô mai (không sốt),"Garden salad with egg and cheese, no dressing",,
+2709829,,Seven-layer salad,,
+2709830,Salad Hy Lạp (không sốt),"Greek salad, no dressing",,
+2709831,Salad cải bó xôi (không sốt),"Spinach salad, no dressing",salad rau bina không sốt,
+2709832,Salad Cobb (không sốt),"Cobb salad, no dressing",,
+2709833,Nước nha đam,Aloe vera drink,nước lô hội;nước nha đam đóng chai,aloe vera juice
+2709841,Măng tây xào,Asparagus cooked with oil,măng tây xào tỏi,sautéed asparagus
+2709847,Măng xào,Cooked bamboo shoots,măng tươi xào,bamboo shoots
+2709859,Đậu que xào,Green beans cooked with oil,đậu cô ve xào;đậu ve xào,sauteed green beans
+2709869,Đậu que chiên bột,Fried green beans,đậu cô ve chiên bột,battered green beans
+2709871,Giá xào,Cooked bean sprouts,giá đỗ xào,stir-fried bean sprouts
+2709875,Củ dền xào,Beets cooked with oil,,cooked beets
+2709878,Khổ qua xào,Cooked bitter melon,mướp đắng xào,cooked bitter gourd
+2709879,Sa kê nấu chín,Cooked breadfruit,sa kê luộc,
+2709884,Cải Brussels xào,Cooked Brussels sprouts,bắp cải tí hon xào,roasted Brussels sprouts
+2709886,Củ ngưu bàng nấu chín,Cooked burdock root,ngưu bàng;củ ngưu bàng,gobo
+2709888,Cải thảo xào,Cooked Chinese cabbage,,stir-fried napa cabbage
+2709891,Bắp cải xào,Cabbage cooked with oil,cải bắp xào,stir-fried cabbage
+2709893,Bắp cải tím xào,Cooked red cabbage,cải bắp tím xào,braised red cabbage
+2709896,Xương rồng xào,Cooked cactus pads,lá xương rồng nấu chín,nopales
+2709902,Bông cải trắng xào,Cauliflower cooked with oil,súp lơ trắng xào;hoa lơ xào,sautéed cauliflower
+2709906,Cần tây xào,Cooked celery,,
+2709908,Su su xào,Cooked chayote,trái su su xào,christophine
+2709917,Bắp xào,Corn cooked with oil,ngô xào;bắp ngọt xào,sautéed corn
+2709923,Bắp sốt kem,Creamed corn,ngô sốt kem;bắp nấu kem,cream-style corn
+2709928,Dưa leo xào,Cooked cucumber,dưa chuột xào,
+2709930,Cà tím xào,Cooked eggplant,cà dái dê xào,cooked aubergine
+2709931,Bông bí xào,Cooked squash blossoms,hoa bí xào;bông điên điển xào,cooked sesbania flowers
+2709933,Bắp hạt nấu mềm,Hominy,bắp hominy,
+2709934,Su hào xào,Cooked kohlrabi,,
+2709935,Tỏi tây,Leeks,boa-rô;hành boa-rô;hành ba rô,cooked leeks
+2709936,Củ sen nấu chín,Cooked lotus root,củ sen luộc;củ sen,lotus root
+2709937,Nấm luộc,Boiled mushrooms,nấm hấp,steamed mushrooms
+2709941,Nấm xào,Sautéed mushrooms,nấm mỡ xào,mushrooms cooked with oil
+2709943,Nấm đông cô khô nấu chín,Cooked dried shiitake mushrooms,nấm hương khô nấu chín;nấm đông cô,"dried Asian mushrooms, cooked"
+2709944,Đậu bắp luộc,Boiled okra,đậu bắp hấp;mướp tây luộc,steamed okra
+2709947,Đậu bắp xào,Okra cooked with oil,đậu bắp xào tỏi;mướp tây xào,sautéed okra
+2709950,Hành tây luộc,Boiled onions,,
+2709951,Hành tây xào,Sautéed onions,,fried onions
+2709954,Củ hủ dừa,Hearts of palm,cổ hũ dừa;đọt dừa non,palm hearts
+2709955,Củ cải vàng nấu chín,Cooked parsnips,củ parsnip,parsnips
+2709966,Đậu Hà Lan xào,Green peas cooked with oil,đậu Hà Lan hạt xào,cooked green peas
+2709976,Ớt chuông xanh xào,Cooked green bell pepper,,cooked green capsicum
+2709977,Ớt chuông đỏ xào,Cooked red bell pepper,,cooked red capsicum
+2709978,Ớt cay nấu chín,Cooked hot peppers,,
+2709979,,Pimiento,,pimento
+2709982,Dưa bắp cải kiểu Đức,Sauerkraut,bắp cải muối chua kiểu Đức;sauerkraut,
+2709986,Đậu Hà Lan quả xào,Stir-fried snow peas,đậu Hà Lan vỏ xào,cooked snow peas
+2709988,Rong biển khô,Dried seaweed,tảo biển khô,
+2709990,Rong biển xào,Cooked seaweed,rong biển nấu chín,
+2709991,Bí ngòi luộc,Boiled zucchini,bí ngồi luộc,steamed zucchini
+2709997,Bí ngòi xào,Zucchini cooked with oil,bí ngồi xào,sautéed zucchini
+2710001,Bí sợi mì nấu chín,Cooked spaghetti squash,bí spaghetti,
+2710003,Củ năng,Water chestnuts,mã thầy;củ mã thầy,water chestnut
+2710004,Bí đao nấu chín,Cooked winter melon,bí xanh nấu chín;bí đao xào,cooked wax gourd;cooked ash gourd
+2710006,,Yeast extract spread,,Marmite;Vegemite
+2710009,Salad đậu que,Green bean salad,salad đậu cô ve,string bean salad
+2710011,Ớt chuông xào hành tây,Sautéed peppers and onions,,peppers and onions
+2710026,Đậu Hà Lan và bắp luộc,Boiled peas and corn,đậu Hà Lan và ngô luộc,peas and corn
+2710028,Ratatouille,Ratatouille,rau củ hầm kiểu Pháp,
+2710029,Rau củ hầm,Stewed vegetables,,vegetable stew mix
+2710031,Bông cải xanh và trắng luộc,Boiled broccoli and cauliflower,súp lơ xanh trắng luộc,steamed broccoli and cauliflower
+2710033,Bông cải cà rốt luộc,"Boiled broccoli, cauliflower and carrots",súp lơ cà rốt luộc,"steamed broccoli, cauliflower and carrots"
+2710034,Bông cải cà rốt xào,"Broccoli, cauliflower and carrots cooked with oil",súp lơ cà rốt xào,
+2710035,Rau củ thập cẩm luộc,Boiled Asian vegetables,rau củ luộc thập cẩm,steamed Asian vegetables
+2710036,Rau củ xào thập cẩm,Stir-fried Asian vegetables,rau xào thập cẩm,vegetable stir-fry
+2710037,La hán chay,Buddha's delight,rau củ xào chay thập cẩm;La Hán trai,jai;monk's food
+2710039,Atiso nhồi,Stuffed artichokes,,
+2710040,,Green bean casserole,,
+2710041,Đậu que xào Tứ Xuyên,Szechuan green beans,đậu cô ve xào Tứ Xuyên,Sichuan dry-fried green beans
+2710042,Bông cải trắng chiên bột,Fried cauliflower,súp lơ trắng chiên bột,battered cauliflower
+2710043,Ớt nhồi phô mai kiểu Mexico,Chiles rellenos with cheese,chile relleno phô mai,cheese-stuffed peppers
+2710045,Ớt jalapeño nhồi phô mai,Stuffed jalapeno pepper,,jalapeno popper
+2710047,Bánh bắp chiên,Corn fritter,bánh ngô chiên,
+2710048,Cà tím chiên bột,Fried eggplant,cà tím tẩm bột chiên;cà tím chiên giòn,fried aubergine
+2710049,Sốt cà tím nghiền,Eggplant dip,baba ganoush,baba ganoush
+2710050,Cà tím đút lò kiểu Parma,Eggplant parmesan,cà tím parmigiana,eggplant parmigiana
+2710051,Cà tím nướng phô mai sốt cà,Eggplant with cheese and tomato sauce,,
+2710052,Nấm nhồi,Stuffed mushrooms,,
+2710053,Nấm chiên giòn,Fried mushrooms,nấm chiên bột;nấm chiên xù,breaded mushrooms
+2710054,Đậu bắp chiên,Fried okra,đậu bắp chiên giòn;đậu bắp chiên bột,
+2710055,Hành tây chiên giòn,Onion rings,hành tây chiên bột;hành tây chiên vòng,fried onion rings
+2710056,Salad đậu Hà Lan,Pea salad,,
+2710058,Bí ngòi chiên bột,Fried zucchini,bí ngồi chiên;bí ngòi chiên giòn,fried summer squash;fried courgette
+2710063,Rau củ hầm,Vegetable stew,,
+2710064,Rau củ xào kiểu chop suey,Vegetable chop suey,chop suey chay,
+2710065,Tempura rau củ,Vegetable tempura,rau củ chiên tempura;rau củ tẩm bột chiên,
+2710066,Pakora,Pakora,rau củ chiên bột kiểu Ấn,vegetable pakora
+2710067,Cà ri rau củ,Vegetable curry,cà ri chay,
+2710068,Cơm cà ri rau củ,Vegetable curry with rice,cơm cà ri chay,
+2710069,Mì xào chay kiểu Hoa (chow mein),Vegetable chow mein,chow mein chay,
+2710070,Đậu que ngâm chua,Pickled green beans,đậu cô ve ngâm chua,dilly beans
+2710071,Củ dền ngâm giấm,Pickled beets,củ dền ngâm chua,pickled beetroot
+2710072,Cần tây ngâm chua,Pickled celery,cần tây ngâm giấm,
+2710074,Bông cải trắng ngâm chua,Pickled cauliflower,súp lơ ngâm chua,
+2710075,Bắp cải muối chua,Pickled cabbage,dưa bắp cải;cải bắp muối,
+2710076,Bắp cải tím ngâm chua,Pickled red cabbage,bắp cải tím muối chua,
+2710077,Kim chi,Kimchi,kim chi cải thảo;kimchi Hàn Quốc,kimchee
+2710079,Dưa leo muối băm,Pickle relish,relish dưa leo;dưa chuột muối băm,sweet relish
+2710080,Dưa leo ngâm chua ngọt,Sweet pickles,dưa chuột ngâm chua ngọt,bread and butter pickles
+2710081,Cà tím ngâm chua,Pickled eggplant,cà tím muối,pickled aubergine
+2710082,Gừng ngâm chua,Pickled ginger,gừng hồng;gừng ngâm giấm;gừng ăn sushi,sushi ginger;gari
+2710083,,Prepared horseradish,,horseradish
+2710084,Nấm ngâm giấm,Pickled mushrooms,nấm ngâm chua,marinated mushrooms
+2710085,Mù tạt,Mustard,mù tạc,
+2710086,Sốt chấm mù tạt mật ong,Honey mustard dip,,
+2710087,Đậu bắp ngâm chua,Pickled okra,đậu bắp muối chua,
+2710089,Ô liu xanh,Green olives,quả ô liu xanh;trái ô liu xanh,
+2710090,Ô liu đen,Black olives,quả ô liu đen;trái ô liu đen,
+2710091,Ô liu nhồi,Stuffed olives,ô liu xanh nhồi ớt,pimento-stuffed olives
+2710092,Sốt ô liu tapenade,Olive tapenade,tapenade,olive spread
+2710093,Sốt ớt cay loãng,Hot pepper sauce,tabasco;sốt tabasco,hot sauce;tabasco sauce
+2710094,Ớt chuông ngâm giấm,Pickled sweet peppers,ớt chuông ngâm chua,pickled bell peppers
+2710095,Ớt ngâm giấm,Pickled hot peppers,ớt ngâm;ớt ngâm chua,pickled chili peppers
+2710096,Ớt jalapeño,Jalapeño peppers,ớt Mexico,jalapeños
+2710097,Dưa leo muối chua,Pickled cucumber,dưa chuột muối;dưa chuột bao tử ngâm giấm;dưa leo ngâm giấm,pickles;dill pickles;gherkins
+2710098,Dưa leo muối chiên bột,Fried pickles,dưa chuột muối chiên,deep-fried pickles
+2710099,Củ cải ngâm chua,Pickled radish,củ cải muối chua;củ cải ngâm giấm,pickled daikon
+2710100,Rong biển ngâm chua,Pickled seaweed,rong biển ngâm giấm,
+2710101,Đồ chua,Pickled vegetables,dưa góp;rau củ ngâm chua,mixed pickles
+2710103,Mù tạt xanh (wasabi),Wasabi paste,wasabi;mù tạt wasabi,
+2710105,Súp củ dền,Borscht,súp borscht;súp củ dền Nga,beet soup;beetroot soup
+2710106,Súp lạnh gazpacho,Gazpacho,gazpacho,cold tomato soup
+2710107,Súp kem nấm,Cream of mushroom soup,súp nấm kem,creamy mushroom soup
+2710108,Súp hành tây kiểu Pháp,French onion soup,súp hành tây,onion soup
+2710109,Súp kem rau củ,Cream of vegetable soup,,creamy vegetable soup
+2710110,Canh rong biển,Seaweed soup,súp rong biển,
+2710113,Súp rau củ,Vegetable soup,,
+2710114,Súp minestrone,Minestrone,súp rau củ kiểu Ý,Italian vegetable soup
+2710115,Súp bò,Beef soup,súp thịt bò,
+2710116,Súp rau củ nấu thịt,Vegetable soup with meat,,vegetable beef soup
+2710144,Cà tím đút lò thịt băm,Eggplant and meat casserole,,moussaka;aubergine and meat casserole
+2710151,Sinh tố rau củ và trái cây,Fruit and vegetable smoothie,sinh tố rau và trái cây,green smoothie
+2710152,Sinh tố rau củ,Vegetable smoothie,sinh tố rau xanh;sinh tố rau,veggie smoothie
+2710154,Bơ,Butter,bơ lạt;bơ mặn;bơ động vật,
+2710158,Bơ thực vật,Margarine,magarin;bơ margarine,vegan butter
+2710166,Mỡ heo,Lard,mỡ lợn;mỡ nước,pork fat
+2710168,Bơ ghee,Ghee,bơ trong;bơ tinh khiết,clarified butter
+2710169,Sốt tỏi,Garlic sauce,xốt tỏi,
+2710170,Sốt bơ chanh,Lemon butter sauce,xốt bơ chanh,
+2710171,Sốt hollandaise,Hollandaise sauce,xốt hollandaise,
+2710172,Sốt phết sandwich,Sandwich spread,,
+2710173,Sốt tartar,Tartar sauce,xốt tartar,tartare sauce
+2710174,,Horseradish sauce,,creamy horseradish
+2710175,Sốt pesto,Pesto,xốt pesto;sốt húng quế pesto,basil pesto
+2710176,,Fry sauce,,
+2710178,Sốt cà ri,Curry sauce,xốt cà ri,
+2710180,Dầu ăn,Vegetable oil,dầu thực vật,cooking oil
+2710181,Dầu hạnh nhân,Almond oil,,
+2710182,Dầu dừa,Coconut oil,,
+2710183,Dầu bắp,Corn oil,dầu ngô,
+2710185,Dầu hạt lanh,Flaxseed oil,,linseed oil
+2710186,Dầu ô liu,Olive oil,dầu olive,
+2710187,Dầu đậu phộng,Peanut oil,dầu lạc,groundnut oil
+2710188,Dầu hạt cải,Canola oil,dầu cải,rapeseed oil
+2710190,Dầu mè,Sesame oil,dầu vừng,
+2710191,Dầu đậu nành,Soybean oil,dầu đậu tương,soya oil
+2710192,Dầu hướng dương,Sunflower oil,dầu hạt hướng dương,
+2710193,Dầu óc chó,Walnut oil,dầu quả óc chó,
+2710195,Sốt trộn salad,Salad dressing,nước sốt salad;xốt salad,
+2710197,Sốt phô mai xanh,Blue cheese dressing,xốt phô mai xanh,Roquefort dressing
+2710199,Sốt Caesar,Caesar dressing,xốt Caesar;nước sốt salad Caesar,
+2710200,,Coleslaw dressing,,
+2710201,Sốt salad kiểu Pháp,French dressing,,Catalina dressing
+2710202,Sốt mù tạt mật ong,Honey mustard dressing,xốt mù tạt mật ong,
+2710204,Sốt mayonnaise,Mayonnaise,mayonnaise;xốt mayonnaise,mayo
+2710205,Mayonnaise chay,Vegan mayonnaise,xốt mayonnaise thuần chay,vegan mayo
+2710206,Sốt salad kiểu Nga,Russian dressing,,
+2710208,Sốt bơ trộn salad,Avocado dressing,sốt trái bơ,
+2710210,,Poppy seed dressing,,
+2710211,Sốt mè trộn salad,Sesame dressing,sốt mè rang;xốt mè rang,roasted sesame dressing
+2710212,Sốt ranch,Ranch dressing,xốt ranch,
+2710213,Sốt Thousand Island,Thousand Island dressing,sốt ngàn đảo;xốt ngàn đảo,
+2710221,Mayonnaise ít béo,Light mayonnaise with olive oil,mayonnaise giảm béo,reduced-fat mayonnaise
+2710228,Sốt ướp kiểu Hàn Quốc,Korean marinade,nước ướp thịt Hàn Quốc,Korean dressing
+2710258,Đường trắng,White sugar,đường cát trắng;đường kính;đường tinh luyện,granulated sugar;table sugar
+2710259,Đường bột,Powdered sugar,đường xay;đường icing,icing sugar;confectioners' sugar
+2710260,Đường nâu,Brown sugar,,
+2710261,Đường quế,Cinnamon sugar,,
+2710263,Đường sucralose,Sucralose powder,đường ăn kiêng sucralose,sucralose sweetener
+2710264,Đường cỏ ngọt,Stevia powder,đường stevia;cỏ ngọt stevia,stevia;stevia sweetener
+2710266,Đường la hán quả,Monk fruit sweetener,đường quả la hán,monk fruit powder
+2710267,Đường ăn kiêng dạng bột,Powdered sugar substitute,chất tạo ngọt dạng bột,powdered sweetener
+2710268,Đường ăn kiêng dạng lỏng,Liquid sugar substitute,chất tạo ngọt dạng lỏng,liquid sweetener
+2710271,Đường aspartame,Aspartame powder,đường ăn kiêng aspartame,aspartame sweetener
+2710273,Siro pancake,Pancake syrup,siro ăn bánh kếp,table syrup
+2710274,Siro bắp,Corn syrup,siro ngô;mật bắp,glucose syrup
+2710276,Siro sô-cô-la,Chocolate syrup,xi-rô socola,
+2710278,Nước đường,Simple syrup,siro đường,sugar syrup
+2710279,Siro dâu pha nước,Strawberry drink syrup,xi-rô dâu,strawberry syrup
+2710281,Mật ong,Honey,mật ong rừng,
+2710282,Siro agave,Agave syrup,mật cây thùa;si-rô cây thùa,agave nectar
+2710283,Mật mía,Molasses,rỉ mật;mật rỉ đường,treacle
+2710284,Sốt caramel,Caramel sauce,sốt caramel rưới kem,butterscotch sauce;caramel topping
+2710285,Sốt sô-cô-la rưới kem,Chocolate topping,sốt fudge sô-cô-la,hot fudge sauce
+2710289,Bơ hạt phỉ sô-cô-la,Chocolate hazelnut spread,sô-cô-la phết bánh mì;bơ hạt phỉ cacao,hazelnut cocoa spread
+2710290,Kem phủ bánh sô-cô-la,Chocolate icing,,chocolate frosting
+2710291,Kem phủ bánh màu trắng,White icing,kem đường trang trí bánh,vanilla frosting
+2710294,Sốt chấm sô-cô-la,Chocolate dip,sốt chấm socola,chocolate fondue
+2710296,Sốt chua ngọt,Sweet and sour sauce,xốt chua ngọt,
+2710298,Sốt mận,Duck sauce,,plum sauce
+2710300,Mứt thạch trái cây,Fruit jelly spread,mứt jelly,grape jelly
+2710301,Mứt trái cây,Jam,mứt phết bánh mì;mứt dâu,strawberry jam;preserves
+2710303,Mứt cam,Marmalade,mứt vỏ cam,orange marmalade
+2710304,Mứt không đường,Sugar-free jam,mứt ăn kiêng,
+2710307,Mứt ổi cô đặc,Guava paste,,goiabada
+2710309,Nhân đậu đỏ ngọt,Sweet red bean paste,đậu đỏ sên đường,anko
+2710310,Thạch rau câu,Gelatin dessert,thạch;rau câu;thạch gelatin,jelly;jello
+2710311,Thạch trái cây,Gelatin dessert with fruit,rau câu trái cây,fruit jelly
+2710313,Thạch không đường,Sugar-free gelatin dessert,rau câu không đường,sugar-free jello
+2710315,Thạch đậu đỏ Nhật Bản,Yokan,yokan,red bean jelly
+2710316,,Haupia,,Hawaiian coconut pudding
+2710317,,Italian ice,,water ice
+2710320,Kem đá trái cây,Popsicle,kem que trái cây;kem cây đá,ice pop;ice lolly
+2710323,Đá bào siro,Snow cone,đá bào;đá bào xi-rô,shaved ice
+2710325,Kẹo ngọt,Candy,kẹo các loại,sweets
+2710326,Hạnh nhân bọc sô-cô-la,Chocolate-covered almonds,hạnh nhân phủ socola,
+2710328,Sô-cô-la sữa,Milk chocolate,socola sữa;chocolate sữa;kẹo sô-cô-la,chocolate bar
+2710330,Sô-cô-la hạt,Milk chocolate with nuts,socola hạnh nhân;sô-cô-la sữa có hạt,chocolate with almonds
+2710331,Sô-cô-la gạo giòn,Chocolate with crisped rice,sô-cô-la ngũ cốc;socola gạo giòn,crispy rice chocolate bar
+2710332,Sô-cô-la nhân bánh quy,Cookie-filled chocolate bar,socola bánh xốp,chocolate wafer bar
+2710333,Sô-cô-la chip,Chocolate chips,hạt sô-cô-la;socola chip,
+2710334,Cốm rắc bánh,Sprinkles,hạt đường màu trang trí;cốm màu trang trí bánh,
+2710336,Sô-cô-la đen,Dark chocolate,socola đen;chocolate đen,
+2710338,Sô-cô-la đen có hạt,Dark chocolate with nuts,socola đen hạnh nhân,
+2710339,Sô-cô-la trắng,White chocolate,socola trắng;chocolate trắng,
+2710340,Kẹo fudge sô-cô-la,Chocolate fudge,kẹo mềm sô-cô-la,fudge
+2710341,Sô-cô-la nhân caramel,Caramel-filled chocolate,socola caramel,
+2710342,Sô-cô-la nhân caramel và hạt,Chocolate with caramel and nuts,socola caramel đậu phộng,
+2710343,Sô-cô-la nhân dừa,Coconut-filled chocolate,socola dừa,
+2710344,Sô-cô-la nhân kem,Cream-filled chocolate,socola nhân kem,chocolate cream
+2710346,Sô-cô-la nhân nougat và đậu phộng,Chocolate bar with nougat and nuts,thanh sô-cô-la đậu phộng,
+2710347,Sô-cô-la nhân bơ đậu phộng,Peanut butter chocolate cup,socola bơ lạc,peanut butter cup
+2710348,Sô-cô-la trái cây khô,Chocolate with dried fruit,nho khô bọc sô-cô-la,chocolate-covered raisins
+2710349,Sô-cô-la không đường,Sugar-free chocolate,socola ăn kiêng,
+2710351,Bánh laddu Ấn Độ,Ladoo,laddu,laddu
+2710352,Kẹo cam thảo,Licorice,kẹo cam thảo dẻo,liquorice
+2710353,Kẹo marshmallow,Marshmallows,kẹo xốp;kẹo dẻo xốp,
+2710354,Kẹo caramel,Caramel candy,kẹo sữa caramel;kẹo toffee mềm,caramels
+2710355,Kẹo nougat hạt,Nougat with nuts,kẹo nuga,
+2710356,Đậu phộng bọc sô-cô-la,Chocolate-covered peanuts,lạc bọc sô-cô-la;đậu phộng phủ socola,
+2710357,Kẹo đậu phộng,Peanut brittle,kẹo lạc;kẹo đậu phộng giòn,
+2710358,Kẹo bạc hà,Mints,kẹo the bạc hà,mint candy;peppermint
+2710359,Kẹo dẻo,Gummy candy,kẹo dẻo trái cây;kẹo gấu dẻo,gummies;gummy bears
+2710360,Kẹo cứng,Hard candy,kẹo trái cây cứng,boiled sweets
+2710361,Kẹo mút,Lollipop,kẹo que,sucker
+2710362,Kẹo ngậm ho,Cough drops,kẹo ho;viên ngậm ho,throat lozenges
+2710363,Kẹo bông gòn,Cotton candy,kẹo bông;kẹo bông đường,candy floss
+2710364,Kẹo mềm trái cây,Fruit chews,kẹo nhai trái cây,chewy fruit candy
+2710365,Kẹo sô-cô-la bọc đường,Candy-coated chocolate,kẹo socola viên màu,chocolate buttons with candy shell
+2710366,Kẹo sô-cô-la đậu phộng bọc đường,Candy-coated chocolate with nuts,,peanut chocolate candies
+2710368,Trái cây cán dẻo,Fruit leather,trái cây sấy cuộn,fruit roll-up
+2710369,,Taffy,,salt water taffy
+2710370,Kẹo không đường,Sugar-free candy,kẹo ăn kiêng,
+2710371,Kẹo cao su,Chewing gum,kẹo singum,gum;bubble gum
+2710375,Cà phê đen nóng không đường,Black coffee,cà phê đen không đường;cà phê americano nóng;americano nóng,americano;brewed coffee;filter coffee
+2710377,Cà phê Thổ Nhĩ Kỳ,Turkish coffee,,
+2710378,Cà phê espresso,Espresso,espresso,espresso shot
+2710381,Cà phê Cuba,Cuban coffee,café cubano,cafe cubano
+2710382,Cà phê macchiato,Macchiato,espresso macchiato,espresso macchiato
+2710384,Cà phê sữa kiểu Tây Ban Nha,Café con leche,café con leche,cafe con leche;café au lait
+2710386,Cà phê latte nóng,Hot latte,cà phê latte;latte nóng;cà phê sữa tươi nóng,latte;caffe latte
+2710387,Cà phê latte nóng sữa tách béo,Hot latte with skim milk,latte không béo,skinny latte;nonfat latte
+2710388,Cà phê latte nóng sữa thực vật,Hot latte with plant milk,latte sữa hạt nóng;latte sữa yến mạch nóng,oat milk latte;almond milk latte;soy latte
+2710389,Cà phê latte siro nóng,Flavored hot latte,latte caramel nóng;latte vani nóng;latte hạt dẻ nóng,vanilla latte;caramel latte;hazelnut latte
+2710398,Cà phê đá xay,Frozen coffee drink,frappe cà phê;cà phê frappe,coffee frappe;blended iced coffee
+2710401,Cà phê đá xay phủ kem tươi,Frozen coffee drink with whipped cream,frappe cà phê kem tươi,coffee frappe with whipped cream
+2710410,Cà phê mocha nóng,Hot mocha,mocha nóng;cà phê sô-cô-la nóng;cà phê mocha,caffe mocha;mocha latte
+2710416,Mocha đá xay,Frozen mocha,cà phê mocha đá xay;frappe mocha,mocha frappe
+2710419,Mocha đá xay phủ kem tươi,Frozen mocha with whipped cream,cà phê mocha đá xay kem tươi,mocha frappe with whipped cream
+2710428,Cà phê đen đá không đường,Iced black coffee,cà phê đá không đường;americano đá,iced americano;cold brew
+2710430,Cà phê đá thêm sữa và đường,Iced coffee with milk and sugar,,sweetened iced coffee with cream
+2710431,Cà phê latte đá,Iced latte,latte đá;cà phê sữa tươi đá,iced caffe latte
+2710432,Cà phê latte đá sữa tách béo,Iced latte with skim milk,latte đá không béo,iced skinny latte
+2710433,Cà phê latte đá sữa thực vật,Iced latte with plant milk,latte sữa hạt đá;latte sữa yến mạch đá,iced oat milk latte;iced almond milk latte
+2710434,Cà phê latte siro đá,Flavored iced latte,latte caramel đá;latte vani đá;latte hạt dẻ đá,iced vanilla latte;iced caramel latte
+2710443,Cà phê mocha đá,Iced mocha,mocha đá;cà phê sô-cô-la đá,iced caffe mocha
+2710449,Cà phê hòa tan đen không đường,Instant black coffee,cà phê đen hòa tan;cà phê bột hòa tan,instant coffee
+2710454,Cà phê sữa hòa tan,Instant coffee with milk and sugar,cà phê 3 trong 1;cà phê hòa tan 3 trong 1,3-in-1 coffee
+2710456,Cà phê hòa tan đen có đường,Instant black coffee with sugar,cà phê hòa tan 2 trong 1,2-in-1 instant coffee
+2710460,Cà phê nóng thêm sữa và đường,Coffee with milk and sugar,,coffee with cream and sugar
+2710464,"Cà phê đen thêm sữa, không đường","Coffee with milk, no sugar",,white coffee;coffee with cream
+2710466,Cà phê đen nóng có đường,Black coffee with sugar,cà phê đen đường;cà phê đen có đường,sweetened black coffee
+2710468,Cà phê đen đường ăn kiêng,Black coffee with sweetener,,
+2710470,,Coffee with chicory,,chicory coffee
+2710472,Cà phê cappuccino,Cappuccino,cappuccino;cappuccino nóng;cà phê capuchino,
+2710473,Cà phê cappuccino sữa tách béo,Cappuccino with skim milk,,nonfat cappuccino
+2710474,Cà phê cappuccino sữa thực vật,Cappuccino with plant milk,cappuccino sữa hạt,oat milk cappuccino
+2710478,Cà phê sữa đóng chai,Bottled coffee drink,cà phê lon;cà phê sữa lon;cà phê đóng chai,canned coffee
+2710488,Trà đen nóng,Hot black tea,hồng trà nóng;hồng trà,black tea
+2710490,Trà xanh nóng,Hot green tea,chè xanh;nước chè nóng;trà nóng,green tea
+2710492,Trà ô long nóng,Hot oolong tea,trà ô long;trà oolong,oolong tea
+2710494,Trà đen hòa tan có đường,Sweetened instant iced tea,hồng trà hòa tan có đường,instant iced tea
+2710502,Trà thảo mộc,Herbal tea,trà thảo dược;trà atiso;trà hoa cúc;trà lá vối;nước vối;trà gừng không đường,tisane;artichoke tea;chamomile tea
+2710503,Trà hoa bụp giấm,Hibiscus tea,trà atiso đỏ;trà hibiscus,roselle tea
+2710504,Nước bắp,Corn drink,nước ngô;nước bắp ngọt,corn beverage
+2710505,Trà hoa cúc,Chamomile tea,trà cúc,
+2710506,Trà sữa nóng,Hot tea with milk,hồng trà sữa nóng,tea with milk
+2710507,Trà gừng,Ginger tea,trà gừng nóng,
+2710508,Trà sữa trân châu,Bubble tea,trà sữa;trà sữa Đài Loan,boba tea;boba milk tea;pearl milk tea
+2710509,Kombucha,Kombucha,trà kombucha;trà lên men,kombucha tea
+2710511,Bột trà hòa tan có đường,Sweetened instant tea powder,,instant iced tea mix
+2710512,Trà chanh,Iced tea lemonade,trà chanh đá,lemon iced tea
+2710515,Hồng trà đá có đường,Sweetened iced black tea,trà đen đá có đường;trà đường đá,sweet tea;sweetened iced tea
+2710517,Hồng trà đá không đường,Unsweetened iced black tea,trà đen đá không đường,unsweetened iced tea
+2710521,Trà xanh đá có đường,Sweetened iced green tea,,
+2710523,Trà đá,Unsweetened iced green tea,trà xanh đá không đường;chè đá;trà xanh đá;iced green tea unsweetened;Iced plain tea,
+2710527,Trà đen đóng chai,Bottled iced black tea,hồng trà đóng chai,bottled iced tea
+2710533,Trà xanh đóng chai,Bottled green tea,trà xanh chai có đường,bottled iced green tea
+2710535,Trà xanh đóng chai không đường,Unsweetened bottled green tea,trà xanh chai không đường,
+2710536,Nước ngọt có ga,Soft drink,nước ngọt;nước có gas,soda;fizzy drink;pop
+2710537,Nước ngọt không đường,Diet soda,nước ngọt ăn kiêng;nước ngọt có ga không đường,diet soft drink;zero-sugar soda
+2710538,Nước tonic,Tonic water,tonic,Indian tonic
+2710539,Nước soda,Sparkling water,nước khoáng có ga;nước có ga không đường,club soda;soda water;seltzer
+2710540,Nước có ga hương trái cây không đường,Flavored sparkling water,soda hương trái cây không đường,flavored seltzer
+2710541,Nước ngọt cola,Cola,nước cola,cola soda
+2710542,Nước ngọt cola không đường,Diet cola,cola ăn kiêng;cola zero,zero-sugar cola
+2710545,,Pepper-type soda,,
+2710549,Soda kem vani,Cream soda,nước ngọt cream soda,vanilla cream soda
+2710551,Nước ngọt vị trái cây,Fruit-flavored soda,nước ngọt có ga vị trái cây,fruit soda
+2710552,Nước ngọt trái cây không đường,Diet fruit soda,nước ngọt chanh không đường;nước ngọt cam không đường,diet lemon-lime soda;diet orange soda
+2710555,Nước ngọt gừng,Ginger ale,ginger ale;nước gừng có ga,
+2710556,Nước ngọt gừng không đường,Diet ginger ale,ginger ale không đường,
+2710557,Xá xị,Root beer,nước ngọt xá xị;nước ngọt root beer,
+2710558,Xá xị không đường,Diet root beer,nước ngọt xá xị không đường,
+2710563,Cola vị trái cây không đường,Diet flavored cola,cola chanh không đường;cola vani không đường;cola cherry không đường,diet cherry cola;diet vanilla cola
+2710566,Nước ép trái cây có ga,Sparkling fruit juice,,carbonated fruit juice
+2710568,Nước me,Tamarind drink,đá me;nước me đá,tamarind juice
+2710569,Nước punch trái cây,Fruit punch,punch hoa quả;trái cây pha soda,fruit punch with soda
+2710570,Nước chanh,Lemonade,nước chanh đường;nước chanh đá;chanh đá,lemon juice drink;fresh lemonade
+2710573,Nước giải khát vị trái cây,Fruit-flavored drink,nước trái cây có đường,fruit drink
+2710574,Pina colada không cồn,Virgin piña colada,mocktail pina colada,non-alcoholic pina colada
+2710576,Đá tuyết trái cây,Fruit slush,đá xay siro;slush trái cây,slushie;frozen slush drink
+2710583,Nước trái cây pha từ bột,Fruit drink made from powder,bột trái cây hòa tan;nước cam bột,powdered drink mix
+2710597,Nước giải khát trái cây không đường,Diet fruit-flavored drink,,sugar-free fruit drink
+2710602,Nước gạo horchata,Horchata,horchata,
+2710606,Nước mía,Sugarcane juice,nước mía đá;nước mía tắc,sugar cane drink
+2710607,,Atole,,Mexican corn drink
+2710609,Rượu vang không cồn,Non-alcoholic wine,,alcohol-free wine
+2710610,Bia không cồn,Non-alcoholic beer,bia 0 độ,alcohol-free beer;0% beer
+2710611,Mocktail Shirley Temple,Shirley Temple,,
+2710616,Bia,Beer,bia lon;bia chai;bia tươi,lager
+2710618,Bia độ cồn cao,Strong beer,bia nặng đô;bia nặng độ,high-alcohol beer
+2710621,Rượu táo lên men,Hard cider,cider táo;nước táo lên men,alcoholic cider
+2710622,Nước có ga có cồn (hard seltzer),Hard seltzer,hard seltzer,spiked seltzer
+2710623,Rượu mùi,Liqueur,liqueur,
+2710624,Rượu mùi kem,Cream liqueur,rượu kem sữa,Irish cream
+2710625,Rượu mùi cà phê,Coffee liqueur,,
+2710626,Cocktail,Cocktail,cocktail các loại,mixed drink
+2710628,Cocktail Bloody Mary,Bloody Mary,bloody mary,
+2710630,Cocktail daiquiri,Daiquiri,,
+2710631,Thạch rượu,Jello shot,jelly shot;rau câu rượu,jelly shot
+2710633,Gin tonic,Gin and tonic,cocktail gin tonic,G&T
+2710635,Cocktail Jägerbomb,Jägerbomb,,jagerbomb
+2710637,Cocktail Manhattan,Manhattan,,
+2710638,Cocktail margarita,Margarita,margarita,
+2710639,Cocktail martini,Martini,martini,dry martini
+2710641,Cocktail bia michelada,Michelada,,
+2710642,Cocktail Mimosa,Mimosa,Mimosa,champagne orange juice cocktail
+2710644,Cocktail mojito,Mojito,mojito,
+2710645,Cocktail Moscow mule,Moscow mule,,
+2710646,Cocktail old fashioned,Old fashioned,old fashioned,
+2710650,Cocktail vodka cam,Screwdriver,cocktail screwdriver,vodka orange
+2710653,Cocktail Tom Collins,Tom Collins,,
+2710654,Cocktail whisky sour,Whiskey sour,whiskey sour,
+2710655,Whisky soda,Whiskey and soda,cocktail highball;whisky highball,highball
+2710657,Whisky pha cola,Whiskey and cola,whisky coca,
+2710660,Rum pha cola,Rum and cola,cocktail Cuba Libre,Cuba libre
+2710662,Cocktail piña colada,Piña colada,pina colada,pina colada
+2710664,Vodka soda,Vodka and soda,vodka pha soda,
+2710665,Vodka chanh,Vodka and lemonade,vodka pha nước chanh,
+2710666,Vodka pha cola,Vodka and cola,,
+2710668,Vodka pha nước tăng lực,Vodka and energy drink,,
+2710670,Vodka tonic,Vodka and tonic,,
+2710672,Cocktail Black Russian,Black Russian,,
+2710673,Cocktail White Russian,White Russian,,
+2710674,Rượu punch trái cây,Alcoholic fruit punch,cocktail punch,sangria
+2710676,Cocktail Singapore Sling,Singapore Sling,,
+2710677,Cocktail mai tai,Mai Tai,,
+2710678,Cocktail Tequila Sunrise,Tequila Sunrise,,
+2710679,Cocktail Long Island,Long Island iced tea,trà đá Long Island,
+2710681,Cà phê pha rượu,Alcoholic coffee drink,Irish coffee;cà phê Ireland,Irish coffee
+2710682,Cocktail daiquiri đá xay,Frozen daiquiri,daiquiri dâu đá xay,strawberry daiquiri
+2710683,Cocktail margarita đá xay,Frozen margarita,,
+2710684,Cocktail trứng sữa eggnog,Alcoholic eggnog,eggnog có rượu,
+2710687,Rượu vang nổ,Sparkling wine,vang nổ;rượu sâm panh;champagne;vang sủi,champagne;prosecco
+2710688,Rượu vang đỏ,Red wine,vang đỏ;rượu chát đỏ,
+2710689,Rượu vang trắng,White wine,vang trắng;rượu chát trắng,
+2710690,Rượu vang hồng,Rosé wine,vang hồng,rosé
+2710691,Rượu sake,Sake,sake;rượu gạo Nhật,Japanese rice wine
+2710692,Rượu vang ngọt,Dessert wine,vang ngọt;rượu vang tráng miệng,sweet wine
+2710694,,Wine cooler,,
+2710695,Sangria đỏ,Red sangria,rượu sangria,sangria
+2710696,Sangria trắng,White sangria,,
+2710697,Rượu vang pha soda,Wine spritzer,vang pha soda,spritzer
+2710698,Rượu vang nóng,Mulled wine,vang nóng quế cam,glögg;glühwein
+2710699,Rượu brandy,Brandy,rượu cognac,cognac
+2710700,Rượu whisky,Whiskey,rượu whiskey,whisky;bourbon
+2710701,Rượu whisky Scotch,Scotch whisky,scotch,scotch
+2710702,Rượu gin,Gin,gin,
+2710703,Rượu rum,Rum,rum,
+2710704,Rượu vodka,Vodka,vodka,
+2710705,Rượu tequila,Tequila,tequila,
+2710708,Nước suối đóng chai,Bottled water,nước tinh khiết đóng chai;nước đóng chai,
+2710709,Nước lọc hương trái cây,Flavored still water,nước suối hương trái cây,
+2710711,Nước vitamin,Vitamin water,nước uống bổ sung vitamin,enhanced water
+2710712,Nước vitamin không đường,Zero-sugar vitamin water,nước vitamin không calo,diet enhanced water
+2710714,Sữa dinh dưỡng Boost,Boost nutritional drink,,
+2710718,Sữa Ensure Plus,Ensure Plus nutritional drink,sữa Ensure nước,Ensure
+2710720,Sữa protein pha sẵn,Ready-to-drink protein shake,sữa protein uống liền;protein shake,Muscle Milk
+2710747,Nước tăng lực Monster,Monster energy drink,Monster,Monster
+2710752,Nước tăng lực Red Bull,Red Bull energy drink,bò húc;Red Bull,Red Bull
+2710753,Nước tăng lực Rockstar,Rockstar energy drink,Rockstar,Rockstar
+2710756,Nước tăng lực,Energy drink,,
+2710768,Nước tăng lực không đường,Sugar-free energy drink,tăng lực không đường,diet energy drink
+2710769,Nước uống thể thao Gatorade,Gatorade sports drink,Gatorade,Gatorade
+2710770,Nước uống thể thao Powerade,Powerade sports drink,Powerade,Powerade
+2710771,Nước uống thể thao,Sports drink,nước thể thao,isotonic drink
+2710773,Nước uống thể thao không đường,Zero-calorie sports drink,nước điện giải không calo,zero-sugar sports drink
+2710774,Nước uống thể thao ít calo,Low-calorie sports drink,nước bù điện giải ít đường,light sports drink
+2710775,Nước bù điện giải,Electrolyte solution,oresol;nước oresol;dung dịch bù nước điện giải,oral rehydration solution
+2710777,Nước ép acai hỗn hợp,Acai juice blend,,acai juice
+168192,Sầu riêng,Durian,cơm sầu riêng;sầu riêng ri 6;sầu riêng tươi,durian fruit;fresh durian
+168167,Chôm chôm ngâm si-rô,"Rambutan, canned in syrup",chôm chôm đóng hộp,canned rambutan
+169090,Măng cụt ngâm si-rô,"Mangosteen, canned in syrup",măng cụt đóng hộp,canned mangosteen
+168190,Mít ngâm si-rô,"Jackfruit, canned in syrup",mít đóng hộp,canned jackfruit
+170179,Hạt mắc ca rang,"Macadamia nuts, roasted",mắc ca;macca;hạt macca;hạt mắc ca,macadamia;macadamia nuts
+170178,Hạt mắc ca sống,"Macadamia nuts, raw",mắc ca sống,
+167760,Hồng xiêm Mexico,Mamey sapote,,sapote
+169941,Quả hồng,Persimmon,hồng giòn;hồng ngâm;hồng đỏ;trái hồng,persimmon fruit;japanese persimmon
+2709209,Hồng khô,"Persimmon, dried",hồng treo gió;hồng sấy;hồng dẻo,dried persimmon
+168591,Hạt sen tươi,"Lotus seeds, fresh",hạt sen,lotus seeds
+168582,Nấm rơm đóng hộp,"Straw mushrooms, canned",nấm rơm,straw mushroom;straw mushrooms
+168276,Lưỡi heo luộc,"Pork tongue, cooked",lưỡi heo;lưỡi lợn,pig tongue
+168268,Tim heo luộc,"Pork heart, cooked",tim heo;tim lợn,pig heart
+167858,Tai heo luộc,"Pork ear, cooked",tai heo;tai lợn;tai heo ngâm,pig ear;boiled pig ear
+171061,Gan gà luộc,"Chicken liver, cooked",gan gà,chicken liver
+171457,Mề gà luộc,"Chicken gizzard, cooked",mề gà;mề;lòng mề gà,chicken gizzards;gizzard
+171059,Tim gà luộc,"Chicken heart, cooked",tim gà,chicken hearts
+171119,Chân gà luộc,"Chicken feet, boiled",chân gà,chicken feet
+172010,Mực nang nấu chín,"Cuttlefish, cooked",mực nang;mực lá,cuttlefish
+174769,Dạ dày bò luộc,"Beef tripe, cooked",lá sách bò;khăn lông bò;sách bò,beef tripe;tripe
+172191,Trứng cút,Quail egg,trứng cút luộc;trứng chim cút,quail eggs;boiled quail eggs
+173180,Bột whey protein,Whey protein powder,whey;whey protein;bột protein;sữa whey,protein powder;whey
+2706235,Cá da trơn nướng,"Catfish, baked or grilled",cá tra nướng;cá basa nướng,baked catfish;grilled catfish
+2706238,Cá da trơn chiên,"Catfish, fried",cá tra chiên;cá basa chiên,fried catfish;fried pangasius
+172443,Đậu nành lên men natto,Natto,natto,fermented soybeans
+172467,Tempeh,"Tempeh, cooked",đậu nành lên men tempeh,tempeh
+173345,Xúc xích tẩm bột chiên que,Corn dog,corn dog;hotdog xiên que chiên,corn dogs
+174915,Bánh mì pita,Pita bread,pita,pita
+169905,Bồ câu nấu chín,"Pigeon, cooked",bồ câu quay;chim bồ câu;bồ câu nướng,squab;roast pigeon;roast squab
+175304,Thịt dê chín,"Goat meat, cooked",thịt dê,roast goat
+168042,Súp bánh bột thịt cừu,Mutton stew with dumplings,,
+170355,Sữa chua granola trái cây,Yogurt parfait with fruit and granola,granola sữa chua;sữa chua granola,granola yogurt;yogurt with granola;granola parfait

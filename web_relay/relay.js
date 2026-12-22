@@ -7,6 +7,8 @@
 
 import { createHash, timingSafeEqual } from 'node:crypto';
 
+import { scanV2 } from './scan_v2.js';
+
 export const geminiEndpoint =
   'https://generativelanguage.googleapis.com/v1beta/interactions';
 
@@ -265,9 +267,11 @@ function isJpeg(bytes) {
 /// - spec: from [loadSpec];
 /// - fetch: for Gemini and Upstash;
 /// - Anthropic: the SDK's client class (its error classes are used too);
-/// - now: the clock.
+/// - now: the clock;
+/// - foods: () => the FoodIndex for v2 answers, or null; optional.
 export async function handleScan(request, deps) {
   const { env, spec } = deps;
+  const started = deps.now().getTime();
   if (request.method !== 'POST') return fail(405, 'POST only');
   if (!env.INVITE_CODES) return fail(500, 'The relay has no invite codes set.');
   if (!inviteOk(request.headers.get('x-invite-code'), env.INVITE_CODES)) {
@@ -289,6 +293,8 @@ export async function handleScan(request, deps) {
     return fail(400, 'This model is not offered here.');
   }
   const info = spec.models[kind];
+  const version = body.v ?? 1;
+  if (version !== 1 && version !== 2) return fail(400, 'Unknown scan version.');
   const image = body?.image;
   if (typeof image !== 'string' || !/^[A-Za-z0-9+/]+={0,2}$/.test(image)) {
     return fail(400, 'The photo is missing.');
@@ -317,13 +323,27 @@ export async function handleScan(request, deps) {
   }
 
   const provider = info.provider ?? 'google';
-  return provider === 'anthropic'
-    ? askClaude(info, kind, spec, image, deps)
-    : askGemini(info, kind, spec, image, deps);
+  const ask = (asked, timeoutMs = modelTimeoutMs) => provider === 'anthropic'
+    ? askClaude(info, asked, image, timeoutMs, deps)
+    : askGemini(info, asked, image, timeoutMs, deps);
+  try {
+    if (version === 2) {
+      const result = await scanV2({
+        ask, foods: deps.foods, model: kind, elapsed: () => deps.now().getTime() - started,
+      });
+      return result.error ?? json(200, result.body);
+    }
+    const answer = await ask(spec);
+    return answer.error ?? json(200, { model: kind, text: cleanFoods(answer.text) });
+  } catch {
+    return fail(502, 'The answer could not be read.');
+  }
 }
 
-async function askGemini(info, kind, spec, image, { env, fetch: fetchImpl }) {
-  if (!env.GEMINI_API_KEY) return fail(500, 'The relay has no Gemini key set.');
+/// Asks with [asked] (prompt and schemas) and gives `{ text }`, the JSON text
+/// of the answer, or `{ error }`, the response for the browser.
+async function askGemini(info, asked, image, timeoutMs, { env, fetch: fetchImpl }) {
+  if (!env.GEMINI_API_KEY) return { error: fail(500, 'The relay has no Gemini key set.') };
   let response;
   try {
     response = await fetchImpl(geminiEndpoint, {
@@ -332,85 +352,83 @@ async function askGemini(info, kind, spec, image, { env, fetch: fetchImpl }) {
         'content-type': 'application/json',
         'x-goog-api-key': env.GEMINI_API_KEY,
       },
-      body: JSON.stringify(geminiRequest(info, spec, image)),
-      signal: AbortSignal.timeout(modelTimeoutMs),
+      body: JSON.stringify(geminiRequest(info, asked, image)),
+      signal: AbortSignal.timeout(timeoutMs),
     });
   } catch (error) {
-    if (error?.name === 'TimeoutError') return fail(504, 'Gemini took too long.');
-    return fail(502, 'Gemini could not be reached.');
+    if (error?.name === 'TimeoutError') return { error: fail(504, 'Gemini took too long.') };
+    return { error: fail(502, 'Gemini could not be reached.') };
   }
   const text = await response.text();
   if (response.status === 429) {
     // Google's own body says which quota ran out and for how long.
-    return new Response(text, {
-      status: 429,
-      headers: { 'content-type': 'application/json; charset=utf-8' },
-    });
+    return {
+      error: new Response(text, {
+        status: 429,
+        headers: { 'content-type': 'application/json; charset=utf-8' },
+      }),
+    };
   }
   if (response.status === 500 || response.status === 503) {
-    return fail(503, 'Gemini is overloaded.');
+    return { error: fail(503, 'Gemini is overloaded.') };
   }
   if (response.status !== 200) {
     console.error(`Gemini HTTP ${response.status}: ${text.slice(0, 300)}`);
-    return fail(502, `Gemini answered HTTP ${response.status}.`);
+    return { error: fail(502, `Gemini answered HTTP ${response.status}.`) };
   }
   try {
     const answer = findAnswer(JSON.parse(text));
-    if (answer === null) return fail(502, 'No answer in the response.');
-    return json(200, { model: kind, text: cleanFoods(answer) });
+    if (answer === null) return { error: fail(502, 'No answer in the response.') };
+    return { text: answer };
   } catch {
-    return fail(502, 'The answer could not be read.');
+    return { error: fail(502, 'The answer could not be read.') };
   }
 }
 
-async function askClaude(info, kind, spec, image, { env, Anthropic }) {
-  if (!env.ANTHROPIC_API_KEY) return fail(500, 'The relay has no Claude key set.');
+async function askClaude(info, asked, image, timeoutMs, { env, Anthropic }) {
+  if (!env.ANTHROPIC_API_KEY) return { error: fail(500, 'The relay has no Claude key set.') };
   const client = new Anthropic({
     apiKey: env.ANTHROPIC_API_KEY,
     // The app retries an overloaded model itself, within its own wait.
     maxRetries: 0,
-    timeout: modelTimeoutMs,
+    timeout: timeoutMs,
   });
   let message;
   try {
     message = await client.messages.create(
-      claudeRequest(info, spec, image),
+      claudeRequest(info, asked, image),
       info.server_fallback ? { headers: { 'anthropic-beta': claudeFallbackBeta } } : {},
     );
   } catch (error) {
     if (error instanceof Anthropic.APIConnectionTimeoutError) {
-      return fail(504, 'Claude took too long.');
+      return { error: fail(504, 'Claude took too long.') };
     }
     if (error instanceof Anthropic.RateLimitError) {
-      return fail(429, 'Claude rate limit reached.');
+      return { error: fail(429, 'Claude rate limit reached.') };
     }
     if (error instanceof Anthropic.AuthenticationError ||
         error instanceof Anthropic.PermissionDeniedError) {
       console.error('The relay\'s Claude key was refused.');
-      return fail(502, 'The relay\'s Claude key was refused.');
+      return { error: fail(502, 'The relay\'s Claude key was refused.') };
     }
     if (error instanceof Anthropic.APIError &&
         [500, 503, 529].includes(error.status)) {
-      return fail(503, 'Claude is overloaded.');
+      return { error: fail(503, 'Claude is overloaded.') };
     }
     if (error instanceof Anthropic.APIConnectionError) {
-      return fail(502, 'Claude could not be reached.');
+      return { error: fail(502, 'Claude could not be reached.') };
     }
     console.error('Claude failed:', error?.status ?? '', error?.message ?? error);
-    return fail(502, 'Claude failed.');
+    return { error: fail(502, 'Claude failed.') };
   }
   // stop_reason first: a refusal or a cut-off answer may not match the schema.
   if (message.stop_reason === 'refusal') {
-    return fail(422, `Claude declined (${message.stop_details?.category ?? 'no category'}).`);
+    return { error: fail(422, `Claude declined (${message.stop_details?.category ?? 'no category'}).`) };
   }
   if (message.stop_reason === 'max_tokens') {
-    return fail(502, 'Claude\'s answer was cut off.');
+    return { error: fail(502, 'Claude\'s answer was cut off.') };
   }
   const answer = findAnswer(message.content);
-  if (answer === null) return fail(502, 'No answer in Claude\'s message.');
-  try {
-    return json(200, { model: kind, text: cleanFoods(answer) });
-  } catch {
-    return fail(502, 'The answer could not be read.');
-  }
+  if (answer === null) return { error: fail(502, 'No answer in Claude\'s message.') };
+  return { text: answer };
 }

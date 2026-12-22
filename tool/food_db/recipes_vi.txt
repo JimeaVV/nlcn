@@ -1,0 +1,461 @@
+# Vietnamese foods and drinks no open source measures, computed from a recipe
+# for ONE portion as sold (build.py). Every line is an estimate by the team;
+# the ingredient rows it uses are cited in ingredients.csv.
+#   id | name_vi | name_en | other names (;) | category | serving[/count] | ingredient grams, ... | [finished weight] | [note]
+# "da" is ice, counted as water: a photo shows the glass with its ice in.
+# "nuoc" is water. Meat and vegetables use cooked rows unless a note says so.
+
+## drink
+cacao_sua_da|Cacao sữa đá|Iced cocoa with milk|cacao đá;ca cao đá;ca cao sữa đá;cacao sữa;ca cao sữa;iced cocoa;iced hot chocolate|drink|ly|cacao 12, sdac 40, sua 80, nuoc 60, da 130
+cacao_sua_dac|Cacao nóng pha sữa đặc|Hot cocoa with condensed milk|ca cao nóng;cacao nóng sữa đặc;ca cao sữa nóng|drink|ly|cacao 12, sdac 40, nuoc 170
+cf_den_da|Cà phê đen đá|Iced black coffee|cà phê đá;cafe đá;cf đen đá;cà phê đen đá không đường|drink|ly|cf 80, da 130
+cf_den_da_duong|Cà phê đen đá có đường|Vietnamese iced black coffee with sugar|cà phê đen đá đường|drink|ly|cf 80, duong 15, da 130
+cf_den_nong|Cà phê đen nóng|Hot black drip coffee|cà phê phin;cà phê đen|drink|ly|cf 80
+cf_sua_da|Cà phê sữa đá|Vietnamese iced milk coffee|cafe sữa đá;cà phê nâu đá;nâu đá;iced coffee with condensed milk;vietnamese iced coffee|drink|ly|cf 70, sdac 40, da 140
+cf_sua_nong|Cà phê sữa nóng|Vietnamese hot milk coffee|cà phê sữa;cà phê nâu nóng;coffee with condensed milk|drink|ly|cf 70, sdac 40
+bac_xiu|Bạc xỉu|White coffee with condensed milk|bạc xỉu đá;bạc sỉu;cà phê sữa nhiều sữa;vietnamese white coffee|drink|ly|cf 30, sdac 40, sua 80, da 130
+cf_trung|Cà phê trứng|Egg coffee|cafe trứng;vietnamese egg coffee|drink|ly|cf 80, longdo 20, sdac 25, duong 5
+cf_muoi|Cà phê muối|Salted cream coffee|cafe muối;salt coffee|drink|ly|cf 60, sdac 25, kem 25, muoi 0.5, da 120
+cf_cot_dua|Cà phê cốt dừa|Coconut milk coffee|cafe cốt dừa;coconut coffee|drink|ly|cf 50, cotdua 40, sdac 35, da 150
+ts_tran_chau|Trà sữa trân châu|Bubble milk tea|trà sữa;trà sữa trân châu đen;trà sữa trân châu đường đen;boba milk tea;pearl milk tea;boba|drink|ly|traden 200, botsua 30, duong 25, tranchau 25, nuoc 40, da 130
+ts_khong|Trà sữa không topping|Milk tea without topping|hồng trà sữa;trà sữa truyền thống;milk tea;iced milk tea|drink|ly|traden 220, botsua 30, duong 25, da 150
+ts_matcha|Trà sữa matcha|Matcha milk tea|green milk tea|drink|ly|traxanh 200, botsua 30, duong 25, tranchau 20, nuoc 30, da 130
+ts_khoai_mon|Trà sữa khoai môn|Taro milk tea|taro bubble tea|drink|ly|traden 150, botsua 30, duong 25, mon 40, tranchau 20, nuoc 30, da 130
+ts_thai|Trà Thái đỏ|Thai iced tea|trà sữa thái;trà thái;thai milk tea|drink|ly|traden 200, sdac 35, duong 15, sua 30, da 140
+ts_o_long|Trà sữa ô long|Oolong milk tea|ô long sữa;trà ô long sữa|drink|ly|traxanh 220, sua 80, botsua 12, duong 22, da 130
+suatuoi_dd|Sữa tươi trân châu đường đen|Brown sugar bubble milk|sữa tươi đường đen;brown sugar boba milk|drink|ly|sua 220, duong 25, tranchau 28, nuoc 45, da 80
+tra_dao|Trà đào cam sả|Peach tea with orange and lemongrass|trà đào;trà đào miếng;peach tea;iced peach tea|drink|ly|traden 200, duong 28, dao 60, cam 20, da 150
+tra_vai|Trà vải|Lychee tea|trà vải thiều;lychee iced tea|drink|ly|traden 200, duong 25, nhan 50, da 150||nhãn thay cho vải
+tra_chanh|Trà chanh|Vietnamese lemon tea|trà chanh giã tay;iced lemon tea with sugar;lime tea|drink|ly|traxanh 200, duong 25, chanh 15, da 150
+tra_tac|Trà tắc|Kumquat tea|trà quất;kumquat iced tea|drink|ly|traxanh 200, duong 28, tac 25, da 150
+tra_trai_cay|Trà trái cây|Iced fruit tea|trà hoa quả;trà trái cây nhiệt đới;fruit tea|drink|ly|traden 200, duong 28, cam 30, duahau 30, thom 25, tao 25, da 150
+tra_dau|Trà dâu|Strawberry tea|strawberry iced tea|drink|ly|traxanh 200, duong 28, dautay 40, da 150
+tra_sen|Trà sen vàng|Lotus tea with milk foam|trà sen;trà sen kem sữa|drink|ly|traxanh 200, duong 25, hatsen 30, kem 20, da 150
+tra_gung|Trà gừng đường|Ginger tea with sugar|trà gừng mật ong;trà gừng có đường|drink|ly|nuoc 180, gung 8, duong 15
+matcha_latte|Matcha latte|Matcha latte|matcha latte đá;matcha sữa;iced matcha latte;green tea latte|drink|ly|traxanh 60, sua 170, duong 16, da 100||chưa tính năng lượng bột matcha (khoảng 3 g)
+matcha_da_xay|Matcha đá xay|Matcha frappe|trà xanh đá xay;green tea frappuccino;matcha ice blended|drink|ly|traxanh 40, sua 120, duong 30, kem 30, da 180
+choco_da_xay|Sô-cô-la đá xay|Iced blended chocolate|chocolate đá xay;cacao đá xay;chocolate frappe|drink|ly|cacao 12, sua 120, duong 32, kem 30, da 180
+sinh_to_bo|Sinh tố bơ|Avocado smoothie|avocado shake|drink|ly|quabo 120, sdac 35, sua 60, duong 5, da 120
+sinh_to_xoai|Sinh tố xoài|Mango smoothie|mango shake|drink|ly|xoai 150, sdac 25, sua 40, duong 8, da 120
+sinh_to_dau|Sinh tố dâu|Strawberry smoothie|sinh tố dâu tây;strawberry shake|drink|ly|dautay 130, sdac 30, sua 50, duong 10, da 120
+sinh_to_mang_cau|Sinh tố mãng cầu|Soursop smoothie|soursop shake;sinh tố mãng cầu xiêm|drink|ly|mangcau 130, sdac 30, sua 40, duong 8, da 120
+sinh_to_sapoche|Sinh tố sapoche|Sapodilla smoothie|sinh tố hồng xiêm|drink|ly|sapoche 130, sdac 25, sua 50, da 120
+sinh_to_chuoi|Sinh tố chuối|Banana smoothie|chuối xay sữa|drink|ly|chuoi 120, sdac 20, sua 80, da 120
+sinh_to_du_du|Sinh tố đu đủ|Papaya smoothie|papaya shake|drink|ly|dudu 170, sdac 28, sua 40, da 120
+dua_hau_xay|Dưa hấu xay|Blended watermelon|sinh tố dưa hấu;nước ép dưa hấu;watermelon juice|drink|ly|duahau 250, duong 10, da 100
+sinh_to_dua|Sinh tố dừa|Coconut smoothie|dừa xay;coconut shake|drink|ly|cotdua 50, nuocdua 100, sdac 30, da 150
+sinh_to_thap_cam|Sinh tố thập cẩm|Mixed fruit smoothie|sinh tố trái cây;sinh tố hoa quả|drink|ly|xoai 40, chuoi 40, dudu 40, thom 30, sdac 30, sua 40, duong 5, da 120
+sinh_to_sr|Sinh tố sầu riêng|Durian smoothie|durian shake|drink|ly|sr 100, sdac 20, sua 80, da 120
+nuoc_chanh|Nước chanh|Fresh lime juice with sugar|chanh đá;nước chanh đường;limeade;lime juice drink;vietnamese lemonade|drink|ly|chanh 25, duong 25, nuoc 150, da 130
+chanh_muoi|Chanh muối|Salted lime drink|nước chanh muối;salted lemonade|drink|ly|chanh 20, muoi 1, duong 25, nuoc 150, da 130
+soda_chanh|Soda chanh|Lime soda|soda chanh đường|drink|ly|chanh 25, duong 28, nuoc 180, da 130
+soda_italia|Soda Ý|Italian soda|soda việt quất;soda blue;soda dâu;fruit syrup soda;blueberry soda|drink|ly|siro 40, nuoc 180, da 150
+nuoc_chanh_day|Nước chanh dây|Passion fruit drink|nước chanh leo;chanh dây đá;passion fruit juice with sugar|drink|ly|chanhday 50, duong 28, nuoc 130, da 130
+nuoc_cam_vat|Nước cam vắt|Fresh orange juice with sugar|cam vắt;nước cam;cam vắt đá|drink|ly|cam 180, duong 12, da 100
+nuoc_tac|Nước tắc|Kumquat drink|nước quất;tắc xí muội|drink|ly|tac 25, duong 25, nuoc 150, da 130
+nuoc_sam|Nước sâm|Herbal cooling drink|nước mát;nước sâm bí đao;nước mía lau;vietnamese herbal tea|drink|ly|nuoc 220, duong 18, da 100
+rau_ma|Nước rau má|Pennywort juice|rau má;rau má xay;centella juice|drink|ly|raula 60, duong 20, nuoc 150, da 120
+rau_ma_dau_xanh|Rau má đậu xanh|Pennywort juice with mung bean|rau má đậu xanh cốt dừa|drink|ly|raula 60, dauxanh 40, duong 22, cotdua 15, nuoc 120, da 120
+nuoc_nha_dam|Nước nha đam|Aloe vera drink with sugar|nha đam đường phèn|drink|ly|nhadam 200, duong 10, da 80
+nuoc_me|Nước me đá|Tamarind drink with peanuts|đá me;nước me;tamarind juice|drink|ly|sotme 20, duong 28, lac 8, nuoc 120, da 130
+nuoc_bi_dao|Trà bí đao|Winter melon tea|nước bí đao;wintermelon tea|drink|lon|nuoc 295, duong 28, bidao 7
+xi_muoi|Nước xí muội|Salted plum drink|đá chanh xí muội|drink|ly|nuoc 180, duong 24, chanh 5, da 120
+nuoc_sau|Nước sấu|Dracontomelon syrup drink|sấu đá|drink|ly|nuoc 150, duong 28, tac 20, da 130||tắc thay cho sấu
+nuoc_mia_tac|Nước mía tắc|Sugarcane juice with kumquat|nước mía;sugar cane juice|drink|ly|mia 220, tac 5, da 120
+sua_dau_xanh|Sữa đậu xanh|Mung bean milk|sữa đậu xanh lá dứa|drink|ly|dauxanh 60, sua 40, duong 14, nuoc 160
+sua_bap|Sữa bắp|Corn milk|sữa ngô;corn milk drink|drink|ly|ngo 90, sua 60, duong 12, nuoc 120
+sua_hat_sen|Sữa hạt sen|Lotus seed milk|sữa sen|drink|ly|hatsen 50, sua 60, duong 12, nuoc 150
+sua_dau_phong|Sữa đậu phộng|Peanut milk|sữa lạc|drink|ly|lac 20, sua 40, duong 14, nuoc 180
+sua_chua_da|Sữa chua đánh đá|Iced yogurt drink|yaourt đá;da ua đá;yogurt shake with ice|drink|ly|suachua 100, sdac 25, da 150
+sua_tuoi_duong|Sữa tươi có đường|Sweetened fresh milk|sữa hộp có đường;sữa tiệt trùng có đường;sweetened uht milk|drink|hộp|sua 172, duong 8
+sua_dac_nong|Sữa đặc pha nóng|Hot condensed milk drink|sữa nóng;sữa ông thọ pha|drink|ly|sdac 40, nuoc 170
+nuoc_ep_ca_rot_duong|Nước ép cà rốt thêm đường|Sweetened carrot juice|cà rốt ép|drink|ly|epcarot 220, duong 12, da 80
+nuoc_duong_da|Nước đường đá|Sugar water with ice||drink|ly|nuoc 180, duong 20, da 100
+
+## soup
+canh_bi_do|Canh bí đỏ thịt bằm|Pumpkin soup with minced pork|canh bí đỏ;canh bí rợ;canh bí ngô;clear pumpkin soup|soup|chén|bido 90, heobam 12, nuoc 140, nm 4, dau 1, hl 2
+canh_rau_ngot|Canh rau ngót thịt bằm|Katuk leaf soup with pork|canh rau ngót;canh bù ngót|soup|chén|raula 50, heobam 12, nuoc 180, nm 4
+canh_rau_muong|Canh rau muống|Water spinach soup|nước rau muống luộc;canh rau muống tôm|soup|chén|muong 60, tom 8, nuoc 180, nm 4
+canh_cai_thit|Canh cải thịt bằm|Mustard green soup with pork|canh cải xanh;canh rau cải;canh cải ngọt;canh cải bẹ xanh;vegetable soup with minced pork|soup|chén|cai 65, heobam 12, nuoc 170, nm 4
+canh_rau|Canh rau|Vietnamese vegetable soup|canh rau xanh;canh rau tập tàng;canh rau củ;clear vegetable soup;green vegetable soup|soup|chén|cai 60, tom 6, nuoc 175, nm 4, dau 1
+canh_mong_toi|Canh mồng tơi nấu cua|Malabar spinach soup with crab|canh cua mồng tơi;canh mồng tơi;canh cua rau đay;canh rau đay;canh cua|soup|chén|mongtoi 55, cuadong 20, nuoc 170, nm 3, dau 1
+canh_rau_den|Canh rau dền|Amaranth soup with shrimp|canh rau dền tôm;canh dền đỏ|soup|chén|den 60, tom 10, nuoc 175, nm 4
+canh_bi_dao|Canh bí đao|Winter melon soup|canh bí xanh;canh bí đao tôm;canh bí đao thịt bằm|soup|chén|bidao 100, tom 12, nuoc 135, nm 4, dau 1
+canh_bau|Canh bầu|Bottle gourd soup|canh bầu tôm;canh bầu nấu tôm|soup|chén|bau 100, tom 12, nuoc 135, nm 4, dau 1
+canh_muop|Canh mướp|Luffa soup|canh mướp nấu tôm;canh mướp mồng tơi|soup|chén|muop 40, mongtoi 25, tom 10, nuoc 170, nm 4
+canh_khoai_tay|Canh khoai tây cà rốt nấu sườn|Potato and carrot soup with pork ribs|canh khoai tây;canh sườn khoai tây;canh xương hầm củ quả;canh củ quả;canh khoai tây hầm xương;pork bone soup with vegetables|soup|tô|khoaitay 70, carot 30, suon 35, nuoc 160, nm 5
+canh_ca_chua_trung|Canh cà chua trứng|Tomato and egg soup|canh trứng cà chua;canh trứng;egg drop soup with tomato|soup|chén|cachua 50, trung 25, nuoc 170, nm 4, dau 3
+canh_he_dau_hu|Canh hẹ đậu hũ|Chive and tofu soup|canh đậu hũ hẹ;canh đậu hũ;canh đậu phụ;tofu soup with chives|soup|chén|dauhunon 60, heobam 12, hl 12, nuoc 165, nm 4
+canh_rong_bien|Canh rong biển|Seaweed soup with beef|canh rong biển thịt bò;canh rong biển thịt bằm|soup|chén|rongbien 40, bobam 15, nuoc 190, nm 3, dau 1
+canh_rong_bien_dau|Canh rong biển đậu hũ|Seaweed and tofu soup|canh rong biển chay|soup|chén|rongbien 40, dauhunon 50, nuoc 160, nuoctuong 4
+canh_chua_tom|Canh chua tôm|Sour shrimp soup|sour soup with shrimp|soup|tô|tom 40, cachua 35, thom 25, gia 20, bacha 20, duong 6, nm 7, nuoc 200
+canh_chua_chay|Canh chua chay|Vegetarian sour soup|canh chua đậu hũ|soup|tô|dauhunon 50, cachua 35, thom 25, gia 20, bacha 20, namrom 15, duong 6, nuoctuong 6, nuoc 200
+canh_chua_thit|Canh sườn nấu chua|Sour pork rib soup|canh sườn chua;canh sườn nấu sấu;canh chua thịt|soup|tô|suon 45, cachua 45, tac 5, nm 5, nuoc 200
+canh_mang|Canh măng|Bamboo shoot soup with pork|canh măng sườn;canh măng chân giò;canh măng chua|soup|tô|mang 70, gio 35, nuoc 200, nm 5
+canh_cai_thao|Canh cải thảo thịt bằm|Napa cabbage soup|canh cải thảo;canh bắp cải;canh bắp cải thịt bằm;cabbage soup with pork|soup|chén|bapcai 75, heobam 12, nuoc 160, nm 4
+canh_su_su|Canh su su|Chayote soup with pork|canh su hào;canh su su nấu thịt|soup|chén|susu 90, heobam 12, nuoc 145, nm 4
+canh_cu_cai|Canh củ cải|Daikon soup with pork ribs|canh củ cải trắng;canh củ cải sườn;radish soup|soup|tô|cucai 90, suon 30, nuoc 175, nm 5
+canh_khoai_so|Canh khoai sọ|Taro soup with pork ribs|canh khoai môn;canh khoai sọ sườn|soup|tô|mon 80, suon 30, nuoc 185, nm 5
+canh_du_du|Canh đu đủ giò heo|Green papaya and pork leg soup|canh đu đủ;canh đu đủ hầm xương|soup|tô|duduxanh 90, gio 40, nuoc 165, nm 5
+canh_ngao|Canh ngao nấu chua|Sour clam soup|canh ngao;canh nghêu;canh hến;canh nghêu cà chua;clam soup|soup|tô|ngao 35, cachua 45, thom 15, nm 4, nuoc 200
+canh_ca_nau_ngot|Canh cá nấu ngót|Clear fish soup with tomato|canh cá;canh ngót cá;fish soup with dill;clear fish soup|soup|tô|cabasa 60, cachua 35, hl 6, nm 6, nuoc 200
+canh_nam|Canh nấm|Mushroom soup, clear|canh nấm đậu hũ;canh nấm chay;canh nấm thịt bằm|soup|chén|nam 50, dauhunon 40, nuoc 160, nm 4
+canh_tan_o|Canh tần ô|Garland chrysanthemum soup|canh cải cúc;canh cải cúc thịt bằm|soup|chén|tano 55, heobam 12, nuoc 175, nm 4
+canh_kim_chi|Canh kim chi|Kimchi soup|canh kim chi đậu hũ;kimchi jjigae;kimchi stew|soup|tô|kimchi 90, bachi 25, dauhunon 60, tuongot 8, nuoc 180
+canh_ga_la_giang|Canh gà lá giang|Chicken soup with sour river leaf|gà nấu lá giang;lẩu gà lá giang|soup|tô|gada 60, raula 20, nm 6, duong 2, nuoc 220
+ga_tan|Gà tần thuốc bắc|Chicken stewed with herbs|gà hầm thuốc bắc;gà ác tiềm;gà tiềm;herbal chicken soup|soup|thố|gada 120, hatsen 20, tao_do 8, nuoc 230, muoi 1
+sup_bap_ga|Súp bắp gà|Chicken and corn soup|súp gà ngô;súp gà;súp bắp;chicken corn soup;egg drop chicken soup|soup|chén|ucga 25, ngo 35, trung 12, botnang 8, nuocga 165
+sup_ga_nam|Súp gà nấm|Chicken and mushroom soup|súp nấm gà;súp gà nấm hương;chicken mushroom soup|soup|chén|ucga 30, nam 40, trung 12, botnang 8, nuocga 165
+sup_mang_cua|Súp măng tây cua|Asparagus and crab soup|súp măng cua;súp cua măng tây|soup|chén|cua 20, mang 25, trung 12, botnang 8, nuocga 175
+sup_hai_san|Súp hải sản|Seafood soup, thickened|súp tóc tiên hải sản;thick seafood soup|soup|chén|tom 15, muc 15, cua 10, trung 12, botnang 8, nuocga 180
+sup_rau_cu|Súp rau củ|Vegetable cream soup|súp rau;súp rau củ xay|soup|chén|khoaitay 60, carot 40, bongcai 40, hanhtay 15, kem 12, nuoc 80, bo 3
+lau_thai|Lẩu Thái|Thai hot pot|lẩu thái hải sản;lẩu chua cay;lẩu thái chua cay;thai seafood hotpot|soup|tô|tom 40, muc 35, bothan 25, nam 35, raula 45, cachua 20, satedau 6, nm 6, duong 4, nuoc 260||chưa gồm bún, mì ăn kèm
+lau_bo|Lẩu bò|Beef hot pot|lẩu bò nhúng dấm;beef hotpot|soup|tô|bogan 70, bapcai 40, raula 40, mon 30, dau 4, nm 6, nuoc 260||chưa gồm bún, mì ăn kèm
+lau_hai_san|Lẩu hải sản|Seafood hot pot|seafood hotpot|soup|tô|tom 45, muc 40, ngao 25, raula 50, nam 30, nm 6, nuoc 260||chưa gồm bún, mì ăn kèm
+lau_ga|Lẩu gà|Chicken hot pot|lẩu gà lá é;lẩu gà nấm;chicken hotpot|soup|tô|gada 85, nam 35, raula 45, nm 6, nuoc 260||chưa gồm bún, mì ăn kèm
+lau_ca|Lẩu cá|Fish hot pot|lẩu cá kèo;lẩu cá chua;fish hotpot|soup|tô|cabasa 85, cachua 30, raula 50, thom 15, nm 6, duong 4, nuoc 250||chưa gồm bún ăn kèm
+lau_mam|Lẩu mắm|Fermented fish hot pot|bún lẩu mắm|soup|tô|mamtep 20, cabasa 40, tom 25, bachi 20, catim 30, raula 60, duong 4, nuoc 240||chưa gồm bún ăn kèm
+lau_nam|Lẩu nấm|Mushroom hot pot|lẩu chay;lẩu nấm chay;vegetarian hotpot|soup|tô|nam 90, dauhu 40, raula 50, ngo 25, nuoctuong 6, nuoc 250||chưa gồm bún, mì ăn kèm
+lau_rieu_cua|Lẩu riêu cua|Crab paste hot pot|lẩu cua đồng;lẩu riêu cua bắp bò|soup|tô|cuadong 35, bothan 40, dauhuchien 20, cachua 40, raula 40, dau 4, nm 6, nuoc 260||chưa gồm bún ăn kèm
+
+## noodle
+pho_chay|Phở chay|Vegetarian pho|vegan pho|noodle|tô|banhpho 180, dauhuchien 30, nam 30, carot 20, nuoctuong 8, duong 3, nuoc 330
+pho_xao|Phở xào bò|Stir-fried pho noodles with beef|phở xào;phở áp chảo;stir-fried flat rice noodles with beef|noodle|dĩa|banhpho 220, bothan 60, cai 60, hanhtay 20, dau 16, nuoctuong 10, dauhao 6
+pho_cuon|Phở cuốn|Rolled pho noodles with beef|fresh pho rolls|noodle|cuốn/6|banhpho 180, bothan 60, xalach 30, raula 10, dau 5, nm 12, duong 6
+pho_tron|Phở trộn|Mixed dry pho noodles|phở khô;phở gà trộn|noodle|tô|banhpho 200, ucga 50, xalach 25, gia 25, lac 10, nm 12, duong 8, dau 8
+bun_moc|Bún mọc|Vermicelli soup with pork balls|bún mọc sườn|noodle|tô|bun 200, gionau 60, namrom 15, hl 5, nm 8, nuocbo 320
+bun_oc|Bún ốc|Snail noodle soup|snail vermicelli soup|noodle|tô|bun 200, oc 60, cachua 50, dauhuchien 25, dau 6, nm 8, nuocbo 300
+bun_vit|Bún măng vịt|Duck and bamboo shoot noodle soup|bún vịt;bún ngan;bún măng ngan|noodle|tô|bun 200, vit 60, mang 50, nm 8, nuocga 310
+bun_thang|Bún thang|Hanoi chicken and egg noodle soup||noodle|tô|bun 200, ucga 40, trungchien 25, c:cha_lua 25, nm 8, nuocga 320
+bun_cha_ca|Bún chả cá|Fish cake noodle soup|bún cá chả cá|noodle|tô|bun 200, chaca 60, cachua 30, bapcai 30, thom 15, nm 8, nuocca 300
+bun_chay|Bún chay|Vegetarian noodle soup|bún riêu chay;bún huế chay|noodle|tô|bun 200, dauhuchien 40, nam 30, cachua 30, nuoctuong 8, dau 5, nuoc 300
+bun_bo_nam_bo|Bún bò Nam Bộ|Dry vermicelli with stir-fried beef|bún bò xào;bún thịt bò xào;southern beef noodle salad|noodle|tô|bun 200, bothan 70, xalach 30, gia 25, lac 12, dau 10, nm 14, duong 10, nuoc 25
+bun_cha_gio|Bún chả giò|Vermicelli with fried spring rolls|bún nem rán;bún nem;vermicelli with egg rolls|noodle|tô|bun 200, c:_base_cha_gio 90, xalach 40, carot 15, lac 8, nm 14, duong 10, nuoc 30
+bun_nem_nuong|Bún nem nướng|Vermicelli with grilled pork patties|nem nướng bún|noodle|tô|bun 200, nemnuong 90, xalach 40, carot 15, lac 8, nm 14, duong 10, nuoc 30
+bun_xao|Bún xào|Stir-fried rice vermicelli|bún xào tôm;bún gạo xào;bún xào singapore;singapore noodles|noodle|dĩa|bun 200, tom 35, trung 25, cai 40, carot 15, dau 15, nuoctuong 10
+mien_ga|Miến gà|Glass noodle soup with chicken|chicken glass noodle soup|noodle|tô|mien 170, ucga 60, hl 6, nm 8, nuocga 330
+mien_luon|Miến lươn|Glass noodles with eel|miến lươn nước;miến lươn trộn;eel glass noodle soup|noodle|tô|mien 170, luon 55, gia 30, dau 5, nm 8, nuocga 300
+mien_tron|Miến trộn|Mixed glass noodles|miến xào;japchae|noodle|dĩa|mien 200, bothan 40, carot 25, nam 20, dau 14, nuoctuong 12, duong 5
+mi_goi|Mì gói nước|Instant noodle soup|mì tôm;mì ăn liền;mì hảo hảo;tô mì gói;instant noodles;instant ramen|noodle|tô|migoi 75, nuoc 330
+mi_goi_trung|Mì gói trứng|Instant noodles with egg|mì tôm trứng;instant noodles with an egg|noodle|tô|migoi 75, trung 50, hl 4, nuoc 320
+mi_tron|Mì trộn|Dry mixed instant noodles|mì trộn trứng;mì xào khô indomie;mì trộn indomie;indomie;mì gói xào;fried instant noodles|noodle|dĩa|migoi 80, trungchien 50, tuongot 10, dau 5, nuoc 95
+mi_van_than|Mì vằn thắn|Wonton noodle soup|mì hoành thánh;hoành thánh mì;wonton mein;mì sủi cảo|noodle|tô|mitrung 160, c:_base_ha_cao 80, c:thit_nuong 15, cai 30, nm 8, nuocga 300
+mi_bo_vien|Mì bò viên|Noodle soup with beef balls|hủ tiếu bò viên;phở bò viên;beef ball noodle soup|noodle|tô|mitrung 170, bovien 70, gia 20, hl 5, nm 8, nuocbo 310
+mi_vit_tiem|Mì vịt tiềm|Braised duck noodle soup|roast duck noodle soup|noodle|tô|mitrung 170, vit 90, cai 40, nam 15, nuoctuong 10, duong 4, nuocga 280
+mi_xao_bo|Mì xào bò|Stir-fried noodles with beef|mì xào;mì xào thịt bò;beef chow mein|noodle|dĩa|mitrung 210, bothan 60, cai 60, hanhtay 20, dau 16, nuoctuong 10, dauhao 6
+mi_xao_hai_san|Mì xào hải sản|Stir-fried noodles with seafood|seafood fried noodles|noodle|dĩa|mitrung 210, tom 35, muc 35, cai 60, carot 15, dau 16, nuoctuong 10, dauhao 6
+mi_xao_gion|Mì xào giòn|Crispy fried noodles with seafood|mì xào giòn hải sản;crispy chow mein|noodle|dĩa|migoi 80, tom 35, muc 30, cai 60, carot 15, dau 12, dauhao 10, botnang 5, nuoc 90||mì chiên tính theo mì gói khô
+hu_tieu_xao|Hủ tiếu xào|Stir-fried hu tieu noodles|hủ tiếu xào bò;hủ tiếu xào hải sản;char kway teow|noodle|dĩa|mi 220, bothan 50, gia 40, cai 40, dau 16, nuoctuong 10, dauhao 6
+hu_tieu_kho|Hủ tiếu khô|Dry hu tieu noodles|hủ tiếu trộn|noodle|tô|mi 200, heobam 30, tom 25, nacheo 25, gia 25, dauhao 12, nuoctuong 8, dau 8, duong 5
+banh_da_cua|Bánh đa cua|Crab soup with brown rice noodles|bánh đa cua hải phòng|noodle|tô|mi 190, cuadong 40, chaca 30, muong 30, dau 8, nm 8, nuocbo 300
+banh_tam_bi|Bánh tằm bì|Rice noodles with shredded pork and coconut|bánh tằm bì xíu mại|noodle|dĩa|mi 200, nacheo 40, cotdua 40, xalach 25, nm 12, duong 10||bì heo tính gộp vào thịt nạc
+nui_nau|Nui nấu thịt bằm|Macaroni soup with minced pork|nui nước;súp nui;macaroni soup|noodle|tô|nui 150, heobam 40, carot 25, khoaitay 25, nm 6, nuocbo 280
+bun_dau_nem|Bún đậu mẹt đầy đủ|Vermicelli with tofu, pork and fried rolls platter|mẹt bún đậu|noodle|phần|bun 200, dauhuchien 100, bachi 60, c:_base_cha_gio 50, xalach 40, mamtom 25, duong 8, dau 5
+bun_ca_ri|Bún cà ri gà|Curry chicken with vermicelli|bún cà ri|noodle|tô|bun 200, gada 80, khoailang 50, cotdua 50, dau 5, nm 8, nuoc 200
+
+## porridge
+chao_ga|Cháo gà|Chicken rice porridge|cháo gà xé;chicken congee|soup|tô|c:_base_chao 350, ucga 45, hl 4, nm 6
+chao_vit|Cháo vịt|Duck rice porridge|duck congee|soup|tô|c:_base_chao 350, vit 50, hl 4, nm 6
+chao_ca|Cháo cá|Fish rice porridge|cháo cá lóc;fish congee|soup|tô|c:_base_chao 350, cabasa 55, hl 5, nm 6, dau 3
+chao_thit|Cháo thịt bằm|Rice porridge with minced pork|cháo thịt;cháo thịt heo;cháo dinh dưỡng;pork congee|soup|tô|c:_base_chao 350, heobam 35, hl 4, nm 6
+chao_suon|Cháo sườn|Pork rib rice porridge|pork rib congee|soup|tô|c:_base_chao 330, heobam 25, quay 15, nm 6
+chao_hau|Cháo hàu|Oyster rice porridge|cháo tôm;seafood congee|soup|tô|c:_base_chao 350, hau 25, tom 20, hl 4, nm 6, dau 3
+chao_dau_xanh|Cháo đậu xanh|Mung bean rice porridge||soup|tô|c:_base_chao 270, dauxanh 70, duong 8
+chao_trung|Cháo trứng|Rice porridge with egg|cháo trứng muối;congee with egg|soup|tô|c:_base_chao 330, trung 50, hl 4, nm 4
+
+## rice
+com_tam_suon|Cơm tấm sườn|Broken rice with grilled pork chop|cơm sườn;cơm sườn nướng;rice with grilled pork chop|rice|dĩa|com 220, c:suon_nuong 90, c:mo_hanh 8, dualeo 30, dochua 20, c:_base_com_tam 25
+com_tam_sbc|Cơm tấm sườn bì chả|Broken rice with pork chop, shredded pork and egg loaf|cơm tấm sườn bì chả trứng;cơm sườn bì chả|rice|dĩa|com 220, c:suon_nuong 90, nacheo 20, c:cha_trung 50, c:mo_hanh 8, dualeo 30, dochua 20, c:_base_com_tam 25||bì heo tính như thịt nạc
+com_ga_xoi_mo|Cơm gà xối mỡ|Rice with crispy fried chicken|cơm gà chiên;cơm gà rán;fried chicken rice|rice|dĩa|com 220, garan 130, dau 6, dualeo 30, nm 8, duong 5
+com_ga_hai_nam|Cơm gà Hải Nam|Hainanese chicken rice|cơm gà luộc;hainan chicken rice|rice|dĩa|com 220, gada 100, mo 8, dualeo 40, nm 8, duong 4
+com_chien_dc|Cơm chiên Dương Châu|Yangzhou fried rice|cơm rang dương châu;cơm chiên thập cẩm;cơm rang thập cẩm;combination fried rice|rice|dĩa|com 250, trung 40, lapxuong 20, tom 20, carot 15, dauque 15, dau 15, nuoctuong 6
+com_chien_trung|Cơm chiên trứng|Egg fried rice|cơm rang trứng;egg fried rice with scallions|rice|dĩa|com 250, trung 55, dau 14, hl 5, nuoctuong 6
+com_chien_hs|Cơm chiên hải sản|Seafood fried rice|cơm rang hải sản|rice|dĩa|com 250, tom 35, muc 30, trung 25, carot 15, dau 15, nuoctuong 6
+com_chien_cm|Cơm chiên cá mặn|Salted fish fried rice|cơm chiên cá mặn thịt gà|rice|dĩa|com 250, catth 20, ucga 25, trung 30, dau 15, hl 5
+com_rang_dua_bo|Cơm rang dưa bò|Fried rice with beef and pickled mustard greens|cơm chiên bò;cơm chiên dưa bò;beef fried rice|rice|dĩa|com 250, bothan 50, duacai 40, dau 16, nuoctuong 6
+com_bo_luc_lac|Cơm bò lúc lắc|Shaking beef with rice|rice with shaking beef|rice|dĩa|com 220, bothan 100, hanhtay 25, otchuong 25, dau 14, nuoctuong 8, xalach 25
+com_chay|Cơm chay|Vegetarian rice plate|cơm phần chay;vegan rice plate|rice|dĩa|com 220, dauhuchien 60, cai 60, nam 30, dau 6, nuoctuong 8
+com_ga_nuong|Cơm gà nướng|Rice with grilled chicken|rice with roast chicken|rice|dĩa|com 220, dui_nuong 120, dualeo 30, nm 6, duong 6, dau 4
+com_ca_kho|Cơm cá kho|Rice with caramelised fish|cơm cá|rice|dĩa|com 220, c:_base_ca_kho 90, cai 50
+com_thit_kho|Cơm thịt kho|Rice with braised pork|cơm thịt kho trứng;cơm thịt kho tàu|rice|dĩa|com 220, c:thit_kho 80, trung 50, cai 50, nuoc 20, duong 5, nm 6
+com_chien_ga|Cơm chiên gà|Chicken fried rice|cơm rang gà|rice|dĩa|com 250, ucga 45, trung 25, carot 15, dau 15, nuoctuong 6
+com_nam_vung|Cơm nắm muối vừng|Pressed rice with sesame salt|cơm nắm;cơm muối mè|rice|phần|com 200, me 10, lac 10, muoi 1
+com_lam|Cơm lam|Bamboo-tube sticky rice|bamboo rice|rice|ống|c:xoi_nep 180, me 5, lac 5
+com_hen|Cơm hến|Rice with baby clams|cơm hến huế|rice|tô|com 180, ngao 40, lac 10, raula 20, dau 8, mamtom 6
+gimbap|Cơm cuộn gimbap|Gimbap|kimbap;cơm cuộn;cơm cuộn rong biển;cơm cuộn hàn quốc;korean seaweed rice roll|rice|cuộn|com 160, rongbien 8, trungchien 25, ham 20, carot 20, dualeo 20, me 2, dau 5
+com_ca_ri_nhat|Cơm cà ri Nhật|Japanese curry rice|cơm cà ri;cà ri nhật;katsu curry|rice|dĩa|com 230, ga 60, khoaitay 50, carot 30, hanhtay 30, botmi 8, dau 10, nuoc 90, duong 3
+com_bo_nhat|Cơm bò Nhật|Gyudon|gyudon beef bowl;japanese beef rice bowl|rice|tô|com 230, bothan 75, hanhtay 40, nuoctuong 10, duong 6, nuoc 30, dau 3
+com_luon_nhat|Cơm lươn Nhật|Unagi don|unadon;eel rice bowl|rice|tô|com 230, luon 90, nuoctuong 10, duong 8
+
+## main
+bachi_luoc|Thịt ba chỉ luộc|Boiled pork belly|thịt luộc;thịt ba rọi luộc;thịt heo luộc|main|dĩa|bachi 120||
+thit_kho_tieu|Thịt kho tiêu|Pork braised with pepper|thịt ba rọi kho tiêu;thịt kho khô;thịt ram mặn;thịt rim;thịt kho mặn;caramelised pork|main|dĩa|bachi 110, nm 10, duong 8, tieu 1, dau 3
+thit_heo_quay|Thịt heo quay|Crispy roast pork belly|heo quay;thịt quay;roast pork belly;siu yuk|main|dĩa|c:thit_nuong 100||ước tính theo thịt nửa nạc nửa mỡ nướng
+xa_xiu|Thịt xá xíu|Char siu pork|xá xíu;chinese bbq pork;barbecued pork|main|dĩa|gio 100, duong 8, mat 5, nuoctuong 8
+suon_xao_cn|Sườn xào chua ngọt|Sweet and sour pork ribs|sườn chua ngọt;sườn rim chua ngọt|main|dĩa|suon 110, duong 12, cachua 25, giam 6, nm 8, dau 6
+suon_ram|Sườn ram mặn|Caramelised pork ribs|sườn ram;sườn kho;sườn rim mặn;sườn non kho|main|dĩa|suon 110, nm 10, duong 8, dau 4
+suon_nuong_non|Sườn non nướng|Grilled spare ribs|sườn nướng bbq;bbq ribs|main|dĩa|suon 130, mat 10, nuoctuong 8, dau 3
+thit_bam_xao|Thịt bằm xào|Stir-fried minced pork|thịt băm rang;thịt heo bằm xào|main|dĩa|heobam 90, dau 6, hc 8, nm 6, duong 2
+thit_rim_tom|Thịt rim tôm|Pork and shrimp in caramel sauce|tôm rim thịt;ba chỉ rang tôm;tôm rang thịt|main|dĩa|bachi 60, tom 50, nm 9, duong 7, dau 4
+thit_xao_rau|Thịt heo xào rau củ|Stir-fried pork with vegetables|thịt xào;thịt heo xào;pork stir-fry|main|dĩa|nacheo 70, cai 50, carot 30, hanhtay 20, dau 9, nm 5, dauhao 5
+thit_xao_dua|Thịt xào dưa cải|Pork stir-fried with pickled mustard greens||main|dĩa|bachi 60, duacai 90, dau 7, nm 4
+gia_cay|Giả cầy|Braised pork leg with galangal|chân giò giả cầy;giò heo giả cầy|main|dĩa|gio 120, mamtom 6, gung 6, botnghe 1, dau 3, nuoc 40
+gio_heo_luoc|Chân giò luộc|Boiled pork leg|giò heo luộc;chân giò muối|main|dĩa|gio 120
+long_luoc|Lòng heo luộc|Boiled pork offal|lòng luộc;đĩa lòng;cháo lòng dĩa lòng;dồi trường|main|dĩa|longheo 50, daday 40, ganheo 30
+doi_heo|Dồi heo|Vietnamese blood sausage|dồi huyết;dồi sụn;dồi nướng|main|dĩa|doi 90
+nem_nuong|Nem nướng|Grilled pork patties|nem lụi;chả nướng;grilled pork sausage skewers|main|xiên/4|nemnuong 120
+xiu_mai|Xíu mại sốt cà|Pork meatballs in tomato sauce|xíu mại;thịt viên sốt cà;pork meatballs|main|viên/3|heobam 90, botnang 4, hanhtay 15, cachua 60, dau 4, nm 5, duong 3
+cha_lua_kho|Chả lụa kho|Braised pork roll|chả lụa kho tiêu;chả chiên rim|main|dĩa|c:cha_lua 80, nm 6, duong 5, dau 3
+bo_luc_lac|Bò lúc lắc|Shaking beef|vietnamese shaking beef;beef cubes stir-fry|main|dĩa|bothan 130, hanhtay 30, otchuong 30, dau 12, nuoctuong 8, dauhao 6
+bo_xao_rau|Bò xào rau|Stir-fried beef with vegetables|bò xào cần tây;bò xào bông cải;bò xào thiên lý;bò xào rau muống;bò xào ớt chuông;thịt bò xào|main|dĩa|bothan 75, cai 80, hanhtay 20, dau 10, nm 5, dauhao 5
+bo_xao_hanh|Bò xào hành tây|Beef stir-fried with onions|bò xào hành;beef with onion|main|dĩa|bothan 90, hanhtay 70, dau 9, nm 5, dauhao 4
+bo_nuong|Bò nướng|Grilled beef slices|bò nướng lá lốt;bò nướng tảng;bò nướng sả;korean grilled beef;bulgogi|main|dĩa|bothan 110, dau 5, nuoctuong 6, duong 5
+bo_sot_vang|Bò sốt vang|Beef stewed in red wine|bò hầm rượu vang;bò hầm;beef stew with carrots|main|tô|bohem 90, carot 50, khoaitay 40, cachua 30, dau 6, botmi 5, nuoc 120
+bap_bo_luoc|Bắp bò luộc|Boiled beef shank|bò luộc;bắp bò ngâm|main|dĩa|bohem 100
+ga_luoc|Gà luộc|Boiled chicken|gà ta luộc;gà hấp;steamed chicken;poached chicken|main|dĩa|gada 120
+ga_kho_gung|Gà kho gừng|Ginger braised chicken|gà kho;gà kho sả;gà kho sả ớt;caramelised ginger chicken|main|dĩa|gada 110, gung 6, nm 10, duong 7, dau 3
+ga_xao_sa_ot|Gà xào sả ớt|Lemongrass chili chicken|gà xào;gà xào gừng;lemongrass chicken|main|dĩa|ga 110, hc 10, nm 8, duong 4, dau 9
+ga_chien_nm|Gà chiên nước mắm|Fried chicken in fish sauce|cánh gà chiên nước mắm;đùi gà chiên nước mắm;gà sốt mắm;fish sauce chicken wings|main|dĩa|garan 120, nm 10, duong 10, toi 3
+ga_nuong_mat_ong|Gà nướng mật ong|Honey roast chicken|đùi gà nướng|main|dĩa|dui_nuong 130, mat 8, nuoctuong 6
+ga_rang_muoi|Gà rang muối|Salt-fried chicken||main|dĩa|garan 120, muoi 2, dauxanh 8, dau 3
+chan_ga_sa_tac|Chân gà sả tắc|Chicken feet with lemongrass and kumquat|chân gà ngâm sả ớt;chân gà rút xương;chân gà sốt thái;marinated chicken feet|main|dĩa|changa 120, tac 10, duong 10, nm 8, nuoc 30
+chan_ga_nuong|Chân gà nướng|Grilled chicken feet||main|dĩa|changa 120, mat 6, dau 4, nuoctuong 5
+vit_luoc|Vịt luộc|Boiled duck|vịt chấm mắm gừng|main|dĩa|vitnac 100, vit 20
+vit_quay|Vịt quay|Roast duck|vịt quay bắc kinh;peking duck;roasted duck|main|dĩa|vit 120
+vit_nau_chao|Vịt nấu chao|Duck stewed with fermented tofu|lẩu vịt nấu chao;vịt om sấu|main|tô|vit 90, mon 60, dauhu 15, nuocdua 80, nm 6, duong 4, nuoc 60
+ech_xao|Ếch xào sả ớt|Stir-fried frog with lemongrass|fried frog legs|main|dĩa|ech 120, dau 12, hc 10, nm 6, duong 3
+de_nuong|Thịt dê nướng|Grilled goat|goat meat|main|dĩa|de 110, dau 4
+luon_xao|Lươn xào sả ớt|Stir-fried eel with lemongrass|lươn xào;eel stir-fry|main|dĩa|luon 90, hanhtay 30, dau 8, nm 5
+ca_chien|Cá chiên|Pan-fried fish|cá rán;cá rô phi chiên;cá diêu hồng chiên;cá chiên giòn;deep-fried whole fish|main|dĩa|rophi 120, dau 12
+ca_hap|Cá hấp xì dầu|Steamed fish with soy sauce|cá hấp;cá hấp hồng kông;cá hấp gừng hành;cá diêu hồng hấp;steamed fish|main|dĩa|rophi 130, nuoctuong 10, gung 5, hl 8, dau 5
+ca_sot_ca|Cá sốt cà chua|Fish in tomato sauce|cá sốt cà;cá thu sốt cà;cá basa sốt cà|main|dĩa|rophi 110, cachua 60, dau 9, nm 5, duong 3
+ca_thu_kho|Cá thu kho|Braised mackerel|cá nục kho;cá ngừ kho;cá thu kho thơm|main|dĩa|cathu 110, nm 10, duong 7, dau 4, nuoc 15
+ca_nuong|Cá nướng|Grilled fish|cá lóc nướng trui;cá lóc nướng;cá nướng giấy bạc;grilled whole fish|main|dĩa|rophi 140, dau 5, muoi 1
+cha_ca|Chả cá Lã Vọng|Turmeric fish with dill|chả cá hà nội;chả cá thì là|main|phần|cabasa 130, dau 16, hl 25, botnghe 2, lac 8, mamtom 8
+cha_ca_chien|Chả cá chiên|Fried fish cake|chả cá thác lác;chả cá;vietnamese fish cake|main|miếng/3|chaca 90
+tom_rim|Tôm rim|Caramelised shrimp|tôm rim mặn;tôm rang;tôm kho;tép rang;tép rim;tôm rang mặn|main|dĩa|tom 100, nm 9, duong 7, dau 5
+tom_hap|Tôm hấp|Steamed shrimp|tôm luộc;tôm hấp bia;tôm hấp nước dừa;boiled shrimp|main|dĩa|tom 120
+tom_rang_me|Tôm rang me|Tamarind shrimp|tôm sốt me|main|dĩa|tom 110, sotme 12, duong 12, dau 8, nm 5
+tom_nuong|Tôm nướng muối ớt|Grilled shrimp with chili salt|tôm nướng;grilled prawns|main|dĩa|tom 120, dau 4, muoi 1
+muc_xao|Mực xào|Stir-fried squid|mực xào chua ngọt;mực xào dưa;squid stir-fry|main|dĩa|muc 110, hanhtay 25, thom 25, dualeo 20, dau 9, nm 5
+muc_hap|Mực hấp gừng|Steamed squid with ginger|mực hấp;mực luộc;mực trứng hấp|main|dĩa|muc 130, gung 5||mực tính theo thịt sống
+muc_nuong|Mực nướng|Grilled squid|mực nướng sa tế;mực một nắng nướng|main|dĩa|muc 130, satedau 5||mực tính theo thịt sống
+oc_xao|Ốc xào|Stir-fried snails|ốc hương xào;ốc xào sả ớt;ốc móng tay xào;ốc xào me|main|dĩa|oc 90, dau 9, nm 5, duong 4, toi 4
+oc_luoc|Ốc luộc|Boiled snails|ốc hấp sả;ốc hấp|main|dĩa|oc 90
+ngheu_hap|Nghêu hấp sả|Clams steamed with lemongrass|ngao hấp;ngao hấp sả;nghêu hấp thái;steamed clams|main|tô|ngao 80, gung 3, nm 4, nuoc 130
+hen_xao|Hến xào xúc bánh đa|Stir-fried baby clams with rice cracker|hến xúc bánh tráng;hến xào|main|dĩa|ngao 70, hanhtay 30, dau 9, banhtrang 25, nm 5
+hau_nuong|Hàu nướng mỡ hành|Grilled oysters with scallion oil|hàu nướng;grilled oysters|main|con/4|hau 80, c:mo_hanh 12, lac 5
+sodiep_nuong|Sò điệp nướng mỡ hành|Grilled scallops with scallion oil|sò điệp nướng;sò lông nướng;sò huyết nướng|main|con/4|sodiep 80, c:mo_hanh 12, lac 5
+cua_hap|Cua hấp|Steamed crab|ghẹ hấp;cua luộc;ghẹ luộc;steamed blue crab|main|con|cua 110
+cua_rang_me|Cua rang me|Tamarind crab|ghẹ rang me;cua sốt ớt;chili crab|main|con|cua 110, sotme 12, duong 14, dau 12, nm 5
+trung_chien_thit|Trứng chiên thịt bằm|Omelette with minced pork|trứng đúc thịt;chả trứng chiên;trứng rán thịt|main|dĩa|trung 100, heobam 35, dau 8, nm 4, hl 4
+trung_hap|Trứng hấp|Steamed egg|trứng hấp thịt;chưng trứng;chawanmushi;steamed egg custard|main|chén|trung 90, heobam 15, nuoc 90, nm 4
+trung_hanh|Trứng chiên hành|Scallion omelette|trứng rán hành;trứng chiên ngải cứu;trứng rán ngải cứu;trứng chiên;trứng rán|main|dĩa|trung 100, hl 10, dau 8, nm 3
+trung_ca_chua|Trứng xào cà chua|Scrambled eggs with tomato|trứng sốt cà chua;tomato scrambled eggs|main|dĩa|trung 90, cachua 90, dau 8, nm 3, duong 2
+trung_cut_kho|Trứng cút kho|Braised quail eggs|trứng cút rim|main|dĩa|trungcut 90, nm 7, duong 6, dau 2
+trung_cut_luoc|Trứng cút luộc|Boiled quail eggs|trứng cút|main|quả/6|trungcut 60
+dau_hu_sot_ca|Đậu hũ sốt cà chua|Tofu in tomato sauce|đậu phụ sốt cà chua;đậu sốt cà;đậu hũ sốt cà|main|dĩa|dauhuchien 100, cachua 80, dau 5, nm 5, duong 3
+dau_hu_chien_sa|Đậu hũ chiên sả ớt|Fried tofu with lemongrass|đậu hũ chiên;đậu phụ rán;đậu rán;fried tofu|main|dĩa|dauhuchien 110, dau 4, nm 3
+dau_hu_nhoi_thit|Đậu hũ nhồi thịt|Tofu stuffed with pork|đậu phụ nhồi thịt;đậu hũ dồn thịt|main|miếng/4|dauhuchien 90, heobam 50, cachua 50, dau 5, nm 6, duong 3
+dau_hu_non_sot|Đậu hũ non sốt thịt bằm|Soft tofu with minced pork|đậu phụ tứ xuyên;đậu hũ tứ xuyên;mapo tofu|main|dĩa|dauhunon 160, heobam 35, dau 7, nuoctuong 8, botnang 3, nuoc 30
+dau_hu_kho|Đậu hũ kho nấm|Braised tofu with mushrooms|đậu hũ kho;đậu phụ kho|main|dĩa|dauhuchien 90, nam 50, nuoctuong 10, duong 5, nuoc 25
+dau_hu_luoc|Đậu hũ luộc|Boiled tofu|đậu phụ luộc;đậu hũ trắng;đậu phụ trắng;đậu hũ hấp|main|miếng/3|dauhu 120
+ca_tim_nuong|Cà tím nướng mỡ hành|Grilled eggplant with scallion oil|cà tím nướng;cà tím nướng thịt bằm|main|dĩa|catim 180, c:mo_hanh 14, nm 6, duong 4
+ca_tim_om|Cà tím om đậu thịt|Braised eggplant with tofu and pork|cà tím om;cà bung;cà tím om đậu|main|tô|catim 110, dauhuchien 40, bachi 35, cachua 25, dau 5, nm 6
+ca_tim_xao|Cà tím xào|Stir-fried eggplant|cà tím xào tỏi;cà tím xào thịt bằm|veg|dĩa|catim 160, dau 12, toi 4, nm 5
+kho_qua_trung|Khổ qua xào trứng|Bitter melon with eggs|mướp đắng xào trứng;bitter gourd with egg|main|dĩa|khoqua 110, trung 50, dau 8, nm 4
+nam_kho|Nấm kho tiêu|Braised mushrooms|nấm rơm kho;nấm kho|veg|dĩa|nam 120, nuoctuong 10, duong 5, dau 6
+
+## veg
+rau_muong_xao|Rau muống xào tỏi|Stir-fried water spinach with garlic|rau muống xào;stir-fried morning glory;morning glory with garlic|veg|dĩa|muong 150, dau 10, toi 5, nm 4, dauhao 3
+rau_muong_luoc|Rau muống luộc|Boiled water spinach|boiled morning glory|veg|dĩa|muong 150
+rau_luoc|Rau luộc|Boiled green vegetables|rau cải luộc;cải luộc;boiled greens|veg|dĩa|cai 150
+cai_xao|Rau cải xào tỏi|Stir-fried greens with garlic|cải xào;cải ngọt xào;cải thìa xào;rau cải xào;rau xào;stir-fried greens|veg|dĩa|caithia 150, dau 9, toi 4, nm 4
+cai_thia_nam|Cải thìa xào nấm đông cô|Bok choy with shiitake|cải thìa sốt nấm;cải thìa dầu hào;bok choy with oyster sauce|veg|dĩa|caithia 130, nam 40, dau 8, dauhao 10
+bap_cai_luoc|Bắp cải luộc|Boiled cabbage||veg|dĩa|bapcai 150
+bap_cai_xao|Bắp cải xào|Stir-fried cabbage|bắp cải xào tỏi;bắp cải xào cà chua|veg|dĩa|bapcai 150, dau 9, toi 3, nm 4
+su_su_xao|Su su xào|Stir-fried chayote|su su xào tỏi;ngọn su su xào;su hào xào|veg|dĩa|susu 150, dau 9, toi 3, nm 4
+dau_que_xao|Đậu que xào|Stir-fried green beans|đậu cove xào;đậu đũa xào;đậu que xào thịt;stir-fried string beans|veg|dĩa|dauque 150, dau 9, toi 3, nm 4
+dau_bap_luoc|Đậu bắp luộc|Boiled okra|đậu bắp hấp|veg|dĩa|daubap 120
+bong_cai_xao|Bông cải xào|Stir-fried broccoli and cauliflower|súp lơ xào;bông cải xanh xào;súp lơ xanh xào tỏi;stir-fried broccoli|veg|dĩa|bongcai 150, dau 9, toi 3, nm 4
+muop_xao|Mướp xào|Stir-fried luffa|mướp xào giá|veg|dĩa|muop 110, gia 30, dau 8, nm 4
+mang_xao|Măng xào|Stir-fried bamboo shoots|măng xào thịt|veg|dĩa|mang 140, nacheo 25, dau 9, nm 5
+nam_xao|Nấm xào|Stir-fried mushrooms|nấm xào tỏi;nấm xào rau củ;stir-fried oyster mushrooms|veg|dĩa|nam 140, dau 9, toi 3, nm 4
+rau_cu_xao|Rau củ xào thập cẩm|Mixed vegetable stir-fry|rau củ xào;xào thập cẩm;stir-fried mixed vegetables|veg|dĩa|bongcai 50, carot 30, dauque 30, nam 25, ngo 15, dau 9, nm 4
+rau_cu_luoc|Rau củ luộc|Boiled mixed vegetables|rau củ luộc chấm kho quẹt;rau củ hấp;steamed vegetables|veg|dĩa|carot 40, bongcai 50, dauque 40, susu 40
+kho_quet|Kho quẹt|Caramelised fish sauce and pork dip||sauce|chén|bachi 25, nm 20, duong 18, dau 4, tieu 1
+rau_song|Rau sống|Raw herbs and lettuce plate|dĩa rau sống;rau thơm;xà lách rau thơm;fresh herb plate|veg|dĩa|xalach 60, raula 20, gia 20
+dua_cai|Dưa cải chua|Pickled mustard greens|dưa chua;dưa muối;cải chua;dưa cải muối|veg|dĩa|duacai 80
+ca_phao|Cà pháo muối|Pickled eggplants|cà pháo;cà muối;cà pháo mắm tôm|veg|chén|catim 60, muoi 2, duong 2
+nom_du_du|Gỏi đu đủ|Green papaya salad|nộm đu đủ;gỏi khô bò;nộm bò khô;gỏi đu đủ khô bò;green papaya salad with beef jerky;som tam;som tum;thai papaya salad|veg|dĩa|duduxanh 130, khobo 12, lac 10, carot 15, nm 12, duong 12, chanh 8
+goi_ngo_sen|Gỏi ngó sen tôm thịt|Lotus stem salad with shrimp and pork|gỏi ngó sen;gỏi tôm thịt;nộm ngó sen;lotus root salad|veg|dĩa|ngosen 90, tom 30, bachi 25, carot 20, lac 10, nm 12, duong 12, chanh 8
+goi_xoai|Gỏi xoài|Green mango salad|gỏi xoài tôm khô|veg|dĩa|xoai 110, tomkho 8, carot 15, lac 8, nm 10, duong 10
+goi_bo|Gỏi bò|Vietnamese beef salad|bò bóp thấu;bò tái chanh;gỏi bò bóp thấu;spicy beef salad|veg|dĩa|bothan 80, hanhtay 40, xalach 30, lac 10, nm 10, duong 8, chanh 15, dau 5
+goi_buoi|Gỏi bưởi|Pomelo salad with shrimp|gỏi bưởi tôm thịt;nộm bưởi|veg|dĩa|buoi 130, tom 30, carot 15, lac 10, nm 10, duong 8
+nom_su_hao|Nộm su hào cà rốt|Kohlrabi and carrot salad|nộm su hào;nộm rau củ;nộm dưa leo;gỏi rau củ;nộm|veg|dĩa|cucai 90, carot 40, lac 10, nm 8, duong 10, giam 8
+goi_ga_bap_cai|Gỏi gà bắp cải|Chicken and cabbage salad|gỏi gà xé phay;nộm gà|veg|dĩa|ucga 50, bapcai 90, carot 20, lac 8, nm 12, duong 10, chanh 8, dau 3
+goi_ca|Gỏi cá|Vietnamese raw fish salad|gỏi cá trích|veg|dĩa|casong 90, hanhtay 30, dua_nao 15, lac 10, raula 20, nm 10, chanh 15
+do_chua|Đồ chua|Pickled carrot and daikon|dưa góp;củ cải cà rốt ngâm chua;pickled vegetables|veg|chén|dochua 60
+
+## bread
+bm_thit|Bánh mì thịt|Vietnamese pork baguette|bánh mì;bánh mì thập cẩm;bánh mì kẹp thịt;bánh mì sài gòn;bánh mì đặc biệt;banh mi;vietnamese sandwich|bread|ổ|c:banh_mi_o 80, c:cha_lua 30, c:thit_nuong 20, pate 15, trungbo 8, dochua 25, dualeo 20
+bm_op_la|Bánh mì ốp la|Baguette with fried eggs|bánh mì trứng;bánh mì trứng ốp la;egg banh mi|bread|ổ|c:banh_mi_o 80, trungran 90, dualeo 25, nuoctuong 5, dau 3
+bm_pate|Bánh mì pate|Baguette with pâté|bánh mì que;bánh mì que pate|bread|ổ|c:banh_mi_o 70, pate 35, bo 5
+bm_cha_ca|Bánh mì chả cá|Baguette with fish cake|fish cake banh mi|bread|ổ|c:banh_mi_o 80, chaca 60, dualeo 20, raula 5, tuongot 10
+bm_xiu_mai|Bánh mì xíu mại|Baguette with pork meatballs|bánh mì xíu mại chén;meatball banh mi|bread|phần|c:banh_mi_o 80, heobam 60, cachua 50, dau 5, nm 5, duong 3
+bm_heo_quay|Bánh mì heo quay|Baguette with roast pork|bánh mì thịt quay;roast pork banh mi|bread|ổ|c:banh_mi_o 80, c:thit_nuong 55, dochua 25, dualeo 20, nm 5, duong 3
+bm_ga|Bánh mì gà|Baguette with chicken|bánh mì gà xé;bánh mì gà nướng;chicken banh mi|bread|ổ|c:banh_mi_o 80, ga 60, trungbo 8, dochua 25, dualeo 20, nuoctuong 5
+bm_cha_lua|Bánh mì chả lụa|Baguette with pork roll|bánh mì chả|bread|ổ|c:banh_mi_o 80, c:cha_lua 50, trungbo 8, dochua 25, dualeo 20
+bm_thit_nuong|Bánh mì thịt nướng|Baguette with grilled pork|bánh mì nem nướng;grilled pork banh mi|bread|ổ|c:banh_mi_o 80, nemnuong 65, dochua 25, dualeo 20, nm 4, duong 3
+bm_chay|Bánh mì chay|Vegetarian banh mi|vegan banh mi|bread|ổ|c:banh_mi_o 80, dauhuchien 55, dochua 30, dualeo 20, nuoctuong 8
+bm_bo_kho|Bánh mì bò kho|Beef stew with baguette|bò kho bánh mì|bread|phần|c:banh_mi_o 80, bohem 80, carot 40, c:_base_bo_kho 200
+bm_nuong_muoi_ot|Bánh mì nướng muối ớt|Grilled chili-salt baguette|bánh mì muối ớt|bread|ổ|c:banh_mi_o 80, satedau 8, nuocsotmayo 12, xucxich 15, ruoc 4
+bm_sua_dac|Bánh mì chấm sữa đặc|Baguette with condensed milk|bánh mì sữa đặc|bread|phần|c:banh_mi_o 80, sdac 30
+bm_doner|Bánh mì doner kebab|Doner kebab in bread, Vietnamese style|bánh mì kebab;bánh mì thổ nhĩ kỳ;doner kebab|bread|cái|c:banh_mi_o 80, nemnuong 70, bapcai 40, nuocsotmayo 15, tuongot 8
+
+## sticky rice
+xoi_man|Xôi mặn|Savoury sticky rice|xôi thập cẩm;xôi thịt;xôi chả lụa;savory sticky rice|rice|hộp|c:xoi_nep 180, lapxuong 20, c:cha_lua 20, ruoc 6, c:mo_hanh 8, trungcut 20
+xoi_ga|Xôi gà|Sticky rice with chicken|sticky rice with shredded chicken|rice|hộp|c:xoi_nep 180, ga 60, c:mo_hanh 10, hc 5
+xoi_gac|Xôi gấc|Red gac sticky rice|gac fruit sticky rice|rice|dĩa|c:xoi_nep 170, duong 12, cotdua 15
+xoi_dau_xanh|Xôi đậu xanh|Sticky rice with mung bean|xôi vò;xôi đỗ xanh;xôi hoa cau|rice|dĩa|c:xoi_nep 150, dauxanh 40, dau 4, duong 6
+xoi_xeo|Xôi xéo|Turmeric sticky rice with mung bean|xôi xéo hà nội|rice|gói|c:xoi_nep 160, dauxanh 40, mo 8, hc 5
+xoi_dau_phong|Xôi đậu phộng|Sticky rice with peanuts|xôi lạc;xôi đậu đen;xôi đỗ đen|rice|gói|c:xoi_nep 170, lac 20, duong 6
+xoi_bap|Xôi bắp|Sticky rice with corn|xôi ngô|rice|gói|c:xoi_nep 120, ngo 60, dauxanh 20, mo 6, duong 6
+xoi_la_dua|Xôi lá dứa|Pandan sticky rice|xôi lá cẩm;xôi dừa;xôi ngọt|rice|gói|c:xoi_nep 160, cotdua 20, dua_nao 12, duong 12, me 4
+xoi_xoai|Xôi xoài|Mango sticky rice|xôi xoài thái lan;thai mango sticky rice|dessert|dĩa|c:xoi_nep 130, xoai 110, cotdua 40, duong 12
+xoi_sau_rieng|Xôi sầu riêng|Durian sticky rice||dessert|dĩa|c:xoi_nep 140, sr 70, cotdua 35, duong 8
+xoi_khuc|Xôi khúc|Cudweed sticky rice dumpling|bánh khúc|rice|cái|c:xoi_nep 90, dauxanh 30, bachi 20, mo 4
+
+## street
+banh_bao|Bánh bao|Steamed pork bun|bánh bao nhân thịt trứng;bánh bao nhân thịt;bánh bao thịt;steamed bun with pork and egg|snack|cái|botmi 50, heobam 30, trungcut 10, duong 6, dau 2, moc 2, nuoc 30
+banh_bao_chay|Bánh bao chay|Plain steamed bun|màn thầu;bánh bao không nhân;mantou;plain steamed bun|snack|cái|botmi 45, duong 6, nuoc 25
+banh_bao_ngot|Bánh bao nhân ngọt|Sweet steamed bun|bánh bao đậu xanh;bánh bao kim sa;bánh bao trứng sữa;custard bun|snack|cái|botmi 40, dauxanh 25, duong 14, bo 3, nuoc 20
+quay|Quẩy|Fried dough stick|giò cháo quẩy;dầu cháo quẩy;youtiao;chinese doughnut|snack|cái|botmi 28, dau 10, nuoc 10
+banh_ran|Bánh rán|Fried sesame ball with mung bean|bánh cam;bánh rán ngọt;bánh rán đường;sesame ball|snack|cái|botnep 25, dauxanh 15, duong 9, me 4, dau 8, nuoc 12
+banh_ran_man|Bánh rán mặn|Savoury fried dumpling|bánh gối;bánh xếp chiên;bánh quai vạc chiên;fried pork dumpling|snack|cái|botmi 25, heobam 18, mien 8, dau 11, moc 2, nuoc 10
+banh_tieu|Bánh tiêu|Hollow fried sesame bread||snack|cái|botmi 32, duong 6, me 3, dau 9, nuoc 12
+chuoi_chien|Chuối chiên|Fried banana|bánh chuối chiên;chuối rán;banana fritter|snack|cái|chuoi 60, botgao 18, duong 4, dau 12, nuoc 10
+chuoi_nuong|Chuối nướng|Grilled banana in sticky rice with coconut milk|chuối nếp nướng;chuối nướng nước cốt dừa|snack|phần|chuoi 80, c:xoi_nep 50, cotdua 30, duong 6
+khoai_mi_hap|Khoai mì hấp nước cốt dừa|Steamed cassava with coconut milk|sắn hấp;khoai mì hấp;khoai mì luộc|snack|phần|khoaimi 150, cotdua 25, duong 6, me 4
+bap_xao|Bắp xào|Stir-fried corn with butter and dried shrimp|ngô xào;bắp xào bơ;bắp xào tôm khô;stir-fried corn|snack|ly|ngo 130, bo 12, tomkho 4, duong 4, hl 5
+bap_luoc|Bắp luộc|Boiled corn on the cob|ngô luộc;bắp mỹ luộc;corn on the cob|snack|trái|ngo 130
+ca_vien_chien|Cá viên chiên|Fried fish balls|xiên que;cá viên;đồ chiên xiên;xiên bẩn;fried fish balls on a stick|snack|xiên|chaca 60, dau 4, tuongot 8
+bo_vien|Bò viên|Vietnamese beef balls|beef meatballs in broth|snack|viên/5|bovien 90
+xuc_xich_nuong|Xúc xích nướng|Grilled sausage on a stick|xúc xích chiên;xúc xích đức;xúc xích|snack|cây|xucxich 70, dau 2, tuongot 8
+nem_chua_ran|Nem chua rán|Fried fermented pork sticks|nem chua chiên;nem rán hà nội|snack|cái/5|c:_base_nem_chua 90, botmi 15, dau 14
+trung_cut_lon|Trứng cút lộn xào me|Fertilised quail eggs in tamarind|cút lộn xào me|snack|dĩa|trungcut 90, sotme 10, duong 10, lac 6, dau 5
+trung_nuong|Trứng gà nướng|Grilled eggs|trứng nướng;trứng cút nướng|snack|quả|trung 50, dau 1
+bo_bia|Bò bía|Fresh rolls with jicama, sausage and egg|popiah;bò bía mặn|snack|cuốn/3|banhtrang 24, cusan 60, lapxuong 18, trungchien 20, tomkho 3, lac 5, tuongden 10
+bo_bia_ngot|Bò bía ngọt|Sweet coconut and malt candy roll|bò bía đường|snack|cuốn|botmi 10, duong 18, dua_nao 12, me 2
+bi_cuon|Bì cuốn|Shredded pork rice paper rolls|cuốn bì;bánh tráng cuốn thịt heo;bánh tráng thịt heo;pork rice paper rolls|snack|cuốn/3|banhtrang 27, nacheo 45, bun 45, xalach 24, c:_base_com_tam 20
+nem_cuon|Nem cuốn Hà Nội|Summer rolls with pork|nem cuốn|snack|cuốn/3|banhtrang 27, bachi 30, bun 50, xalach 25, raula 10, trungchien 15
+bt_cuon_bo|Bánh tráng cuốn bơ|Rice paper roll with butter and dried shrimp|bánh tráng cuốn;bánh tráng bơ;bánh tráng me;bánh tráng phơi sương|snack|bịch|banhtrang 45, nuocsotbo 15, tomkho 4, hl 3, tuongot 5
+banh_trang_mam_ruoc|Bánh đa nướng|Toasted sesame rice cracker|bánh tráng mè nướng;bánh đa;bánh tráng nướng mè;sesame rice cracker|snack|cái|banhtrang 30, me 5
+banh_tom|Bánh tôm|Shrimp and sweet potato fritters|bánh tôm hồ tây;shrimp fritters|snack|cái/2|khoailang 50, tom 25, botmi 28, dau 20, nuoc 10
+cha_gio_tom|Chả giò tôm|Fried shrimp spring rolls|ram cuốn tôm;chả ram;nem tôm|snack|cuốn/3|tom 45, banhtrang 24, heobam 15, dau 14, carot 10
+ha_cao_chien|Há cảo chiên|Pan-fried dumplings|sủi cảo chiên;gyoza;bánh xếp nhật;potstickers|snack|cái/5|c:_base_ha_cao 110, dau 9
+takoyaki|Bánh bạch tuộc takoyaki|Takoyaki|bánh bạch tuộc;octopus balls|snack|viên/6|botmi 40, trung 25, muc 35, nuocsotmayo 12, tuongden 10, dau 6, nuoc 50||mực thay cho bạch tuộc
+okonomiyaki|Bánh xèo Nhật|Okonomiyaki|japanese savoury pancake|snack|cái|botmi 45, bapcai 100, trung 50, bachi 30, nuocsotmayo 12, tuongden 15, dau 8, nuoc 50
+corn_dog_hq|Xúc xích bọc bột Hàn Quốc|Korean corn dog|corndog;hotdog hàn quốc;corn dog phô mai;hotdog phô mai|snack|cây|xucxich 40, phomai 20, botmi 35, dau 14, duong 6, nuoc 15
+banh_dong_xu|Bánh đồng xu phô mai|Cheese coin waffle|bánh đồng xu;korean 10 won bread;cheese coin bread|snack|cái|botmi 32, trung 15, sua 25, phomai 30, duong 10, bo 5
+banh_ca_taiyaki|Bánh cá taiyaki|Taiyaki|bánh cá nhật;bánh cá nhân đậu đỏ|snack|cái|botmi 32, trung 10, sua 20, daudo 25, duong 12
+banh_trung_non|Bánh trứng gà non|Egg waffle|bánh trứng hồng kông;hong kong egg waffle;bánh kẹp cuốn;bánh kẹp lá dứa|snack|cái|botmi 40, trung 25, sua 30, duong 18, dau 6
+khoai_tay_lac|Khoai tây lắc phô mai|French fries with cheese powder|khoai tây chiên phô mai;cheese fries|snack|phần|c:_base_khoai_tay_chien 110, pmbot 6
+
+## cake
+bm_cha_bong|Bánh mì chà bông|Pork floss bun|bánh mì ruốc;bánh mì chà bông phô mai;pork floss bread|bread|cái|botmi 42, duong 8, bo 5, trung 5, sua 20, ruoc 8, nuocsotmayo 8|85
+bblt_muoi|Bánh bông lan trứng muối|Salted egg sponge cake|bông lan trứng muối;salted egg yolk sponge cake|dessert|miếng|botmi 18, trung 28, duong 14, dau 6, longdo 8, ruoc 6, nuocsotmayo 10|85
+banh_trung_thu|Bánh trung thu nướng|Baked mooncake|bánh nướng;bánh trung thu;bánh trung thu thập cẩm;bánh trung thu đậu xanh;moon cake|dessert|cái/1|botmi 45, duong 50, dau 22, dauxanh 40, hatdieu 15, longdo 12, mat 10|180
+banh_deo|Bánh trung thu dẻo|Snow skin mooncake|bánh dẻo;snowy mooncake|dessert|cái|botnep 45, duong 60, dauxanh 50, dau 8, hatsen 15, nuoc 30|180
+banh_da_lon|Bánh da lợn|Steamed layered tapioca cake|bánh da lợn lá dứa;layer cake with mung bean|dessert|miếng|botnang 18, dauxanh 14, cotdua 18, duong 12, nuoc 25
+banh_bo|Bánh bò|Honeycomb cake|bánh bò nướng;bánh bò hấp;bánh bò rễ tre|dessert|miếng|botgao 18, botnang 8, duong 14, cotdua 14, nuoc 16
+banh_chuoi_nuong|Bánh chuối nướng|Banana bread pudding, Vietnamese style|bánh chuối;vietnamese banana cake|dessert|miếng|chuoi 45, c:banh_mi_o 14, sdac 10, cotdua 10, duong 8, trung 8, bo 3
+banh_khoai_mi|Bánh khoai mì nướng|Baked cassava cake|bánh sắn;bánh khoai mì;cassava cake|dessert|miếng|khoaimi 45, cotdua 16, sdac 8, duong 9, dua_nao 6
+banh_khoai_mi_hap|Bánh tằm khoai mì|Cassava strips with coconut|bánh khoai mì hấp;bánh tằm|dessert|phần|khoaimi 60, dua_nao 12, duong 12, me 3
+banh_it|Bánh ít|Sticky rice dumpling with sweet filling|bánh ít lá gai;bánh gai;bánh ít nhân đậu;bánh ít nhân dừa|dessert|cái|botnep 25, dauxanh 18, dua_nao 6, duong 14, dau 2, nuoc 20
+banh_it_tran|Bánh ít trần|Savoury mung bean sticky dumplings|bánh ít mặn;bánh ít tôm thịt|snack|cái|botnep 22, dauxanh 15, heobam 6, tom 4, c:mo_hanh 4, nuoc 18
+banh_nam|Bánh nậm|Flat rice dumpling with shrimp|bánh nậm huế|snack|cái|botgao 12, tom 8, heobam 4, dau 2, nuoc 28
+banh_com|Bánh cốm|Young green rice cake|bánh phu thê;bánh xu xê;bánh su sê|dessert|cái|botnep 22, dauxanh 20, duong 18, dua_nao 4, nuoc 16
+banh_dau_xanh|Bánh đậu xanh|Mung bean cake|bánh đậu xanh hải dương;bánh khảo;bánh in|dessert|cái/5|dxkho 24, duong 20, mo 8
+banh_day_gio|Bánh giầy giò|Pounded rice cake with pork roll|bánh dày;bánh dày giò;bánh giầy|snack|cặp|botnep 45, c:cha_lua 35, nuoc 35
+banh_tai_heo|Bánh tai heo|Pig ear cookies|bánh lỗ tai heo;bánh nhúng;bánh men|snack|cái/5|botmi 28, duong 10, dau 10, trung 4|50
+banh_crepe_sr|Bánh crepe sầu riêng|Durian crêpe|crepe sầu riêng;durian pancake|dessert|cái|sr 45, kem 25, botmi 10, sua 20, trung 8, duong 6
+mochi|Bánh mochi|Mochi|daifuku;bánh nếp nhật|dessert|cái|botnep 18, duong 10, daudo 15, nuoc 14
+bingsu|Bingsu|Bingsu|kem tuyết;đá bào hàn quốc;kem tuyết hàn quốc;korean shaved ice|dessert|tô|sua 150, sdac 40, daudo 50, xoai 50, da 80
+keo_lac|Kẹo lạc|Peanut brittle|kẹo đậu phộng;kẹo cu đơ;kẹo thèo lèo;kẹo gương|snack|thanh/2|lac 26, duong 16, me 3, mat 3
+keo_dua|Kẹo dừa|Coconut candy|kẹo dừa bến tre|snack|viên/4|cotdua 25, duong 16, mat 8|32
+mut_dua|Mứt dừa|Candied coconut|mứt dừa non;candied coconut ribbons|snack|phần|cuidua 26, duong 18|32
+mut_gung|Mứt gừng|Candied ginger|mứt tết;crystallised ginger|snack|phần|gung 20, duong 22|30
+o_mai|Ô mai|Salted dried plum|xí muội khô;ô mai mơ;ô mai sấu;salted dried apricots|snack|phần|mokho 25, muoi 2, duong 5
+kho_ga|Khô gà lá chanh|Dried shredded chicken with lime leaf|khô gà;gà khô|snack|phần|ucga 60, duong 6, dau 3, nm 4|45
+ruoc|Chà bông|Pork floss|ruốc;ruốc thịt;thịt chà bông;meat floss|main|phần|nacheo 32, duong 2, nm 3|20
+com_chay_cb|Cơm cháy chà bông|Crispy rice with pork floss|cơm cháy;cơm cháy kho quẹt;crispy rice cracker|snack|miếng|com 60, dau 12, ruoc 5, c:mo_hanh 4|40
+
+## dessert
+che_dau_xanh|Chè đậu xanh|Mung bean sweet soup|chè đỗ xanh;chè kho;chè táo xọn;chè hoa cau|dessert|chén|dauxanh 80, duong 22, botnang 5, cotdua 15, nuoc 100
+che_dau_den|Chè đậu đen|Black bean sweet soup|chè đỗ đen;black bean dessert|dessert|ly|dauden 70, duong 24, cotdua 10, nuoc 60, da 100
+che_dau_do|Chè đậu đỏ|Red bean sweet soup|chè đỗ đỏ;red bean dessert soup|dessert|ly|daudo 70, duong 24, cotdua 15, nuoc 60, da 90
+che_dau_trang|Chè đậu trắng|Black-eyed pea sweet rice pudding|chè đậu trắng nước cốt dừa|dessert|chén|dautrang 60, c:xoi_nep 40, duong 22, cotdua 25, nuoc 80
+che_ba_mau|Chè ba màu|Three-colour dessert|chè 3 màu;chè sương sa hạt lựu;three color dessert|dessert|ly|daudo 40, dauxanh 30, botnang 8, duong 24, cotdua 25, nuoc 40, da 120
+che_buoi|Chè bưởi|Pomelo rind sweet soup|chè bưởi đậu xanh|dessert|chén|cuibuoi 25, dauxanh 45, botnang 12, duong 24, cotdua 25, nuoc 100
+che_bap|Chè bắp|Corn sweet pudding|chè ngô|dessert|chén|ngo 80, botnep 8, duong 20, cotdua 25, nuoc 90
+che_khoai_mon|Chè khoai môn|Taro sweet rice pudding|chè khoai|dessert|chén|mon 70, c:xoi_nep 35, duong 22, cotdua 25, nuoc 80
+che_hat_sen|Chè hạt sen|Lotus seed sweet soup|chè sen;chè sen nhãn nhục;chè hạt sen long nhãn|dessert|chén|hatsen 70, nhan 25, duong 20, nuoc 120
+che_troi_nuoc|Chè trôi nước|Sticky rice balls in ginger syrup|bánh trôi;bánh trôi nước;bánh chay;trôi nước;bánh trôi tàu;sweet glutinous rice balls|dessert|chén|botnep 45, dauxanh 35, duong 28, gung 3, cotdua 12, me 2, nuoc 110
+che_chuoi|Chè chuối|Banana in coconut milk with tapioca|chuối chưng;chè chuối nước cốt dừa|dessert|chén|chuoi 90, tranchau 8, duong 14, cotdua 40, nuoc 80
+che_thai|Chè Thái|Thai fruit dessert|chè sầu riêng;chè thái sầu riêng;thai mixed fruit dessert|dessert|ly|mit 35, nhan 35, sr 25, agar 40, duong 18, cotdua 20, sua 60, da 90
+sam_bo_luong|Sâm bổ lượng|Chilled herbal sweet soup|chè sâm bổ lượng;ching bo leung|dessert|ly|hatsen 25, nhan 20, tao_do 6, ymi 30, duong 22, rongbien 8, nuoc 90, da 110
+che_khuc_bach|Chè khúc bạch|Almond panna cotta with longan|khúc bạch|dessert|ly|sua 45, kem 25, nhan 45, duong 20, nuoc 70, da 90
+tau_hu_da|Tàu hũ đá|Tofu pudding with ice and pearls|tào phớ;tàu hũ trân châu;tàu hũ;tofu pudding;douhua|dessert|chén|tauhu 150, duong 20, tranchau 8, cotdua 10, nuoc 40, da 50
+suong_sao|Sương sáo|Grass jelly with syrup|thạch đen;sương sâm;sương sáo hạt é;grass jelly|dessert|ly|agar 120, duong 18, nuoc 60, da 80||thạch agar thay cho sương sáo
+rau_cau|Rau câu dừa|Coconut agar jelly|thạch rau câu;rau câu;rau câu trái dừa;thạch dừa;agar jelly;coconut jelly|dessert|miếng|agar 30, nuocdua 50, cotdua 15, duong 12
+kem_dua|Kem dừa|Coconut ice cream|kem trái dừa;coconut ice cream in coconut shell|dessert|phần|kemvani 100, cotdua 15, lac 6, dua_nao 8
+kem_chuoi|Kem chuối|Frozen banana with coconut and peanuts|chuối đông lạnh;banana ice pop|dessert|cây|chuoi 65, cotdua 15, sdac 6, lac 5, dua_nao 5
+kem_bo|Kem bơ|Avocado ice cream|kem bơ đà lạt;avocado with ice cream|dessert|ly|quabo 100, kemvani 50, sdac 15, dua_nao 4
+bo_dam|Bơ dầm sữa|Mashed avocado with condensed milk|bơ dầm;avocado with condensed milk|dessert|ly|quabo 120, sdac 25, sua 20, da 60
+trai_cay_dam|Trái cây dầm|Mixed fruit cup with milk and ice|hoa quả dầm;trái cây tô;trái cây dĩa sữa chua;fruit cup with condensed milk|dessert|ly|xoai 40, duahau 50, thom 30, thanhlong 40, tao 25, sdac 25, da 70
+trai_cay_dia|Dĩa trái cây|Fresh fruit platter|trái cây thập cẩm;đĩa hoa quả;hoa quả thập cẩm;mixed fresh fruit;fruit plate|fruit|dĩa|duahau 60, thom 40, thanhlong 40, xoai 30, nho 20
+sc_nep_cam|Sữa chua nếp cẩm|Yogurt with black sticky rice|da ua nếp cẩm;yaourt nếp cẩm|dessert|ly|suachua 110, c:xoi_nep 45, duong 10
+sc_mit|Sữa chua mít|Yogurt with jackfruit and jelly|sữa chua mít hà nội|dessert|ly|suachua 80, mit 45, sua 40, tranchau 6, agar 30, duong 12, cotdua 8, da 60
+sc_trai_cay|Sữa chua trộn trái cây tươi|Yogurt with fresh fruit|sữa chua trộn hoa quả;yogurt bowl with fruit;yogurt fruit bowl|dessert|ly|suachua 120, xoai 30, dautay 30, chuoi 25, duong 8
+sc_duong|Sữa chua có đường|Sweetened set yogurt|sữa chua hộp;sữa chua hũ;da ua;yaourt;sữa chua vinamilk;sweetened yogurt|dessert|hộp|suachua 90, duong 10
+banh_trang_sua|Bánh tráng sữa|Coconut milk rice paper|bánh tráng dừa|snack|cái|banhtrang 18, cotdua 10, duong 4
+
+## sauce
+nuoc_cham|Nước mắm chua ngọt|Vietnamese dipping sauce|nước chấm;nước mắm pha;nuoc cham|sauce|chén|nm 15, duong 12, chanh 6, toi 2, ottuoi 1, nuoc 24
+tuong_dau_phong|Tương chấm gỏi cuốn|Peanut hoisin dipping sauce|sốt đậu phộng;tương đậu phộng;tương đen pha;peanut sauce|sauce|chén|tuongden 22, lac 8, duong 3, nuoc 12, dau 2
+muoi_tieu_chanh|Muối tiêu chanh|Salt, pepper and lime dip|muối ớt chanh|sauce|chén|muoi 3, tieu 1, chanh 8
+muoi_me|Muối mè|Sesame and peanut salt|muối vừng;muối đậu phộng|sauce|phần|me 7, lac 7, duong 1, muoi 1
+
+## world
+tom_yum|Tom yum|Tom yum soup|tom yum goong;súp tôm chua cay thái;canh chua thái|soup|tô|tom 55, nam 35, cachua 25, satedau 5, kem 12, nm 8, chanh 8, nuoc 230
+laksa|Laksa|Laksa|bún cà ri laksa;curry laksa|noodle|tô|bun 180, tom 40, dauhuchien 30, gia 25, cotdua 70, satedau 10, nm 6, nuoc 220
+udon|Mì udon|Udon noodle soup|udon;mì udon nước;udon bò|noodle|tô|udon 220, bothan 35, hl 5, nuoctuong 14, duong 3, nuoc 260
+udon_xao|Mì udon xào|Stir-fried udon|yaki udon;udon xào bò|noodle|dĩa|udon 240, bothan 45, bapcai 45, carot 15, dau 13, nuoctuong 12, dauhao 6
+mi_lanh|Mì lạnh Hàn Quốc|Korean cold noodles|naengmyeon;mì lạnh|noodle|tô|soba 200, trungluoc 25, dualeo 30, bohem 25, giam 6, duong 6, nuoc 250
+mi_tuong_den|Mì tương đen|Jajangmyeon|mì tương đen hàn quốc;mì trộn tương đen;black bean noodles|noodle|tô|udon 220, heobam 45, hanhtay 40, bido 20, tuongden 35, dau 12, botnang 4, nuoc 50
+mi_cay|Mì cay Hàn Quốc|Korean spicy noodle soup|mì cay;mì cay hải sản;mì cay 7 cấp độ;spicy ramyeon|noodle|tô|migoi 85, tom 25, muc 25, bothan 20, nam 15, kimchi 25, tuongot 10, nuoc 330
+dimsum|Dimsum hấp|Steamed dim sum|điểm sấm;xíu mại hấp;siu mai;shumai;dim sum basket|snack|viên/4|heobam 45, tom 25, botmi 18, dau 3, nuoc 12
+xiao_long_bao|Tiểu long bao|Soup dumplings|xiaolongbao;bánh bao súp|snack|cái/4|heobam 50, botmi 32, nuocga 30, nuoctuong 3
+hotpot_mala|Lẩu Tứ Xuyên|Sichuan mala hot pot|lẩu mala;lẩu haidilao;malatang;xiên mala;spicy hotpot|soup|tô|bothan 55, dauhu 30, nam 30, raula 50, ngosen 25, satedau 16, nuoc 240||chưa gồm mì ăn kèm
+poke|Poke cá hồi|Salmon poke bowl|poke bowl;cơm poke|rice|tô|com 180, cahoisong 80, quabo 40, dualeo 30, ngo 20, rongbien 10, nuoctuong 10, nuocsotmayo 10, me 3
+beefsteak_vn|Bò né|Sizzling beef plate with egg|bít tết trứng ốp la;bò né trứng;vietnamese sizzling steak and eggs|main|phần|bothan 100, trungran 50, pate 20, hanhtay 20, cachua 20, bo 8, dau 5
+kimchi_xao|Kimchi xào|Stir-fried kimchi|kim chi xào thịt;kimchi stir-fry with pork|main|dĩa|kimchi 120, bachi 35, dau 5, duong 2
+butter_chicken|Gà nấu bơ kiểu Ấn|Butter chicken|butter chicken;cà ri gà bơ;gà sốt bơ ấn độ;murgh makhani;indian butter chicken curry;tikka masala;chicken tikka masala|main|tô|ga 120, cachua 90, kem 30, bo 12, suachua 20, hanhtay 25, dau 5, duong 3, nuoc 20
+tonkatsu|Thịt heo chiên xù|Tonkatsu|tonkatsu;katsu;heo chiên xù;cốt lết chiên xù;pork katsu;breaded pork cutlet|main|miếng|nacheo 110, botmi 25, trung 10, dau 18
+karaage|Gà chiên kiểu Nhật|Karaage|karaage;gà karaage;japanese fried chicken|main|phần|ga 130, botnang 18, dau 14, nuoctuong 8
+yakitori|Gà xiên nướng kiểu Nhật|Yakitori|yakitori;gà xiên nướng;chicken skewers;grilled chicken skewers|main|xiên/3|ga 110, nuoctuong 8, duong 5, dau 2
+gyudon|Cơm bò kiểu Nhật|Gyudon|gyudon;cơm thịt bò nhật;japanese beef rice bowl;beef bowl|rice|tô|com 230, bothan 85, hanhtay 45, nuoctuong 12, duong 5, dau 6
+bento|Cơm bento|Bento box|bento;cơm hộp nhật;hộp bento;japanese bento|rice|hộp|com 180, ga 60, trungchien 30, botnang 5, dau 7, bongcai 30, carot 15, nuoctuong 6
+onigiri|Cơm nắm Nhật|Onigiri|onigiri;cơm nắm onigiri;cơm nắm rong biển;rice ball|rice|nắm|com 100, cahoisong 12, rongbien 2, nuocsotmayo 3
+nasi_goreng|Cơm chiên Indonesia|Nasi goreng|nasi goreng;indonesian fried rice|rice|dĩa|com 220, tom 30, ga 30, trungran 45, dau 14, nuoctuong 10, duong 4, hanhtay 15
+rendang|Bò rendang|Beef rendang|rendang;bò hầm nước cốt dừa|main|dĩa|bohem 110, cotdua 60, satedau 6, hc 10, duong 3
+bun_thai|Bún Thái|Thai-style hot and sour noodle soup|bún thái hải sản;bún thái chua cay;thai seafood noodle soup|noodle|tô|bun 200, tom 35, muc 30, bothan 25, nam 20, cachua 20, satedau 6, nm 8, duong 3, nuoc 260
+mang_kho|Măng kho thịt|Bamboo shoots braised with pork|thịt kho măng;măng kho;braised bamboo shoots with pork|main|dĩa|mang 90, bachi 70, nm 9, duong 6, dau 3, nuoc 20
+mam_chung|Mắm chưng thịt trứng|Steamed fermented fish with pork and egg|mắm chưng;chả mắm;mắm hấp trứng;mắm chưng thịt|main|chén|mamtep 30, heobam 60, trung 45, mien 10, hanhtay 10, dau 2
+gio_thu|Giò thủ|Vietnamese head cheese|giò xào;pork head terrine;vietnamese head cheese|main|lát/5|taiheo 60, bachi 30, moc 2, nm 4, tieu 1
+thit_dong|Thịt nấu đông|Jellied pork|thịt đông;vietnamese jellied pork;pork aspic|main|chén|gio 90, moc 2, nam 5, nm 5, nuoc 60
+lap_xuong|Lạp xưởng|Chinese sausage|lạp xưởng chiên;lạp xưởng tươi;lap cheong|main|cây/2|lapxuong 90||tính như xúc xích heo hun khói, lạp xưởng khô có thể cao hơn
+cha_que|Chả quế|Cinnamon pork roll|chả quế nướng;vietnamese cinnamon pork roll|main|lát/4|c:cha_lua 95, dau 5
+banh_cong|Bánh cống|Deep-fried mung bean and shrimp cake|bánh cóng;bánh cống sóc trăng|snack|cái|dauxanh 30, botgao 18, heobam 15, tom 10, dau 14, nuoc 18
+ga_u_muoi|Gà ủ muối|Salt-baked chicken|gà ủ muối hoa tiêu;gà hấp muối;chân gà ủ muối;salted steamed chicken|main|dĩa|gada 120, muoi 2

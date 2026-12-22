@@ -1,0 +1,92 @@
+code,kind,category,aliases
+com_tam,food,rice,broken rice plate;vietnamese broken rice
+com_phan,food,rice,cơm văn phòng;cơm bình dân;cơm hộp;rice plate;rice with sides;cơm đĩa
+com_ga,food,rice,vietnamese chicken rice;rice with chicken
+com_chien,food,rice,cơm rang;vietnamese fried rice
+pho_bo,food,noodle,phở;pho;phở tái;phở bò tái;phở nạm;phở tái nạm;phở bò viên;phở chín;beef noodle soup;pho with beef;vietnamese beef noodle soup;pho bo
+pho_ga,food,noodle,pho with chicken;chicken noodle soup pho
+bun_bo_hue,food,noodle,bún bò;hue style beef noodle soup;spicy beef noodle soup
+bun_cha,food,noodle,bún chả hà nội;grilled pork with rice noodles
+bun_rieu,food,noodle,bún riêu cua;crab and tomato noodle soup;vietnamese crab noodle soup
+bun_thit_nuong,food,noodle,bún thịt nướng chả giò;vermicelli with grilled pork;grilled pork noodle bowl
+hu_tieu,food,noodle,hủ tiếu nam vang;hủ tíu;hủ tiếu mì;pork and seafood noodle soup;phnom penh noodle soup;kuy teav
+mi_quang,food,noodle,quang style noodles;mỳ quảng
+banh_canh,food,noodle,bánh canh cua;bánh canh giò heo;tapioca noodle soup;thick rice noodle soup
+bo_kho,food,soup,vietnamese beef stew;hủ tiếu bò kho;beef stew vietnamese style
+chao,food,soup,cháo trắng;cháo trắng hột vịt muối;congee;plain congee;rice congee
+banh_mi,food,bread,bánh mì thịt nguội;bánh mì sài gòn;vietnamese baguette sandwich;vietnamese sandwich;bánh mỳ
+banh_cuon,food,snack,bánh cuốn chả lụa;bánh cuốn nóng;bánh cuốn nhân thịt;steamed rice rolls with pork
+banh_xeo,food,snack,vietnamese crispy pancake;vietnamese crepe;bánh xèo tôm thịt
+goi_cuon,food,snack,gỏi cuốn tôm thịt;summer rolls;fresh rolls;rice paper rolls;fresh spring rolls with shrimp and pork
+xoi,food,rice,xôi trắng;xôi nếp;plain sticky rice;steamed glutinous rice
+bo_la_lot,food,main,bò nướng lá lốt;grilled beef wrapped in betel leaf;grilled beef in betel leaves
+ha_cao,food,snack,há cảo tôm;har gow;steamed shrimp dumplings;shrimp dumpling
+banh_uot,food,snack,bánh ướt chả lụa;steamed rice sheets with pork roll
+banh_hoi,food,noodle,bánh hỏi thịt nướng;bánh hỏi heo quay;fine rice vermicelli sheets
+thit_kho_trung,food,main,thịt kho tàu;thịt kho hột vịt;thịt kho nước dừa;thịt kho;caramelized pork and eggs;braised pork belly with eggs;pork braised in coconut water
+banh_can,food,snack,small rice pancakes with egg
+ca_ri,food,soup,cà ri;cà ri gà bánh mì;vietnamese chicken curry;curry chicken
+bap_nuong,food,snack,ngô nướng;bắp nướng mỡ hành;grilled corn on the cob
+banh_trang_tron,food,snack,mixed rice paper salad;vietnamese rice paper salad
+hoanh_thanh_nuoc,food,soup,hoành thánh;wonton soup;vằn thắn;súp hoành thánh;wontons in broth
+pha_lau,food,soup,phá lấu bò;phá lấu bánh mì;braised offal;beef offal stew
+tau_hu,food,dessert,tào phớ nước đường;tàu hũ nóng;tàu hũ gừng;tofu pudding with ginger syrup;silken tofu in ginger syrup
+bot_chien,food,snack,fried rice cake with egg;bột chiên trứng
+ga_nuong,food,main,gà nướng muối ớt;đùi gà nướng;grilled chicken thigh;barbecued chicken;gà nướng sả
+banh_u,food,rice,bánh ú nước tro;bánh ú nhân thịt;bánh bá trạng;zongzi
+banh_tet,food,rice,bánh tét nhân đậu xanh thịt;bánh tét chuối;cylindrical glutinous rice cake
+goi_ga,food,veg,gỏi gà xé;shredded chicken salad;vietnamese chicken salad
+canh_khoai_mo,food,soup,canh khoai mỡ tôm;canh khoai mỡ thịt bằm;taro purple yam soup
+canh_kho_qua,food,soup,canh khổ qua nhồi thịt;canh mướp đắng;canh mướp đắng nhồi thịt;stuffed bitter gourd soup;bitter melon soup
+banh_mi_chao,food,bread,bánh mì chảo thập cẩm;sizzling pan bread with egg and pate;skillet banh mi
+banh_chung,food,rice,vietnamese square rice cake;tet sticky rice cake;bánh chưng rán;bánh chưng chiên
+banh_khot,food,snack,bánh khọt tôm;mini savory pancakes;mini savoury pancakes with shrimp
+banh_beo,food,snack,water fern cakes;bánh bèo chén;bánh bèo tôm chấy;steamed rice cakes with shrimp
+cao_lau,food,noodle,cao lầu hội an;hoi an pork noodles
+bun_dau,food,noodle,bún đậu;vermicelli with fried tofu and shrimp paste;fried tofu with shrimp paste
+bun_mam,food,noodle,bún mắm miền tây;fermented fish noodle soup with seafood
+chao_long,food,soup,cháo lòng heo;pork organ congee;congee with offal
+ca_kho,food,main,cá kho tộ;cá lóc kho tộ;cá kho tiêu;caramelized fish in clay pot;caramelised fish in clay pot;braised fish vietnamese style
+canh_chua,food,soup,canh chua cá;canh chua cá lóc;vietnamese sour soup;sour soup with fish;sweet and sour fish soup;tamarind fish soup
+trung_vit_lon,food,snack,hột vịt lộn;fertilized duck egg;hột gà lộn;trứng cút lộn;fertilised duck egg
+che,food,dessert,chè thập cẩm;vietnamese sweet soup;vietnamese mixed sweet dessert
+nuoc_mia,drink,drink,nước mía đá;sugar cane juice;fresh sugarcane juice;mía đá
+banh_trang_nuong,food,snack,vietnamese pizza;bánh tráng nướng đà lạt;grilled rice paper with egg
+banh_gio,food,snack,pyramid rice dumpling with pork and mushroom
+banh_bot_loc,food,snack,bánh bột lọc tôm thịt;bánh lọc;tapioca dumplings with shrimp and pork
+banh_duc,food,snack,bánh đúc nóng;bánh đúc mặn;plain rice cake with minced pork
+nem_chua,food,snack,fermented pork;cured fermented pork roll
+banh_pia,food,dessert,bánh pía sầu riêng;bánh pía sóc trăng;durian mung bean pastry
+bun_ca,food,noodle,bún cá chấm;bún cá rô đồng;bún cá nha trang;vietnamese fish noodle soup
+khoai_tay_chien,food,snack,khoai tây chiên giòn;fries;french fry;chips fried potato
+salad,food,veg,salad trộn;salad rau;rau trộn;mixed salad;green salad;garden salad
+hamburger,food,bread,burger;hamburger bò;beef burger
+nui_xao_bo,food,noodle,nui xào;nui xào thịt bò;stir-fried pasta with beef;macaroni with beef stir fry
+sup_cua,food,soup,súp cua trứng;súp cua óc heo;crab egg drop soup;vietnamese crab soup;thick crab soup
+nom_hoa_chuoi,food,veg,gỏi bắp chuối;gỏi hoa chuối;nộm bắp chuối;banana flower salad
+com_trang,food,rice,cơm;bát cơm;chén cơm;white rice;steamed rice;steamed white rice;cooked white rice;cơm trắng hấp
+uc_ga,food,main,ức gà;ức gà luộc;ức gà áp chảo;ức gà nướng;boiled chicken breast;grilled chicken breast;chicken breast
+trung_luoc,food,main,trứng gà luộc;hard boiled egg;hard-boiled egg;boiled egg;trứng lòng đào;soft boiled egg
+trung_op,food,main,trứng ốp;trứng chiên ốp la;fried egg;sunny side up egg;sunny-side-up egg
+trung_chien,food,main,trứng chiên;trứng rán;trứng ốp lết;trứng cuộn;omelet;egg omelette;plain omelette
+bo_bit_tet,food,main,bò beefsteak;bít tết;steak;beefsteak;grilled beef steak
+mi_y,food,noodle,mì ý sốt bò bằm;spaghetti bolognese;mì spaghetti;pasta;spaghetti with meat sauce
+tao,food,fruit,quả táo;trái táo;red apple;táo đỏ;fresh apple
+dau_hu_chien,food,main,đậu hũ chiên;đậu phụ rán;đậu rán;fried tofu;đậu hũ sốt cà;đậu phụ sốt cà chua;tofu in tomato sauce
+rau_xao,food,veg,rau xào;stir-fried vegetables;boiled vegetables
+cha_gio,food,snack,nem rán;chả giò thịt;nem rán thịt;fried egg rolls;fried imperial rolls;vietnamese fried spring rolls
+ga_ran,food,main,gà rán;gà chiên;cánh gà chiên;đùi gà rán;gà rán kfc;fried chicken pieces;fried chicken wings;gà chiên giòn;crispy fried chicken
+ca_hoi,food,main,cá hồi áp chảo;pan-seared salmon;baked salmon;salmon fillet;salmon steak
+muc_chien,food,main,mực chiên giòn;mực chiên bột;calamari;fried calamari;mực chiên xù
+sui_cao,food,snack,sủi cảo;steamed dumplings;boiled dumplings;jiaozi
+pizza,food,bread,bánh pizza;cheese pizza;pizza slice
+sushi,food,rice,sushi cuộn;nigiri;sushi roll;sushi rolls;maki
+sashimi,food,main,sashimi cá hồi;raw fish slices;salmon sashimi
+ramen,food,noodle,mì ramen;mì ramen nhật;japanese ramen;ramen noodle soup;tonkotsu ramen
+hot_dog,food,bread,bánh mì kẹp xúc xích;hotdog;bánh hot dog
+sandwich,food,bread,bánh mì sandwich kẹp;sandwich kẹp;club sandwich;ham and cheese sandwich
+pancake,food,dessert,bánh kếp;pancakes with syrup
+banh_waffle,food,dessert,waffle;bánh tổ ong;waffles
+banh_donut,food,dessert,donut;doughnuts;bánh rán vòng
+banh_kem,food,dessert,bánh kem;bánh ngọt;bánh sinh nhật;bánh gato;cream cake;birthday cake;layer cake
+kem,food,dessert,kem ly;kem viên;kem que;ice cream scoop;ice cream cup

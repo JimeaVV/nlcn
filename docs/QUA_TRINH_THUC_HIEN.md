@@ -3880,6 +3880,26 @@ nhóm nhưng không để lộ khoá.
 - **Còn lại:** chỉ chuyển tự động được khi cùng địa chỉ web. Ở địa chỉ khác
   thì dùng Sao lưu và Khôi phục. Chưa thử trên Safari iPhone.
 
+### 2026-12-22 · Quét được mọi món: 3.066 món có nguồn và để AI tự gọi tên
+- **Vì sao:** quét ly cacao không ra gì, còn súp thì ra canh chua. Nguyên nhân
+  là AI bị bắt chọn trong danh sách ngắn các lớp của detector, món lạ thì mất
+  hoặc bị ép thành món gần giống.
+- **Đã làm:**
+  - `assets/data/foods/`: 2.639 món từ USDA (phạm vi công cộng) và 427 món Việt,
+    món thường gặp tính từ công thức, ghi rõ là ước lượng (`basis=recipe`).
+  - Quét v2 (`web_relay/scan_v2.js`): AI tự gọi tên món và ước lượng lượng; món
+    nào chưa chắc thì hỏi lại AI kèm tối đa 8 món gần nhất. AI không cho số
+    dinh dưỡng. Bản quét cũ (v1) vẫn chạy như trước.
+  - `webapp/src/food/`: bộ so khớp tên, ba mức chắc, cần xác nhận, không có.
+  - Khi rà lại: "súp gà nấm" bị ghi là tên khác của súp bắp gà nên máy báo chắc
+    mà sai. Đã quét toàn bộ tên khác, chuyển 33 tên kiểu này sang cột gợi ý, và
+    sửa 5 thức uống pha từ bột bị xếp vào nhóm nước chấm.
+- **Kiểm tra:** 28 test relay (Node 22 và 24), 53 test web, `check.py` và
+  `check_vn_food.py` không lỗi. Bộ 142 câu để riêng: đúng ngay món đầu 92,5%,
+  trong 3 món đầu 95,5%, không câu nào sai mà báo chắc.
+- **Chưa kiểm tra:** ảnh thật và API thật (tốn tiền, chờ đồng ý). Các con số
+  trên chỉ đo bộ so khớp, câu thử do AI viết. Tên Việt của món USDA do AI dịch.
+
 ---
 
 ## 3. Việc còn tồn đọng

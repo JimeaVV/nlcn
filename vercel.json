@@ -7,7 +7,7 @@
   "functions": {
     "api/scan.js": {
       "maxDuration": 30,
-      "includeFiles": "assets/models/{online_classes.json,detector_classes.txt}"
+      "includeFiles": "assets/{models/online_classes.json,models/detector_classes.txt,data/foods/*.csv,data/vn_food/*.csv}"
     }
   },
   "headers": [

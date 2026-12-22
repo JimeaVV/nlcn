@@ -1,0 +1,211 @@
+code,name_vi,ref
+agar,thạch rau câu,"mix:aga 1, nuoc 99"
+aga,bột rau câu khô,fdc:170090
+bacha,dọc mùng,nin:4026
+bachi,thịt nửa nạc nửa mỡ luộc,nin:7018002
+bacon,thịt xông khói,fdc:2705890
+banhpho,bánh phở,c:banh_pho
+banhtrang,bánh tráng,nin:1010
+bapcai,bắp cải luộc,fdc:169976
+bau,bầu luộc,fdc:169233
+bidao,bí đao luộc,fdc:170475
+bido,bí đỏ luộc,fdc:168449
+bo,bơ lạt,fdc:173410
+bobam,thịt bò xay chín,fdc:174032
+bogan,bắp bò chín,fdc:171203
+bohem,thịt bò hầm,fdc:171203
+bongcai,bông cải luộc,fdc:169967
+botgao,bột gạo,nin:1017
+bothan,thịt bò nạc chín,fdc:170235
+botmi,bột mì,nin:1018
+botnang,bột năng,nin:13046
+botnep,bột nếp (tính như gạo nếp),fdc:168883
+botnghe,bột nghệ,nin:13006
+botsua,bột kem béo,fdc:2705606
+bovien,bò viên,"mix:bobam 85, botnang 10, nuoc 15"
+bun,bún,c:bun
+buoi,bưởi,fdc:167754
+cabasa,cá da trơn chín,fdc:173714
+cacao,bột cacao,fdc:169593
+cachua,cà chua,nin:4005
+cahoisong,cá hồi sống,fdc:175167
+cai,cải xanh luộc,fdc:169257
+caithia,cải thìa luộc,fdc:170391
+cam,nước cam tươi,fdc:169098
+carot,cà rốt,nin:4007
+casong,phi lê cá sống,fdc:173698
+cathu,cá thu chín,fdc:173674
+catim,cà tím luộc,fdc:169229
+catth,cá thu muối,fdc:168149
+cf,cà phê phin (tính như espresso),fdc:171891
+chaca,chả cá,fdc:2706550
+changa,chân gà luộc,fdc:171119
+chanh,chanh,nin:5003
+chanhday,nước cốt chanh dây,fdc:169109
+chuoi,chuối,fdc:173944
+com,cơm trắng,c:com
+cotdua,nước cốt dừa,fdc:2707568
+cua,thịt cua chín,fdc:174205
+cuadong,cua đồng,nin:8034
+cucai,củ cải trắng luộc,fdc:168452
+cuibuoi,cùi bưởi (tính như vỏ cam),fdc:169103
+cuidua,cùi dừa,nin:3001
+cusan,củ sắn,fdc:170073
+da,đá,nin:water
+daday,dạ dày heo luộc,nin:7034002
+dao,đào ngâm,fdc:2709251
+dau,dầu ăn,nin:6002
+daubap,đậu bắp luộc,fdc:169261
+dauden,đậu đen chín,fdc:173735
+daudo,đậu đỏ chín,fdc:173728
+dauhao,dầu hào,fdc:174529
+dauhu,đậu hũ trắng,fdc:172475
+dauhuchien,đậu hũ chiên,fdc:172451
+dauhunon,đậu hũ non,fdc:172449
+dauque,đậu que luộc,fdc:169141
+dautay,dâu tây,fdc:2709283
+dautrang,đậu trắng chín,fdc:175252
+dauxanh,đậu xanh chín,fdc:174257
+de,thịt dê chín,fdc:175304
+den,rau dền luộc,fdc:169202
+dochua,đồ chua,c:do_chua
+doi,dồi huyết,fdc:2706173
+dua_nao,dừa nạo sấy có đường,fdc:168586
+duacai,cải muối,fdc:169890
+duahau,dưa hấu,fdc:2709270
+dualeo,dưa leo,fdc:168409
+dudu,đu đủ chín,fdc:2709246
+duduxanh,đu đủ xanh,nin:4033
+dui_nuong,đùi gà nướng cả da,fdc:173617
+duong,đường,nin:12014
+dxkho,đậu xanh khô,nin:3010
+ech,thịt ếch (tính theo thịt sống),fdc:168148
+epcarot,nước ép cà rốt,fdc:2709683
+ga,thịt đùi gà chín,fdc:172388
+gada,thịt gà cả da luộc,fdc:171051
+ganheo,gan heo chín,fdc:167863
+garan,gà chiên cả da,fdc:171449
+gia,giá đỗ,nin:4036
+giam,giấm,nin:13034
+gio,chân giò chín,fdc:168223
+gionau,giò sống chín,c:cha_lua
+gung,gừng,nin:13003
+ham,giăm bông,fdc:173864
+hanhtay,hành tây,nin:4039
+hatdieu,hạt điều,fdc:170162
+hatsen,hạt sen tươi,fdc:168591
+hau,hàu,fdc:174250
+hc,hành củ,nin:4037
+heobam,thịt heo xay chín,fdc:167903
+hl,hành lá,nin:4038
+kem,kem béo,fdc:170859
+kemphomai,phô mai kem,fdc:173418
+kemvani,kem vani,fdc:2705630
+khoailang,khoai lang luộc,fdc:168484
+khoailangn,khoai lang nướng,fdc:168483
+khoaimi,khoai mì (tính theo củ sống),fdc:169985
+khoaitay,khoai tây luộc,fdc:170438
+khobo,khô bò,fdc:2705860
+khoqua,khổ qua luộc,nin:4055002
+kimchi,kim chi,fdc:2710077
+lac,đậu phộng,nin:3017
+lapxuong,lạp xưởng (tính như xúc xích heo hun khói),fdc:174584
+longdo,lòng đỏ trứng,fdc:172184
+longheo,lòng heo,nin:7046
+luon,lươn chín,fdc:174194
+mamtep,mắm tép chua (thay mắm cá),nin:13013
+mamtom,mắm tôm,nin:13011
+mang,măng luộc,fdc:169211
+mangcau,mãng cầu xiêm,fdc:167761
+mat,mật ong,fdc:2710281
+me,mè,fdc:170150
+mi,mì hoặc sợi hủ tiếu,c:mi
+mia,nước mía,c:_base_nuoc_mia
+mien,miến chín,fdc:2708355
+migoi,mì gói khô,fdc:171177
+mit,mít,nin:5030
+mitrung,mì trứng chín,fdc:169732
+mo,mỡ heo,fdc:171401
+moc,mộc nhĩ khô,nin:4125
+mokho,mơ khô,fdc:173941
+mon,khoai môn chín,fdc:168486
+mongtoi,mồng tơi luộc,fdc:170474
+muc,mực (tính theo thịt sống),fdc:174223
+muoi,muối,nin:13005
+muong,rau muống luộc,fdc:169302
+muop,mướp luộc,fdc:168415
+nacheo,thịt nạc heo chín,fdc:167905
+nam,nấm luộc,fdc:169251
+namrom,nấm rơm,fdc:168582
+nemnuong,nem nướng,"mix:heobam 90, duong 5, dau 3, nm 4"
+ngao,thịt nghêu chín,fdc:171975
+ngo,bắp hạt chín,fdc:169999
+ngosen,ngó sen chín,fdc:168430
+nhadam,nước nha đam,fdc:2709833
+nhan,nhãn,nin:5035
+nho,nho,fdc:174683
+nm,nước mắm,nin:13017
+nui,nui luộc,nin:fdc169737
+nuoc,nước,nin:water
+nuocbo,nước dùng bò,nin:fdc171538
+nuocca,nước dùng cá,nin:fdc171606
+nuocdua,nước dừa,nin:14006
+nuocga,nước dùng gà,nin:fdc174536
+nuocsotbo,sốt bơ trứng,"mix:dau 60, longdo 35, chanh 5"
+nuocsotmayo,sốt mayonnaise,fdc:2710204
+nuoctuong,nước tương,nin:13022
+oc,thịt ốc (tính theo thịt sống),fdc:167744
+otchuong,ớt chuông,fdc:170108
+ottuoi,ớt,nin:13039
+pate,pa-tê gan,fdc:2706155
+phomai,phô mai mozzarella,fdc:170845
+pmbot,phô mai bột,fdc:171247
+quabo,quả bơ,fdc:2709223
+quay,quẩy,"mix:botmi 28, dau 10, nuoc 10"
+raula,rau thơm,nin:4075
+rongbien,rong biển,fdc:170496
+rophi,cá rô phi chín,fdc:175177
+ruoc,chà bông,"mix:nacheo 160, duong 10, nm 15 = 100"
+sapoche,sapoche,fdc:167759
+satedau,sa tế,"mix:dau 50, ottuoi 35, toi 15"
+sdac,sữa đặc,fdc:2705402
+siro,si rô trái cây,fdc:2710275
+soba,mì soba chín,fdc:168907
+sodiep,sò điệp chín,fdc:167742
+sotme,cốt me,fdc:167763
+sr,sầu riêng,fdc:168192
+sua,sữa tươi,fdc:171265
+suachua,sữa chua không đường,fdc:171284
+suon,sườn heo chín,fdc:167854
+susu,su su luộc,fdc:170403
+tac,tắc,nin:5046
+taiheo,tai heo luộc,fdc:167858
+tano,tần ô luộc,fdc:170405
+tao,táo,fdc:168202
+tao_do,táo đỏ khô,fdc:168152
+tauhu,tào phớ,nin:3033
+thanhlong,thanh long,fdc:2709234
+thom,thơm,nin:5014
+tieu,tiêu,nin:13004
+toi,tỏi,nin:4103
+tom,tôm chín,fdc:171971
+tomkho,tôm khô,nin:8053
+traden,trà đen,fdc:173227
+tranchau,trân châu khô,fdc:169717
+traxanh,trà xanh,fdc:2710490
+trung,trứng gà,nin:9012
+trungbo,bơ trứng,fdc:2710204
+trungchien,trứng chiên,fdc:173423
+trungcut,trứng cút,nin:9007
+trungluoc,trứng luộc,fdc:173424
+trungran,trứng ốp la,fdc:173423
+tuongden,tương đen,fdc:172886
+tuongot,tương ớt,fdc:171187
+ucga,ức gà chín,fdc:171478
+udon,mì sợi to (tính như mì somen chín),fdc:168909
+vit,vịt quay cả da,fdc:172409
+vitnac,thịt vịt nạc chín,fdc:172411
+xalach,xà lách,fdc:2709789
+xoai,xoài,fdc:2709242
+xucxich,xúc xích,fdc:172964
+ymi,lúa mạch chín (thay ý dĩ),fdc:170285

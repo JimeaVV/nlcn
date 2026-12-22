@@ -1,0 +1,360 @@
+{"id": "q001", "ok": ["u2705473", "u2705472", "u171277", "v_cacao_sua_dac"], "close": ["u2705491", "u2705475", "u2705476", "u2705466", "v_cacao_sua_da", "u2705483"]}
+{"id": "q002", "ok": ["v_cf_sua_da"], "close": ["v_bac_xiu", "v_cf_sua_nong", "u2710430", "u2710478", "u2710431", "v_cf_muoi"]}
+{"id": "q003", "ok": ["u2710428", "v_cf_den_da", "u2710375", "v_cf_den_nong"], "close": ["v_cf_den_da_duong", "u2710378", "u2710449"]}
+{"id": "q004", "ok": ["v_bac_xiu"], "close": ["v_cf_sua_da", "u2710431", "v_cf_sua_nong"]}
+{"id": "q005", "ok": ["v_ts_tran_chau"], "close": ["v_suatuoi_dd", "v_ts_khong", "v_ts_o_long", "v_ts_matcha", "v_ts_khoai_mon", "v_ts_thai"]}
+{"id": "q006", "ok": ["v_tra_dao"], "close": ["v_tra_trai_cay", "v_tra_vai", "u2710515", "u2710527"]}
+{"id": "q007", "ok": ["d:nuoc_mia", "v_nuoc_mia_tac"], "close": []}
+{"id": "q008", "ok": ["u2707572", "u170174"], "close": ["u2707573"]}
+{"id": "q009", "ok": ["v_sinh_to_bo"], "close": ["u2709223", "v_bo_dam", "u2705512", "u2705513"]}
+{"id": "q010", "ok": ["v_nuoc_cam_vat", "u2709186", "u2709188"], "close": ["u173178", "u167792", "u2709193"]}
+{"id": "q011", "ok": ["u2710616"], "close": ["u168749", "u2710618", "u2710610"]}
+{"id": "q012", "ok": ["u2710541"], "close": ["u2710536", "u174851", "u2710542", "u2710563"]}
+{"id": "q013", "ok": ["u2710517", "u2710523", "u2710490", "u2710488"], "close": ["u2710535", "u174144", "u2710515", "u2710521"]}
+{"id": "q014", "ok": ["u2710708", "u173647"], "close": ["u2710539", "u2710709"]}
+{"id": "q015", "ok": ["v_sua_tuoi_duong"], "close": ["u2705385", "u2705384", "u2705387"]}
+{"id": "q016", "ok": ["u2705404"], "close": ["u2705405", "v_sua_dau_xanh", "v_sua_dau_phong", "u2705406", "u2705403"]}
+{"id": "q017", "ok": ["v_sinh_to_xoai"], "close": ["u2709345", "u2709242", "u2705513", "u2705512"]}
+{"id": "q018", "ok": ["v_tra_chanh"], "close": ["v_tra_tac", "u2710515", "u2710494", "v_nuoc_chanh", "u2710527"]}
+{"id": "q019", "ok": ["v_soda_chanh", "u173205"], "close": ["v_nuoc_chanh", "v_soda_italia", "u2710539", "v_chanh_muoi"]}
+{"id": "q020", "ok": ["u2709333", "v_dua_hau_xay"], "close": ["u2709270", "u2709315"]}
+{"id": "q021", "ok": ["u2709683"], "close": ["v_nuoc_ep_ca_rot_duong", "u2709810"]}
+{"id": "q022", "ok": ["v_matcha_latte"], "close": ["v_ts_matcha", "v_matcha_da_xay"]}
+{"id": "q023", "ok": ["u2710472"], "close": ["u2710473", "u2710474", "u2710386", "u2710382"]}
+{"id": "q024", "ok": ["v_cf_trung"], "close": ["v_cf_muoi", "v_cf_sua_nong", "u2710472"]}
+{"id": "q025", "ok": ["u2709344"], "close": ["u2709238", "u2709315"]}
+{"id": "q026", "ok": ["u2710541", "u2710536", "u174851"], "close": ["u2710542", "u2710515", "u171871", "u2710557"]}
+{"id": "q027", "ok": ["v_rau_ma"], "close": ["v_rau_ma_dau_xanh", "v_nuoc_sam"]}
+{"id": "q028", "ok": ["v_nuoc_bi_dao"], "close": ["v_nuoc_sam", "u2710502"]}
+{"id": "q029", "ok": ["v_sua_chua_da"], "close": ["u2705442", "v_sc_duong", "u2705414", "v_sc_trai_cay", "u2705394"]}
+{"id": "q030", "ok": ["u2710492", "u174120"], "close": ["v_ts_o_long", "u2710488", "u2710490"]}
+{"id": "q031", "ok": ["u2710752", "u2710756"], "close": ["u2710747", "u2710753", "u2710768"]}
+{"id": "q032", "ok": ["u2710688"], "close": ["u173185", "u2710689", "u2710690", "u2710692"]}
+{"id": "q033", "ok": ["u174815", "u2710704"], "close": ["u2710691", "u2710702", "u2710703", "u2710700"]}
+{"id": "q034", "ok": ["v_ts_thai", "v_ts_khong"], "close": ["v_ts_tran_chau", "v_ts_o_long", "v_ts_matcha", "u2710506"]}
+{"id": "q035", "ok": ["v_sinh_to_dau"], "close": ["u175102", "u2705495", "u2705496", "u2705513", "u2709332"]}
+{"id": "q036", "ok": ["v_chanh_muoi", "v_nuoc_chanh"], "close": ["v_xi_muoi", "v_soda_chanh", "v_nuoc_tac"]}
+{"id": "q037", "ok": ["v_nuoc_me"], "close": ["u2710568", "u2709269"]}
+{"id": "q038", "ok": ["u2709811", "u2709810"], "close": ["u2709320", "u2710151"]}
+{"id": "q039", "ok": ["v_sua_bap"], "close": ["u2710504", "u2705403"]}
+{"id": "q040", "ok": ["u2705403"], "close": ["u2705410", "u2705407", "v_sua_hat_sen", "v_sua_dau_phong", "u2705412"]}
+{"id": "q041", "ok": ["u2710502"], "close": ["u2710505", "u2710503", "u171946"]}
+{"id": "q042", "ok": ["v_tra_gung"], "close": ["u2710507"]}
+{"id": "q043", "ok": ["v_nuoc_chanh_day"], "close": ["u2709328", "u2709248"]}
+{"id": "q044", "ok": ["u2710756"], "close": ["u2710752", "u2710747", "u2710753", "u2710768"]}
+{"id": "q045", "ok": ["u2710542", "u2710537"], "close": ["u2710563", "u2710541"]}
+{"id": "q046", "ok": ["u173205"], "close": ["u2710536", "u174828", "u2710537", "v_soda_chanh", "u2710551"]}
+{"id": "q047", "ok": ["u2709188", "u2709186"], "close": ["u173178", "v_nuoc_cam_vat", "u2709340", "u2709315"]}
+{"id": "q048", "ok": ["u2710375", "v_cf_den_nong", "u2710428", "v_cf_den_da"], "close": ["u2710378", "u2710449", "u2710466"]}
+{"id": "q049", "ok": ["u2710428", "v_cf_den_da", "u2710375", "v_cf_den_nong"], "close": ["v_cf_den_da_duong", "u2710478"]}
+{"id": "q050", "ok": ["v_sinh_to_mang_cau"], "close": ["u2709350", "u2705512", "u2705513"]}
+{"id": "q051", "ok": ["v_nuoc_nha_dam"], "close": []}
+{"id": "q052", "ok": [], "close": ["v_sam_bo_luong"]}
+{"id": "q053", "ok": ["v_tra_vai"], "close": ["v_tra_dao", "v_tra_trai_cay", "u2710515", "u2709240"]}
+{"id": "q054", "ok": ["v_ts_khong"], "close": ["v_ts_tran_chau", "v_ts_o_long", "u2710506", "v_ts_thai", "v_ts_matcha"]}
+{"id": "q055", "ok": ["u2705473", "u2705472", "u171277", "v_cacao_sua_dac"], "close": ["u2705476", "u2705475", "u2705483", "u2705491"]}
+{"id": "q056", "ok": ["u2710709", "u2710708", "u173647"], "close": ["u2710540"]}
+{"id": "q057", "ok": ["u2710509"], "close": []}
+{"id": "q058", "ok": ["v_soda_italia", "u2710551"], "close": ["u2709323", "u2710611", "u2710566", "u2710573"]}
+{"id": "q059", "ok": ["u2710644"], "close": ["u2710626", "u2710660", "u2710630"]}
+{"id": "q060", "ok": [], "close": ["u2710691", "u174815", "u2710692", "u2710704"]}
+{"id": "q061", "ok": ["u2705501"], "close": ["v_cacao_sua_da", "u2705466", "u2705472", "u2705473"]}
+{"id": "q062", "ok": [], "close": ["u2710502"]}
+{"id": "q063", "ok": ["u2710505", "u2710502"], "close": ["u2710503"]}
+{"id": "q064", "ok": ["v_nuoc_bi_dao"], "close": ["v_nuoc_sam", "u2707590"]}
+{"id": "q065", "ok": [], "close": ["v_sinh_to_xoai", "u2705442", "u2705426"]}
+{"id": "q066", "ok": ["v_canh_rau_ngot"], "close": ["v_canh_rau", "v_canh_cai_thit", "v_canh_mong_toi", "v_canh_rau_den"]}
+{"id": "q067", "ok": ["v_canh_bi_dao"], "close": ["v_canh_bau", "v_canh_muop", "v_canh_su_su"]}
+{"id": "q068", "ok": ["d:canh_chua"], "close": ["v_canh_chua_tom", "v_canh_chua_chay", "v_canh_chua_thit", "v_canh_ngao", "v_canh_ca_nau_ngot", "v_lau_ca"]}
+{"id": "q069", "ok": ["d:canh_kho_qua"], "close": []}
+{"id": "q070", "ok": ["v_canh_rau", "v_canh_cai_thit"], "close": ["v_canh_tan_o", "v_canh_rau_muong", "v_canh_mong_toi", "v_canh_rau_den", "v_canh_rau_ngot"]}
+{"id": "q071", "ok": ["d:pho_bo"], "close": ["d:pho_ga", "d:bun_bo_hue", "v_pho_chay", "u2709154"]}
+{"id": "q072", "ok": ["d:pho_ga"], "close": ["d:pho_bo", "v_mien_ga", "v_pho_chay"]}
+{"id": "q073", "ok": ["d:bun_bo_hue"], "close": ["d:pho_bo"]}
+{"id": "q074", "ok": ["d:bun_rieu"], "close": ["v_banh_da_cua", "v_lau_rieu_cua", "v_bun_oc"]}
+{"id": "q075", "ok": ["d:hu_tieu"], "close": ["v_hu_tieu_kho", "d:banh_canh", "v_mi_van_than"]}
+{"id": "q076", "ok": ["d:mi_quang"], "close": ["d:cao_lau"]}
+{"id": "q077", "ok": ["d:banh_canh"], "close": ["v_banh_da_cua", "v_udon"]}
+{"id": "q078", "ok": ["d:bun_mam"], "close": ["v_lau_mam", "d:bun_ca"]}
+{"id": "q079", "ok": ["d:sup_cua"], "close": ["v_sup_mang_cua", "v_sup_hai_san", "v_sup_bap_ga", "u2707282"]}
+{"id": "q080", "ok": ["v_chao_ga"], "close": ["d:chao", "u2708981", "v_chao_vit", "v_chao_thit"]}
+{"id": "q081", "ok": ["d:chao_long"], "close": ["d:chao", "v_chao_thit", "u2708981", "v_long_luoc", "v_chao_suon"]}
+{"id": "q082", "ok": ["v_lau_thai", "v_tom_yum"], "close": ["v_lau_ca", "v_lau_hai_san", "v_hotpot_mala", "v_bun_thai"]}
+{"id": "q083", "ok": ["v_lau_ga", "u2707134"], "close": ["v_canh_ga_la_giang", "v_ga_tan", "v_lau_nam"]}
+{"id": "q084", "ok": ["v_lau_bo"], "close": ["v_hotpot_mala"]}
+{"id": "q085", "ok": [], "close": ["v_canh_cu_cai", "v_canh_khoai_tay", "u2707131", "v_canh_khoai_so", "v_canh_du_du", "u2709936"]}
+{"id": "q086", "ok": ["d:canh_khoai_mo"], "close": ["v_canh_khoai_so"]}
+{"id": "q087", "ok": ["v_canh_mong_toi"], "close": ["v_canh_rau_ngot", "v_canh_muop", "v_canh_rau_den"]}
+{"id": "q088", "ok": ["v_canh_ca_chua_trung"], "close": ["u2707282", "u2709757"]}
+{"id": "q089", "ok": ["v_canh_kim_chi"], "close": []}
+{"id": "q090", "ok": ["v_canh_rong_bien"], "close": ["v_canh_rong_bien_dau"]}
+{"id": "q091", "ok": ["u2707455"], "close": ["v_canh_rong_bien_dau"]}
+{"id": "q092", "ok": ["u2709718"], "close": ["v_canh_bi_do", "v_sup_rau_cu", "u2710109"]}
+{"id": "q093", "ok": ["v_sup_mang_cua"], "close": ["d:sup_cua", "v_sup_hai_san", "v_sup_bap_ga"]}
+{"id": "q094", "ok": ["d:bun_ca"], "close": ["v_bun_cha_ca", "d:bun_mam", "u2707143"]}
+{"id": "q095", "ok": ["v_mi_van_than"], "close": ["d:hoanh_thanh_nuoc", "v_mi_bo_vien", "d:hu_tieu", "u2709149"]}
+{"id": "q096", "ok": ["v_mien_ga"], "close": ["d:pho_ga", "v_mien_luon", "u2709149"]}
+{"id": "q097", "ok": ["v_bun_thang"], "close": ["v_bun_moc", "d:pho_ga"]}
+{"id": "q098", "ok": ["d:pho_bo", "d:pho_ga", "d:hu_tieu", "d:bun_bo_hue"], "close": ["u2709149", "u2709154", "v_mi_bo_vien", "u2709152", "v_bun_moc"]}
+{"id": "q099", "ok": ["v_canh_bau"], "close": ["v_canh_bi_dao", "v_canh_muop", "v_canh_su_su"]}
+{"id": "q100", "ok": ["v_canh_cu_cai"], "close": ["v_canh_khoai_tay", "v_canh_khoai_so", "u2707131", "v_canh_su_su"]}
+{"id": "q101", "ok": ["v_lau_nam", "v_canh_nam"], "close": []}
+{"id": "q102", "ok": ["v_canh_du_du"], "close": ["v_canh_cu_cai", "u2707131", "u2709766", "v_canh_mang"]}
+{"id": "q103", "ok": ["v_tom_yum"], "close": ["v_lau_thai", "v_canh_chua_tom", "v_bun_thai"]}
+{"id": "q104", "ok": ["d:ramen", "u2709158"], "close": ["u2709154", "u2709155", "u2709157", "u2709159", "v_mi_goi_trung"]}
+{"id": "q105", "ok": ["v_canh_cai_thao"], "close": ["u2707123", "v_canh_cai_thit", "u2707130"]}
+{"id": "q106", "ok": ["d:com_trang", "u169712"], "close": ["u2708414", "u2708422"]}
+{"id": "q107", "ok": ["d:thit_kho_trung"], "close": ["v_com_thit_kho", "v_thit_kho_tieu", "c:trung_kho"]}
+{"id": "q108", "ok": ["d:ca_kho"], "close": ["v_ca_thu_kho", "v_com_ca_kho"]}
+{"id": "q109", "ok": ["v_rau_muong_xao"], "close": ["v_rau_muong_luoc", "v_cai_xao", "u2709596", "d:rau_xao"]}
+{"id": "q110", "ok": ["d:trung_chien", "u2707205"], "close": ["v_trung_hanh", "v_trung_chien_thit", "u172187", "u2707208", "u2707285"]}
+{"id": "q111", "ok": ["d:trung_op"], "close": ["d:trung_chien", "d:trung_luoc"]}
+{"id": "q112", "ok": ["v_dau_hu_sot_ca", "d:dau_hu_chien"], "close": ["u2707448", "v_dau_hu_non_sot", "v_dau_hu_kho"]}
+{"id": "q113", "ok": ["v_suon_xao_cn"], "close": ["u2706401", "v_suon_ram", "u2705894"]}
+{"id": "q114", "ok": ["v_bachi_luoc"], "close": ["v_gio_heo_luoc", "u2705901", "u2705862"]}
+{"id": "q115", "ok": ["v_ga_luoc"], "close": ["c:ga", "u2705930", "d:uc_ga", "v_ga_u_muoi"]}
+{"id": "q116", "ok": ["v_ga_kho_gung"], "close": ["v_ga_xao_sa_ot", "u2706428", "c:ga"]}
+{"id": "q117", "ok": ["v_bo_xao_hanh"], "close": ["v_bo_xao_rau", "v_bo_luc_lac", "u2706751", "u2706876"]}
+{"id": "q118", "ok": ["v_rau_luoc", "u2709642", "u2709593"], "close": ["d:rau_xao", "v_rau_muong_luoc", "c:rau_nau", "u169303"]}
+{"id": "q119", "ok": ["v_bap_cai_luoc"], "close": ["v_bap_cai_xao", "v_rau_luoc", "d:rau_xao", "u2709773"]}
+{"id": "q120", "ok": ["v_bo_xao_rau"], "close": ["v_dau_que_xao", "u2706751", "u2706738", "v_thit_xao_rau"]}
+{"id": "q121", "ok": ["v_ca_chien", "u2706322"], "close": ["u2706298", "u2706252", "u2706327", "c:ca", "u2706238"]}
+{"id": "q122", "ok": ["v_tom_rim"], "close": ["v_thit_rim_tom", "v_tom_rang_me", "u2706363", "c:tom"]}
+{"id": "q123", "ok": ["c:cha_trung"], "close": ["v_trung_hap", "v_trung_chien_thit", "u2706499"]}
+{"id": "q124", "ok": ["v_kho_qua_trung"], "close": ["u2709878"]}
+{"id": "q125", "ok": ["u2709784", "u168409", "u169225"], "close": ["u2709821"]}
+{"id": "q126", "ok": ["v_dua_cai", "u169891"], "close": ["u2710075", "u2709982", "u2709606"]}
+{"id": "q127", "ok": ["v_ca_phao"], "close": ["u2710081"]}
+{"id": "q128", "ok": ["v_ca_tim_nuong"], "close": ["v_ca_tim_xao", "v_ca_tim_om", "u2710049"]}
+{"id": "q129", "ok": ["v_muop_xao"], "close": ["u2709871", "v_rau_cu_xao", "v_canh_muop"]}
+{"id": "q130", "ok": ["u2710031"], "close": ["u2709650", "u2709643", "v_rau_luoc", "v_rau_cu_luoc", "u2710033", "v_bong_cai_xao"]}
+{"id": "q131", "ok": ["v_com_chien_dc", "d:com_chien"], "close": ["v_com_chien_trung", "v_com_chien_hs", "u2708954", "u2708956", "v_com_chien_ga", "v_nasi_goreng"]}
+{"id": "q132", "ok": ["v_lap_xuong"], "close": ["v_xuc_xich_nuong", "u2706191", "u2706179", "u2706195"]}
+{"id": "q133", "ok": ["c:cha_lua"], "close": ["v_cha_lua_kho", "d:nem_chua", "u2706176", "v_gio_thu", "v_cha_que"]}
+{"id": "q134", "ok": ["d:cha_gio"], "close": ["u2708702", "v_cha_gio_tom", "u2708701", "u2708703"]}
+{"id": "q135", "ok": ["v_thit_dong"], "close": ["u2706180", "v_gio_thu"]}
+{"id": "q136", "ok": ["d:banh_chung", "d:banh_tet"], "close": ["d:banh_u", "v_xoi_dau_xanh"]}
+{"id": "q137", "ok": ["d:bo_kho", "u2706592"], "close": ["v_bm_bo_kho", "v_bo_sot_vang", "u2706371", "u2705849", "v_rendang"]}
+{"id": "q138", "ok": ["d:ca_ri"], "close": ["u2706388", "u2706438", "v_bun_ca_ri"]}
+{"id": "q139", "ok": ["v_muc_xao", "u2706333"], "close": ["d:muc_chien", "v_muc_hap", "v_muc_nuong", "u172010"]}
+{"id": "q140", "ok": ["u2705901"], "close": ["v_thit_heo_quay", "u2705889", "v_bachi_luoc"]}
+{"id": "q141", "ok": ["v_mam_chung"], "close": ["v_trung_hap", "c:cha_trung", "v_kho_quet"]}
+{"id": "q142", "ok": ["v_tom_rim"], "close": ["u2706366", "u2706364", "c:tom", "u2706363"]}
+{"id": "q143", "ok": ["u2707176"], "close": ["d:trung_luoc"]}
+{"id": "q144", "ok": ["d:trung_luoc", "c:trung_kho"], "close": ["d:trung_op", "u2707167", "u2707152"]}
+{"id": "q145", "ok": ["u2709692"], "close": ["u2709694", "v_rau_cu_xao", "d:rau_xao"]}
+{"id": "q146", "ok": ["v_su_su_xao"], "close": ["u170402", "v_rau_cu_xao", "v_canh_su_su"]}
+{"id": "q147", "ok": ["v_dau_bap_luoc"], "close": ["u2709947"]}
+{"id": "q148", "ok": ["u2707448", "d:dau_hu_chien"], "close": ["v_dau_hu_chien_sa", "v_dau_hu_sot_ca", "v_dau_hu_luoc", "u2707449"]}
+{"id": "q149", "ok": ["u2708414"], "close": ["d:com_trang", "u2708424"]}
+{"id": "q150", "ok": ["u2705972", "d:uc_ga", "u2705964", "u2706090"], "close": ["u2705971", "u2705966", "u2705970", "u2705931", "u2705978"]}
+{"id": "q151", "ok": ["d:ca_hoi", "u2706287", "u2706289"], "close": ["u2706290", "u2706284", "u2706292"]}
+{"id": "q152", "ok": ["v_thit_bam_xao", "u2705863"], "close": ["v_thit_rim_tom", "u168372"]}
+{"id": "q153", "ok": [], "close": ["v_kho_quet", "v_thit_bam_xao"]}
+{"id": "q154", "ok": ["v_mang_kho"], "close": ["v_mang_xao", "v_canh_mang"]}
+{"id": "q155", "ok": ["d:com_phan", "d:com_trang"], "close": ["v_com_ca_kho", "v_com_thit_kho", "v_com_chay"]}
+{"id": "q156", "ok": ["d:salad"], "close": ["u2709822", "u2709792", "u2709756", "u2709789"]}
+{"id": "q157", "ok": ["v_goi_ngo_sen"], "close": ["v_nom_du_du", "v_goi_buoi", "d:nom_hoa_chuoi"]}
+{"id": "q158", "ok": [], "close": ["v_vit_nau_chao", "v_vit_luoc", "u2706137", "u2706138", "v_ga_kho_gung"]}
+{"id": "q159", "ok": ["v_luon_xao"], "close": ["u2706247"]}
+{"id": "q160", "ok": [], "close": ["u2706153", "u2706876", "u2706154", "u171061"]}
+{"id": "q161", "ok": ["v_ruoc", "d:com_trang"], "close": ["v_com_chay_cb", "v_xoi_man"]}
+{"id": "q162", "ok": ["v_muoi_me"], "close": ["v_com_nam_vung", "u2707586", "u170151"]}
+{"id": "q163", "ok": ["v_rau_song", "u2709792"], "close": ["u2709789", "u2709822"]}
+{"id": "q164", "ok": ["u2705867", "c:suon_nuong"], "close": ["u2705868", "u2705870", "v_com_tam_suon", "v_tonkatsu"]}
+{"id": "q165", "ok": ["v_nam_kho"], "close": ["v_nam_xao", "u2709937", "v_dau_hu_kho", "u168582"]}
+{"id": "q166", "ok": ["v_bm_thit", "d:banh_mi"], "close": ["v_bm_cha_lua", "v_bm_pate", "v_bm_thit_nuong", "v_bm_heo_quay", "v_bm_xiu_mai", "c:banh_mi_o"]}
+{"id": "q167", "ok": ["d:banh_mi_chao", "v_bm_op_la"], "close": ["d:trung_op", "v_beefsteak_vn"]}
+{"id": "q168", "ok": ["v_com_tam_sbc", "d:com_tam", "v_com_tam_suon"], "close": []}
+{"id": "q169", "ok": ["d:bun_cha"], "close": ["d:bun_thit_nuong", "v_bun_nem_nuong"]}
+{"id": "q170", "ok": ["d:bun_thit_nuong"], "close": ["d:bun_cha", "v_bun_nem_nuong", "v_bun_cha_gio"]}
+{"id": "q171", "ok": ["d:bun_dau", "v_bun_dau_nem"], "close": []}
+{"id": "q172", "ok": ["d:goi_cuon", "v_nem_cuon"], "close": ["v_bi_cuon", "v_bo_bia"]}
+{"id": "q173", "ok": ["d:banh_xeo"], "close": ["d:banh_khot", "v_okonomiyaki"]}
+{"id": "q174", "ok": ["d:banh_cuon"], "close": ["d:banh_uot"]}
+{"id": "q175", "ok": ["v_xoi_man"], "close": ["d:xoi", "v_xoi_ga", "v_xoi_xeo"]}
+{"id": "q176", "ok": ["v_xoi_gac", "d:xoi"], "close": ["v_xoi_dau_xanh", "v_xoi_la_dua", "v_xoi_dau_phong"]}
+{"id": "q177", "ok": ["d:banh_trang_tron"], "close": ["d:banh_trang_nuong", "v_bt_cuon_bo", "u2708166"]}
+{"id": "q178", "ok": ["d:banh_trang_nuong"], "close": ["d:banh_trang_tron"]}
+{"id": "q179", "ok": ["d:trung_vit_lon"], "close": ["v_trung_cut_lon", "u2707176"]}
+{"id": "q180", "ok": ["v_trung_cut_lon"], "close": ["v_trung_cut_luoc", "d:trung_vit_lon", "v_trung_cut_kho", "u172191"]}
+{"id": "q181", "ok": ["v_oc_xao"], "close": ["v_oc_luoc", "u2706368"]}
+{"id": "q182", "ok": ["v_ngheu_hap", "u2706342"], "close": ["u2706343"]}
+{"id": "q183", "ok": ["u2706352", "v_hau_nuong", "u2706849"], "close": ["u2706353", "u2706354"]}
+{"id": "q184", "ok": ["v_ca_vien_chien"], "close": ["v_cha_ca_chien", "v_bo_vien"]}
+{"id": "q185", "ok": ["d:pha_lau"], "close": ["v_long_luoc", "u174769"]}
+{"id": "q186", "ok": ["d:bot_chien"], "close": []}
+{"id": "q187", "ok": ["d:banh_khot"], "close": ["d:banh_xeo", "d:banh_can", "v_takoyaki"]}
+{"id": "q188", "ok": ["d:banh_beo"], "close": ["v_banh_nam", "d:banh_duc"]}
+{"id": "q189", "ok": ["v_bap_xao"], "close": ["v_bap_luoc", "u2709923"]}
+{"id": "q190", "ok": ["d:bap_nuong"], "close": ["v_bap_luoc"]}
+{"id": "q191", "ok": ["u2709699", "u2709697"], "close": ["u168484"]}
+{"id": "q192", "ok": ["v_banh_bao", "u2708724"], "close": ["v_banh_bao_chay", "v_banh_bao_ngot", "u2708725"]}
+{"id": "q193", "ok": ["d:banh_gio"], "close": ["d:banh_u", "v_banh_nam"]}
+{"id": "q194", "ok": ["v_nem_nuong"], "close": ["v_bun_nem_nuong", "v_nem_cuon"]}
+{"id": "q195", "ok": ["v_nem_chua_ran"], "close": ["d:nem_chua", "d:cha_gio"]}
+{"id": "q196", "ok": ["v_bo_bia"], "close": ["d:goi_cuon", "v_bo_bia_ngot", "v_bi_cuon"]}
+{"id": "q197", "ok": ["v_bun_bo_nam_bo"], "close": ["d:bun_thit_nuong", "v_bun_xao"]}
+{"id": "q198", "ok": ["v_com_ga_xoi_mo"], "close": ["d:com_ga", "c:ga_chien", "d:ga_ran", "v_com_ga_hai_nam", "v_com_ga_nuong"]}
+{"id": "q199", "ok": ["d:com_ga"], "close": ["v_com_ga_hai_nam", "v_com_ga_xoi_mo", "v_com_ga_nuong"]}
+{"id": "q200", "ok": ["d:cao_lau"], "close": ["d:mi_quang"]}
+{"id": "q201", "ok": ["v_mi_xao_bo", "u2706607", "u2708802"], "close": ["u2706648", "v_mi_xao_hai_san", "v_mi_xao_gion", "d:nui_xao_bo", "u2706724"]}
+{"id": "q202", "ok": ["v_hu_tieu_xao"], "close": ["u2708796", "v_mi_xao_hai_san", "u2708807", "u2708797", "v_pho_xao"]}
+{"id": "q203", "ok": ["d:banh_uot"], "close": ["d:banh_cuon", "c:cha_lua"]}
+{"id": "q204", "ok": ["v_chan_ga_sa_tac"], "close": ["u2706085", "v_chan_ga_nuong", "u171119"]}
+{"id": "q205", "ok": ["u2705860"], "close": ["u2705865", "v_kho_ga", "u168850"]}
+{"id": "q206", "ok": [], "close": ["v_muc_nuong", "v_muc_xao"]}
+{"id": "q207", "ok": ["v_nom_du_du"], "close": ["v_goi_xoai", "v_goi_bo"]}
+{"id": "q208", "ok": ["d:banh_can"], "close": ["d:banh_khot"]}
+{"id": "q209", "ok": ["v_bm_cha_ca"], "close": ["v_bm_thit", "d:banh_mi", "v_cha_ca_chien"]}
+{"id": "q210", "ok": ["u2706779", "u2706730", "u2706783", "v_yakitori"], "close": ["v_xuc_xich_nuong", "c:thit_nuong", "v_bo_nuong", "v_ca_vien_chien", "u2706780"]}
+{"id": "q211", "ok": ["d:pizza", "u2708615"], "close": ["u2708663", "u2708650", "u2708629", "u2708674"]}
+{"id": "q212", "ok": ["u2706888", "u2706892", "u2706890"], "close": ["u2706894", "d:hamburger", "u2706907", "u2706920"]}
+{"id": "q213", "ok": ["d:khoai_tay_chien", "u2709461", "u2709462"], "close": ["u2709459", "v_khoai_tay_lac", "u2709469", "u2709421"]}
+{"id": "q214", "ok": ["d:ga_ran", "u2706023", "c:ga_chien"], "close": ["u2706050", "u2706067", "u2706098", "u2705978", "v_ga_chien_nm", "v_karaage"]}
+{"id": "q215", "ok": ["d:mi_y", "u2708837"], "close": ["u2708825", "u2706470", "u2708830"]}
+{"id": "q216", "ok": ["u2708855", "u2708861"], "close": ["u2708867", "d:mi_y"]}
+{"id": "q217", "ok": ["d:sushi"], "close": ["u2708969", "u2708963", "u2708971", "u2708961", "u2708970"]}
+{"id": "q218", "ok": ["d:sashimi", "u2706284"], "close": ["u2708969", "u2706292", "u2706308", "d:ca_hoi"]}
+{"id": "q219", "ok": ["v_gimbap"], "close": ["u2708961", "d:sushi", "u2708963", "v_onigiri"]}
+{"id": "q220", "ok": ["u2708957"], "close": []}
+{"id": "q221", "ok": ["u2708950"], "close": ["v_com_bo_nhat", "v_gyudon"]}
+{"id": "q222", "ok": ["u2705901"], "close": ["c:thit_nuong", "v_thit_heo_quay", "v_bachi_luoc"]}
+{"id": "q223", "ok": ["v_mi_lanh"], "close": ["u168907"]}
+{"id": "q224", "ok": ["d:bo_bit_tet", "u2705829", "u2705824"], "close": ["u2705833", "u2705836", "u2705839", "u2705825", "v_beefsteak_vn"]}
+{"id": "q225", "ok": ["u2706818"], "close": ["u2706819", "u2709591", "d:salad", "u2706810"]}
+{"id": "q226", "ok": ["u2708804", "u2708807"], "close": ["u2708808", "u2708806", "u2708805"]}
+{"id": "q227", "ok": ["v_com_ca_ri_nhat"], "close": ["u2706438", "u2705870", "u2706389", "v_tonkatsu"]}
+{"id": "q228", "ok": ["d:ha_cao", "d:sui_cao"], "close": ["v_dimsum", "u2708708", "v_ha_cao_chien"]}
+{"id": "q229", "ok": ["v_dimsum"], "close": ["v_xiu_mai", "d:sui_cao", "d:ha_cao", "u2708708"]}
+{"id": "q230", "ok": ["u2706141", "v_vit_quay"], "close": ["u2706137", "v_vit_luoc"]}
+{"id": "q231", "ok": ["v_dau_hu_non_sot"], "close": ["v_dau_hu_sot_ca", "v_dau_hu_kho"]}
+{"id": "q232", "ok": ["u2708515", "u2708514"], "close": ["u2708522", "u2708517", "u2708519"]}
+{"id": "q233", "ok": ["u2708546"], "close": ["u2708543", "u2708534", "u2708538", "u2708563", "u2708593"]}
+{"id": "q234", "ok": ["v_bm_doner"], "close": ["u2706962", "v_bm_thit_nuong"]}
+{"id": "q235", "ok": ["u2707017"], "close": ["u2706962", "v_bm_doner", "u2706881"]}
+{"id": "q236", "ok": ["u2706240"], "close": ["u2706327", "u2706231", "u2709462", "u2707026"]}
+{"id": "q237", "ok": ["u2710108"], "close": []}
+{"id": "q238", "ok": [], "close": ["u2706711", "u2709077", "v_com_chien_hs"]}
+{"id": "q239", "ok": ["u2706711", "u2706723"], "close": ["v_com_chien_hs"]}
+{"id": "q240", "ok": ["u2708750"], "close": ["u2708756", "u2708755", "u2708758"]}
+{"id": "q241", "ok": ["v_mi_goi", "v_mi_cay", "u2709152"], "close": ["v_mi_goi_trung", "d:ramen", "u2709158"]}
+{"id": "q242", "ok": ["u2706071"], "close": ["v_ga_chien_nm", "u2706070", "d:ga_ran", "u2706794", "u2706079", "u2706444"]}
+{"id": "q243", "ok": ["u2707034"], "close": ["u2707035", "u2706828", "d:sandwich", "u2707038"]}
+{"id": "q244", "ok": ["u2706174", "u2706191", "u174578"], "close": ["v_xuc_xich_nuong", "u2706188", "u174595", "u2706194", "u2706166"]}
+{"id": "q245", "ok": ["u2709499", "u168555"], "close": ["u170493", "u2709497", "u2709498", "u2709494"]}
+{"id": "q246", "ok": ["u2707180"], "close": ["u2707318"]}
+{"id": "q247", "ok": ["d:pancake"], "close": ["u2708306", "u2708308", "u2708341", "d:banh_waffle"]}
+{"id": "q248", "ok": ["u2708380", "u2708381", "u2708383"], "close": ["u2708395", "u2708385", "u2708489"]}
+{"id": "q249", "ok": ["u2705450", "u170355"], "close": ["u2705441", "u2708461", "v_sc_trai_cay", "u2705414"]}
+{"id": "q250", "ok": ["u2707402", "u172454"], "close": ["u2707414"]}
+{"id": "q251", "ok": ["v_butter_chicken"], "close": ["d:ca_ri", "u2706431", "u2706438"]}
+{"id": "q252", "ok": ["u2707613"], "close": ["u2707616", "u2707713", "u2707627"]}
+{"id": "q253", "ok": ["u2706364"], "close": ["u2706844", "u2710065"]}
+{"id": "q254", "ok": ["v_nom_du_du"], "close": ["v_goi_xoai"]}
+{"id": "q255", "ok": ["v_hotpot_mala"], "close": ["v_lau_thai", "u2707136", "v_mi_cay"]}
+{"id": "q256", "ok": ["v_che_ba_mau"], "close": ["d:che", "v_che_thai", "v_che_dau_xanh"]}
+{"id": "q257", "ok": ["v_che_dau_xanh"], "close": ["d:che", "v_che_dau_den", "v_che_dau_do", "v_chao_dau_xanh"]}
+{"id": "q258", "ok": ["d:tau_hu"], "close": ["v_tau_hu_da"]}
+{"id": "q259", "ok": ["u2705683"], "close": ["u2705682", "u169595", "u2705684"]}
+{"id": "q260", "ok": ["u2705645", "u2705630", "u2705650", "u2705647"], "close": ["u2705654", "d:kem", "u2705648", "u2705634"]}
+{"id": "q261", "ok": ["v_kem_dua"], "close": ["d:kem", "u2705630"]}
+{"id": "q262", "ok": ["v_bblt_muoi"], "close": ["u2707886", "u2707895", "d:banh_kem"]}
+{"id": "q263", "ok": ["d:banh_kem", "u2707872", "u2707891"], "close": ["u2707896", "u2707866", "u2707864", "u2707893", "u2707853"]}
+{"id": "q264", "ok": ["v_banh_da_lon"], "close": ["v_banh_bo"]}
+{"id": "q265", "ok": ["v_banh_chuoi_nuong"], "close": ["u2707856", "u2705680"]}
+{"id": "q266", "ok": ["v_chuoi_chien"], "close": ["u168200", "u2709224"]}
+{"id": "q267", "ok": ["v_banh_trung_thu"], "close": ["u2708049", "u2708048", "v_banh_deo"]}
+{"id": "q268", "ok": ["v_banh_ran"], "close": ["v_banh_ran_man", "v_banh_tieu", "u2708345"]}
+{"id": "q269", "ok": ["v_keo_dua"], "close": ["u170282", "v_mut_dua", "u2710354"]}
+{"id": "q270", "ok": ["u2707515", "u2707516", "u2707512"], "close": ["u2707514", "u2707520", "u2707513"]}
+{"id": "q271", "ok": ["u2707493", "u2707495"], "close": ["u2707494", "u2707498"]}
+{"id": "q272", "ok": ["v_mut_gung"], "close": ["u167781"]}
+{"id": "q273", "ok": ["u2707678"], "close": ["u2707679", "u2707680", "u2707681"]}
+{"id": "q274", "ok": ["u2708067", "d:banh_donut"], "close": ["u2708064", "u2708066", "u2708072", "u2708075"]}
+{"id": "q275", "ok": ["u2708030"], "close": ["u2708031"]}
+{"id": "q276", "ok": ["u2705702"], "close": []}
+{"id": "q277", "ok": ["u2708222", "u2708217", "u173141"], "close": ["u2708216", "u2708223", "u2708236", "u2708239"]}
+{"id": "q278", "ok": ["v_rau_cau"], "close": ["u2710310", "u2710316", "v_suong_sao", "u2710313"]}
+{"id": "q279", "ok": ["v_xoi_xoai"], "close": ["u2708417", "v_xoi_sau_rieng", "d:xoi"]}
+{"id": "q280", "ok": ["v_che_khuc_bach"], "close": ["d:che", "v_che_thai"]}
+{"id": "q281", "ok": ["u2709224"], "close": ["u2709560", "u2709200"]}
+{"id": "q282", "ok": ["u2709242"], "close": ["u2709205", "v_goi_xoai"]}
+{"id": "q283", "ok": ["u2709242"], "close": ["v_goi_xoai"]}
+{"id": "q284", "ok": ["u2709270"], "close": ["u2709333", "v_dua_hau_xay"]}
+{"id": "q285", "ok": ["u2709234"], "close": []}
+{"id": "q286", "ok": ["u168192"], "close": []}
+{"id": "q287", "ok": ["u174687"], "close": ["u168190"]}
+{"id": "q288", "ok": [], "close": ["u2709240", "u168167"]}
+{"id": "q289", "ok": ["u169089"], "close": ["u169907", "u2709240"]}
+{"id": "q290", "ok": ["u2709240"], "close": ["u169087"]}
+{"id": "q291", "ok": [], "close": ["u169090"]}
+{"id": "q292", "ok": ["u167754"], "close": ["u2709165", "v_goi_buoi"]}
+{"id": "q293", "ok": ["u2709175", "u2709164"], "close": ["u2709171", "u2709174"]}
+{"id": "q294", "ok": ["u2709238"], "close": ["u2709344"]}
+{"id": "q295", "ok": ["u2709246"], "close": ["u2709206"]}
+{"id": "q296", "ok": ["u2709223"], "close": ["u2709307", "v_bo_dam"]}
+{"id": "q297", "ok": ["u168175"], "close": ["u171725", "u173953"]}
+{"id": "q298", "ok": [], "close": []}
+{"id": "q299", "ok": ["u2709283"], "close": ["u2709284"]}
+{"id": "q300", "ok": ["u2709237"], "close": ["u2709212"]}
+{"id": "q301", "ok": ["d:tao"], "close": ["u168202", "u171689"]}
+{"id": "q302", "ok": ["v_trai_cay_dia", "u2709213", "u2709288"], "close": ["u2709290", "v_trai_cay_dam"]}
+{"id": "q303", "ok": ["u2709260"], "close": ["u2709262", "u2709210"]}
+{"id": "q304", "ok": ["u2709239"], "close": []}
+{"id": "q305", "ok": ["u167759"], "close": ["v_sinh_to_sapoche", "u167760"]}
+{"id": "q306", "ok": [], "close": ["v_mi_goi", "u2709152", "v_mi_tron"]}
+{"id": "q307", "ok": ["u2707920"], "close": ["u2707975", "u2707915"]}
+{"id": "q308", "ok": ["u2709421", "u2709427"], "close": ["u2709432", "u168853", "u2709426"]}
+{"id": "q309", "ok": ["u2707917"], "close": ["u2707873"]}
+{"id": "q310", "ok": ["v_sc_duong", "u2705414"], "close": ["u2705426", "u2705434", "u2705419", "u171284"]}
+{"id": "q311", "ok": ["u2705774", "u171254"], "close": ["u2705764", "u2705760"]}
+{"id": "q312", "ok": ["u2705402"], "close": ["u2705399"]}
+{"id": "q313", "ok": ["u2706293", "u2706268", "u2706229"], "close": ["v_ca_sot_ca"]}
+{"id": "q314", "ok": ["u2706155"], "close": ["u2706213", "u172967", "u2706875"]}
+{"id": "q315", "ok": ["u2706191", "u2706166"], "close": ["u2706203", "v_xuc_xich_nuong", "u2706167", "u2706200"]}
+{"id": "q316", "ok": ["u2708122"], "close": ["u2708120", "u2708107"]}
+{"id": "q317", "ok": ["u2707919", "u2710332"], "close": ["u2710328", "u2710331"]}
+{"id": "q318", "ok": ["u2707598"], "close": ["u2707709", "u2707614", "u2707610", "d:sandwich"]}
+{"id": "q319", "ok": ["u2705442"], "close": ["u2705394"]}
+{"id": "q320", "ok": ["u2709988"], "close": []}
+{"id": "q321", "ok": ["u2708449"], "close": ["u2708451", "u2708445"]}
+{"id": "q322", "ok": ["u2707537"], "close": ["u172471", "u2707541", "u2707540", "u2707544"]}
+{"id": "q323", "ok": ["v_chao_thit", "u2708981"], "close": ["d:chao", "u2708982"]}
+{"id": "q324", "ok": ["u2707970", "u2707899"], "close": ["u2707964", "u2707971", "u2708159"]}
+{"id": "q325", "ok": ["u2709735", "u2709744"], "close": ["u2710093"]}
+{"id": "q326", "ok": ["u2705473", "u2705472", "u171277", "v_cacao_sua_dac"], "close": ["u2705491", "u2705475", "u2705476", "u2705466", "v_cacao_sua_da", "u2705483"]}
+{"id": "q327", "ok": ["v_canh_rau"], "close": ["v_canh_rau_muong", "u2710116", "v_sup_rau_cu", "v_canh_khoai_tay", "v_canh_cai_thit", "v_canh_nam"]}
+{"id": "q328", "ok": ["v_canh_bi_do"], "close": ["u2709718"]}
+{"id": "q329", "ok": ["u2710375", "v_cf_den_nong", "u2710428", "v_cf_den_da"], "close": ["u2710466", "u2710378", "u2710449"]}
+{"id": "q330", "ok": ["u2705466", "u2705467"], "close": ["u2705471", "u2705406", "u2705517", "u174118", "v_cacao_sua_da", "u2705473"]}
+{"id": "q331", "ok": ["u2705404"], "close": ["u2705405", "u2705406", "v_sua_dau_xanh"]}
+{"id": "q332", "ok": ["u2705385", "u2705384"], "close": ["u2705387", "v_sua_tuoi_duong", "u2705397"]}
+{"id": "q333", "ok": ["u2710542", "u2710537"], "close": ["u2710541", "u2710563"]}
+{"id": "q334", "ok": ["u2710537", "u2710552"], "close": ["u173205", "u2710540", "u2710542"]}
+{"id": "q335", "ok": ["u2710517", "u2710523", "u2710490", "u2710488"], "close": ["u2710535", "u174144", "u2710515", "u2710521"]}
+{"id": "q336", "ok": ["v_ts_khong"], "close": ["v_ts_tran_chau", "v_ts_o_long", "u2710506", "v_ts_thai", "v_ts_matcha"]}
+{"id": "q337", "ok": ["u2708356"], "close": ["c:banh_pho", "u169742", "u2708355"]}
+{"id": "q338", "ok": ["c:banh_pho"], "close": ["u2708356", "u169742"]}
+{"id": "q339", "ok": ["v_nuoc_chanh"], "close": ["v_chanh_muoi", "v_nuoc_tac", "v_soda_chanh", "u2709184", "v_tra_chanh"]}
+{"id": "q340", "ok": ["v_nuoc_mia_tac", "d:nuoc_mia"], "close": ["v_nuoc_tac"]}
+{"id": "q341", "ok": ["u2705442"], "close": ["u2705495", "u2705434", "u2705426", "v_sua_chua_da"]}
+{"id": "q342", "ok": ["u2707568"], "close": ["u170580", "u2705413", "u2707571"]}
+{"id": "q343", "ok": ["u2710154", "u173410"], "close": ["u2710158", "u173412", "u2710168"]}
+{"id": "q344", "ok": ["u2710610"], "close": ["u168749", "u2710616"]}
+{"id": "q345", "ok": ["v_pho_xao"], "close": ["u2708796", "v_hu_tieu_xao", "v_mi_xao_bo", "v_pho_tron"]}
+{"id": "q346", "ok": [], "close": []}
+{"id": "q347", "ok": [], "close": []}
+{"id": "q348", "ok": [], "close": []}
+{"id": "q349", "ok": [], "close": []}
+{"id": "q350", "ok": [], "close": []}
+{"id": "q351", "ok": [], "close": []}
+{"id": "q352", "ok": [], "close": []}
+{"id": "q353", "ok": [], "close": []}
+{"id": "q354", "ok": [], "close": []}
+{"id": "q355", "ok": [], "close": []}
+{"id": "q356", "ok": [], "close": []}
+{"id": "q357", "ok": [], "close": []}
+{"id": "q358", "ok": [], "close": []}
+{"id": "q359", "ok": [], "close": []}
+{"id": "q360", "ok": [], "close": []}
