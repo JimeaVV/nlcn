@@ -7,6 +7,7 @@
 
 import { createHash, timingSafeEqual } from 'node:crypto';
 
+import { deviceCount, nextVietnamMidnight } from './device_limit.js';
 import { scanV2 } from './scan_v2.js';
 
 export const geminiEndpoint =
@@ -257,13 +258,30 @@ const dailyLimitReached = () =>
     },
   });
 
+/// The same for a device that sent its photos of the day. [resumesAt] tells
+/// the app when to ask again; the count is of the day in Vietnam.
+const deviceLimitReached = (now) =>
+  json(429, {
+    error: {
+      code: 429,
+      message: 'This device has no scans left today.',
+      details: [{
+        violations: [{ quotaId: 'RelayScansPerDayPerDevice' }],
+        resumesAt: nextVietnamMidnight(now),
+      }],
+    },
+  });
+
+/// Answers that mean no model looked at the photo, so it is not counted.
+const notScanned = new Set([429, 500, 503]);
+
 function isJpeg(bytes) {
   return bytes.length > 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
 }
 
 /// One scan. [deps]:
-/// - env: ALLOWED_MODELS, INVITE_CODES, DAILY_LIMIT, GEMINI_API_KEY,
-///   ANTHROPIC_API_KEY, UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN
+/// - env: ALLOWED_MODELS, INVITE_CODES, DAILY_LIMIT, DEVICE_DAILY_LIMIT,
+///   GEMINI_API_KEY, ANTHROPIC_API_KEY, UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN
 ///   (or KV_REST_API_URL, KV_REST_API_TOKEN, as Vercel's Upstash store
 ///   names them);
 /// - spec: from [loadSpec];
@@ -305,11 +323,14 @@ export async function handleScan(request, deps) {
   if (bytes.length > maxPhotoBytes) return fail(413, 'The photo is too large.');
   if (!isJpeg(bytes)) return fail(400, 'The photo is not a JPEG.');
 
+  const device = deviceCount(request, env, deps.now());
+  if (device.reached) return deviceLimitReached(deps.now());
+
   // Counted before the model is asked: a failed scan still used the model.
   const redisUrl = env.UPSTASH_REDIS_REST_URL || env.KV_REST_API_URL;
   const redisToken = env.UPSTASH_REDIS_REST_TOKEN || env.KV_REST_API_TOKEN;
   if (!redisUrl || !redisToken) {
-    console.warn('No daily limit: the Upstash store is not connected (docs/WEB_VERCEL.md).');
+    console.warn('No daily limit per invite code: the Upstash store is not connected (docs/WEB_VERCEL.md).');
   } else {
     const set = Number.parseInt(env.DAILY_LIMIT ?? '', 10);
     // 0 stops all scans.
@@ -330,7 +351,7 @@ export async function handleScan(request, deps) {
   const ask = (asked, timeoutMs = modelTimeoutMs) => provider === 'anthropic'
     ? askClaude(info, asked, image, timeoutMs, deps)
     : askGemini(info, asked, image, timeoutMs, deps);
-  try {
+  const answerScan = async () => {
     if (version === 2) {
       const result = await scanV2({
         ask, foods: deps.foods, model: kind, elapsed: () => deps.now().getTime() - started,
@@ -339,9 +360,10 @@ export async function handleScan(request, deps) {
     }
     const answer = await ask(spec);
     return answer.error ?? json(200, { model: kind, text: cleanFoods(answer.text) });
-  } catch {
-    return fail(502, 'The answer could not be read.');
-  }
+  };
+  const response = await answerScan().catch(() => fail(502, 'The answer could not be read.'));
+  if (!notScanned.has(response.status)) response.headers.append('set-cookie', device.next());
+  return response;
 }
 
 /// Asks with [asked] (prompt and schemas) and gives `{ text }`, the JSON text

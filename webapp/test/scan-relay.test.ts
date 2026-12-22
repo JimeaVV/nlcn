@@ -125,6 +125,25 @@ test('the daily limit pauses until midnight in Los Angeles, also after a reload'
   expect(currentPause()).toBeNull()
 })
 
+test('the limit per device pauses until the time the relay says', async () => {
+  const now = Date.parse('2026-12-22T10:00:00Z')
+  const refusal = (resumesAt: unknown) => ({
+    error: { code: 429, details: [{ violations: [{ quotaId: 'RelayScansPerDayPerDevice' }], resumesAt }] },
+  })
+  vi.useFakeTimers({ now })
+  const midnight = Date.parse('2026-12-22T17:00:00Z')
+  vi.stubGlobal('fetch', answer(429, refusal(midnight)))
+  expect(await problem(ask())).toMatchObject({ kind: 'daily', until: midnight })
+  expect(currentPause(midnight - 3_600_000)?.kind).toBe('daily')
+  expect(currentPause(midnight)).toBeNull()
+  // A time that makes no sense falls back to the usual one.
+  for (const wrong of [now - 1, now + 9 * 86_400_000, 'soon', null]) {
+    localStorage.clear()
+    vi.stubGlobal('fetch', answer(429, refusal(wrong)))
+    expect(await problem(ask())).toMatchObject({ until: Date.parse('2026-12-23T08:00:00Z') })
+  }
+})
+
 test('the rate limit pauses for a minute, or as long as the answer says', async () => {
   const now = Date.parse('2026-12-22T10:00:00Z')
   vi.useFakeTimers({ now })

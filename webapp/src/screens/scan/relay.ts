@@ -65,9 +65,15 @@ export function currentPause(now = Date.now(), until = readPreference('online_qu
 
 function pauseFor(body: unknown, now: number): Pause {
   const details = (body as { error?: { details?: unknown } } | null)?.error?.details
-  const list = (Array.isArray(details) ? details : []) as { retryDelay?: unknown; violations?: { quotaId?: unknown }[] }[]
+  const list = (Array.isArray(details) ? details : []) as {
+    retryDelay?: unknown
+    resumesAt?: unknown
+    violations?: { quotaId?: unknown }[]
+  }[]
   if (list.some((detail) => detail?.violations?.some?.((violation) => String(violation?.quotaId).includes('PerDay')))) {
-    return { kind: 'daily', until: nextLosAngelesMidnight(now) }
+    // The count per device says when it starts again; the one per code does at midnight in Los Angeles.
+    const said = list.map((detail) => Number(detail?.resumesAt)).find((time) => time > now && time <= now + day)
+    return { kind: 'daily', until: said ?? nextLosAngelesMidnight(now) }
   }
   const seconds = list.map((detail) => /^(\d+(?:\.\d+)?)s$/.exec(String(detail?.retryDelay))?.[1]).find(Boolean)
   return { kind: 'minute', until: now + (seconds ? Math.min(Number(seconds), 3600) * 1000 : 60_000) }

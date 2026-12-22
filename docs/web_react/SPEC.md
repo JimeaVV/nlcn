@@ -922,6 +922,7 @@ Statuses (`web_relay/relay.js:269-414`); error body `{"error":{"code","message"}
 |---|---|---|---|
 | 401 | wrong or missing code | `invite` (403 too) | stop |
 | 429 + `details[].violations[].quotaId` with `PerDay` | the code's daily limit | `quota` | pause until midnight in Los Angeles |
+| the same, `RelayScansPerDayPerDevice` with `resumesAt` | the device's 7 photos a day (`web_relay/device_limit.js`) | `quota` | pause until `resumesAt`, midnight in Vietnam |
 | 429 without details | Claude rate limit | `quota` | pause 1 minute |
 | 422 | Claude declined the photo | `refused` | stop |
 | 503 (529) | overloaded | `busy` | retry |

@@ -4021,6 +4021,23 @@ nhóm nhưng không để lộ khoá.
   lần sau dưới 0,2 giây.
   Chưa thử trên điện thoại thật, chưa gọi Claude thật, chưa build trên Vercel.
 
+### 2026-12-22 · Bản thử công khai và giới hạn 7 ảnh mỗi máy mỗi ngày
+- **Vì sao:** cần thử web mới trên điện thoại, kể cả quét món thật. Bản thử
+  trên Vercel đòi đăng nhập và chưa có khoá AI. Project cũng chưa nối Upstash,
+  nên giới hạn số lần quét theo mã mời chưa chạy.
+- **Đã làm:**
+  - Push nhánh `feature/web-react`, tắt Vercel Authentication của project để
+    ai có link cũng mở được bản thử.
+  - Mỗi máy quét tối đa 7 ảnh một ngày (`web_relay/device_limit.js`, đổi bằng
+    `DEVICE_DAILY_LIMIT`), tính lại từ 0 giờ Việt Nam. Server đếm bằng cookie
+    có chữ ký nên không cần cơ sở dữ liệu. Ảnh mà Claude chưa xem (quá tải,
+    server thiếu cài đặt) không bị tính.
+- **Hạn chế:** xoá dữ liệu trình duyệt, đổi trình duyệt hoặc mở tab ẩn danh thì
+  được đếm lại từ đầu. Bấm dừng khi đang chờ thì ảnh đó cũng không bị đếm.
+- **Kiểm tra:** 33 test server và 219 test web đạt. Trong Chrome, với Claude
+  giả: 7 ảnh đầu có kết quả, ảnh thứ 8 báo hết lượt và Claude không bị gọi, qua
+  ngày mới quét lại được.
+
 ---
 
 ## 3. Việc còn tồn đọng

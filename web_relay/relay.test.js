@@ -308,6 +308,76 @@ test('stops a code at DAILY_LIMIT scans a day, in Google\'s per-day shape', asyn
   assert.ok([...counts.keys()].every((key) => !key.includes('ban-be')));
 });
 
+/// Sends photos one after another as one browser: keeps the relay's cookie.
+function browser(options) {
+  let cookie = '';
+  return {
+    set: (value) => { cookie = value; },
+    get cookie() { return cookie; },
+    async scan(more = {}) {
+      const request = scan();
+      if (cookie) request.headers.set('cookie', `other=1; ${cookie}`);
+      const response = await handleScan(request, deps({ ...options, ...more }));
+      const given = response.headers.get('set-cookie');
+      if (given) cookie = given.split(';')[0];
+      return response;
+    },
+  };
+}
+
+test('stops a device after 7 photos a day, until midnight in Vietnam', async () => {
+  const fetchImpl = fakeFetch({ [geminiEndpoint]: geminiOk });
+  const evening = () => new Date('2026-12-22T16:30:00Z');
+  const phone = browser({ fetch: fetchImpl, now: evening });
+  for (let photo = 1; photo <= 7; photo++) {
+    const response = await phone.scan();
+    assert.equal(response.status, 200, `photo ${photo}`);
+    assert.match(response.headers.get('set-cookie'), /HttpOnly; Secure; SameSite=Strict/);
+  }
+  const eighth = await phone.scan();
+  assert.equal(eighth.status, 429);
+  const [detail] = (await eighth.json()).error.details;
+  assert.match(detail.violations[0].quotaId, /PerDay/);
+  assert.equal(detail.resumesAt, Date.parse('2026-12-22T17:00:00Z'));
+  assert.equal(fetchImpl.calls.length, 7);
+  // Another device has its own photos, and the next day starts again.
+  assert.equal((await browser({ fetch: fetchImpl, now: evening }).scan()).status, 200);
+  assert.equal((await phone.scan({ now: () => new Date('2026-12-22T17:00:00Z') })).status, 200);
+});
+
+test('a device cannot write its own count', async () => {
+  const phone = browser({
+    fetch: fakeFetch({ [geminiEndpoint]: geminiOk }), env: { ...env, DEVICE_DAILY_LIMIT: '2' },
+  });
+  await phone.scan();
+  const [name, value] = phone.cookie.split('=');
+  const [day, , signature] = value.split('.');
+  await phone.scan();
+  assert.equal((await phone.scan()).status, 429);
+  // An invented count is not believed: it counts as none, never as less than none.
+  for (const forged of [`${day}.-90.${signature}`, `${day}.0.${signature}`, `${day}.0.${'a'.repeat(43)}`, 'x']) {
+    phone.set(`${name}=${forged}`);
+    const response = await phone.scan();
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('set-cookie'), new RegExp(`^mr_scans=${day}\\.1\\.`));
+  }
+});
+
+test('counts only photos a model looked at; 0 stops every device', async () => {
+  const overloaded = browser({
+    fetch: fakeFetch({ [geminiEndpoint]: () => new Response('busy', { status: 503 }) }),
+  });
+  assert.equal((await overloaded.scan()).status, 503);
+  assert.equal(overloaded.cookie, '');
+  const failed = browser({
+    fetch: fakeFetch({ [geminiEndpoint]: () => new Response('{}', { status: 200 }) }),
+  });
+  assert.equal((await failed.scan()).status, 502);
+  assert.match(failed.cookie, /^mr_scans=\d+\.1\./);
+  const none = browser({ env: { ...env, DEVICE_DAILY_LIMIT: '0' } });
+  assert.equal((await none.scan()).status, 429);
+});
+
 test('counts with the names Vercel gives the store, and 0 stops all scans', async () => {
   const fetchImpl = fakeFetch({
     [geminiEndpoint]: geminiOk,

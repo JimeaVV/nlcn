@@ -71,6 +71,7 @@ hình chính".
    |---|---|---|
    | `INVITE_CODES` | Có | Các mã mời, cách nhau bằng dấu phẩy, ví dụ `nha-minh,ban-be-lop`. Mỗi nhóm người một mã để dễ khoá riêng. |
    | `ANTHROPIC_API_KEY` | Có | Khoá lấy từ Claude Console. |
+   | `DEVICE_DAILY_LIMIT` | Không | Số ảnh mỗi máy quét được mỗi ngày, mặc định 7, đặt 0 để ngừng quét. Chạy ngay, không cần Upstash. |
    | `DAILY_LIMIT` | Không | Số lần quét mỗi mã mỗi ngày, mặc định 30, đặt 0 để ngừng quét. Chỉ có tác dụng khi có Upstash (bước 5). |
    | `ALLOWED_MODELS` | Không | Mặc định `haiku`. |
 
@@ -81,8 +82,9 @@ hình chính".
    Create Database → Upstash for Redis** (gói Free), nối với project. Vercel
    tự thêm `KV_REST_API_URL` và `KV_REST_API_TOKEN` (hoặc hai biến
    `UPSTASH_REDIS_REST_...`; server nhận cả hai kiểu). Bấm
-   **Redeploy**. Không có bước này thì mã mời vẫn được kiểm tra nhưng không
-   giới hạn số lần quét.
+   **Redeploy**. Không có bước này thì mã mời vẫn được kiểm tra và
+   mỗi máy vẫn chỉ quét được 7 ảnh một ngày, nhưng tổng số lần quét của một
+   mã thì không giới hạn.
 6. (Nên làm) Vào Claude Console → **Billing → Limits**, đặt giới hạn
    chi tiêu tháng, ví dụ 5 USD.
 7. Gửi link và mã mời cho mọi người. Họ mở **Cài đặt → Nhận diện món bằng
@@ -102,9 +104,13 @@ Variables**, rồi **Redeploy**.
   credits are depleted`:** project Google AI Studio của khoá đã hết tín
   dụng trả trước. Vào AI Studio nạp thêm hoặc tạo khoá ở project dùng gói
   miễn phí. Ngày 12/12/2026 khoá trên máy người A đang bị lỗi này.
-- **"Hôm nay đã hết lượt quét bằng AI":** mã mời đã dùng hết `DAILY_LIMIT`,
-  hoặc Gemini hết lượt miễn phí trong ngày. Lượt mới tính từ nửa đêm giờ
-  Thái Bình Dương (khoảng 15:00 giờ Việt Nam).
+- **"Hết lượt quét hôm nay":** máy đó đã quét đủ `DEVICE_DAILY_LIMIT` ảnh,
+  lượt mới tính từ 0 giờ Việt Nam. Nếu mã mời dùng hết `DAILY_LIMIT` thì lượt
+  mới tính từ nửa đêm giờ Thái Bình Dương (khoảng 15:00 giờ Việt Nam).
+- **Số ảnh của mỗi máy đếm thế nào:** server gửi cho trình duyệt một cookie có
+  chữ ký, ghi ngày và số ảnh đã quét. Người dùng không sửa được số, nhưng xoá
+  dữ liệu trình duyệt, đổi trình duyệt hay mở tab ẩn danh thì được đếm lại từ
+  đầu. Muốn chặn chắc hơn thì nối thêm Upstash (bước 5).
 - **"Mã mời không đúng":** mã không có trong `INVITE_CODES`, hoặc đã sửa
   biến mà chưa Redeploy.
 - **Build trên Vercel lỗi:** chạy `npm ci --prefix webapp` rồi
@@ -112,8 +118,8 @@ Variables**, rồi **Redeploy**.
 - **Muốn quay về bản cũ:** trên Vercel mở **Deployments**, chọn bản trước đó
   → **Instant Rollback**. Dữ liệu người dùng ghi trong bản mới không hiện ở
   bản cũ.
-- **Log của hàm có `No daily limit`:** chưa nối Upstash (bước 5), mã mời
-  đang quét được không giới hạn.
+- **Log của hàm có `No daily limit per invite code`:** chưa nối Upstash (bước
+  5), nên chỉ còn giới hạn theo từng máy.
 - Log của hàm: project trên Vercel → **Logs**. Log không bao giờ in khoá.
 
 ## 5. Thử trên máy tính

@@ -81,7 +81,7 @@ const vi = check({
   backAt: (time: string) => `Quét lại được từ ${time}.`,
   troubles: {
     invite: { title: 'Mã mời không đúng', body: 'Máy chủ không nhận mã này. Nhập lại, hoặc xin mã mới từ người gửi link cho bạn.' },
-    daily: { title: 'Hết lượt quét hôm nay', body: 'Mỗi mã có số lượt giới hạn trong ngày.' },
+    daily: { title: 'Hết lượt quét hôm nay', body: 'Mỗi máy quét được 7 ảnh một ngày. Bạn vẫn tự chọn món được.' },
     minute: { title: 'Đang có nhiều lượt quét', body: 'Claude nhận quá nhiều ảnh cùng lúc. Ảnh vẫn còn đây.' },
     refused: { title: 'Claude không xem ảnh này', body: 'Chụp lại chỉ riêng món ăn, hoặc tự chọn món.' },
     busy: { title: 'Claude đang quá tải', body: 'Đợi một chút rồi gửi lại. Ảnh vẫn còn đây.' },
@@ -215,7 +215,7 @@ const en: typeof vi = {
   backAt: (time) => `You can scan again from ${time}.`,
   troubles: {
     invite: { title: 'The invite code is not right', body: 'The server does not accept it. Enter it again, or ask the person who sent you the link for a new one.' },
-    daily: { title: 'No scans left today', body: 'Each code has a limited number of scans a day.' },
+    daily: { title: 'No scans left today', body: 'Each device can scan 7 photos a day. You can still pick the dish yourself.' },
     minute: { title: 'Too many scans right now', body: 'Claude is getting too many photos at once. Your photo is still here.' },
     refused: { title: 'Claude will not look at this photo', body: 'Take one of the food alone, or pick the dish yourself.' },
     busy: { title: 'Claude is overloaded', body: 'Wait a moment, then send it again. Your photo is still here.' },
