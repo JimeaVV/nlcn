@@ -3840,6 +3840,27 @@ nhóm nhưng không để lộ khoá.
 - **Còn lại:** chưa nối Upstash nên chưa giới hạn số lần quét mỗi ngày; chưa
   đo độ chính xác của Haiku.
 
+### 2026-12-22 · Bắt đầu làm lại bản web bằng React: port thuật toán sang TypeScript
+- **Vì sao:** người dùng chọn viết lại hoàn toàn bản web để giao diện đẹp
+  hơn hẳn bản Flutter. App Android giữ nguyên, nên hai bên phải tính ra cùng
+  một kết quả.
+- **Đã làm:**
+  - Thư mục mới `webapp/` trên nhánh `feature/web-react`. `lib/` không đổi.
+  - `webapp/src/engine/`: mục tiêu calo và macro, TDEE đo từ nhật ký, chuỗi
+    ngày, tổng kết tuần, thực đơn món Việt (Branch & Bound), buổi tập và
+    Progressive Overload. Bộ sinh số ngẫu nhiên có seed của Dart cũng được
+    port, nên cùng seed ra cùng thực đơn.
+  - Không port bộ gợi ý theo nguyên liệu cũ (`generateMealPlan`): app luôn
+    gửi bảng món Việt nên không dùng tới nó.
+  - `tool/web/engine_parity.dart` chạy thuật toán Dart trên 889 ca và ghi
+    kết quả ra `webapp/test/fixtures/engine-parity.json`. Đổi thuật toán hay
+    CSV thì chạy lại lệnh này.
+- **Kiểm tra:** `webapp/test/engine-parity.test.ts` so chính xác từng số với
+  889 ca đó (120 thực đơn, 72 buổi tập, 336 lần gợi ý tăng tạ), 8 test đều
+  qua. `tsc` và `dart analyze` sạch.
+- **Còn lại:** giao diện đang ở bước thi 3 hướng thiết kế, chờ người dùng
+  chọn.
+
 ---
 
 ## 3. Việc còn tồn đọng
