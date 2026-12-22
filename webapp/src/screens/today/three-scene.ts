@@ -3,9 +3,10 @@ import {
   BoxGeometry,
   Color,
   DataTexture,
+  DataUtils,
   EquirectangularReflectionMapping,
-  FloatType,
   Group,
+  HalfFloatType,
   ImageBitmapLoader,
   LinearFilter,
   type Material,
@@ -118,10 +119,15 @@ function loadTile(tile: Tile): Promise<Texture> {
 async function loadAlley(): Promise<DataTexture> {
   const image = await new ImageBitmapLoader().setOptions({ colorSpaceConversion: 'none', premultiplyAlpha: 'none' }).loadAsync(alley)
   const { width, height } = image
-  const context = new OffscreenCanvas(width, height).getContext('2d')!
+  const canvas = document.createElement('canvas')
+  canvas.width = width
+  canvas.height = height
+  const context = canvas.getContext('2d')!
   context.drawImage(image, 0, 0)
   const pixels = context.getImageData(0, 0, width, height).data
-  const light = new Float32Array(width * height * 4)
+  // Half floats: phones cannot blend between the texels of a full float texture.
+  const light = new Uint16Array(width * height * 4)
+  const half = DataUtils.toHalfFloat
   const box = (x: number, from: number, to: number, soft: number) =>
     Math.min(1, Math.max(0, (x - from) / soft)) * Math.min(1, Math.max(0, (to - x) / soft))
   for (let j = 0; j < height; j++) {
@@ -134,12 +140,12 @@ async function loadAlley(): Promise<DataTexture> {
       const key = box(elevation, 28, 58, 6) * box(azimuth, 200, 330, 14) * 5.5
       const fill = box(elevation, -20, 50, 8) * box(azimuth, 24, 52, 6) * 3
       for (let k = 0; k < 3; k++) {
-        light[at + k] = Math.min(24 * (pixels[from + k]! / 255) ** 2, 6) * 0.6 + key * [1, 0.95, 0.87][k]! + fill
+        light[at + k] = half(Math.min(24 * (pixels[from + k]! / 255) ** 2, 6) * 0.6 + key * [1, 0.95, 0.87][k]! + fill)
       }
-      light[at + 3] = 1
+      light[at + 3] = half(1)
     }
   }
-  const texture = new DataTexture(light, width, height, RGBAFormat, FloatType)
+  const texture = new DataTexture(light, width, height, RGBAFormat, HalfFloatType)
   texture.mapping = EquirectangularReflectionMapping
   texture.minFilter = texture.magFilter = LinearFilter
   texture.needsUpdate = true
