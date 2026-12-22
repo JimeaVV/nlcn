@@ -43,11 +43,14 @@ export function readTyped(typed: Typed) {
 export function ManualSheet({
   name,
   meal,
+  action,
   onLog,
   onClose,
 }: {
   name: string
   meal: MealSlot
+  /** The button, when it does something else than logging to the meal. */
+  action?: string
   onLog: (foods: FoodValues[], name: string) => Promise<unknown>
   onClose: () => void
 }) {
@@ -86,7 +89,7 @@ export function ManualSheet({
             <b>{wrong.calories ? '–' : formatNumber(parseDecimal(typed.calories)!)}</b> kcal
           </p>
           <Button look="main" busy={busy} onClick={save}>
-            {t.addTo(inMeal[meal])}
+            {action ?? t.addTo(inMeal[meal])}
           </Button>
         </div>
       }

@@ -28,6 +28,8 @@ interface Overlay {
 const listeners = new Set<() => void>()
 const overlays: Overlay[] = []
 let traversing = false
+/** On the way out of a page, together with its overlays. */
+let leaving = false
 let scheduled = false
 /** Pages this visit put on top of the first one. */
 let pushed = 0
@@ -50,7 +52,7 @@ function show() {
 /** Brings the number of history entries in line with the open overlays. */
 function sync() {
   scheduled = false
-  if (traversing) return
+  if (traversing || leaving) return
   const extra = depth() - overlays.length
   if (extra > 0) {
     traversing = true
@@ -69,7 +71,7 @@ function syncSoon() {
 
 function onPopState() {
   if (!traversing) while (overlays.length > depth()) overlays.pop()!.close()
-  traversing = false
+  traversing = leaving = false
   pushed = state().pages ?? 0
   show()
   syncSoon()
@@ -93,10 +95,15 @@ export function navigate(to: Page, options: { replace?: boolean } = {}) {
   show()
 }
 
-/** Leaves a page opened over another one (Settings, Scan). */
+/** Leaves a page opened over another one (Settings, Scan), and what is open on it. */
 export function leave(fallback: Page = 'today') {
-  if (pushed > 0) history.back()
-  else navigate(fallback, { replace: true })
+  if (traversing) {
+    // An overlay's entry is still being removed.
+    addEventListener('popstate', () => setTimeout(leave, 0, fallback), { once: true })
+  } else if (pushed > 0) {
+    leaving = true
+    history.go(-depth() - 1)
+  } else navigate(fallback, { replace: true })
 }
 
 const subscribe = (listener: () => void) => {
