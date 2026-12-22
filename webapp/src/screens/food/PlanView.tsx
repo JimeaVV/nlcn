@@ -50,7 +50,7 @@ export function PlanDay({ plan }: { plan: PlanView }) {
               <li key={index}>
                 <Slices foods={[slice(food)]} size={40} />
                 <span>
-                  <b>{food.label}</b>
+                  <b>{food.label.replace(/^0,5 /, 'Nửa ')}</b>
                   {food.detail && <small>{food.detail}</small>}
                 </span>
                 {food.calories !== null && <span className={styles.value}>{formatNumber(food.calories)}</span>}
@@ -78,7 +78,9 @@ function Compared({ value, target, unit, name }: { value: number; target: number
       <small>
         {Math.abs(value - target) * 10 ** digits < 0.5
           ? t.onTarget(withUnit(formatNumber(target, digits), unit))
-          : t.compare(
+          : Math.abs(deviation(value, target)) < 0.5
+            ? t.nearTarget(withUnit(formatNumber(target, digits), unit))
+            : t.compare(
               withUnit(formatNumber(target, digits), unit),
               withUnit(formatSigned(value - target, digits), unit),
               formatSigned(deviation(value, target), 1),

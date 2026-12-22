@@ -2,6 +2,7 @@ import { type CSSProperties, useMemo, useRef, useState } from 'react'
 import { loadRecommendations, useLoaded } from '../../app/foodData'
 import { formatShortDay, kg } from '../../app/format'
 import { navigate } from '../../app/nav'
+import { useExerciseName } from '../../app/exerciseNames'
 import { isCalm } from '../../app/preferences'
 import { database, keepStorage, useRows, useToday } from '../../app/store'
 import { textNow, useText } from '../../app/text'
@@ -149,6 +150,8 @@ function Running({ session: current, onChange }: { session: Session; onChange: (
   const [saving, setSaving] = useState(false)
   const [result, setResult] = useState<Result | null>(null)
   const list = useRef<HTMLOListElement>(null)
+  const exerciseName = useExerciseName()
+  const loadOf = (weight: number) => (weight > 0 ? kg(weight) : t.noLoad)
 
   const done = useMemo(
     () => new Set(rows.workout_logs.filter((log) => log.performed_at.startsWith(today)).map((log) => log.exercise_name)),
@@ -228,18 +231,19 @@ function Running({ session: current, onChange }: { session: Session; onChange: (
             <li key={exercise.name} data-open={isOpen || undefined} className={isOpen ? styles.open : ''}>
               <button type="button" className={styles.exercise} aria-expanded={isOpen} onClick={() => setChosen(isOpen ? '' : exercise.name)}>
                 <span className={styles.index}>{isDone ? <CheckIcon /> : index + 1}</span>
-                <b>{exercise.name}</b>
+                <b>{exerciseName(exercise.name)}</b>
                 <small>
+                  {exerciseName(exercise.name) !== exercise.name && `${exercise.name}. `}
                   {nameIn(name, exercise.muscle_group)}, {nameIn(name, exercise.equipment).toLowerCase()}, {exercise.estimated_time_mins} {t.minutes}
                 </small>
-                {!isOpen && last && <span className={styles.aim}>{isDone ? t.doneToday : kg(last.suggested_weight)}</span>}
+                {!isOpen && last && <span className={styles.aim}>{isDone ? t.doneToday : loadOf(last.suggested_weight)}</span>}
               </button>
               {isOpen && (
                 <div className={styles.body}>
                   <p className="dim">
-                    {last ? t.lastTime(formatShortDay(last.performed_at.slice(0, 10)), kg(last.weight_kg), repsOf(last).join('/')) : t.firstTime}
+                    {last ? t.lastTime(formatShortDay(last.performed_at.slice(0, 10)), loadOf(last.weight_kg), repsOf(last).join('/')) : exercise.equipment === 'Body Only' ? t.firstBody : t.firstTime}
                     {last && <br />}
-                    {last && t.advice(kg(last.suggested_weight), last.suggested_reps)}
+                    {last && t.advice(loadOf(last.suggested_weight), last.suggested_reps)}
                   </p>
                   <Exercise
                     exercise={exercise}
@@ -262,6 +266,7 @@ function Running({ session: current, onChange }: { session: Session; onChange: (
 export function NextTime({ name, equipment, suggestion, onClose }: Result & { onClose: () => void }) {
   const t = useText(words)
   const advice = useText(advices)
+  const exerciseName = useExerciseName()
   const kind = barKind(equipment)
   const { next_weight, next_rep_target, action } = suggestion
   return (
@@ -274,10 +279,10 @@ export function NextTime({ name, equipment, suggestion, onClose }: Result & { on
         </Button>
       }
     >
-      <p className="dim">{name}</p>
+      <p className="dim">{exerciseName(name)}</p>
       {kind && next_weight > 0 && <Barbell load={next_weight} kind={kind} />}
       <p className={styles.nextLine}>
-        <strong className="big">{kg(next_weight)}</strong>
+        <strong className="big">{next_weight > 0 ? kg(next_weight) : t.noLoad}</strong>
         <span>{t.setsOf(next_rep_target)}</span>
       </p>
       <p>{advice[action] ?? suggestion.message}</p>

@@ -263,7 +263,7 @@ const FoodRow = memo(function FoodRow({
   const serving = countsOf(entry)[0]!
   const parts = vn && dishParts(entry, vn)
   const foods = parts ? dishRows(entry, parts, language) : [foodRow(entry, serving.grams, language)]
-  const portion = serving.name === 'phần' && serving.grams === 100 ? grams(100) : `${servingName(serving.name, language)} ${grams(serving.grams)}`
+  const portion = serving.name === 'phần' && serving.grams === 100 ? grams(100) : `${servingName(serving.name, language)} ${/\d/.test(serving.name) ? `(${grams(serving.grams)})` : grams(serving.grams)}`
   return (
     <button type="button" className={styles.row} onClick={() => onPick(entry)}>
       <Slices foods={foods} size={40} />
@@ -274,6 +274,7 @@ const FoodRow = memo(function FoodRow({
           {entry.basis === 'recipe' && `, ${t.estimate}`}
           {via && language === 'vi' && `, ${t.via(via)}`}
         </small>
+        {parts && parts.length > 1 && <small className={styles.madeOf}>{parts.map((part) => nameOf(part.component, language)).join(', ')}</small>}
       </span>
       <span className={styles.rowValue}>{kcal((entry.kcal * serving.grams) / 100)}</span>
     </button>

@@ -76,6 +76,9 @@ const scaleWithoutTarget = 2000
 /** Between the target and the upper edge, for the frame. */
 const rim = 26
 
+/** The room over the stack for its lid, which lies slanted. */
+export const headOf = (side: number) => Math.ceil(projection.edgeDrop(side) + 12)
+
 export function layoutCore(dishes: readonly Dish[], room: Room, target: number | null, open: Open): Core {
   const eaten = dishes.reduce((sum, dish) => sum + dish.calories, 0)
   const opened = open && openedRows(dishes, open)

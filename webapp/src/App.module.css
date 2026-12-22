@@ -42,6 +42,7 @@
   border-top: 1px solid var(--seam);
 }
 .bottom button {
+  position: relative;
   display: grid;
   justify-items: center;
   align-content: center;
@@ -51,6 +52,19 @@
   font-weight: 500;
   font-stretch: 78%;
   color: var(--mute);
+}
+.rest {
+  position: absolute;
+  top: 4px;
+  left: calc(50% + 6px);
+  padding: 0 5px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  background: var(--accent);
+  color: var(--bg);
+  border-radius: var(--radius);
 }
 .bottom [aria-current] {
   color: var(--text);

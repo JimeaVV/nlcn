@@ -32,6 +32,7 @@
   --well: #04120e; /* sunk: fields, empty tracks */
   --lift: #143830; /* hover, selected row */
   --seam: #2c5b4d; /* lines */
+  --edge: color-mix(in oklab, var(--seam), var(--mute) 35%); /* the outline of a control: 3 to 1 or more */
   --mute: #9cc4b4;
   --text: #e8f6ef;
   --on-text: #06201a; /* on a --text button */
@@ -60,6 +61,7 @@
   --well: #d5e4dc;
   --lift: #d9e9e1;
   --seam: #9dbdaf;
+  --edge: color-mix(in oklab, var(--seam), var(--mute) 65%);
   --mute: #456358;
   --text: #0a211b;
   --on-text: #f3faf6;

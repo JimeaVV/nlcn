@@ -2,7 +2,7 @@ import type { NoCamera } from './useCamera'
 import type { ProblemKind } from './relay'
 
 /** What can stand between a photo and its foods. */
-export type Trouble = ProblemKind | 'empty' | 'stopped' | 'data'
+export type Trouble = ProblemKind | 'empty' | 'stopped' | 'unsent' | 'data'
 
 interface Said {
   title: string
@@ -29,9 +29,9 @@ const vi = check({
   reading: 'Đang mở ảnh',
   hint: 'Chụp chếch từ trên xuống, để cả muỗng đũa trong hình cho dễ đoán lượng.',
   aiOff: 'AI đang tắt nên bạn sẽ tự chọn món sau khi chụp.',
-  aiMissing: 'Bật AI thì Claude gọi tên món giúp bạn.',
+  aiMissing: 'Bật AI thì Claude nhận diện món giúp bạn.',
   turnOn: 'Bật AI',
-  aiOffPlate: 'AI đang tắt. Bật lên thì Claude gọi tên các món trong ảnh này.',
+  aiOffPlate: 'AI đang tắt. Bật lên thì Claude nhận diện các món trong ảnh này.',
   turnOnSend: 'Bật AI và gửi ảnh',
   aiPaused: (time: string) => `AI nghỉ đến ${time}. Bạn vẫn chụp rồi tự chọn món được.`,
   nativeCamera: 'Chụp bằng máy ảnh của máy',
@@ -50,10 +50,10 @@ const vi = check({
   },
 
   // AI switch
-  aiTitle: 'Để Claude gọi tên món',
+  aiTitle: 'Để Claude nhận diện món',
   codeTitle: 'Nhập lại mã mời',
   consent:
-    'Ảnh được gửi qua máy chủ của nhóm làm app tới Claude, AI của công ty Anthropic, để gọi tên món và đoán lượng. App thu nhỏ ảnh và bỏ vị trí, thông tin máy chụp trước khi gửi.',
+    'Ảnh được gửi qua máy chủ của nhóm làm app tới Claude, AI của công ty Anthropic, để nhận diện món và đoán lượng. App thu nhỏ ảnh và bỏ vị trí, thông tin máy chụp trước khi gửi.',
   consentMore: 'Nhật ký và hồ sơ của bạn không được gửi. Tắt lúc nào cũng được trong Cài đặt.',
   code: 'Mã mời',
   codeNote: 'Người gửi link cho bạn có mã này. Mã chỉ lưu trong trình duyệt.',
@@ -89,6 +89,7 @@ const vi = check({
     offline: { title: 'Không nối được mạng', body: 'Kiểm tra Wi-Fi hoặc 4G rồi gửi lại. Ảnh vẫn còn đây.' },
     failed: { title: 'Máy chủ gặp lỗi', body: 'Lỗi không nằm ở ảnh của bạn. Gửi lại, hoặc tự chọn món.' },
     empty: { title: 'Không thấy món nào trong ảnh', body: 'Chụp gần hơn, đủ sáng, hoặc tự chọn món.' },
+    unsent: { title: 'Chưa gửi ảnh', body: 'Bật AI để Claude nhận diện, hoặc tự chọn món trong danh sách.' },
     stopped: { title: 'Đã dừng', body: 'Ảnh vẫn còn đây. Gửi lại sẽ tính thêm một lượt.' },
     data: { title: 'Chưa tải được danh sách món', body: 'Claude đã trả lời, chỉ còn thiếu dữ liệu món. Thử lại không tốn thêm lượt.' },
   },
@@ -97,7 +98,7 @@ const vi = check({
   found: (count: number) => `${count} món trong ảnh`,
   whatIsIt: 'Trong ảnh có món gì?',
   whatBody: 'Chọn món trong danh sách, rồi chỉnh lượng cho giống ảnh.',
-  source: 'Claude gọi tên món và ước lượng từ ảnh, độ chính xác chưa được đo. Số kcal lấy từ dữ liệu món của app.',
+  source: 'Claude nhận diện món và ước lượng từ ảnh, độ chính xác chưa được đo. Số kcal lấy từ dữ liệu món của app.',
   sourceShort: 'Claude đoán tên và lượng. Bạn sửa cho đúng rồi ghi.',
   sourceByHand: 'Số kcal lấy từ dữ liệu món của app.',
   calledIt: (name: string) => `Claude gọi là “${name}”.`,
@@ -222,6 +223,7 @@ const en: typeof vi = {
     offline: { title: 'No connection', body: 'Check the Wi-Fi or mobile data, then send it again. Your photo is still here.' },
     failed: { title: 'The server has a problem', body: 'It is not your photo. Send it again, or pick the dish yourself.' },
     empty: { title: 'No food found in the photo', body: 'Go closer, use more light, or pick the dish yourself.' },
+    unsent: { title: 'Photo not sent', body: 'Turn AI on to let Claude name the food, or choose it from the list yourself.' },
     stopped: { title: 'Stopped', body: 'Your photo is still here. Sending it again uses one more scan.' },
     data: { title: 'The food list did not load', body: 'Claude has answered; only the food data is missing. Trying again uses no scan.' },
   },

@@ -2,6 +2,8 @@ import { Activity, Component, type ReactNode, Suspense, useEffect, useLayoutEffe
 import { lazyWithPreload, readMark, writeMark } from './app/device'
 import { navigate, type Page, usePage } from './app/nav'
 import { useLanguage } from './app/preferences'
+import { rest, useNow } from './screens/workout/rest'
+import { clock, secondsLeft } from './screens/workout/restTime'
 import type { Opened } from './app/store'
 import { defineText, useText } from './app/text'
 import { Button, IconButton, Loading, Note } from './ui/controls'
@@ -199,8 +201,17 @@ function Tab({
     >
       {children}
       <span>{label}</span>
+      {name === 'workout' && current !== 'workout' && <RestClock />}
     </button>
   )
+}
+
+/** How long the rest still runs, seen from the other screens. */
+function RestClock() {
+  const value = rest.use()
+  const running = value !== null && !value.rang
+  const now = useNow(running)
+  return running ? <b className={styles.rest}>{clock(secondsLeft(value, now))}</b> : null
 }
 
 /** Each page comes back where it was left; a new one starts at the top. */

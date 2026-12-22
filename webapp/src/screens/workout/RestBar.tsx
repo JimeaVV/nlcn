@@ -1,17 +1,17 @@
 import type { CSSProperties } from 'react'
 import { useText } from '../../app/text'
+import { useExerciseName } from '../../app/exerciseNames'
 import { IconButton } from '../../ui/controls'
 import { CloseIcon } from '../../ui/icons'
 import { rest, shiftRest, stopRest, useNow } from './rest'
-import { secondsLeft } from './restTime'
+import { clock, secondsLeft } from './restTime'
 import { words } from './text'
 import styles from './RestBar.module.css'
-
-export const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
 
 /** Over the bottom bar for as long as a rest runs, and until it is put away. */
 export function RestBar() {
   const t = useText(words)
+  const exerciseName = useExerciseName()
   const value = rest.use()
   const now = useNow(value !== null && !value.rang)
   if (!value) return null
@@ -24,7 +24,7 @@ export function RestBar() {
         <strong role="timer" aria-label={over ? t.restOver : t.restLabel(clock(left))}>
           {over ? t.restOver : clock(left)}
         </strong>
-        <span>{value.exercise}</span>
+        <span>{exerciseName(value.exercise)}</span>
       </p>
       {!over && (
         <button type="button" aria-label={t.restLess} onClick={() => shiftRest(-15)}>

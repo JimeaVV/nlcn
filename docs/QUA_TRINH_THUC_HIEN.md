@@ -3951,6 +3951,76 @@ nhóm nhưng không để lộ khoá.
   riêng phần tìm trung vị 14 đến 21 ms. Chưa thử trên điện thoại thật, Safari,
   Firefox và trình đọc màn hình.
 
+### 2026-12-22 · App web mới: màn Quét, Cài đặt, Hồ sơ và trang mở đầu
+
+- **Vì sao:** còn bốn màn này thì bản React mới thay được hẳn bản Flutter
+  trên web.
+- **Đã làm:**
+  - Quét: khung ngắm toàn màn, đọc được ảnh chụp dọc từ điện thoại, nhận diện
+    qua `/api/scan`. Mỗi món là một đĩa sửa được: đổi món, đổi lượng, bỏ thành
+    phần, rồi ghi vào nhật ký và hoàn tác được. Claude chỉ cho tên và lượng; số
+    dinh dưỡng lấy từ bảng dữ liệu có nguồn.
+  - Cài đặt: ngôn ngữ, bộ màu, chuyển động, mã mời (kiểm tra mã không tốn lượt
+    quét), sao lưu và khôi phục file của app Android, xoá dữ liệu.
+  - Hồ sơ: số đo, mục tiêu, mức vận động, cân nặng theo ngày.
+  - Trang mở đầu: tô phở 3D từ bản quét thật, cuộn để tách từng lớp. Chỉ hiện
+    lần đầu, tải riêng nên không làm chậm các lần mở sau.
+  - Món đã ghi trong nhật ký sửa lại được, không phải xoá rồi ghi lại.
+- **Safari vẽ kim loại thành màu đen:** ánh sáng môi trường dùng số thực 32 bit
+  mà iPhone không lọc mượt được. Chuyển sang 16 bit thì giống Chrome.
+- **Kiểm tra:** Chrome ở 360 và 1440 px, WebKit (nhân của Safari) ở 375 px,
+  không tràn ngang, không lỗi trong console. Quét chạy bằng câu trả lời giả,
+  chưa gọi Claude thật.
+
+### 2026-12-22 · Vercel và CI chuyển sang bản React
+
+- **Đã làm:** `vercel.json` build thư mục `webapp/` (không còn tải Flutter),
+  thêm chính sách bảo mật nội dung (CSP). CI có job riêng cho web và báo lỗi khi
+  thuật toán Dart đổi mà bộ số đối chiếu chưa sinh lại. `web_relay/dev_server.js`
+  chạy bản build với đúng header và đường dẫn trong `vercel.json`.
+- **Kiểm tra:** bản build chạy trên máy với CSP thật. Chưa build trên Vercel
+  thật, vì chưa push.
+
+### 2026-12-22 · Rà lỗi app web mới và sửa
+
+- **Vì sao:** app viết nhanh bằng nhiều agent, nên cho ba người rà độc lập: phần
+  dữ liệu, phần quét và server, và dùng thử như người cầm điện thoại.
+- **Lỗi nặng đã sửa:**
+  - Chuyển dữ liệu từ bản Flutter lỗi một lần rồi người dùng ghi món mới thì dữ
+    liệu cũ bị bỏ luôn. Giờ lần sau app gộp hai bên, bên mới được giữ khi trùng.
+  - Điện thoại cắt kết nối cơ sở dữ liệu của trang bị cho ngủ, sau đó mọi lần
+    ghi đều hỏng tới khi tải lại. Giờ app tự mở lại kết nối.
+  - Giới hạn số lần quét mỗi ngày có thể không chạy: server đọc biến
+    `UPSTASH_REDIS_REST_*`, còn tài liệu Upstash ghi Vercel đặt tên
+    `KV_REST_API_*`. Server nhận cả hai và ghi log khi thiếu. Đặt
+    `DAILY_LIMIT=0` trước đây thành 30, giờ là ngừng quét.
+  - Rời màn Quét khi ảnh lớn đang được đọc thì ảnh vẫn được gửi và tốn một lượt.
+  - Một file tải hỏng làm cả trang tải lại, mất kết quả quét đã trả tiền.
+- **Lỗi khác đã sửa:** gõ "1.200" bị hiểu là 1,2; bấm đúp một ly nước tính hai
+  ly; hoàn tác thực đơn rồi không ghi lại được; hiệp tập dở của hôm trước hiện
+  lại; 63,75 kg hiện thành 63,8; app trắng màn khi trình duyệt chặn lưu dữ liệu;
+  file tải không được khi máy hết chỗ.
+- **Lỗi khi cầm điện thoại đã sửa (máy 360 px):**
+  - Nút "Xong hiệp" che số lần của các hiệp và câu hỏi mức gắng sức. Giờ trang
+    tự cuộn tới phần tiếp theo, và nút ghi rõ số lần sắp lưu.
+  - Chữ ở Hôm nay đè nhau khi ăn vượt mục tiêu hơn 1.000 kcal.
+  - Thông báo che ô nhập của bảng vừa mở; nút "Thêm món" nổi che nút của bữa.
+  - Ghi thực đơn vào ngày đã có món làm calo tăng gấp đôi mà không hỏi. Giờ app
+    hỏi và cho ghi riêng các bữa còn trống.
+  - Tắt bảng bật AI thì app báo như đã gửi ảnh, dù chưa gửi.
+  - Nhập lượng quá lớn vẫn hiện tổng kcal vô lý.
+  - 123 bài tập có tên tiếng Việt khi hiển thị; tên tiếng Anh vẫn là tên lưu
+    trong dữ liệu và hiện kèm. Bài không dụng cụ không còn đòi chọn mức tạ.
+  - Viền ô nhập và nút đậm hơn, đồng hồ nghỉ hiện ở mọi màn, chọn được bữa khi
+    xoay ngang máy.
+- **Chưa làm:** cỡ chữ chưa theo cỡ chữ mặc định của trình duyệt (phóng to
+  trang thì được); ô ngày trong tuần rộng 42 px ở máy 360 px.
+- **Kiểm tra:** 218 test web và 30 test server đạt, `tsc` và build sạch. Chạy
+  lại từng ca lỗi trong Chrome và WebKit. CPU máy tính giảm 4 lần: mở
+  app 1,1 đến 1,2 giây (đã có bản lưu), đổi tab lần đầu tối đa 0,62 giây, các
+  lần sau dưới 0,2 giây.
+  Chưa thử trên điện thoại thật, chưa gọi Claude thật, chưa build trên Vercel.
+
 ---
 
 ## 3. Việc còn tồn đọng

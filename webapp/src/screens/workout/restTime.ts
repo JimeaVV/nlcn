@@ -31,3 +31,5 @@ export function shifted(rest: Rest, by: number, now: number): Rest {
   const left = Math.min(longestRest, Math.max(0, secondsLeft(rest, now) + by))
   return { ...rest, endsAt: now + left * 1000, seconds: Math.max(left, rest.rang ? left : rest.seconds + Math.min(by, 0)), rang: false }
 }
+
+export const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`

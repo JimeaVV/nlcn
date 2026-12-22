@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { isCalm } from '../../app/preferences'
 import { inputNumber } from '../../app/format'
 import { database, keepStorage } from '../../app/store'
 import { textNow, useText } from '../../app/text'
@@ -42,6 +43,20 @@ export function Exercise({
   const reps = draft.reps.map(readReps)
   const badLoad = checked && load === null
   const badReps = checked && reps.some((count) => count === null)
+
+  // The big button would lie over what comes next: the other sets, then how it felt.
+  const sets = useRef<HTMLOListElement>(null)
+  const effort = useRef<HTMLDivElement>(null)
+  const shown = useRef(draft.done)
+  useEffect(() => {
+    if (shown.current === draft.done) return
+    shown.current = draft.done
+    const frame = requestAnimationFrame(() => {
+      const next = effort.current ?? sets.current
+      next?.scrollIntoView({ block: 'nearest', behavior: isCalm() ? 'instant' : 'smooth' })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [draft.done])
 
   const change = (part: Partial<Draft>) => {
     const latest = session.get() ?? current
@@ -122,7 +137,7 @@ export function Exercise({
         </p>
       )}
       <div className={styles.doing}>
-        <ol className={styles.sets}>
+        <ol ref={sets} className={styles.sets}>
           {setNumbers.map((index) => {
             const done = index < draft.done
             const n = index + 1
@@ -170,18 +185,20 @@ export function Exercise({
           </p>
         )}
         {draft.done >= 3 && (
-          <Choice<Difficulty>
-            label={t.effort}
-            showLabel
-            value={draft.difficulty}
-            options={difficulties.map((value) => ({ value, label: nameIn(name, value) }))}
-            onChange={(difficulty) => change({ difficulty })}
-          />
+          <div ref={effort} className={styles.effort}>
+            <Choice<Difficulty>
+              label={t.effort}
+              showLabel
+              value={draft.difficulty}
+              options={difficulties.map((value) => ({ value, label: nameIn(name, value) }))}
+              onChange={(difficulty) => change({ difficulty })}
+            />
+          </div>
         )}
         <div className={styles.go}>
           {draft.done < 3 ? (
             <Button look="main" wide onClick={finishSet}>
-              {t.setDone(draft.done + 1)}
+              {t.setDone(draft.done + 1, reps[draft.done] ?? null)}
             </Button>
           ) : (
             <Button look="main" wide busy={busy} onClick={log}>

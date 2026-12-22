@@ -60,6 +60,11 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 10px;
 }
+.sets,
+.effort {
+  /* Clear of the button and the bottom bar when brought into view. */
+  scroll-margin-bottom: calc(var(--foot) + 88px);
+}
 .sets li {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 56px 84px 56px;

@@ -263,3 +263,8 @@
     column-gap: 64px;
   }
 }
+.which {
+  display: grid;
+  gap: 10px;
+  margin-top: 6px;
+}

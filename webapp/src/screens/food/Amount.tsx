@@ -110,7 +110,7 @@ function Amount({ entry, day, meal, vn, onLog, onClose }: Props & { vn: VnFoodDa
       foot={
         <div className={styles.confirm}>
           <p aria-live="polite">
-            <b>{formatNumber(sum.calories)}</b> kcal
+            <b>{valid ? formatNumber(sum.calories) : '–'}</b> kcal
           </p>
           <Button look="main" busy={busy} disabled={!valid} onClick={log}>
             {t.addTo(inMeal[meal])}
@@ -151,7 +151,7 @@ function Amount({ entry, day, meal, vn, onLog, onClose }: Props & { vn: VnFoodDa
                 setText('1')
               }}
             >
-              {servingName(serving.name, language)} <small>{grams(servingGrams(index))}</small>
+              {servingName(serving.name, language)} <small>({grams(servingGrams(index))})</small>
             </button>
           ))}
           <button
@@ -181,6 +181,7 @@ function Amount({ entry, day, meal, vn, onLog, onClose }: Props & { vn: VnFoodDa
         {!valid && (
           <p className="field-error" role="alert">
             {t.amountError}
+            {unit !== 'g' && amount > 0 && ` ${t.amountGrams}`}
           </p>
         )}
 
@@ -188,11 +189,11 @@ function Amount({ entry, day, meal, vn, onLog, onClose }: Props & { vn: VnFoodDa
           {(['carbs', 'protein', 'fat'] as const).map((key) => (
             <div key={key} style={{ '--colour': `var(--${key})` } as CSSProperties}>
               <dt>{key === 'carbs' ? t.carbs : key === 'protein' ? t.proteinName : t.fat}</dt>
-              <dd>{grams(sum[key], sum[key] < 100 ? 1 : 0)}</dd>
+              <dd>{valid ? grams(sum[key], sum[key] < 100 ? 1 : 0) : '–'}</dd>
             </div>
           ))}
         </dl>
-        {left !== null && now.target !== null && (
+        {valid && left !== null && now.target !== null && (
           <div className={styles.after}>
             <i
               className={left < 0 ? styles.overBar : ''}
@@ -211,14 +212,14 @@ function Amount({ entry, day, meal, vn, onLog, onClose }: Props & { vn: VnFoodDa
         {parts && (
           <section>
             <h3 className={styles.listTitle}>
-              {t.partsTitle} <small className="num">{t.totalGrams(grams(total))}</small>
+              {t.partsTitle} {valid && <small className="num">{t.totalGrams(grams(total))}</small>}
             </h3>
             <ul>
               {parts.map((part, index) => (
                 <PartRow
                   key={part.component.code}
                   name={nameOf(part.component, language)}
-                  value={part.grams * scale}
+                  value={valid ? part.grams * scale : part.grams}
                   per100={part.component.kcal}
                   food={{ ...foodRow(entry, 1, language), food_name: part.component.nameVi, calories: 1 }}
                   onChange={(value) => setPart(index, value)}

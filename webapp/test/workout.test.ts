@@ -1,9 +1,11 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, test, vi } from 'vitest'
 
 vi.hoisted(() => {
   globalThis.matchMedia = (() => ({ matches: false, addEventListener() {} })) as unknown as typeof matchMedia
 })
 
+import { exerciseName } from '../src/app/exerciseNames'
 import type { WorkoutLogRow } from '../src/data/schema'
 import { recommendWorkoutRoutine } from '../src/engine/fitness'
 import { platesFor } from '../src/screens/workout/plates'
@@ -142,4 +144,12 @@ describe('sessions and logs', () => {
     expect(progressOf([logs[2]!]).start).toBe('Curl')
     expect(volume(logs[0]!)).toBe(1320)
   })
+})
+
+test('every exercise has its own Vietnamese name', () => {
+  const data = JSON.parse(readFileSync(new URL('../../assets/data/recommendations.json', import.meta.url), 'utf8')) as { exercises: { name: string }[] }
+  const names = data.exercises.map(({ name }) => exerciseName(name, 'vi'))
+  expect(names.filter((name, i) => name === data.exercises[i]!.name)).toEqual([])
+  expect(new Set(names).size).toBe(names.length)
+  expect(exerciseName('Pushups', 'en')).toBe('Pushups')
 })

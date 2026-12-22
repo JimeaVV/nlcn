@@ -33,12 +33,12 @@
     color: var(--on-hot);
   }
   .btn.quiet {
-    box-shadow: inset 0 0 0 1px var(--seam);
+    box-shadow: inset 0 0 0 1px var(--edge);
   }
   .btn.text {
     padding-inline: 6px;
     text-decoration: underline;
-    text-decoration-color: var(--seam);
+    text-decoration-color: var(--edge);
     text-decoration-thickness: 2px;
     text-underline-offset: 6px;
   }
@@ -57,7 +57,7 @@
   .icon-btn.box {
     width: 48px;
     height: 48px;
-    box-shadow: inset 0 0 0 1px var(--seam);
+    box-shadow: inset 0 0 0 1px var(--edge);
   }
   .icon-btn:disabled {
     opacity: 0.4;
@@ -96,7 +96,7 @@
     min-height: 50px;
     padding-inline: 14px;
     background: var(--well);
-    box-shadow: inset 0 0 0 1px var(--seam);
+    box-shadow: inset 0 0 0 1px var(--edge);
     border-radius: var(--radius);
   }
   .field-box:focus-within {
@@ -192,7 +192,7 @@
     width: 52px;
     height: 28px;
     background: var(--well);
-    box-shadow: inset 0 0 0 1px var(--seam);
+    box-shadow: inset 0 0 0 1px var(--edge);
     border-radius: var(--radius);
     cursor: inherit;
     transition: background-color 0.18s;
@@ -367,7 +367,13 @@
     text-underline-offset: 4px;
   }
   .toast span {
-    padding-right: 12px;
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    margin-right: 12px;
+    overflow-wrap: anywhere;
   }
   @media (min-width: 700px) {
     .toast {

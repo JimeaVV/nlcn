@@ -84,6 +84,10 @@ export function Diary() {
         <div className={styles.aside}>
           <Week day={day} today={today} target={now.target} onPick={setDay} />
           <Summary now={now} />
+          <Button look="main" wide className={styles.add} onClick={() => setAdding('now')}>
+            <PlusIcon />
+            {t.addFood}
+          </Button>
         </div>
         <div>
           {dayOrder.map((meal) => {
@@ -106,12 +110,6 @@ export function Diary() {
             )
           })}
         </div>
-      </div>
-      <div className={styles.add}>
-        <Button look="main" onClick={() => setAdding('now')}>
-          <PlusIcon />
-          {t.addFood}
-        </Button>
       </div>
       {adding && <AddFoodSheet day={day} {...(adding !== 'now' && { meal: adding })} onClose={() => setAdding(null)} />}
     </>

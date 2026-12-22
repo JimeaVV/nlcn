@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
-import { formatNumber, kg } from '../../app/format'
+import { formatNumber, kcal, kg } from '../../app/format'
 import { navigate } from '../../app/nav'
 import { useLanguage } from '../../app/preferences'
 import { database, keepStorage, useRows, useToday } from '../../app/store'
 import { useText } from '../../app/text'
-import { saveMealPlan } from '../../data/diary'
+import { foodsOn, saveMealPlan } from '../../data/diary'
+import { sumTotals } from '../../engine/macroSplit'
 import type { NutritionTargets } from '../../engine/nutritionTargets'
 import type { UserProfile } from '../../engine/profile'
 import type { VnMealPlan } from '../../engine/vnMealPlanner'
 import { Button, Note } from '../../ui/controls'
 import { CheckIcon } from '../../ui/icons'
-import { notify } from '../../ui/overlays'
+import { Dialog, notify } from '../../ui/overlays'
 import { useGoal } from './day'
 import { logFoods } from './log'
 import { planRows, readPlan } from './plan'
@@ -197,18 +198,46 @@ export function LogPlan({ plan }: { plan: ReturnType<typeof readPlan> }) {
   const today = useToday()
   const [busy, setBusy] = useState(false)
   const [ids, setIds] = useState<readonly number[]>([])
-  const logged = useRows().food_log.some((row) => row.logged_date === today && ids.includes(row.id))
+  const [asking, setAsking] = useState(false)
+  const { inMeal } = useText(names)
+  const foods = foodsOn(useRows(), today)
+  const logged = foods.some((row) => ids.includes(row.id))
   const rows = planRows(plan)
   if (!rows) return <p className="dim">{t.noPortions}</p>
-  const log = async () => {
+  const eaten = sumTotals(foods).calories
+  const taken = new Set(foods.map((food) => food.meal))
+  const free = rows.filter(({ meal }) => !taken.has(meal))
+  const log = async (chosen: typeof rows) => {
+    setAsking(false)
     setBusy(true)
-    setIds((await logFoods(today, rows, t.planLogged(rows.length), 'mealPlan')) ?? [])
+    setIds((await logFoods(today, chosen, t.planLogged(chosen.length), 'mealPlan')) ?? [])
     setBusy(false)
   }
   return (
-    <Button look="main" busy={busy} disabled={logged} onClick={log}>
-      {logged && <CheckIcon />}
-      {logged ? t.logged : t.log}
-    </Button>
+    <>
+      <Button look="main" busy={busy} disabled={logged} onClick={() => (foods.length > 0 ? setAsking(true) : void log(rows))}>
+        {logged && <CheckIcon />}
+        {logged ? t.logged : t.log}
+      </Button>
+      {asking && (
+        <Dialog
+          title={t.logTwiceTitle}
+          onClose={() => setAsking(false)}
+          actions={<Button onClick={() => setAsking(false)}>{t.cancelLog}</Button>}
+        >
+          <p>{t.logTwice(kcal(eaten), kcal(eaten + rows.reduce((sum, { food }) => sum + food.calories, 0)))}</p>
+          <div className={styles.which}>
+            {free.length > 0 && (
+              <Button look="main" wide onClick={() => log(free)}>
+                {t.logFreeMeals([...new Set(free.map(({ meal }) => inMeal[meal]))].join(', '))}
+              </Button>
+            )}
+            <Button look={free.length > 0 ? 'quiet' : 'main'} wide onClick={() => log(rows)}>
+              {t.logAllMeals}
+            </Button>
+          </div>
+        </Dialog>
+      )}
+    </>
   )
 }

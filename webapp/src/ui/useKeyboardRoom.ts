@@ -17,7 +17,10 @@ export function useKeyboardRoom(inside: RefObject<HTMLElement | null>): boolean 
       const lifted = covered > 80 && innerWidth < 700
       sheet.style.bottom = lifted ? `${covered}px` : ''
       sheet.style.maxHeight = lifted ? `${view.height - 8}px` : ''
-      setTight(view.height < 480)
+      // Not just a phone on its side: a keyboard takes a third of the screen or more.
+      const { width, height } = screen
+      const whole = innerWidth > view.height ? Math.min(width, height) : Math.max(width, height)
+      setTight(view.height < Math.min(480, whole * 0.68))
     }
     update()
     view.addEventListener('resize', update)

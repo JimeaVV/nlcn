@@ -16,6 +16,8 @@ const focusable = 'button:not(:disabled), input:not(:disabled), select:not(:disa
 /** Keeps the keyboard inside, stops the page behind from scrolling, gives focus back. */
 function useModal(box: RefObject<HTMLElement | null>) {
   useEffect(() => {
+    // What it said belongs to the page behind, and it would lie on the fields.
+    clearNotice()
     const before = document.activeElement
     const element = box.current!
     // Not the first field: on a phone that would open the keyboard at once.
@@ -217,12 +219,14 @@ interface Notice {
   action?: { label: string; run: () => void } | undefined
   id: number
 }
-let show: (notice: Notice) => void = () => {}
+let show: (notice: Notice | null) => void = () => {}
 let count = 0
 
 /** One short message at the bottom; a newer one replaces it. */
 export const notify = (text: string, options: { bad?: boolean; action?: { label: string; run: () => void } } = {}) =>
   show({ text, bad: options.bad ?? false, action: options.action, id: ++count })
+
+export const clearNotice = () => show(null)
 
 export function Notices() {
   const [notice, setNotice] = useState<Notice | null>(null)

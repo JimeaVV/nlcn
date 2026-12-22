@@ -114,9 +114,9 @@ function Failed({ problem, onAgain, onCode, onRetake, onByHand }: Props & { prob
           {kind === 'data' ? t.retry : t.again}
         </Button>
       )}
-      {kind === 'invite' && (
+      {(kind === 'invite' || kind === 'unsent') && (
         <Button look="hot" wide onClick={onCode}>
-          {t.otherCode}
+          {kind === 'invite' ? t.otherCode : t.turnOnSend}
         </Button>
       )}
       <div className={styles.pair}>

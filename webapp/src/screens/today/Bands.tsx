@@ -1,4 +1,5 @@
 import { type CSSProperties, useMemo } from 'react'
+import { useExerciseName } from '../../app/exerciseNames'
 import { loadRecommendations, useLoaded } from '../../app/foodData'
 import { formatNumber, formatShortDay, formatSigned, grams, kcal, kg, withUnit } from '../../app/format'
 import { navigate } from '../../app/nav'
@@ -80,6 +81,7 @@ export function Water({ rows, today }: Props) {
 }
 
 export function Training({ rows, today }: Props) {
+  const exerciseName = useExerciseName()
   const t = useText(words)
   const name = useText(names)
   const data = useLoaded(loadRecommendations)
@@ -105,7 +107,7 @@ export function Training({ rows, today }: Props) {
             <span>{t.reps(last.suggested_reps)}</span>
           </p>
           <p>
-            {t.next}: {last.exercise_name}
+            {t.next}: {exerciseName(last.exercise_name)}
           </p>
         </div>
       )}

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { type RefCallback, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { formatNumber, formatShortDay, formatWeekday, kcal } from '../../app/format'
 import { navigate } from '../../app/nav'
 import { isCalm } from '../../app/preferences'
@@ -16,7 +16,7 @@ import { DeleteIcon, PlusIcon } from '../../ui/icons'
 import { Explain, notify } from '../../ui/overlays'
 import { AddFoodSheet } from '../food/AddFood'
 import { Training, Water, Week, Weight } from './Bands'
-import { type Dish, dishesOf, type Open } from './core'
+import { type Dish, dishesOf, headOf, type Open } from './core'
 import { DayCore, type Sizes } from './DayCore'
 import { words } from './text'
 import styles from './Today.module.css'
@@ -38,7 +38,7 @@ export default function Today() {
   const t = useText(words)
   const rows = useRows()
   const today = useToday()
-  const { wide, sizes } = useSizes()
+  const { wide, sizes, summaryBox } = useSizes()
   const foods = useMemo(() => foodsOn(rows, today), [rows, today])
   const dishes = useMemo(() => dishesOf(foods), [foods])
   const targets = useMemo(() => targetsOf(rows), [rows])
@@ -62,7 +62,7 @@ export default function Today() {
     }
   }
 
-  const summary = <Summary eaten={eaten} targets={targets} />
+  const summary = <Summary eaten={eaten} targets={targets} box={summaryBox} />
   return (
     <div className={styles.page}>
       <header className={styles.head}>
@@ -126,7 +126,7 @@ function Streak({ rows, today, logged }: { rows: Readonly<AllRows>; today: strin
 }
 
 /** The number the day is read by, and the macros under it. */
-function Summary({ eaten, targets }: { eaten: Totals; targets: Targets }) {
+function Summary({ eaten, targets, box }: { eaten: Totals; targets: Targets; box: RefCallback<HTMLDivElement> }) {
   const t = useText(words)
   const set = typeof targets === 'object'
   const left = set ? targets.kcal - eaten.calories : 0
@@ -134,7 +134,7 @@ function Summary({ eaten, targets }: { eaten: Totals; targets: Targets }) {
   const value = useCounting(set ? Math.abs(left) : eaten.calories)
   if (!set && eaten.calories === 0) {
     return (
-      <div className={styles.summary}>
+      <div ref={box} className={styles.summary}>
         <h2>{t.noTarget}</h2>
         <p className={styles.why}>{targets === 'bad' ? t.badTarget : t.noTargetBody}</p>
         <Button look="main" onClick={() => navigate('profile')}>
@@ -144,7 +144,7 @@ function Summary({ eaten, targets }: { eaten: Totals; targets: Targets }) {
     )
   }
   return (
-    <div className={`${styles.summary} ${over ? styles.over : ''} ${set ? '' : styles.unset}`}>
+    <div ref={box} className={`${styles.summary} ${over ? styles.over : ''} ${set ? '' : styles.unset}`}>
       <p>{!set ? t.eaten : over ? t.over : t.left}</p>
       <p className={styles.number}>
         <strong className={value >= 9999.5 ? styles.long : undefined}>{formatNumber(value)}</strong>
@@ -207,8 +207,21 @@ function useCounting(value: number): number {
   return shown
 }
 
-/** The stack fills the first screen; a phone's address bar coming and going does not resize it. */
-function useSizes(): { wide: boolean; sizes: Sizes } {
+/**
+ * The stack fills the first screen; a phone's address bar coming and going
+ * does not resize it. The rows start under the summary, however many lines its
+ * number and its words take.
+ */
+function useSizes(): { wide: boolean; sizes: Sizes; summaryBox: RefCallback<HTMLDivElement> } {
+  const [end, setEnd] = useState(0)
+  const summaryBox = useCallback((element: HTMLDivElement | null) => {
+    if (!element) return
+    const measure = () => element.offsetParent && setEnd(element.offsetTop + element.offsetHeight)
+    measure()
+    const watch = new ResizeObserver(measure)
+    watch.observe(element)
+    return () => watch.disconnect()
+  }, [])
   const [box, setBox] = useState(() => ({ width: innerWidth, height: innerHeight }))
   const measure = useCallback(() => {
     setBox((old) => (old.width === innerWidth && Math.abs(old.height - innerHeight) < 120 ? old : { width: innerWidth, height: innerHeight }))
@@ -218,7 +231,7 @@ function useSizes(): { wide: boolean; sizes: Sizes } {
     measure()
     return () => removeEventListener('resize', measure)
   }, [measure])
-  return useMemo(() => {
+  const fitted = useMemo(() => {
     const { width, height } = box
     const between = (low: number, value: number, high: number) => Math.min(high, Math.max(low, value))
     if (width >= 1100) {
@@ -226,7 +239,7 @@ function useSizes(): { wide: boolean; sizes: Sizes } {
       return { wide: true, sizes }
     }
     if (width >= 700) {
-      return { wide: false, sizes: { height: 600, side: 150, well: 250, rowHeight: 60, partHeight: 58, headroom: 270, maxRows: 6 } }
+      return { wide: false, sizes: { height: 600, side: 150, well: 250, rowHeight: 60, partHeight: 58, headroom: Math.max(270, end + 10 - headOf(150)), maxRows: 6 } }
     }
     const small = width < 380
     const sizes = {
@@ -235,9 +248,10 @@ function useSizes(): { wide: boolean; sizes: Sizes } {
       well: small ? 118 : 132,
       rowHeight: 52,
       partHeight: 50,
-      headroom: 238,
+      headroom: Math.max(238, end + 8 - headOf(small ? 66 : 74)),
       maxRows: 5,
     }
     return { wide: false, sizes }
-  }, [box])
+  }, [box, end])
+  return { ...fitted, summaryBox }
 }

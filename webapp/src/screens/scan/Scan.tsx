@@ -5,6 +5,7 @@ import { setPreference, usePreference } from '../../app/preferences'
 import { database, useToday } from '../../app/store'
 import { useText } from '../../app/text'
 import { loadFoodIndex, resolveScan, type ScannedFood } from '../../food'
+import { clearNotice } from '../../ui/overlays'
 import { AddFoodSheet } from '../food/AddFood'
 import { AiSheet } from './AiSheet'
 import { CameraStage } from './Camera'
@@ -41,13 +42,13 @@ export default function Scan() {
     for (const url of photos.current) URL.revokeObjectURL(url)
     photos.current.clear()
   }
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    clearNotice()
+    return () => {
       stopAsking()
       forgetPhotos()
-    },
-    [],
-  )
+    }
+  }, [])
 
   const toCamera = () => {
     stopAsking()
@@ -133,7 +134,7 @@ export default function Scan() {
             setStage({ ...stage, problem: { kind: 'stopped', until: null } })
           }}
           onAgain={() => void ask(stage.photo)}
-          onCode={() => setGate({ refused: true })}
+          onCode={() => setGate({ refused: stage.problem?.kind === 'invite' })}
           onRetake={toCamera}
           onByHand={() => pickByHand(stage.photo, true)}
         />
@@ -161,8 +162,8 @@ export default function Scan() {
           onByHand={() => photo && pickByHand(photo, true)}
           onClose={() => {
             setGate(null)
-            // Without an answer the photo is kept, with every way on offered.
-            if (stage.name === 'look' && !stage.problem) setStage({ ...stage, problem: { kind: 'stopped', until: null } })
+            // The photo is kept, with every way on offered.
+            if (stage.name === 'look' && !stage.problem) setStage({ ...stage, problem: { kind: 'unsent', until: null } })
           }}
         />
       )}

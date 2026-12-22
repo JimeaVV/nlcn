@@ -8,7 +8,7 @@ import type { MealSlot } from '../../data/schema'
 import { tileUrl } from '../../slices/tiles'
 import { IconButton } from '../../ui/controls'
 import { CloseIcon, PlusIcon } from '../../ui/icons'
-import { type Core, type Dish, layoutCore, type Open, openHead, projection, type Room, slabAt } from './core'
+import { type Core, type Dish, headOf, layoutCore, type Open, openHead, projection, type Room, slabAt } from './core'
 import type { CoreScene, View } from './three-scene'
 import styles from './DayCore.module.css'
 import { words } from './text'
@@ -44,7 +44,7 @@ export function DayCore({
   const [focus, setFocus] = useState<string | null>(null)
   const core = useMemo(() => layoutCore(dishes, sizes, target, open), [dishes, sizes, target, open])
   const { side, well } = sizes
-  const head = Math.ceil(projection.edgeDrop(side) + 12)
+  const head = headOf(side)
   const foot = Math.ceil(projection.edgeDrop(side) + side * 0.03 + 14)
   const over = target !== null && core.eaten > target
   const frame: Frame = open ? 'none' : target === null ? 'unset' : over ? 'over' : 'target'
@@ -118,7 +118,8 @@ export function DayCore({
           </>
         )}
         <ul>
-          {core.rows.map((row) => {
+          {/* From the top down, as they are seen: the rows start at the floor. */}
+          {core.rows.toReversed().map((row) => {
             const style = { transform: `translateY(${top(row.y)}px)` }
             const light = {
               onPointerEnter: (event: PointerEvent) => event.pointerType === 'mouse' && setFocus(row.key),

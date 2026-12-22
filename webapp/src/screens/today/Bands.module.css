@@ -43,14 +43,17 @@
 .glasses {
   display: flex;
   align-items: center;
-  gap: 3px;
+  /* The gaps belong to the glasses, so that the whole width can be tapped. */
+  margin-inline: -1.5px;
 }
 .glasses button {
   position: relative;
   flex: 1;
   height: 44px;
   overflow: hidden;
-  background: var(--lift);
+  background: var(--lift) padding-box;
+  border: solid transparent;
+  border-width: 0 1.5px;
 }
 .glasses button::after {
   content: '';

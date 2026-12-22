@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useExerciseName } from '../../app/exerciseNames'
 import { loadRecommendations, useLoaded } from '../../app/foodData'
 import { formatDay, formatNumber, formatShortDay, formatTimestamp, inputNumber, kg, withUnit } from '../../app/format'
 import { navigate } from '../../app/nav'
@@ -22,6 +23,7 @@ const page = 20
 
 export function History() {
   const t = useText(words)
+  const exerciseName = useExerciseName()
   const name = useText(names)
   const rows = useRows()
   const logs = useMemo(() => newestFirst(rows.workout_logs), [rows.workout_logs])
@@ -42,12 +44,12 @@ export function History() {
           {logs.slice(0, shown).map((log) => (
             <li key={log.id}>
               <button type="button" onClick={() => setOpen({ log })}>
-                <b>{log.exercise_name}</b>
+                <b>{exerciseName(log.exercise_name)}</b>
                 <span>{formatShortDay(log.performed_at.slice(0, 10))}</span>
                 <small>
-                  {kg(log.weight_kg)} × {repsOf(log).join('/')}, {nameIn(name, log.difficulty).toLowerCase()}
+                  {log.weight_kg > 0 ? kg(log.weight_kg) : t.noLoad} × {repsOf(log).join('/')}, {nameIn(name, log.difficulty).toLowerCase()}
                 </small>
-                <small>{t.nextShort(kg(log.suggested_weight), log.suggested_reps)}</small>
+                <small>{t.nextShort(log.suggested_weight > 0 ? kg(log.suggested_weight) : t.noLoad.toLowerCase(), log.suggested_reps)}</small>
               </button>
             </li>
           ))}
@@ -79,6 +81,7 @@ export function History() {
 
 function Progress({ logs }: { logs: readonly WorkoutLogRow[] }) {
   const t = useText(words)
+  const exerciseName = useExerciseName()
   const { exercises, start } = useMemo(() => progressOf(logs), [logs])
   const [picked, setPicked] = useState<string | null>(null)
   const name = picked !== null && exercises.includes(picked) ? picked : start!
@@ -93,7 +96,7 @@ function Progress({ logs }: { logs: readonly WorkoutLogRow[] }) {
   return (
     <section className={styles.progress}>
       <h2 className="band-title">{t.progressTitle}</h2>
-      <SelectField label={t.exercise} value={name} options={exercises.map((value) => ({ value, label: value }))} onChange={setPicked} />
+      <SelectField label={t.exercise} value={name} options={exercises.map((value) => ({ value, label: exerciseName(value) }))} onChange={setPicked} />
       {own.length < 2 ? (
         <p className="dim">{t.needTwo}</p>
       ) : (
@@ -102,7 +105,7 @@ function Progress({ logs }: { logs: readonly WorkoutLogRow[] }) {
             points={own.map((log) => ({ day: dayOf(log), value: valueOf(log) }))}
             minPad={byReps ? 2 : 0.5}
             format={format}
-            label={t.chart(name, own.length, formatDay(dayOf(first)), format(valueOf(first)), formatDay(dayOf(last)), format(valueOf(last)))}
+            label={t.chart(exerciseName(name), own.length, formatDay(dayOf(first)), format(valueOf(first)), formatDay(dayOf(last)), format(valueOf(last)))}
             height={150}
           />
           <p>
@@ -144,6 +147,7 @@ function Delete({ table, id, question, onDeleted }: { table: HistoryTable; id: n
 
 function LogSheet({ log, onClose }: { log: WorkoutLogRow; onClose: () => void }) {
   const t = useText(words)
+  const exerciseName = useExerciseName()
   const advice = useText(advices)
   const name = useText(names)
   const data = useLoaded(loadRecommendations)
@@ -151,19 +155,19 @@ function LogSheet({ log, onClose }: { log: WorkoutLogRow; onClose: () => void })
   const kind = barKind(equipment)
   return (
     <Sheet
-      title={log.exercise_name}
+      title={exerciseName(log.exercise_name)}
       onClose={onClose}
       foot={<Delete table="workout_logs" id={log.id} question={t.removeLog} onDeleted={onClose} />}
     >
       <div className={styles.log}>
         <p className="dim">{formatTimestamp(log.performed_at)}</p>
         <p>
-          {kg(log.weight_kg)} × {repsOf(log).join('/')}, {nameIn(name, log.difficulty).toLowerCase()}
+          {log.weight_kg > 0 ? kg(log.weight_kg) : t.noLoad} × {repsOf(log).join('/')}, {nameIn(name, log.difficulty).toLowerCase()}
         </p>
         <h3>{t.nextTitle}</h3>
         {kind && log.suggested_weight > 0 && <Barbell load={log.suggested_weight} kind={kind} />}
         <p className={styles.nextLine}>
-          <strong className="big">{kg(log.suggested_weight)}</strong>
+          <strong className="big">{log.suggested_weight > 0 ? kg(log.suggested_weight) : t.noLoad}</strong>
           <span>{t.setsOf(log.suggested_reps)}</span>
         </p>
         <p>{advice[log.action as OverloadAction] ?? log.suggestion_message}</p>
@@ -174,6 +178,7 @@ function LogSheet({ log, onClose }: { log: WorkoutLogRow; onClose: () => void })
 
 function PlanSheet({ plan, onClose }: { plan: WorkoutPlanRow; onClose: () => void }) {
   const t = useText(words)
+  const exerciseName = useExerciseName()
   const name = useText(names)
   const routine = useMemo(() => parseRoutine(plan.exercises_json), [plan.exercises_json])
   const use = () => {
@@ -202,7 +207,7 @@ function PlanSheet({ plan, onClose }: { plan: WorkoutPlanRow; onClose: () => voi
           {routine.data.map((exercise, index) => (
             <li key={index}>
               <span className="num">{index + 1}</span>
-              <b>{exercise.name}</b>
+              <b>{exerciseName(exercise.name)}</b>
               <small>
                 {nameIn(name, exercise.muscle_group)}, {nameIn(name, exercise.equipment).toLowerCase()}, {exercise.estimated_time_mins} {t.minutes}
               </small>
