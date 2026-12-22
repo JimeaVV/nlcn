@@ -1880,11 +1880,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onlineBodyWeb =>
-      'When on, each scan sends the food photo through the group\'s server to the chosen model: Google\'s Gemini or Anthropic\'s Claude. The model only says which foods are on the plate and guesses the grams; kcal and macros still come from the app\'s sourced data. On the test photos, Gemini Lite 3.5 found 76.5% of foods; Claude Haiku is not measured yet. The web version has no on-device recognition: with AI off, pick foods by hand.';
+      'When on, each scan sends the food photo through the group\'s server to Anthropic\'s Claude. Claude only says which foods are on the plate and guesses the grams; kcal and macros still come from the app\'s sourced data. Claude\'s accuracy is not measured on the test photos yet. The web version has no on-device recognition: with AI off, pick foods by hand.';
 
   @override
   String get onlineConsentBodyWeb =>
-      'Each scan sends the food photo through the group\'s server to the chosen model to name the foods: Google\'s Gemini or Anthropic\'s Claude. The photo is shrunk and stripped of location and camera data; your diary and profile are not sent. Gemini runs on the free tier, so Google may use photos to improve its products. You can turn this off any time in Settings.';
+      'Each scan sends the food photo through the group\'s server to Anthropic\'s Claude to name the foods. The photo is shrunk and stripped of location and camera data; your diary and profile are not sent. You can turn this off any time in Settings.';
 
   @override
   String get onlineInviteLabel => 'Invite code';

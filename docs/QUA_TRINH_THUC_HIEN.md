@@ -3809,6 +3809,26 @@ nhóm nhưng không để lộ khoá.
   - `/api/scan` chạy, và từ chối mọi request khi chưa đặt `INVITE_CODES`.
   - Chưa quét thử ảnh thật: còn chờ người dùng dán khoá và đặt mã mời.
 
+### 2026-12-22 · Bản web chỉ dùng Claude Haiku 5.5
+- **Vì sao:** người dùng chọn khoá Claude cho bản web, vì project Gemini của
+  khoá cũ hết tín dụng trả trước (402). Relay không có khoá Gemini mà app
+  vẫn mặc định Gemini Lite thì lần quét nào cũng lỗi.
+- **Đã làm:**
+  - `relayModels` (app) và `defaultAllowedModels` (relay) chỉ còn `haiku`.
+    Ai đã lưu Gemini Lite trong trình duyệt thì tự chuyển sang Haiku.
+  - Hộp thông tin và lời xin đồng ý gửi ảnh của bản web chỉ nói tới Claude
+    của Anthropic, bỏ câu về gói miễn phí của Google.
+  - Cài đặt ẩn mục chọn model khi chỉ có một model.
+  - Sửa lỗi thấy khi vẽ màn Cài đặt: trước khi nạp xong cài đặt, bản web
+    vẫn coi model là Gemini Lite nên hiện "Đã đo: nhận ra 76,5% món" cho
+    Haiku. Model ban đầu giờ lấy từ danh sách được chọn, có test giữ.
+  - Relay vẫn giữ đường gọi Gemini; `docs/WEB_VERCEL.md` ghi cách bật lại.
+  - Bản Android không đổi.
+- **Kiểm tra:** `flutter analyze` sạch, `flutter test` qua 336 test,
+  `npm test` qua 17 test (thêm 1: mặc định từ chối model khác Haiku). Agent
+  rà giao diện không thấy chữ nào còn nhắc Gemini ở bản web. Haiku chưa được
+  đo độ chính xác trên bộ ảnh thử.
+
 ---
 
 ## 3. Việc còn tồn đọng

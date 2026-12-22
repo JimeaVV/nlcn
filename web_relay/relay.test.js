@@ -8,6 +8,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import {
   claudeFallbackBeta,
   cleanFoods,
+  defaultAllowedModels,
   findAnswer,
   geminiEndpoint,
   handleScan,
@@ -31,7 +32,10 @@ const answer = JSON.stringify({
   ],
 });
 
+// Both providers, so the Gemini path stays tested; the deployed default is
+// Claude Haiku alone.
 const env = {
+  ALLOWED_MODELS: 'lite,haiku',
   INVITE_CODES: 'nha-minh, ban-be',
   GEMINI_API_KEY: 'test-gemini-key',
   ANTHROPIC_API_KEY: 'test-claude-key',
@@ -148,6 +152,13 @@ test('refuses models outside ALLOWED_MODELS and photos that are not JPEG', async
   assert.equal((await handleScan(scan({ image: 'not base64!' }), deps())).status, 400);
   const opened = deps({ env: { ...env, ALLOWED_MODELS: 'lite,strong' } });
   assert.equal((await handleScan(scan({ model: 'strong' }), opened)).status, 200);
+});
+
+test('allows only Claude Haiku unless ALLOWED_MODELS says otherwise', async () => {
+  const { ALLOWED_MODELS, GEMINI_API_KEY, ...deployed } = env;
+  assert.deepEqual(defaultAllowedModels, ['haiku']);
+  const refused = await handleScan(scan({ model: 'lite' }), deps({ env: deployed }));
+  assert.equal(refused.status, 400);
 });
 
 test('asks Gemini with the key and answers only the foods', async () => {

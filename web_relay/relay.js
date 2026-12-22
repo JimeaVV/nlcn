@@ -17,8 +17,8 @@ export const claudeFallbackBeta = 'server-side-fallback-2026-07-01';
 export const claudeMaxTokens = 4096;
 
 /// The models the relay asks unless ALLOWED_MODELS says otherwise; the app's
-/// `relayModels` offers the same two.
-export const defaultAllowedModels = ['lite', 'haiku'];
+/// `relayModels` offers the same ones.
+export const defaultAllowedModels = ['haiku'];
 
 /// Scans per invite code per day unless DAILY_LIMIT says otherwise.
 export const defaultDailyLimit = 30;

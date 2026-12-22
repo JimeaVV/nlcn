@@ -493,24 +493,27 @@ extension on SettingsScreen {
             Text(_online.relay ? l10n.onlineNoteWeb : l10n.onlineNote,
                 style: TextStyle(color: CyberColors.muted)),
             const SizedBox(height: 14),
-            Text(l10n.onlineModelLabel,
-                style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: 8),
-            // Five models do not fit one row at 360 px, so chips wrap.
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final model in _online.offered)
-                  ChoiceChip(
-                    label: Text(_online.info(model)?.short ?? model.name,
-                        key: ValueKey('online-model-${model.name}')),
-                    selected: _online.model == model,
-                    onSelected: (_) => _online.setModel(model),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 8),
+            // The web build offers one model: nothing to choose.
+            if (_online.offered.length > 1) ...[
+              Text(l10n.onlineModelLabel,
+                  style: Theme.of(context).textTheme.titleMedium),
+              const SizedBox(height: 8),
+              // Five models do not fit one row at 360 px, so chips wrap.
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final model in _online.offered)
+                    ChoiceChip(
+                      label: Text(_online.info(model)?.short ?? model.name,
+                          key: ValueKey('online-model-${model.name}')),
+                      selected: _online.model == model,
+                      onSelected: (_) => _online.setModel(model),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 8),
+            ],
             // The notes in online_classes.json speak of keys and prices,
             // which the web build's users never see.
             Text(

@@ -19,7 +19,7 @@ OnlineSpec _spec() => OnlineSpec.parse(
 
 /// What the relay answers: only the foods, as the model's JSON text.
 String _relayAnswer(List<Map<String, Object>> foods) => jsonEncode({
-      'model': 'lite',
+      'model': 'haiku',
       'text': jsonEncode({'foods': foods})
     });
 
@@ -72,22 +72,22 @@ void main() {
     expect(sent.headers.single['x-invite-code'], 'ban-be');
     expect(sent.headers.single.keys,
         isNot(contains(anyOf('x-api-key', 'x-goog-api-key'))));
-    expect(sent.bodies.single['model'], 'lite');
+    expect(sent.bodies.single['model'], 'haiku');
     expect(base64Decode(sent.bodies.single['image'] as String),
         [0xff, 0xd8, 0xff, 1]);
     expect(scan.codes, ['com']);
     expect(scan.estimatedGrams, {'com': 180});
   });
 
-  test('offers only the relay models and needs an invite code', () async {
+  test('offers only Claude Haiku and needs an invite code', () async {
     final online = OnlineRecognizer(relay: true, spec: _spec());
+    expect(online.model, OnlineModel.haiku, reason: 'before load() too');
     await online.load();
-    expect(online.offered, relayModels);
-    expect(online.hasKeyFor(OnlineModel.lite), isFalse);
+    expect(online.offered, [OnlineModel.haiku]);
+    expect(online.model, OnlineModel.haiku);
+    expect(online.hasKeyFor(OnlineModel.haiku), isFalse);
 
-    await online.setModel(OnlineModel.strong);
-    expect(online.model, OnlineModel.lite);
-    await online.setModel(OnlineModel.haiku);
+    await online.setModel(OnlineModel.lite);
     expect(online.model, OnlineModel.haiku);
 
     await online.setInvite('  nha-minh ');
@@ -101,12 +101,12 @@ void main() {
     expect(online.hasInvite, isFalse);
   });
 
-  test('a saved model the relay does not offer becomes Lite', () async {
+  test('a saved model the relay does not offer becomes Haiku', () async {
     SharedPreferences.setMockInitialValues(
-        {'online_model': 'strong', 'online_invite_code': 'ban-be'});
+        {'online_model': 'lite', 'online_invite_code': 'ban-be'});
     final online = OnlineRecognizer(relay: true, spec: _spec());
     await online.load();
-    expect(online.model, OnlineModel.lite);
+    expect(online.model, OnlineModel.haiku);
     expect(online.hasInvite, isTrue);
   });
 
@@ -138,7 +138,7 @@ void main() {
         online.recognize('blob:photo'),
         throwsA(isA<OnlineScanException>()
             .having((e) => e.kind, 'kind', OnlineFailure.quota)));
-    final until = online.quotaPausedUntil(OnlineModel.lite);
+    final until = online.quotaPausedUntil(OnlineModel.haiku);
     expect(until, isNotNull);
     expect(until!.difference(DateTime.now()).inMinutes, greaterThan(1));
 

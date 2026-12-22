@@ -1853,11 +1853,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get onlineBodyWeb =>
-      'Khi bật, mỗi lần quét app gửi ảnh món ăn qua máy chủ của nhóm tới model đã chọn: Gemini của Google hoặc Claude của Anthropic. Model chỉ cho biết trên đĩa có món gì và đoán số gam; kcal và macro vẫn lấy từ dữ liệu có nguồn của app. Trên bộ ảnh thử, Gemini Lite 3.5 nhận ra 76,5% món; Claude Haiku chưa đo. Bản web không có nhận diện trên máy: tắt AI thì chọn món bằng tay.';
+      'Khi bật, mỗi lần quét app gửi ảnh món ăn qua máy chủ của nhóm tới Claude của Anthropic. Claude chỉ cho biết trên đĩa có món gì và đoán số gam; kcal và macro vẫn lấy từ dữ liệu có nguồn của app. Độ chính xác của Claude chưa được đo trên bộ ảnh thử. Bản web không có nhận diện trên máy: tắt AI thì chọn món bằng tay.';
 
   @override
   String get onlineConsentBodyWeb =>
-      'Mỗi lần quét, ảnh món ăn được gửi qua máy chủ của nhóm tới model đã chọn để nhận món: Gemini của Google hoặc Claude của Anthropic. Ảnh đã được thu nhỏ và bỏ vị trí, thông tin máy chụp; app không gửi nhật ký hay hồ sơ của bạn. Gemini dùng gói miễn phí, nên Google có thể dùng ảnh để cải thiện sản phẩm của họ. Tắt lúc nào cũng được trong Cài đặt.';
+      'Mỗi lần quét, ảnh món ăn được gửi qua máy chủ của nhóm tới Claude của Anthropic để nhận món. Ảnh đã được thu nhỏ và bỏ vị trí, thông tin máy chụp; app không gửi nhật ký hay hồ sơ của bạn. Tắt lúc nào cũng được trong Cài đặt.';
 
   @override
   String get onlineInviteLabel => 'Mã mời';

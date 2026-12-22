@@ -24,15 +24,17 @@ const onlineModeBuild = bool.fromEnvironment('ONLINE_MODE');
 
 /// The web build (docs/WEB_VERCEL.md) holds no key at all. Its scans go to
 /// the group's relay, `/api/scan` on the same site, which keeps the keys and
-/// asks Gemini or Claude; people type the invite code they were given.
+/// asks the model; people type the invite code they were given.
 const relayBuild = kIsWeb;
 
 /// Where the relay answers. `--dart-define=RELAY_URL=...` points a local web
 /// build at another server, such as `vercel dev`.
 const relayUrl = String.fromEnvironment('RELAY_URL', defaultValue: '/api/scan');
 
-/// The models the relay may ask; api/scan.js allows the same ones.
-const relayModels = [OnlineModel.lite, OnlineModel.haiku];
+/// The models the web build offers, the first by default. Only Claude Haiku:
+/// the relay holds a Claude key and no Gemini key. web_relay/relay.js allows
+/// the same ones.
+const relayModels = [OnlineModel.haiku];
 
 /// The relay adds a hop and may start cold, so each try waits this much
 /// longer.
@@ -658,7 +660,7 @@ class OnlineRecognizer extends ChangeNotifier {
   bool _enabled = false;
   bool _consented = false;
   bool _loaded = false;
-  OnlineModel _model = OnlineModel.values.first;
+  late OnlineModel _model = offered.first;
   final DateTime Function() _now;
 
   /// Per model, when its quota resets after a 429; kept across restarts.
