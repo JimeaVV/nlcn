@@ -3861,6 +3861,25 @@ nhóm nhưng không để lộ khoá.
 - **Còn lại:** giao diện đang ở bước thi 3 hướng thiết kế, chờ người dùng
   chọn.
 
+### 2026-12-22 · Bản web React: tầng dữ liệu và chuyển dữ liệu từ bản Flutter
+- **Vì sao:** bản React sẽ thay bản Flutter ở cùng địa chỉ. Người đang dùng
+  không được mất nhật ký, và file sao lưu phải mở được ở cả web lẫn Android.
+- **Đã làm:**
+  - `docs/web_react/SPEC.md`: đặc tả bản web hiện tại, 95 tính năng để đối
+    chiếu khi viết lại.
+  - `webapp/src/data/`: 8 bảng cùng tên cột với SQLite của Android, lưu trong
+    IndexedDB, mỗi thay đổi là một giao dịch. Restore tự kiểm tên cột, kiểu,
+    giá trị thiếu và khoá trùng, như SQLite làm trên Android.
+  - `flutterImport.ts`: lần mở đầu tiên, đọc file SQLite mà bản Flutter để
+    trong IndexedDB (`sqflite_databases`) rồi chép sang. Chỉ đọc, không sửa
+    dữ liệu cũ; không ghi đè khi bản mới đã có dữ liệu.
+  - Cài đặt (ngôn ngữ, mã mời, đồng ý gửi ảnh) đọc cùng khoá localStorage nên
+    không phải nhập lại.
+- **Kiểm tra:** 35 test đều qua, `tsc` sạch. Chạy bản Flutter thật trong
+  Chrome, ghi 750 ml nước, rồi cho bản mới đọc ở cùng địa chỉ: chuyển đủ.
+- **Còn lại:** chỉ chuyển tự động được khi cùng địa chỉ web. Ở địa chỉ khác
+  thì dùng Sao lưu và Khôi phục. Chưa thử trên Safari iPhone.
+
 ---
 
 ## 3. Việc còn tồn đọng
