@@ -41,6 +41,13 @@ thì Android coi là app khác, không cài đè được và mất dữ liệu.
 - `docs/MODEL_CONTRACT.md`: thỏa thuận giữa app và model (đang ở 1.10): danh
   sách món, thành phần, định dạng đầu vào và đầu ra, các dòng trong
   `MODEL_CARD.md`.
+- `webapp/`: app web (React, TypeScript, three.js), chạy trên Vercel. Không
+  dùng code Flutter. Đọc `docs/web_react/BUILD.md` trước khi sửa.
+  - `src/engine/`: bản port của `lib/engine`. Sửa một bên thì sửa bên kia,
+    rồi chạy `dart run tool/web/engine_parity.dart` và `npm test`.
+  - `src/food/`: tra tên món trong `assets/data/foods`. Server quét dùng
+    chung qua `node tool/food_db/sync_matcher.mjs`.
+- `api/`, `web_relay/`: hàm quét ảnh trên Vercel (`docs/WEB_VERCEL.md`).
 - `backend/`: bản Python gốc, chỉ giữ để tham khảo thuật toán. App không cần
   nó.
 
@@ -53,6 +60,15 @@ flutter gen-l10n        # sau khi sửa lib/l10n/*.arb; CI báo lỗi nếu quê
 flutter analyze
 flutter test
 python tool/check_vn_food.py   # sau khi sửa assets/data/vn_food hoặc DISHES
+python tool/food_db/check.py   # sau khi sửa assets/data/foods
+```
+
+App web và server quét:
+
+```bash
+npm test                          # web_relay
+npm test --prefix webapp
+npm run build --prefix webapp     # kiểm tra kiểu rồi build
 ```
 
 Notebook train:

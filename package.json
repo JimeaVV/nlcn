@@ -1,7 +1,7 @@
 {
   "name": "macrorunner-web-relay",
   "private": true,
-  "description": "The relay behind the web build's AI scans (docs/WEB_VERCEL.md); the app itself is Flutter.",
+  "description": "The relay behind the web app's AI scans (docs/WEB_VERCEL.md); the app is in webapp/.",
   "type": "module",
   "engines": {
     "node": ">=22"

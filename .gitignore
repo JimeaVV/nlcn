@@ -64,8 +64,6 @@ CLAUDE.local.md
 # Screenshots rendered by the ui-screenshots skill
 tool/ui_screenshots/out/
 
-# Web relay (api/, web_relay/): npm packages and the Flutter SDK the Vercel
-# build clones (docs/WEB_VERCEL.md)
+# Web relay (api/, web_relay/): npm packages
 /node_modules/
 /.vercel/
-/.flutter-sdk/

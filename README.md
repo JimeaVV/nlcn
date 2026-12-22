@@ -43,6 +43,16 @@ different app and lose the user's data.
   alarms when Android allows them), a home screen widget, JSON backup and
   restore. Vietnamese (default) and English.
 
+### Web app
+
+`webapp/` is a separate web version in React, TypeScript and three.js, for
+people without an Android phone: <https://macrorunner.vercel.app>. It has the
+same diary, meal plans, workouts and backup file; the recommendation engine is
+ported and tested against the Dart one. Scanning needs an invite code: the
+photo goes to Claude through a small relay (`api/`, `web_relay/`), which names
+the foods, and the numbers come from 3,066 sourced foods in
+`assets/data/foods`. Details: `docs/WEB_VERCEL.md`, `docs/web_react/`.
+
 ### Optional online mode (test builds only)
 
 Builds made with `--dart-define=ONLINE_MODE=true` can also send the photo to

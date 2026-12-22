@@ -58,10 +58,15 @@ jobs:
       - name: Test
         run: flutter test
 
-      # The web build (docs/WEB_VERCEL.md) breaks as soon as a screen imports
-      # the TFLite code, which needs dart:ffi.
-      - name: Web build compiles
-        run: flutter build web --release
+      # The web app has its own copy of the engine in TypeScript. Its tests
+      # compare it with the answers of this one, so those must be current.
+      - name: Engine answers for the web app are up to date
+        run: |
+          dart run tool/web/engine_parity.dart
+          git diff --exit-code -- webapp/test/fixtures/engine-parity.json || {
+            echo "::error::lib/engine or assets/data changed. Run 'dart run tool/web/engine_parity.dart', commit the result, and make webapp/src/engine match."
+            exit 1
+          }
 
       # CR-V2: renders the main screens in every theme, at 360 px and with
       # large text. --update-goldens writes the PNGs instead of comparing
@@ -94,6 +99,9 @@ jobs:
       # Empty cells are allowed until the data is complete (no --strict).
       - name: Check assets/data/vn_food
         run: python tool/check_vn_food.py
+
+      - name: Check assets/data/foods
+        run: python tool/food_db/check.py
 
   secrets:
     name: No API keys
@@ -133,3 +141,29 @@ jobs:
 
       - name: Test
         run: npm test
+
+  webapp:
+    name: Web app
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: webapp
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: webapp/package-lock.json
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Test
+        run: npm test
+
+      # The same command Vercel runs; it checks the types first.
+      - name: Build
+        run: npm run build
