@@ -1237,18 +1237,18 @@ Tick when the web version does it. "Source" is where the behaviour starts.
 
 | ID | Feature | Source | Done |
 |---|---|---|---|
-| SH-1 | App bar, logo, settings page | `lib/screens/home_screen.dart:212` | ☐ |
-| SH-2 | Bottom bar, 4 sections + Scan action | `lib/screens/home_screen.dart:241` | ☐ |
+| SH-1 | App bar, logo, settings page | `lib/screens/home_screen.dart:212` | ☑ |
+| SH-2 | Bottom bar, 4 sections + Scan action | `lib/screens/home_screen.dart:241` | ☑ |
 | SH-3 | Food and Workout tabs, swipe, pages stay mounted | `lib/widgets/section_tabs.dart:7` | ☐ |
-| SH-4 | Refresh rules between screens (table 0.5) | `lib/screens/home_screen.dart:73` | ☐ |
-| SH-5 | vi / en, switch at run time, default vi | `lib/core/locale_controller.dart:17` | ☐ |
-| SH-6 | Four styles, remembered | `lib/core/cyber_theme.dart:232` | ☐ |
-| SH-7 | Scan button face per style | `lib/widgets/scan_button_face.dart:13` | ☐ |
-| SH-8 | Number, signed and date formats | `lib/l10n/l10n.dart:17` | ☐ |
-| SH-9 | Decimal input with comma or point | `lib/core/number_input.dart:4` | ☐ |
-| SH-10 | Search without diacritics | `lib/core/text_search.dart:18` | ☐ |
-| SH-11 | Installable PWA | `web/manifest.json:1` | ☐ |
-| SH-12 | Font licence reachable | `lib/main.dart:25` | ☐ |
+| SH-4 | Refresh rules between screens (table 0.5) | `lib/screens/home_screen.dart:73` | ☑ |
+| SH-5 | vi / en, switch at run time, default vi | `lib/core/locale_controller.dart:17` | ☑ |
+| SH-6 | Four styles, remembered | `lib/core/cyber_theme.dart:232` | ☑ |
+| SH-7 | Scan button face per style | `lib/widgets/scan_button_face.dart:13` | ☑ |
+| SH-8 | Number, signed and date formats | `lib/l10n/l10n.dart:17` | ☑ |
+| SH-9 | Decimal input with comma or point | `lib/core/number_input.dart:4` | ☑ |
+| SH-10 | Search without diacritics | `lib/core/text_search.dart:18` | ☑ |
+| SH-11 | Installable PWA | `web/manifest.json:1` | ☑ |
+| SH-12 | Font licence reachable | `lib/main.dart:25` | ☑ |
 | TD-1 | Calorie gauge, emblem, over target | `lib/widgets/intake_summary.dart:51` | ☑ |
 | TD-2 | Macro chips and bars | `lib/widgets/intake_summary.dart:345` | ☑ |
 | TD-3 | Logging streak badge | `lib/widgets/intake_summary.dart:491` | ☑ |
@@ -1285,53 +1285,53 @@ Tick when the web version does it. "Source" is where the behaviour starts.
 | WO-7 | Saved workouts: list, open, delete, corrupted | `lib/screens/history_screen.dart:108` | ☑ |
 | WO-8 | Exercise progress chart | `lib/widgets/exercise_progress.dart:47` | ☑ |
 | WO-9 | Exercise logs: list, explanation, delete | `lib/screens/history_screen.dart:290` | ☑ |
-| PR-1 | Live targets from the typed values | `lib/screens/profile_screen.dart:354` | ☐ |
-| PR-2 | Form, limits, save | `lib/screens/profile_screen.dart:154` | ☐ |
-| PR-3 | Manual calories and protein | `lib/screens/profile_screen.dart:323` | ☐ |
-| PR-4 | Adaptive TDEE card and use button | `lib/screens/profile_screen.dart:400` | ☐ |
-| PR-5 | Weight chart and list, show all | `lib/screens/profile_screen.dart:486` | ☐ |
-| PR-6 | Add, edit, delete weigh-in | `lib/screens/profile_screen.dart:233` | ☐ |
-| PR-7 | Weight change keeps the unsaved draft | `lib/screens/profile_screen.dart:70` | ☐ |
-| SC-1 | Camera, torch, focus, frame | `lib/screens/scan_screen.dart:132` | ☐ |
-| SC-2 | No-camera fallback and retry | `lib/screens/scan_screen.dart:568` | ☐ |
-| SC-3 | Gallery photo | `lib/screens/scan_screen.dart:212` | ☐ |
-| SC-4 | Manual entry from the camera | `lib/screens/scan_screen.dart:272` | ☐ |
-| SC-5 | Photo ≤ 1024 px, upright, no EXIF | `lib/services/online_recognizer.dart:524` | ☐ |
-| SC-6 | Request with invite code | `lib/services/online_recognizer.dart:950` | ☐ |
-| SC-7 | All error kinds and messages | `lib/services/online_recognizer.dart:968` | ☐ |
-| SC-8 | Retries and time limits | `lib/services/online_recognizer.dart:898` | ☐ |
-| SC-9 | Quota pause, kept across reloads | `lib/services/online_recognizer.dart:676` | ☐ |
-| SC-10 | Skip waiting for the AI | `lib/screens/scan_result_screen.dart:400` | ☐ |
-| SC-11 | Plate from classes, typical portions | `lib/models/scan_plate.dart:199` | ☐ |
-| SC-12 | Foods outside the data listed by name | `lib/screens/scan_result/dish_card.dart:149` | ☐ |
-| SC-13 | Pick another dish or a single food | `lib/screens/scan_result_screen.dart:240` | ☐ |
-| SC-14 | New food typed in | `lib/screens/scan_result_screen.dart:289` | ☐ |
-| SC-15 | Tick, step amounts, portion chips | `lib/screens/scan_result/components_card.dart:180` | ☐ |
-| SC-16 | Refine a component by variant | `lib/screens/scan_result/components_card.dart:53` | ☐ |
-| SC-17 | Gram guess offered, never applied by itself | `lib/models/scan_plate.dart:48` | ☐ |
-| SC-18 | Add a component | `lib/screens/scan_result_screen.dart:253` | ☐ |
-| SC-19 | Totals bar, meal, save to diary | `lib/screens/scan_result/total_bar.dart:14` | ☐ |
-| SC-20 | AI off: hints, manual picking still works | `lib/screens/scan_result/dish_card.dart:81` | ☐ |
-| SE-1 | Invite code: save, last 2 characters, remove | `lib/screens/settings_screen.dart:841` | ☐ |
-| SE-2 | AI switch and consent dialog | `lib/screens/settings_screen.dart:432` | ☐ |
-| SE-3 | Backup export | `lib/services/backup_service.dart:19` | ☐ |
-| SE-4 | Backup restore with validation and rollback | `lib/services/database_service.dart:689` | ☐ |
-| SE-5 | Clear training history | `lib/services/database_service.dart:720` | ☐ |
-| DA-1 | Tables and limits of section 2 | `lib/services/database_service.dart:59` | ☐ |
-| DA-2 | Weight sync | `lib/services/database_service.dart:277` | ☐ |
-| DA-3 | No future dates | `lib/services/database_service.dart:470` | ☐ |
-| DA-4 | Local calendar days and timestamps | `lib/services/database_service.dart:319` | ☐ |
-| DA-5 | Import of the Flutter IndexedDB (section 6) | `lib/main.dart:23` | ☐ |
-| DA-6 | Import of the `flutter.` preferences | `lib/services/online_recognizer.dart:792` | ☐ |
-| EN-1 | Rounding | `lib/engine/number_utils.dart:8` | ☐ |
-| EN-2 | Nutrition targets | `lib/engine/nutrition_targets.dart:25` | ☐ |
-| EN-3 | Macro split | `lib/engine/macro_split.dart:27` | ☐ |
-| EN-4 | Adaptive TDEE | `lib/engine/adaptive_tdee.dart:67` | ☐ |
-| EN-5 | Streak, week summary, weight change | `lib/engine/daily_habits.dart:16` | ☐ |
-| EN-6 | Workout routine | `lib/engine/fitness_engine.dart:33` | ☐ |
-| EN-7 | Progressive Overload | `lib/engine/fitness_engine.dart:175` | ☐ |
-| EN-8 | Vietnamese meal planner, same plan per seed | `lib/engine/vn_meal_planner.dart:114` | ☐ |
-| EN-9 | CSV parsing and names | `lib/models/vn_food.dart:116` | ☐ |
+| PR-1 | Live targets from the typed values | `lib/screens/profile_screen.dart:354` | ☑ |
+| PR-2 | Form, limits, save | `lib/screens/profile_screen.dart:154` | ☑ |
+| PR-3 | Manual calories and protein | `lib/screens/profile_screen.dart:323` | ☑ |
+| PR-4 | Adaptive TDEE card and use button | `lib/screens/profile_screen.dart:400` | ☑ |
+| PR-5 | Weight chart and list, show all | `lib/screens/profile_screen.dart:486` | ☑ |
+| PR-6 | Add, edit, delete weigh-in | `lib/screens/profile_screen.dart:233` | ☑ |
+| PR-7 | Weight change keeps the unsaved draft | `lib/screens/profile_screen.dart:70` | ☑ |
+| SC-1 | Camera, torch, focus, frame | `lib/screens/scan_screen.dart:132` | ☑ |
+| SC-2 | No-camera fallback and retry | `lib/screens/scan_screen.dart:568` | ☑ |
+| SC-3 | Gallery photo | `lib/screens/scan_screen.dart:212` | ☑ |
+| SC-4 | Manual entry from the camera | `lib/screens/scan_screen.dart:272` | ☑ |
+| SC-5 | Photo ≤ 1024 px, upright, no EXIF | `lib/services/online_recognizer.dart:524` | ☑ |
+| SC-6 | Request with invite code | `lib/services/online_recognizer.dart:950` | ☑ |
+| SC-7 | All error kinds and messages | `lib/services/online_recognizer.dart:968` | ☑ |
+| SC-8 | Retries and time limits | `lib/services/online_recognizer.dart:898` | ☑ |
+| SC-9 | Quota pause, kept across reloads | `lib/services/online_recognizer.dart:676` | ☑ |
+| SC-10 | Skip waiting for the AI | `lib/screens/scan_result_screen.dart:400` | ☑ |
+| SC-11 | Plate from classes, typical portions | `lib/models/scan_plate.dart:199` | ☑ |
+| SC-12 | Foods outside the data listed by name | `lib/screens/scan_result/dish_card.dart:149` | ☑ |
+| SC-13 | Pick another dish or a single food | `lib/screens/scan_result_screen.dart:240` | ☑ |
+| SC-14 | New food typed in | `lib/screens/scan_result_screen.dart:289` | ☑ |
+| SC-15 | Tick, step amounts, portion chips | `lib/screens/scan_result/components_card.dart:180` | ☑ |
+| SC-16 | Refine a component by variant | `lib/screens/scan_result/components_card.dart:53` | ☑ |
+| SC-17 | Gram guess offered, never applied by itself | `lib/models/scan_plate.dart:48` | ☑ |
+| SC-18 | Add a component | `lib/screens/scan_result_screen.dart:253` | ☑ |
+| SC-19 | Totals bar, meal, save to diary | `lib/screens/scan_result/total_bar.dart:14` | ☑ |
+| SC-20 | AI off: hints, manual picking still works | `lib/screens/scan_result/dish_card.dart:81` | ☑ |
+| SE-1 | Invite code: save, last 2 characters, remove | `lib/screens/settings_screen.dart:841` | ☑ |
+| SE-2 | AI switch and consent dialog | `lib/screens/settings_screen.dart:432` | ☑ |
+| SE-3 | Backup export | `lib/services/backup_service.dart:19` | ☑ |
+| SE-4 | Backup restore with validation and rollback | `lib/services/database_service.dart:689` | ☑ |
+| SE-5 | Clear training history | `lib/services/database_service.dart:720` | ☑ |
+| DA-1 | Tables and limits of section 2 | `lib/services/database_service.dart:59` | ☑ |
+| DA-2 | Weight sync | `lib/services/database_service.dart:277` | ☑ |
+| DA-3 | No future dates | `lib/services/database_service.dart:470` | ☑ |
+| DA-4 | Local calendar days and timestamps | `lib/services/database_service.dart:319` | ☑ |
+| DA-5 | Import of the Flutter IndexedDB (section 6) | `lib/main.dart:23` | ☑ |
+| DA-6 | Import of the `flutter.` preferences | `lib/services/online_recognizer.dart:792` | ☑ |
+| EN-1 | Rounding | `lib/engine/number_utils.dart:8` | ☑ |
+| EN-2 | Nutrition targets | `lib/engine/nutrition_targets.dart:25` | ☑ |
+| EN-3 | Macro split | `lib/engine/macro_split.dart:27` | ☑ |
+| EN-4 | Adaptive TDEE | `lib/engine/adaptive_tdee.dart:67` | ☑ |
+| EN-5 | Streak, week summary, weight change | `lib/engine/daily_habits.dart:16` | ☑ |
+| EN-6 | Workout routine | `lib/engine/fitness_engine.dart:33` | ☑ |
+| EN-7 | Progressive Overload | `lib/engine/fitness_engine.dart:175` | ☑ |
+| EN-8 | Vietnamese meal planner, same plan per seed | `lib/engine/vn_meal_planner.dart:114` | ☑ |
+| EN-9 | CSV parsing and names | `lib/models/vn_food.dart:116` | ☑ |
 
 ---
 

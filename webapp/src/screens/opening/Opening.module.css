@@ -1,0 +1,278 @@
+/* The opening is a night scene in every theme, so it brings the dark tokens
+   with it instead of taking the reader's. */
+.open {
+  --bg: #050d0b;
+  --face: #0b1f1a;
+  --seam: #3d6f5f;
+  --mute: #b4d2c5;
+  --text: #f0faf5;
+  --on-text: #06201a;
+  --accent: #8ff0cc;
+  --side: max(var(--gutter), env(safe-area-inset-left, 0px));
+  --dock: calc(48px + 14px + max(12px, var(--safe-bottom)));
+  position: relative;
+  color-scheme: dark;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* As tall as the screen without the address bar: nothing moves when it hides. */
+.stage {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100lvh;
+  overflow: clip;
+  background: var(--bg);
+}
+.stage picture,
+.stage img,
+.live,
+.live canvas,
+.head,
+.foot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.stage img {
+  object-fit: cover;
+}
+.stage picture:first-child {
+  transform-origin: 78% 52%;
+}
+.live {
+  opacity: 0;
+  transition: opacity 0.45s linear;
+}
+.live[data-on] {
+  opacity: 1;
+}
+/* Behind the words only while there are words. */
+.head {
+  opacity: var(--head, 0);
+  background: linear-gradient(rgb(3 12 10 / 0.86), rgb(3 12 10 / 0.5) 20%, transparent 38%);
+}
+.foot {
+  opacity: var(--foot, 1);
+  background: linear-gradient(transparent 38%, rgb(3 12 10 / 0.62) 66%, rgb(3 12 10 / 0.92));
+}
+
+.brand {
+  position: fixed;
+  z-index: 2;
+  top: calc(10px + var(--safe-top));
+  left: var(--side);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  font-stretch: 76%;
+  text-shadow: 0 1px 12px var(--bg);
+}
+.brand img {
+  border-radius: 3px;
+}
+
+.lines {
+  position: fixed;
+  z-index: 1;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 100lvh;
+  pointer-events: none;
+}
+.lines path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1;
+}
+
+.track {
+  display: block;
+}
+.caption {
+  position: fixed;
+  z-index: 1;
+  top: calc(56px + var(--safe-top));
+  left: var(--side);
+  right: var(--side);
+  max-width: 560px;
+}
+.low {
+  top: auto;
+  bottom: calc(var(--dock) + 14px);
+}
+.caption h1,
+.caption h2 {
+  font-weight: 800;
+  font-stretch: 62.5%;
+  line-height: 1.08;
+  letter-spacing: -0.005em;
+}
+.caption h1 {
+  font-size: clamp(50px, 15.4vw, 72px);
+}
+.caption h2 {
+  font-size: clamp(34px, 10.4vw, 52px);
+}
+.caption p {
+  margin-top: 8px;
+  font-size: 17px;
+  line-height: 1.42;
+}
+.caption .credit {
+  margin-top: 14px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--mute);
+}
+.credit a {
+  padding-block: 6px;
+}
+
+.tag {
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  display: grid;
+  min-width: 90px;
+  min-height: 56px;
+  align-content: center;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.24;
+  font-stretch: 80%;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 10px var(--bg), 0 0 3px var(--bg);
+}
+.tag b {
+  font-size: 17px;
+  font-weight: 700;
+}
+.bowl {
+  min-height: 0;
+  padding: 0 0 0 8px;
+}
+
+.dock {
+  position: fixed;
+  z-index: 3;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px var(--side) max(12px, var(--safe-bottom));
+}
+.next {
+  padding-inline: 4px 12px;
+  text-shadow: 0 0 10px var(--bg);
+  transition: opacity 0.25s, visibility 0.25s;
+}
+.dock .enter {
+  flex: 0 1 132px;
+  white-space: nowrap;
+  transition: flex 0.5s var(--ease), background-color 0.3s, color 0.3s;
+}
+.dock[data-phase='way'] .enter {
+  background: rgb(5 20 16 / 0.82);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--seam);
+}
+.dock[data-phase='end'] .next {
+  flex: 0 0 0;
+  width: 0;
+  padding: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+}
+.dock[data-phase='end'] .enter {
+  flex-grow: 1;
+  flex-basis: 100%;
+}
+
+.open::after {
+  content: '';
+  position: fixed;
+  z-index: 9;
+  inset: 0;
+  background: var(--bg);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.24s linear, visibility 0s 0.24s;
+}
+.open[data-leaving]::after {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* Lying screens: words on the left, the bowl on the right. */
+@media (min-aspect-ratio: 9/10) {
+  .open {
+    --side: clamp(24px, 4vw, 88px);
+    --dock: calc(48px + 24px + max(clamp(16px, 4vh, 48px), var(--safe-bottom)));
+  }
+  .head {
+    background: linear-gradient(90deg, rgb(3 12 10 / 0.82), rgb(3 12 10 / 0.5) 30%, transparent 56%);
+  }
+  .foot {
+    background: linear-gradient(75deg, rgb(3 12 10 / 0.9), rgb(3 12 10 / 0.55) 32%, transparent 60%);
+  }
+  .brand {
+    top: calc(clamp(12px, 3vh, 28px) + var(--safe-top));
+    font-size: 20px;
+  }
+  .caption {
+    top: auto;
+    right: auto;
+    bottom: calc(var(--dock) + clamp(12px, 5vh, 56px));
+    width: min(38vw, 620px);
+  }
+  .caption h1 {
+    font-size: clamp(36px, min(7.4vw, 15vh), 132px);
+  }
+  .caption h2 {
+    font-size: clamp(30px, min(5vw, 11vh), 92px);
+  }
+  .caption p {
+    max-width: 27em;
+    font-size: clamp(15px, 1.3vw, 20px);
+  }
+  .dock {
+    justify-content: flex-start;
+    gap: 20px;
+    right: auto;
+    padding: 24px var(--side) max(clamp(16px, 4vh, 48px), var(--safe-bottom));
+  }
+  .dock .enter {
+    order: -1;
+    flex: 0 0 auto;
+    min-width: 148px;
+  }
+  .dock[data-phase='end'] .enter {
+    flex: 0 0 auto;
+    min-width: 220px;
+  }
+  .tag {
+    font-size: 16px;
+  }
+  .tag b {
+    font-size: 19px;
+  }
+}
+
+/* A phone on its side: the layers are too close for three lines each. */
+@media (max-height: 480px) {
+  .tag:not(.bowl) {
+    min-height: 44px;
+    grid-template-columns: auto 1fr;
+    column-gap: 8px;
+  }
+  .tag:not(.bowl) b {
+    grid-column: 1 / -1;
+  }
+}

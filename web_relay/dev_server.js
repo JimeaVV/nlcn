@@ -82,4 +82,4 @@ createServer(async (req, res) => {
     ...Object.fromEntries(headers),
   });
   createReadStream(file).pipe(res);
-}).listen(port, () => console.log(`MacroRunner web on http://localhost:${port}`));
+}).listen(port, 'localhost', () => console.log(`MacroRunner web on http://localhost:${port}`));
