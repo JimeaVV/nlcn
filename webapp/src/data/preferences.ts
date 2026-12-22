@@ -3,8 +3,15 @@ import { type VariantGroup, variantGroups } from '../engine/foodVariant'
 // The same localStorage entries as the Flutter web build ("flutter." + key,
 // JSON), so people keep their language, invite code and consent.
 
+export const styles = ['cyberpunk', 'minimalLight', 'forest', 'sunset'] as const
+export const motions = ['auto', 'full', 'less'] as const
+
 export interface Preferences {
   selected_app_language: 'vi' | 'en'
+  /** The colours; the names are the Flutter build's. */
+  selected_app_style: (typeof styles)[number]
+  /** New in this app: auto follows the system setting. */
+  motion: (typeof motions)[number]
   /** The switch for AI scans. */
   online_recognition: boolean
   /** The version of the consent text agreed to. */
@@ -17,16 +24,24 @@ export interface Preferences {
 
 const defaults: Preferences = {
   selected_app_language: 'vi',
+  selected_app_style: 'cyberpunk',
+  motion: 'auto',
   online_recognition: false,
   online_consent: 0,
   online_invite_code: '',
   online_quota_until_haiku: 0,
 }
 
+const choices: { [Key in keyof Preferences]?: readonly Preferences[Key][] } = {
+  selected_app_language: ['vi', 'en'],
+  selected_app_style: styles,
+  motion: motions,
+}
+
 export function readPreference<Key extends keyof Preferences>(key: Key): Preferences[Key] {
   const value = read(key)
   if (typeof value !== typeof defaults[key]) return defaults[key]
-  if (key === 'selected_app_language' && value !== 'vi' && value !== 'en') return defaults[key]
+  if (choices[key]?.includes(value as Preferences[Key]) === false) return defaults[key]
   return value as Preferences[Key]
 }
 

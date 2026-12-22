@@ -3900,6 +3900,33 @@ nhóm nhưng không để lộ khoá.
 - **Chưa kiểm tra:** ảnh thật và API thật (tốn tiền, chờ đồng ý). Các con số
   trên chỉ đo bộ so khớp, câu thử do AI viết. Tên Việt của món USDA do AI dịch.
 
+### 2026-12-22 · Chốt hướng thiết kế và dựng khung app web mới
+
+- **Vì sao:** sau khi bấm thử các bản demo, người dùng chọn ghép "Hẻm Sài Gòn"
+  với "Giải phẫu món ăn", và nói rõ app web chủ yếu dùng trên điện thoại. Cần
+  một khung chung trước khi chia nhiều agent viết từng màn, để không ai phải
+  sửa file của người khác.
+- **Đã làm:** dựng khung trong `webapp/` bằng React 19 và Vite 8.
+  - Điều hướng tự viết (`src/app/nav.ts`): mỗi trang một địa chỉ; bảng hoặc hộp
+    thoại đang mở là một mục trong lịch sử, nên nút Back của điện thoại đóng
+    bảng thay vì thoát trang. Màn đã mở được giữ nguyên trạng thái.
+  - Bốn bộ màu (có một bộ nền sáng để đọc ngoài nắng), hai ngôn ngữ, tuỳ chọn
+    mức chuyển động riêng cho app.
+  - Nút, ô nhập, bảng trượt, hộp thoại, thông báo, biểu đồ dùng chung.
+  - Service worker lưu app để mở được khi mất mạng; cảnh 3D mở đầu không nằm
+    trong phần tải trước. File `flutter_service_worker.js` mới chỉ để gỡ bản
+    đăng ký của app Flutter cũ.
+  - Quy ước thiết kế và cách chia việc ở `docs/web_react/BUILD.md`.
+- **Bài học từ demo:** khi Windows tắt "Hiệu ứng hoạt ảnh", trình duyệt bỏ cuộn
+  mượt nên mỗi nấc lăn chuột nhảy 100 px. Cảnh gắn thẳng vào vị trí cuộn sẽ
+  giật, nên cảnh phải trượt dần theo vị trí cuộn kể cả khi giảm chuyển động.
+- **Kiểm tra:** `tsc` sạch; 58 test đạt, gồm 1.266 số so từng ký tự với cách
+  app Android in số (`tool/web/engine_parity.dart` có thêm phần `formats`).
+  Chạy bản build trong Chrome khổ 360 px: vào app, đổi tab, Back về Hôm nay,
+  Back đóng bảng, chuyển từ bảng sang hộp thoại, ngắt mạng rồi mở lại đều đúng.
+  Chưa thử trên điện thoại thật. Các màn mới là khung trống; Vercel và CI chưa
+  chuyển sang bản mới.
+
 ---
 
 ## 3. Việc còn tồn đọng

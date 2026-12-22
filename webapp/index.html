@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <!-- resizes-content: the keyboard pushes a sheet's buttons up instead of covering them. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>MacroRunner</title>
+    <meta name="description" content="Chụp món ăn, biết từng phần nặng bao nhiêu gam và hôm nay còn ăn được bao nhiêu. Thực đơn, bài tập và mức tạ cho buổi sau." />
+    <meta name="theme-color" content="#071a16" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="MacroRunner" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/icons/Icon-192.png" />
+    <style>
+      html { background: #071a16; }
+      #root:empty { position: fixed; inset: 0; background: url(/logo.png) center / 72px no-repeat; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>MacroRunner cần JavaScript để chạy.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

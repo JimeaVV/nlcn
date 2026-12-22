@@ -7,18 +7,28 @@
     "node": ">=22"
   },
   "scripts": {
+    "dev": "vite",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "@types/sql.js": "^1.16.1",
+    "@vitejs/plugin-react": "^6.3.1",
     "fake-indexeddb": "^6.2.9",
+    "playwright-core": "^1.66.1",
     "typescript": "^7.1.2",
     "vite": "^8.4.5",
     "vitest": "^5.1.2"
   },
   "dependencies": {
+    "@fontsource-variable/saira": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "sql.js": "^1.17.0"
   }
 }

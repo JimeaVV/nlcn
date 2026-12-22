@@ -8,6 +8,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
+import 'package:intl/intl.dart';
 import 'package:optifit/engine/adaptive_tdee.dart';
 import 'package:optifit/engine/daily_habits.dart';
 import 'package:optifit/engine/fitness_engine.dart';
@@ -33,6 +34,7 @@ void main() {
   final fixture = {
     'random': _random(),
     'rounding': _rounding(),
+    'formats': _formats(),
     'targets': _targets(),
     'plans': _plans(tables),
     'workouts': _workouts(exercises),
@@ -376,4 +378,31 @@ List<Object> _tdee() => [
             ],
           };
         }(),
+    ];
+
+/// Numbers as lib/l10n/l10n.dart prints them.
+List<Object> _formats() => [
+      for (final language in ['vi', 'en'])
+        for (var decimals = 0; decimals <= 2; decimals++)
+          for (final value in [
+            for (var i = 0; i <= 200; i++) i / 100,
+            0.04,
+            -0.04,
+            -1.15,
+            -2.5,
+            9.999,
+            99.95,
+            999.95,
+            1234.5678,
+            1234567.891,
+            68.45,
+          ])
+            [
+              language,
+              decimals,
+              value,
+              NumberFormat.decimalPatternDigits(
+                      locale: language, decimalDigits: decimals)
+                  .format(value),
+            ],
     ];
